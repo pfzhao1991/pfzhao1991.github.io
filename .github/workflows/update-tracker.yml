@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch latest journal and hotspot papers
+      - name: Fetch latest journal and hotspot papers (rolling + historical backfill)
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python3 scripts/fetch_tracker.py
@@ -29,10 +29,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/journals.json data/hotspots.json
+          git add data/journals.json data/hotspots.json data/tracker-state.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(tracker): update journals and hotspots data"
+            git commit -m "chore(tracker): rolling update journals, backfill state & hotspots"
             git push
           fi
