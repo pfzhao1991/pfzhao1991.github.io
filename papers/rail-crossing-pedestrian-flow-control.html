@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轨道交通十字客流管控方法 · 赵鹏飞科研科普</title>
+  <meta name="description" content="孙立山、郝思源、乔婧、赵鹏飞、崔丽发表于《北京工业大学学报》2016 年第 42 卷第 11 期的轨道交通十字客流管控方法论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css?v=20261228">
+</head>
+<body data-page="paper-detail" data-root="../">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="../index.html">首页</a>
+      <a class="drawer-section-link" href="../publications.html">科研成果</a>
+      <a class="drawer-section-link" href="../tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="../tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="../models.html">模型与动画</a>
+      <a class="drawer-section-link" href="../tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="../calls.html">征稿与招标</a>
+      <a class="drawer-section-link" href="../library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a>
+      <a class="drawer-sub-link" href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="../library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="../index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="../library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="../tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html">科研成果</a>
+        <a href="../tracker-journals.html">期刊追踪</a>
+        <a href="../tracker-hotspots.html">热点追踪</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工作台</a>
+        <a href="../calls.html">征稿与招标</a>
+        <a href="../library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  
+  <article class="paper-detail">
+<header class="paper-hero">
+<div class="wrap">
+<p class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="../publications.html">科研成果</a><span>/</span>论文详解</p>
+<p class="kicker">精选论文详解</p>
+<p class="tags"><span class="tag">轨道交通</span><span class="tag">客流组织</span><span class="tag">十字冲突</span><span class="tag">行人实验</span><span class="tag">2016</span></p>
+<h1>两股客流十字交叉怎么办？间隙放行与环岛引导的行人实验</h1>
+<p class="orig-title">Control Measurements of Crossing Pedestrian Flows in Rail Transit（轨道交通十字客流管控方法）</p>
+<p class="meta-line">孙立山，郝思源，乔婧，赵鹏飞，崔丽</p>
+<p class="meta-line">北京工业大学学报，2016，42(11)：1734-1740</p>
+<p class="meta-line"><a href="https://doi.org/10.11936/bjutxb2015120014">DOI: 10.11936/bjutxb2015120014</a></p>
+<p class="license-note">原文版权归《北京工业大学学报》编辑部所有。本页不提供全文 PDF。图为依据原论文数据和逻辑重绘的中文示意图，表格中的数字摘自原文表 1 至表 5。</p>
+</div>
+</header>
+<section>
+<div class="wrap">
+<h2>一分钟看懂</h2>
+<div class="explain-grid">
+<article class="card"><h3>现实问题</h3><p>轨道交通站点里，不同方向的客流经常十字交叉，造成流速下降、舒适度降低，甚至带来踩踏隐患。</p></article>
+<article class="card"><h3>为什么重要</h3><p>十字冲突是轨道站点最常见的冲突形式，直接影响客流组织效率与安全。</p></article>
+<article class="card"><h3>方法新在哪里</h3><p>调查北京轨道站点客流组织现状，分析十字冲突的形成过程和基本特征；针对主-次冲突提出基于可接受间隙理论的间歇放行方法，针对主-主冲突提出基于环流现象的环岛流线优化；用行人实验验证。</p></article>
+<article class="card"><h3>主要结论</h3><p>可接受间隙控制使冲突持续时间缩短 43%~81%，冲突区内平均速度提升 18%~44%，通行效率提高 14%~70%；设置环岛使冲突持续时间缩短 18%~30%，冲突区内平均速度提升 11%~30%，通行效率提高 7%~20%。</p></article>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>研究背景与痛点</h2>
+<p>原文定义：客流冲突是指因流向不同的 2 组或多组客流交织，而发生流速变化或行进方向改变的现象。</p><p>调查中，客流量差异的流线冲突（主-次冲突）较为常见，约占 75%；客流量相当的流线冲突（主-主冲突）约占 25%。</p><p>原文提到十字客流冲突中的自组织分层现象和环流现象。环流现象是指在客流交织区域由于乘客减速、停止及避让所出现的临时性、不稳定的客流环形自组织行走现象。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心方法与模型框架</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 544" role="img" aria-label="两类十字冲突与对应管控措施" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="544" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">两类十字冲突与对应管控措施</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文方法部分重绘</text><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16324f"/></marker></defs><rect x="36.0" y="104" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#1f6f8b" stroke-width="2"/><rect x="36.0" y="104" width="486.0" height="48" rx="14" fill="#1f6f8b"/><rect x="36.0" y="134" width="486.0" height="18" fill="#1f6f8b"/><text x="279.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">现状调查</text><text x="279.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">北京轨道站点</text><text x="279.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">主-次冲突约 75%</text><text x="279.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">主-主冲突约 25%</text><line x1="530.0" y1="185.0" x2="570.0" y2="185.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="104" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#d9822b" stroke-width="2"/><rect x="578.0" y="104" width="486.0" height="48" rx="14" fill="#d9822b"/><rect x="578.0" y="134" width="486.0" height="18" fill="#d9822b"/><text x="821.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">主-次冲突</text><text x="821.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">可接受间隙理论</text><text x="821.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">利用主客流的间断特性</text><text x="821.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">对次要客流间歇放行</text><line x1="821.0" y1="272" x2="821.0" y2="306" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="316" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#3a8a5b" stroke-width="2"/><rect x="578.0" y="316" width="486.0" height="48" rx="14" fill="#3a8a5b"/><rect x="578.0" y="346" width="486.0" height="18" fill="#3a8a5b"/><text x="821.0" y="348" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">主-主冲突</text><text x="821.0" y="398" text-anchor="middle" font-size="15.5" fill="#1c2834">环流现象</text><text x="821.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">冲突区域设置环岛</text><text x="821.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">环岛直径 2 m</text><line x1="570.0" y1="397.0" x2="530.0" y2="397.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="36.0" y="316" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#9b4d7a" stroke-width="2"/><rect x="36.0" y="316" width="486.0" height="48" rx="14" fill="#9b4d7a"/><rect x="36.0" y="346" width="486.0" height="18" fill="#9b4d7a"/><text x="279.0" y="348" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">行人实验验证</text><text x="279.0" y="398" text-anchor="middle" font-size="15.5" fill="#1c2834">冲突持续时间</text><text x="279.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">客流速度</text><text x="279.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">通行效率</text><text x="36" y="514" font-size="15" fill="#5c6b7a">可接受间隙理论下，换乘客流间隙 10 s 时理论可一次通过的进站客流为 16 人。</text></svg><figcaption>依据原论文第 2、3 节重绘。</figcaption></figure><p>根据可接受间隙理论，临界间隙 t_c 为允许次要行人流（进站客流）一排人通过冲突区域的临界时间，t_c = W/V。结合调查数据，高峰时段换乘客流间隙 t 取 10 s，进站客流速度 V 取 1 m/s，换乘客流宽度 W 设为 3 m，列数 n 取 3，每人所占空间长度 l_p 取 0.5 m，纵向间距 l_f 取 1 m，代入后得到理论通过人数 16 人。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>数据与实验设计</h2>
+<div class="table-wrap"><table><thead><tr><th>实验</th><th>控制方式</th><th>放行进站客流</th></tr></thead><tbody><tr><td>实验 1</td><td>无可接受间隙控制</td><td>持续放行</td></tr><tr><td>实验 2</td><td>完全可接受间隙控制</td><td>放行 13 人</td></tr><tr><td>实验 3</td><td>完全可接受间隙控制</td><td>放行 16 人</td></tr><tr><td>实验 4</td><td>部分可接受间隙控制</td><td>放行 19 人</td></tr></tbody></table></div><p class="source-note">摘自原论文表 1 及 3.1 节。实验 2/3/4 的放行人数分别为少于/等于/多于理论推导人数的 20%。实验者共 100 名。换乘客流流量取 4 000 人/(h·m)，进站客流流量取 2 000 人/(h·m)。</p><div class="table-wrap"><table><thead><tr><th>实验</th><th>流量/(人·h⁻¹·m⁻¹)</th><th>环岛</th></tr></thead><tbody><tr><td>实验 1</td><td>4 000</td><td>无</td></tr><tr><td>实验 2</td><td>4 000</td><td>有</td></tr><tr><td>实验 3</td><td>5 000</td><td>无</td></tr><tr><td>实验 4</td><td>5 000</td><td>有</td></tr><tr><td>实验 5</td><td>6 000</td><td>无</td></tr><tr><td>实验 6</td><td>6 000</td><td>有</td></tr></tbody></table></div><p class="source-note">摘自原论文表 2「环岛设置的实验方案设计」。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>关键实证发现</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="可接受间隙管控下的冲突持续时间" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">可接受间隙管控下的冲突持续时间</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文表 3 重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">4</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">8</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">12</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">16</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">20</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">冲突时间 / s</text><rect x="198.8" y="186.0" width="60.0" height="264.0" fill="#1f6f8b" rx="3"/><text x="228.8" y="179.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">16</text><text x="228.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">实验 1</text><rect x="436.2" y="400.5" width="60.0" height="49.5" fill="#1f6f8b" rx="3"/><text x="466.2" y="393.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">3</text><text x="466.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">实验 2</text><rect x="673.8" y="400.5" width="60.0" height="49.5" fill="#1f6f8b" rx="3"/><text x="703.8" y="393.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">3</text><text x="703.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">实验 3</text><rect x="911.2" y="301.5" width="60.0" height="148.5" fill="#1f6f8b" rx="3"/><text x="941.2" y="294.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">9</text><text x="941.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">实验 4</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">冲突时间</text></svg><figcaption>数据摘自原论文表 3。</figcaption></figure><figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="环岛设置前后的冲突持续时间" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">环岛设置前后的冲突持续时间</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文 4.2.1 节数据重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">2.8</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">5.6</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">8.4</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">11.2</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">14</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">冲突时间 / s</text><rect x="206.3" y="190.7" width="60.0" height="259.3" fill="#1f6f8b" rx="3"/><text x="236.3" y="183.7" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">11</text><rect x="270.3" y="237.9" width="60.0" height="212.1" fill="#d9822b" rx="3"/><text x="300.3" y="230.9" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">9</text><text x="268.3" y="480" text-anchor="middle" font-size="15" fill="#1c2834">4 000</text><rect x="523.0" y="190.7" width="60.0" height="259.3" fill="#1f6f8b" rx="3"/><text x="553.0" y="183.7" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">11</text><rect x="587.0" y="261.4" width="60.0" height="188.6" fill="#d9822b" rx="3"/><text x="617.0" y="254.4" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">8</text><text x="585.0" y="480" text-anchor="middle" font-size="15" fill="#1c2834">5 000</text><rect x="839.7" y="214.3" width="60.0" height="235.7" fill="#1f6f8b" rx="3"/><text x="869.7" y="207.3" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">10</text><rect x="903.7" y="285.0" width="60.0" height="165.0" fill="#d9822b" rx="3"/><text x="933.7" y="278.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">7</text><text x="901.7" y="480" text-anchor="middle" font-size="15" fill="#1c2834">6 000</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">无环岛</text><rect x="196.5" y="513" width="18" height="18" rx="3" fill="#d9822b"/><text x="222.5" y="528" font-size="15" fill="#1c2834">有环岛</text></svg><figcaption>横轴为流量/(人·h⁻¹·m⁻¹)。实验 1、2、3、4、5、6 的冲突持续时间分别为 11、9、11、8、10、7 s。</figcaption></figure><div class="table-wrap"><table><thead><tr><th>实验编号</th><th>客流</th><th>平均速度/(m·s⁻¹)</th><th>标准差</th><th>冲突区内平均速度/(m·s⁻¹)</th></tr></thead><tbody><tr><td>1</td><td>换乘客流</td><td>0.765</td><td>0.296</td><td>0.644</td></tr><tr><td>1</td><td>进站客流</td><td>0.942</td><td>0.214</td><td>0.644</td></tr><tr><td>2</td><td>换乘客流</td><td>1.161</td><td>0.142</td><td>1.002</td></tr><tr><td>2</td><td>进站客流</td><td>1.134</td><td>0.138</td><td>1.002</td></tr><tr><td>3</td><td>换乘客流</td><td>1.159</td><td>0.141</td><td>0.929</td></tr><tr><td>3</td><td>进站客流</td><td>1.093</td><td>0.158</td><td>0.929</td></tr><tr><td>4</td><td>换乘客流</td><td>1.057</td><td>0.152</td><td>0.760</td></tr><tr><td>4</td><td>进站客流</td><td>1.086</td><td>0.207</td><td>0.760</td></tr></tbody></table></div><p class="source-note">摘自原论文表 4「可接受间隙管控的行人流速度」。</p><div class="table-wrap"><table><thead><tr><th>实验编号</th><th>平均速度/(m·s⁻¹)</th><th>标准差</th><th>冲突区内平均速度/(m·s⁻¹)</th></tr></thead><tbody><tr><td>1</td><td>1.18</td><td>0.40</td><td>1.04</td></tr><tr><td>2</td><td>1.29</td><td>0.32</td><td>1.16</td></tr><tr><td>3</td><td>1.09</td><td>0.47</td><td>0.92</td></tr><tr><td>4</td><td>1.23</td><td>0.30</td><td>1.13</td></tr><tr><td>5</td><td>0.89</td><td>0.49</td><td>0.76</td></tr><tr><td>6</td><td>1.08</td><td>0.29</td><td>0.99</td></tr></tbody></table></div><p class="source-note">摘自原论文表 5「环岛优化的行人流速度分析」。</p><p>可接受间隙：采取控制后，冲突区域内部的客流平均速度提高 18%~44%。实验 4 的冲突持续时间是实验 3 的 3 倍，但与不设置管控相比仍然有所降低。当控制进站客流为理论推导的人数时，效果最佳。</p><p>环岛：设置环岛后，各流量下冲突持续时间分别减少 18%、27%、30%；客流平均速度提高 9%~21%，速度标准差降低 20%~41%。流量越大，环岛对通行效率的提升越明显，尤其当流量大于或等于通行能力时。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>工程与政策启示</h2>
+<p>对主-次客流冲突，可利用主客流的间断特性，通过自动放行隔离栏或安全门对次要客流间歇放行，放行人数以理论推导值为宜。</p><p>对流量较大且相当的两股客流相遇，可在冲突区域设置环岛来减缓冲突、提高通行效率。</p>
+<aside class="local-pdf local-pdf-panel" data-local-pdf-key="rail-crossing-pedestrian-flow-control">
+<h2>本机原文</h2>
+<p>公开页面不提供 PDF，访客只能看到本页内容。在您自己的电脑上绑定本地论文文件夹后，可在此处打开对应的原始 PDF。绑定信息只保存在本机浏览器中，不会上传。</p>
+<div data-local-pdf-slot="rail-crossing-pedestrian-flow-control"></div>
+</aside>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>引用信息</h2>
+<div class="citation">
+<p>孙立山，郝思源，乔婧，赵鹏飞，崔丽．轨道交通十字客流管控方法[J]．北京工业大学学报，2016，42(11)：1734-1740．</p>
+<p><a href="https://doi.org/10.11936/bjutxb2015120014">https://doi.org/10.11936/bjutxb2015120014</a></p>
+<p class="var-note">文章编号 0254-0037(2016)11-1734-07。收稿日期 2015-12-07。</p>
+</div>
+<h3>BibTeX</h3>
+<pre id="bibtex-rail-crossing-pedestrian-flow-control" style="white-space:pre-wrap;word-break:break-word;background:var(--surface-2, rgba(127,127,127,.08));padding:12px 14px;border-radius:8px;font-size:13.5px;">@article{sun2016crossing,
+  title   = {轨道交通十字客流管控方法},
+  author  = {孙立山 and 郝思源 and 乔婧 and 赵鹏飞 and 崔丽},
+  journal = {北京工业大学学报},
+  year    = {2016},
+  volume  = {42},
+  number  = {11},
+  pages   = {1734--1740},
+  doi     = {10.11936/bjutxb2015120014}
+}</pre>
+<p><button type="button" class="btn sm" data-copy-bib="bibtex-rail-crossing-pedestrian-flow-control">复制 BibTeX</button> <span data-copy-status style="font-size:13px;color:var(--muted);"></span></p>
+<p><a href="../publications.html">返回科研成果目录</a></p>
+<h3>其他论文详解</h3>
+<ul class="showcase-links">
+<li><a href="hsa-fast-charging.html">服务区多类型快充配置优化</a></li>
+<li><a href="amdp-dual-mode-privacy.html">双模式差分隐私数据发布</a></li>
+<li><a href="semantic-spatial-charging-utilization.html">公共充电站利用率的语义-空间分析</a></li>
+<li><a href="rainbow-dqn-ebus-timetable.html">基于彩虹深度 Q 网络的电动公交时刻表优化</a></li>
+<li><a href="parking-permit-dynamic-supply.html">停车许可证的动态最优供给策略</a></li>
+<li><a href="shared-parking-allocation-pricing-revenue.html">共享停车泊位的分配-定价-收益分配机制</a></li>
+<li><a href="group-walking-patterns-evacuation.html">结伴行走模式对行人疏散的影响</a></li>
+<li><a href="dyads-counter-flow-experiment.html">对向行人流中二人组的实验研究</a></li>
+<li><a href="subway-corridor-social-group-walking.html">地铁通道中行人社会群体的行走行为</a></li>
+<li><a href="driver-sleepiness-rvm-detection.html">基于相关向量机的驾驶员困倦检测</a></li>
+<li><a href="robust-shared-parking-allocation-uncertainty.html">考虑到达离开不确定性的共享泊位鲁棒分配</a></li>
+<li><a href="suburban-tourist-accessibility-beijing.html">郊区旅游景点的多模式交通可达性</a></li>
+<li><a href="resident-activity-travel-competing-risk.html">居民日常活动-出行行为：模式、持续时间与竞争</a></li>
+<li><a href="reservation-shared-parking-environmental-benefits.html">预约式共享停车的环境效益评估</a></li>
+<li><a href="left-turning-moped-behavior-yancheng.html">信号交叉口左转电动车交通行为分析</a></li>
+<li><a href="night-supplemental-light-young-drivers.html">道路监控补光灯对青年驾驶员夜间行车安全的影响</a></li>
+<li><a href="drt-cancellation-bounded-rationality.html">考虑有限理性乘客取消行为的需求响应公交两阶段模型</a></li>
+</ul>
+</div>
+</section>
+</article>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="../publications.html">科研成果目录</a></li>
+          <li><a href="../tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="../tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="../tools.html">科研工作台</a></li>
+          <li><a href="../calls.html">征稿与招标</a></li>
+          <li><a href="../library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js?v=20261228"></script>
+<script>
+document.querySelectorAll("[data-copy-bib]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var el = document.getElementById(btn.getAttribute("data-copy-bib"));
+    var st = btn.parentNode.querySelector("[data-copy-status]");
+    var txt = el ? el.textContent : "";
+    function ok(){ if(st) st.textContent = "已复制"; }
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); ok();}catch(e){ if(st) st.textContent="请手动复制"; } document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body>
+</html>

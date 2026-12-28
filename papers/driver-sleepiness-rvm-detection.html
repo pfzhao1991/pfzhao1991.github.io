@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>基于相关向量机的驾驶员困倦检测 · 赵鹏飞科研科普</title>
+  <meta name="description" content="Lingxiang Wei、Tianliu Feng、赵鹏飞、Mingjun Liao 发表于 The Baltic Journal of Road and Bridge Engineering 2021 年第 16 卷第 1 期的驾驶员困倦检测论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css?v=20261228">
+</head>
+<body data-page="paper-detail" data-root="../">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="../index.html">首页</a>
+      <a class="drawer-section-link" href="../publications.html">科研成果</a>
+      <a class="drawer-section-link" href="../tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="../tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="../models.html">模型与动画</a>
+      <a class="drawer-section-link" href="../tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="../calls.html">征稿与招标</a>
+      <a class="drawer-section-link" href="../library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a>
+      <a class="drawer-sub-link" href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="../library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="../index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="../library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="../tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html">科研成果</a>
+        <a href="../tracker-journals.html">期刊追踪</a>
+        <a href="../tracker-hotspots.html">热点追踪</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工作台</a>
+        <a href="../calls.html">征稿与招标</a>
+        <a href="../library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  
+  <article class="paper-detail">
+<header class="paper-hero">
+<div class="wrap">
+<p class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="../publications.html">科研成果</a><span>/</span>论文详解</p>
+<p class="kicker">精选论文详解</p>
+<p class="tags"><span class="tag">交通安全</span><span class="tag">疲劳驾驶</span><span class="tag">相关向量机</span><span class="tag">2021</span></p>
+<h1>嘴张多大、眼睛闭多久：用相关向量机判断驾驶员是否困倦</h1>
+<p class="orig-title">Driver Sleepiness Detection Algorithm Based on Relevance Vector Machine</p>
+<p class="meta-line">Lingxiang Wei，Tianliu Feng*（通讯作者），Pengfei Zhao，Mingjun Liao</p>
+<p class="meta-line">The Baltic Journal of Road and Bridge Engineering, 2021, 16(1): 118–139</p>
+<p class="meta-line"><a href="https://doi.org/10.7250/bjrbe.2021-16.518">DOI: 10.7250/bjrbe.2021-16.518</a></p>
+<p class="license-note">原文标注 Creative Commons Attribution (CC BY 4.0) 许可。本页不提供全文 PDF。图为依据原论文数据和逻辑重绘的中文示意图，表格中的数字摘自原文 Table 2 至 Table 4。</p>
+</div>
+</header>
+<section>
+<div class="wrap">
+<h2>一分钟看懂</h2>
+<div class="explain-grid">
+<article class="card"><h3>现实问题</h3><p>驾驶员困倦是交通事故的最重要原因之一，而且是渐进过程，难以像酒驾那样监管。</p></article>
+<article class="card"><h3>为什么重要</h3><p>需要高效、稳定地区分疲劳与非疲劳状态的算法，才能及时预警。</p></article>
+<article class="card"><h3>方法新在哪里</h3><p>以嘴部张开程度和眼睛状态（PERCLOS）为多源变量，建立疲劳与非疲劳状态分类，提出基于相关向量机（RVM）的自动检测模型，并比较高斯、拉普拉斯、样条和柯西四种核函数。</p></article>
+<article class="card"><h3>主要结论</h3><p>不同核函数下多数 RVM 分类器的平均分类准确率高于 90%，柯西核平均准确率最高，为 92.07%；融合嘴部与眼部指标的准确率为 92.8%，高于单一指标。</p></article>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>研究背景与痛点</h2>
+<p>原文摘要指出，相关向量机作为一种前沿检测方法，有潜力满足疲劳状态检测对高效稳定算法的要求。</p><p>20 名男性受试者参与数据采集，共获得 1000 组驾驶状态数据（非疲劳与疲劳各半）。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心方法与模型框架</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 570" role="img" aria-label="基于相关向量机的疲劳状态检测流程" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="570" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">基于相关向量机的疲劳状态检测流程</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文方法部分重绘</text><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16324f"/></marker></defs><rect x="36.0" y="104" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#1f6f8b" stroke-width="2"/><rect x="36.0" y="104" width="486.0" height="48" rx="14" fill="#1f6f8b"/><rect x="36.0" y="134" width="486.0" height="18" fill="#1f6f8b"/><text x="279.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">数据采集</text><text x="279.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">20 名男性驾驶员</text><text x="279.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">1000 组驾驶状态数据</text><text x="279.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">图像传感器非接触采集</text><line x1="530.0" y1="185.0" x2="570.0" y2="185.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="104" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#d9822b" stroke-width="2"/><rect x="578.0" y="104" width="486.0" height="48" rx="14" fill="#d9822b"/><rect x="578.0" y="134" width="486.0" height="18" fill="#d9822b"/><text x="821.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">指标提取</text><text x="821.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">嘴部张开程度</text><text x="821.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">眼睛状态 PERCLOS</text><text x="821.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">CNN 面部识别</text><line x1="821.0" y1="272" x2="821.0" y2="306" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="316" width="486.0" height="188" rx="14" fill="#ffffff" stroke="#3a8a5b" stroke-width="2"/><rect x="578.0" y="316" width="486.0" height="48" rx="14" fill="#3a8a5b"/><rect x="578.0" y="346" width="486.0" height="18" fill="#3a8a5b"/><text x="821.0" y="348" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">状态标注</text><text x="821.0" y="398" text-anchor="middle" font-size="15.5" fill="#1c2834">非疲劳：PERCLOS &amp;lt; 0.4</text><text x="821.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">且嘴部张开程度 &amp;lt; 0.6</text><text x="821.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">疲劳：PERCLOS ≥ 0.4</text><text x="821.0" y="476" text-anchor="middle" font-size="15.5" fill="#1c2834">且嘴部张开程度 &amp;gt; 0.6</text><line x1="570.0" y1="410.0" x2="530.0" y2="410.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="36.0" y="316" width="486.0" height="188" rx="14" fill="#ffffff" stroke="#9b4d7a" stroke-width="2"/><rect x="36.0" y="316" width="486.0" height="48" rx="14" fill="#9b4d7a"/><rect x="36.0" y="346" width="486.0" height="18" fill="#9b4d7a"/><text x="279.0" y="348" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">RVM 分类</text><text x="279.0" y="398" text-anchor="middle" font-size="15.5" fill="#1c2834">高斯核 / 拉普拉斯核</text><text x="279.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">样条核 / 柯西核</text><text x="279.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">尺度参数 0.1、0.5、1.0</text><text x="36" y="540" font-size="15" fill="#5c6b7a">状态标注阈值摘自原文 Table 2。</text></svg><figcaption>依据原论文第 2、3 节重绘。</figcaption></figure>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>数据与实验设计</h2>
+<div class="table-wrap"><table><thead><tr><th>RVM 分类器</th><th>尺度参数</th><th>分类准确率/%</th><th>平均分类准确率/%</th><th>分类时间/s</th><th>平均分类时间/s</th></tr></thead><tbody><tr><td>高斯核</td><td>0.1</td><td>91.60</td><td>91.70</td><td>5.91</td><td>4.22</td></tr><tr><td>高斯核</td><td>0.5</td><td>91.70</td><td>91.70</td><td>0.61</td><td>4.22</td></tr><tr><td>高斯核</td><td>1.0</td><td>91.80</td><td>91.70</td><td>6.14</td><td>4.22</td></tr><tr><td>拉普拉斯核</td><td>0.1</td><td>90.60</td><td>90.97</td><td>6.79</td><td>4.91</td></tr><tr><td>拉普拉斯核</td><td>0.5</td><td>91.00</td><td>90.97</td><td>1.45</td><td>4.91</td></tr><tr><td>拉普拉斯核</td><td>1.0</td><td>91.30</td><td>90.97</td><td>6.50</td><td>4.91</td></tr><tr><td>样条核</td><td>0.1</td><td>91.50</td><td>90.77</td><td>0.73</td><td>2.85</td></tr><tr><td>样条核</td><td>0.5</td><td>91.10</td><td>90.77</td><td>5.90</td><td>2.85</td></tr><tr><td>样条核</td><td>1.0</td><td>89.70</td><td>90.77</td><td>1.92</td><td>2.85</td></tr><tr><td>柯西核</td><td>0.1</td><td>92.30</td><td>92.07</td><td>1.18</td><td>4.75</td></tr><tr><td>柯西核</td><td>0.5</td><td>92.20</td><td>92.07</td><td>6.44</td><td>4.75</td></tr><tr><td>柯西核</td><td>1.0</td><td>91.70</td><td>92.07</td><td>6.64</td><td>4.75</td></tr></tbody></table></div><p class="source-note">摘自原论文 Table 3「Comparison of parameters and classification results of different RVM classifiers」。</p><div class="table-wrap"><table><thead><tr><th>检测指标</th><th>判定为疲劳的疲劳样本</th><th>非疲劳判为疲劳或疲劳判为非疲劳</th><th>判定为非疲劳的非疲劳样本</th><th>准确率/%</th></tr></thead><tbody><tr><td>PERCLOS</td><td>435</td><td>97</td><td>468</td><td>90.3</td></tr><tr><td>嘴部张开程度</td><td>431</td><td>103</td><td>466</td><td>89.7</td></tr><tr><td>PERCLOS + 嘴部张开程度</td><td>458</td><td>72</td><td>470</td><td>92.8</td></tr></tbody></table></div><p class="source-note">摘自原论文 Table 4「Comparison of results of the single-index and fusion-index methods」。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>关键实证发现</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="不同核函数 RVM 分类器的平均分类准确率" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">不同核函数 RVM 分类器的平均分类准确率</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文 Table 3 重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">20</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">40</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">60</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">80</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">100</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">平均分类准确率 / %</text><rect x="198.8" y="147.4" width="60.0" height="302.6" fill="#1f6f8b" rx="3"/><text x="228.8" y="140.4" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">91.7</text><text x="228.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">高斯核</text><rect x="436.2" y="149.8" width="60.0" height="300.2" fill="#1f6f8b" rx="3"/><text x="466.2" y="142.8" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">90.97</text><text x="466.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">拉普拉斯核</text><rect x="673.8" y="150.5" width="60.0" height="299.5" fill="#1f6f8b" rx="3"/><text x="703.8" y="143.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">90.77</text><text x="703.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">样条核</text><rect x="911.2" y="146.2" width="60.0" height="303.8" fill="#1f6f8b" rx="3"/><text x="941.2" y="139.2" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">92.07</text><text x="941.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">柯西核</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">平均分类准确率</text></svg><figcaption>数据摘自原论文 Table 3。</figcaption></figure><figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="单一指标与融合指标的识别准确率" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">单一指标与融合指标的识别准确率</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文 Table 4 重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">20</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">40</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">60</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">80</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">100</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">准确率 / %</text><rect x="238.3" y="152.0" width="60.0" height="298.0" fill="#1f6f8b" rx="3"/><text x="268.3" y="145.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">90.3</text><text x="268.3" y="480" text-anchor="middle" font-size="15" fill="#1c2834">PERCLOS</text><rect x="555.0" y="154.0" width="60.0" height="296.0" fill="#1f6f8b" rx="3"/><text x="585.0" y="147.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">89.7</text><text x="585.0" y="480" text-anchor="middle" font-size="15" fill="#1c2834">嘴部张开程度</text><rect x="871.7" y="143.8" width="60.0" height="306.2" fill="#1f6f8b" rx="3"/><text x="901.7" y="136.8" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">92.8</text><text x="901.7" y="480" text-anchor="middle" font-size="15" fill="#1c2834">PERCLOS + 嘴部张开程度</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">准确率</text></svg><figcaption>数据摘自原论文 Table 4。</figcaption></figure><p>原文结论：不同核函数分类结果的正确率从高到低依次为柯西核、高斯核、拉普拉斯核、样条核；平均分类时间从长到短依次为拉普拉斯核、柯西核、高斯核、样条核，样条核的分类时间明显短于其他三种。</p><p>最优分类中非零参数（相关向量）数量较少：高斯核 4 个、拉普拉斯核 9 个、样条核 2 个、柯西核 4 个。</p><p>单一指标模型的准确率低于融合指标模型。原文解释，疲劳表现往往是多方面的，只看单一指标容易误判，例如驾驶员偶尔张大嘴并不一定是疲劳。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>工程与政策启示</h2>
+<p>该方法使用非接触式检测指标，可以在不影响驾驶的情况下区分疲劳状态，为疲劳状态预警方法的开发提供依据。</p><p>未来可加入眼动指标、车辆状态等指标，并考虑温度、光照、天气、道路结构和交通密度等环境参数；还应纳入更多不同年龄、不同性别的参与者。</p>
+<aside class="local-pdf local-pdf-panel" data-local-pdf-key="driver-sleepiness-rvm-detection">
+<h2>本机原文</h2>
+<p>公开页面不提供 PDF，访客只能看到本页内容。在您自己的电脑上绑定本地论文文件夹后，可在此处打开对应的原始 PDF。绑定信息只保存在本机浏览器中，不会上传。</p>
+<div data-local-pdf-slot="driver-sleepiness-rvm-detection"></div>
+</aside>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>引用信息</h2>
+<div class="citation">
+<p>Wei, L., Feng, T., Zhao, P., &amp; Liao, M. (2021). Driver Sleepiness Detection Algorithm Based on Relevance Vector Machine. <em>The Baltic Journal of Road and Bridge Engineering, 16</em>(1), 118–139.</p>
+<p><a href="https://doi.org/10.7250/bjrbe.2021-16.518">https://doi.org/10.7250/bjrbe.2021-16.518</a></p>
+<p class="var-note">Received 2 April 2020; accepted 9 October 2020。</p>
+</div>
+<h3>BibTeX</h3>
+<pre id="bibtex-driver-sleepiness-rvm-detection" style="white-space:pre-wrap;word-break:break-word;background:var(--surface-2, rgba(127,127,127,.08));padding:12px 14px;border-radius:8px;font-size:13.5px;">@article{wei2021sleepiness,
+  title   = {Driver Sleepiness Detection Algorithm Based on Relevance Vector Machine},
+  author  = {Wei, Lingxiang and Feng, Tianliu and Zhao, Pengfei and Liao, Mingjun},
+  journal = {The Baltic Journal of Road and Bridge Engineering},
+  year    = {2021},
+  volume  = {16},
+  number  = {1},
+  pages   = {118--139},
+  doi     = {10.7250/bjrbe.2021-16.518}
+}</pre>
+<p><button type="button" class="btn sm" data-copy-bib="bibtex-driver-sleepiness-rvm-detection">复制 BibTeX</button> <span data-copy-status style="font-size:13px;color:var(--muted);"></span></p>
+<p><a href="../publications.html">返回科研成果目录</a></p>
+<h3>其他论文详解</h3>
+<ul class="showcase-links">
+<li><a href="hsa-fast-charging.html">服务区多类型快充配置优化</a></li>
+<li><a href="amdp-dual-mode-privacy.html">双模式差分隐私数据发布</a></li>
+<li><a href="semantic-spatial-charging-utilization.html">公共充电站利用率的语义-空间分析</a></li>
+<li><a href="rainbow-dqn-ebus-timetable.html">基于彩虹深度 Q 网络的电动公交时刻表优化</a></li>
+<li><a href="parking-permit-dynamic-supply.html">停车许可证的动态最优供给策略</a></li>
+<li><a href="shared-parking-allocation-pricing-revenue.html">共享停车泊位的分配-定价-收益分配机制</a></li>
+<li><a href="group-walking-patterns-evacuation.html">结伴行走模式对行人疏散的影响</a></li>
+<li><a href="dyads-counter-flow-experiment.html">对向行人流中二人组的实验研究</a></li>
+<li><a href="subway-corridor-social-group-walking.html">地铁通道中行人社会群体的行走行为</a></li>
+<li><a href="rail-crossing-pedestrian-flow-control.html">轨道交通十字客流管控方法</a></li>
+<li><a href="robust-shared-parking-allocation-uncertainty.html">考虑到达离开不确定性的共享泊位鲁棒分配</a></li>
+<li><a href="suburban-tourist-accessibility-beijing.html">郊区旅游景点的多模式交通可达性</a></li>
+<li><a href="resident-activity-travel-competing-risk.html">居民日常活动-出行行为：模式、持续时间与竞争</a></li>
+<li><a href="reservation-shared-parking-environmental-benefits.html">预约式共享停车的环境效益评估</a></li>
+<li><a href="left-turning-moped-behavior-yancheng.html">信号交叉口左转电动车交通行为分析</a></li>
+<li><a href="night-supplemental-light-young-drivers.html">道路监控补光灯对青年驾驶员夜间行车安全的影响</a></li>
+<li><a href="drt-cancellation-bounded-rationality.html">考虑有限理性乘客取消行为的需求响应公交两阶段模型</a></li>
+</ul>
+</div>
+</section>
+</article>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="../publications.html">科研成果目录</a></li>
+          <li><a href="../tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="../tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="../tools.html">科研工作台</a></li>
+          <li><a href="../calls.html">征稿与招标</a></li>
+          <li><a href="../library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js?v=20261228"></script>
+<script>
+document.querySelectorAll("[data-copy-bib]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var el = document.getElementById(btn.getAttribute("data-copy-bib"));
+    var st = btn.parentNode.querySelector("[data-copy-status]");
+    var txt = el ? el.textContent : "";
+    function ok(){ if(st) st.textContent = "已复制"; }
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); ok();}catch(e){ if(st) st.textContent="请手动复制"; } document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
