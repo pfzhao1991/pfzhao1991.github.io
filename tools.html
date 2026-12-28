@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>科研工作台 · 赵鹏飞科研科普</title>
   <meta name="description" content="科研工作台：学术中英文翻译与写作窗口，以及 Tools4Science 平铺视图、交互思维导图与大纲目录三视图科研网站导航。">
-  <link rel="stylesheet" href="assets/style.css?v=20261228">
+  <link rel="stylesheet" href="assets/style.css?v=20261228b">
 </head>
 <body data-page="tools" data-root="">
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
@@ -189,27 +189,68 @@
         </div>
 
         <details class="aw-api" id="aw-api-panel">
-          <summary>API 设置（可选，自带 Key）<span class="aw-api-status" id="aw-api-status"></span></summary>
-          <p class="aw-api__privacy">仅保存在您本机浏览器 localStorage，绝不上传至 GitHub。请求由浏览器直接发送到您填写的接口地址。</p>
+          <summary>API 配置（可选，自带 Key）<span class="aw-api-status" id="aw-api-status"></span></summary>
+          <p class="aw-api__privacy">所有配置（服务商、Base URL、模型与全部 API Keys）会在每次修改后自动永久保存在您本机浏览器（localStorage + IndexedDB 双备份），下次打开无需再次填写；仅本机可读，绝不上传至 GitHub。请求由浏览器直接发送到您填写的接口地址。</p>
           <div class="aw-nokey" id="aw-nokey" hidden>
             <span>尚未配置 API Key。您可以填写下方设置后直接运行，或一键复制专家提示词，粘贴到任意大模型中使用。</span>
             <button type="button" class="btn sm primary" id="aw-nokey-copy">一键复制专家提示词</button>
           </div>
-          <div class="aw-api__presets">
-            <span class="aw-label">接口预设</span>
-            <button type="button" class="btn sm" data-aw-preset="deepseek">DeepSeek</button>
-            <button type="button" class="btn sm" data-aw-preset="openai">OpenAI</button>
-            <button type="button" class="btn sm" data-aw-preset="custom">自定义兼容接口</button>
+
+          <div class="aw-api__section aw-api__saved">
+            <div class="aw-api__rowhead">
+              <span class="aw-label">已保存的模型配置</span>
+              <span class="aw-hint" id="aw-profile-hint">点击即可切换模型，各模型的多个 Key 都会保留</span>
+              <button type="button" class="btn sm" id="aw-profile-new">＋ 新建模型配置</button>
+            </div>
+            <div class="aw-profile-list" id="aw-profile-list" role="list"></div>
           </div>
-          <div class="aw-api__grid">
-            <label class="aw-field"><span class="aw-label">Base URL</span><input type="url" id="aw-api-base" placeholder="https://api.deepseek.com/v1" autocomplete="off"></label>
-            <label class="aw-field"><span class="aw-label">模型 Model</span><input type="text" id="aw-api-model" placeholder="deepseek-chat" autocomplete="off"></label>
-            <label class="aw-field"><span class="aw-label">API Key</span><input type="password" id="aw-api-key" placeholder="sk-..." autocomplete="off"></label>
+
+          <div class="aw-api__section">
+            <div class="aw-api__rowhead"><span class="aw-label">服务商预设（点击自动填入 Base URL 与候选模型）</span></div>
+            <div class="aw-api__presets" id="aw-provider-pills" role="group" aria-label="服务商预设"></div>
           </div>
+
+          <div class="aw-api__grid aw-api__grid--3">
+            <label class="aw-field"><span class="aw-label">服务商 Provider</span><select id="aw-api-provider"></select></label>
+            <label class="aw-field"><span class="aw-label">Base URL（可点选候选或自定义）</span><input type="url" id="aw-api-base" list="aw-base-list" placeholder="https://api.deepseek.com/v1" autocomplete="off" spellcheck="false"><datalist id="aw-base-list"></datalist></label>
+            <label class="aw-field"><span class="aw-label">模型 Model（可点选候选或输入任意型号）</span>
+              <span class="aw-model-pick">
+                <select id="aw-api-model-select" aria-label="候选模型"></select>
+                <input type="text" id="aw-api-model" list="aw-model-list" placeholder="deepseek-chat" autocomplete="off" spellcheck="false"><datalist id="aw-model-list"></datalist>
+              </span>
+            </label>
+          </div>
+          <div class="aw-model-chips" id="aw-model-chips" aria-label="候选模型"></div>
+          <p class="aw-hint aw-api__note" id="aw-provider-note"></p>
+
+          <div class="aw-api__section aw-keys">
+            <div class="aw-api__rowhead">
+              <span class="aw-label">当前模型的 API Keys 列表</span>
+              <span class="aw-hint" id="aw-keys-count"></span>
+            </div>
+            <div class="aw-keys__add">
+              <label class="aw-field aw-keys__label"><span class="aw-label">备注（可选）</span><input type="text" id="aw-key-label" placeholder="如：主力 Key / 备用 Key 1" autocomplete="off"></label>
+              <label class="aw-field aw-keys__key"><span class="aw-label">API Key</span><input type="password" id="aw-key-input" placeholder="sk-...（可一次粘贴多行，每行一个 Key）" autocomplete="new-password" spellcheck="false"></label>
+              <button type="button" class="btn sm primary" id="aw-key-add">添加 Key</button>
+            </div>
+            <details class="aw-keys__bulk">
+              <summary>批量添加（每行一个 Key，也可用于同一模型一次粘贴多个 Key）</summary>
+              <textarea id="aw-key-bulk" rows="3" placeholder="sk-xxxx&#10;sk-yyyy&#10;sk-zzzz" spellcheck="false" autocomplete="off"></textarea>
+              <button type="button" class="btn sm" id="aw-key-bulk-add">批量添加</button>
+            </details>
+            <div class="aw-key-list" id="aw-key-list"></div>
+            <label class="aw-check"><input type="checkbox" id="aw-failover" checked> 遇到限流(429)/额度不足(402)/失效(401)时自动切换下一个 Key</label>
+          </div>
+
           <div class="aw-api__btns">
-            <button type="button" class="btn sm primary" id="aw-api-save">保存设置</button>
-            <button type="button" class="btn sm danger" id="aw-api-clear">清除设置</button>
+            <span class="aw-persist-pill" id="aw-persist-pill">已永久保存在本机浏览器（仅本机可读，不上传 GitHub）</span>
+            <button type="button" class="btn sm" id="aw-api-save">立即保存</button>
+            <button type="button" class="btn sm" id="aw-api-export">导出本机配置备份 (.json)</button>
+            <button type="button" class="btn sm" id="aw-api-import">导入配置备份</button>
+            <input type="file" id="aw-api-import-file" accept="application/json,.json" hidden>
+            <button type="button" class="btn sm danger" id="aw-api-clear">清除全部本机 API 配置</button>
           </div>
+          <p class="aw-hint aw-api__note">备份文件包含您的 API Key 明文，请仅保存在自己的电脑上，切勿上传或分享。</p>
         </details>
 
         <div class="aw-lower">
@@ -320,6 +361,6 @@
   </footer>
   <script src="assets/app.js?v=20261228"></script>
   <script src="assets/tools-workbench.js?v=20261228"></script>
-  <script src="assets/academic-writer.js?v=20261228"></script>
+  <script src="assets/academic-writer.js?v=20261228b"></script>
 </body>
 </html>

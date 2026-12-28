@@ -1,6 +1,6 @@
 /* 学术中英文翻译与写作窗口 · Academic Translation & Writing Studio
  * 100% 客户端运行：本地体检、提示词生成不依赖任何 API；
- * 可选 BYOK：API Key 仅保存在本机浏览器 localStorage。
+ * 可选 BYOK：API 配置（多服务商预设、同一模型多个 Key）仅保存在本机浏览器 localStorage + IndexedDB。
  */
 (function () {
   "use strict";
@@ -8,7 +8,7 @@
   var root = document.getElementById("aw-studio");
   if (!root) return;
 
-  var LS_API = "pfz_aw_api_v1";
+  var LS_API = "pfz_aw_api_v1"; // 旧版单 Key 配置，仅用于迁移
   var LS_TERMS = "pfz_aw_custom_terms_v1";
   var LS_PREFS = "pfz_aw_prefs_v1";
 
@@ -336,39 +336,554 @@
     return state.lastPrompt;
   }
 
-  /* ---------------- API (BYOK) ---------------- */
-  function apiCfg() { return lsGet(LS_API, { baseUrl: "", model: "", apiKey: "" }) || {}; }
-  function loadApiForm() {
-    var c = apiCfg();
-    $("aw-api-base").value = c.baseUrl || "";
-    $("aw-api-model").value = c.model || "";
-    $("aw-api-key").value = c.apiKey || "";
+  /* ---------------- API 配置 (BYOK · 多服务商预设 · 同一模型多 Key · 本机永久保存) ---------------- */
+  var LS_STORE = "pfz_aw_api_store_v2";
+  var IDB_NAME = "pfzhao_academic_writer_db";
+  var IDB_STORE = "config";
+  var IDB_KEY = "api_store_v2";
+
+  var PROVIDERS = [
+    { id: "deepseek", label: "DeepSeek", baseUrl: "https://api.deepseek.com/v1", models: ["deepseek-chat", "deepseek-reasoner"] },
+    { id: "openai", label: "OpenAI", baseUrl: "https://api.openai.com/v1", models: ["gpt-4.1", "gpt-4o", "gpt-4o-mini", "o3-mini"] },
+    { id: "gemini", label: "Google Gemini (OpenAI 兼容)", short: "Gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", models: ["gemini-2.5-pro", "gemini-2.5-flash"] },
+    { id: "grok", label: "xAI Grok", short: "Grok", baseUrl: "https://api.x.ai/v1", models: ["grok-3", "grok-3-mini"] },
+    { id: "claude", label: "Claude（OpenAI 兼容中转）", short: "Claude 中转", baseUrl: "", models: ["claude-sonnet-4-5", "claude-3-7-sonnet-latest", "claude-opus-4-1"], note: "Claude 官方接口不是 OpenAI 兼容格式，请填写支持 OpenAI 兼容格式的中转站 Base URL（已填写的自定义地址会保留）。" },
+    { id: "qwen", label: "通义千问 (DashScope)", short: "通义千问", baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1", models: ["qwen-max", "qwen-plus", "qwen-turbo"] },
+    { id: "glm", label: "智谱 GLM", short: "智谱 GLM", baseUrl: "https://open.bigmodel.cn/api/paas/v4", models: ["glm-4-plus", "glm-4-air"] },
+    { id: "siliconflow", label: "硅基流动 (SiliconFlow)", short: "硅基流动", baseUrl: "https://api.siliconflow.cn/v1", models: ["deepseek-ai/DeepSeek-V3", "deepseek-ai/DeepSeek-R1", "Qwen/Qwen2.5-72B-Instruct"] },
+    { id: "openrouter", label: "OpenRouter", baseUrl: "https://openrouter.ai/api/v1", models: ["anthropic/claude-sonnet-4", "openai/gpt-4.1", "google/gemini-2.5-pro", "deepseek/deepseek-chat"] },
+    { id: "custom", label: "自定义兼容接口（如盈算等中转站）", short: "自定义兼容接口", baseUrl: "", models: [], note: "请填写中转站提供的 OpenAI 兼容 Base URL 与模型型号。" }
+  ];
+  var PRESET_BASES = PROVIDERS.map(function (p) { return p.baseUrl; }).filter(Boolean);
+
+  var store = null;          // 当前配置仓库
+  var storeReady = false;    // 是否已完成本地恢复
+  var pendingOps = [];       // 恢复完成前用户的操作，恢复后重放
+  var idbQueue = Promise.resolve();
+
+  function uid(prefix) { return (prefix || "id") + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8); }
+  function normBase(u) { return String(u || "").trim().replace(/\/+$/, ""); }
+  function providerById(id) { for (var i = 0; i < PROVIDERS.length; i++) if (PROVIDERS[i].id === id) return PROVIDERS[i]; return null; }
+  function providerByBase(base) {
+    var b = normBase(base).toLowerCase();
+    if (!b) return null;
+    for (var i = 0; i < PROVIDERS.length; i++) if (PROVIDERS[i].baseUrl && PROVIDERS[i].baseUrl.toLowerCase() === b) return PROVIDERS[i];
+    return null;
+  }
+  function providerLabel(p) { var pr = providerById(p && p.provider); return pr ? (pr.short || pr.label) : "自定义"; }
+  function isPresetBase(base) { var b = normBase(base).toLowerCase(); return PRESET_BASES.some(function (x) { return x.toLowerCase() === b; }); }
+
+  function newProfile(providerId, baseUrl, model) {
+    var pr = providerById(providerId) || providerById("custom");
+    return {
+      id: uid("pf"),
+      provider: pr.id,
+      baseUrl: baseUrl != null ? normBase(baseUrl) : pr.baseUrl,
+      model: model != null ? String(model).trim() : (pr.models[0] || ""),
+      keys: [],
+      activeKeyId: "",
+      updatedAt: Date.now()
+    };
+  }
+  function emptyStore() {
+    var p = newProfile("deepseek");
+    return { v: 2, updatedAt: 0, activeProfileId: p.id, failover: true, profiles: [p] };
+  }
+  function normalizeStore(s) {
+    if (!s || typeof s !== "object" || !Array.isArray(s.profiles)) return null;
+    var out = { v: 2, updatedAt: Number(s.updatedAt) || 0, activeProfileId: "", failover: s.failover !== false, profiles: [] };
+    s.profiles.forEach(function (p) {
+      if (!p || typeof p !== "object") return;
+      var np = {
+        id: typeof p.id === "string" && p.id ? p.id : uid("pf"),
+        provider: providerById(p.provider) ? p.provider : "custom",
+        baseUrl: normBase(p.baseUrl),
+        model: String(p.model || "").trim(),
+        keys: [],
+        activeKeyId: "",
+        updatedAt: Number(p.updatedAt) || 0
+      };
+      (Array.isArray(p.keys) ? p.keys : []).forEach(function (k) {
+        if (!k || typeof k.key !== "string" || !k.key.trim()) return;
+        var key = k.key.trim();
+        if (np.keys.some(function (x) { return x.key === key; })) return;
+        np.keys.push({ id: typeof k.id === "string" && k.id ? k.id : uid("k"), label: String(k.label || "").slice(0, 60), key: key, enabled: k.enabled !== false });
+      });
+      np.activeKeyId = np.keys.some(function (k) { return k.id === p.activeKeyId; }) ? p.activeKeyId : (np.keys[0] ? np.keys[0].id : "");
+      out.profiles.push(np);
+    });
+    if (!out.profiles.length) return null;
+    out.activeProfileId = out.profiles.some(function (p) { return p.id === s.activeProfileId; }) ? s.activeProfileId : out.profiles[0].id;
+    return out;
+  }
+  function activeProfile() {
+    if (!store) store = emptyStore();
+    var p = null;
+    store.profiles.forEach(function (x) { if (x.id === store.activeProfileId) p = x; });
+    if (!p) { p = store.profiles[0]; store.activeProfileId = p.id; }
+    return p;
+  }
+  function profileTitle(p) { return (p.model || "未命名模型") + " · " + providerLabel(p); }
+  function maskKey(k) {
+    k = String(k || "");
+    if (k.length <= 8) return "••••" + k.slice(-2);
+    var pre = /^[A-Za-z0-9]{2,4}[-_]/.exec(k);
+    return (pre ? pre[0] : k.slice(0, 2)) + "••••" + k.slice(-4);
+  }
+  function keyName(k, idx) { return (k.label && k.label.trim()) ? k.label.trim() : "Key " + (idx + 1); }
+
+  /* ---- IndexedDB ---- */
+  function idbOpen() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) { reject(new Error("no idb")); return; }
+      var req;
+      try { req = indexedDB.open(IDB_NAME, 1); } catch (e) { reject(e); return; }
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+      req.onblocked = function () { reject(new Error("idb blocked")); };
+    });
+  }
+  function idbGet() {
+    return idbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(IDB_STORE, "readonly");
+        var r = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        r.onsuccess = function () { resolve(r.result || null); db.close(); };
+        r.onerror = function () { reject(r.error); db.close(); };
+      });
+    }).catch(function () { return null; });
+  }
+  function idbSet(value) {
+    idbQueue = idbQueue.then(function () {
+      return idbOpen().then(function (db) {
+        return new Promise(function (resolve) {
+          var tx = db.transaction(IDB_STORE, "readwrite");
+          if (value == null) tx.objectStore(IDB_STORE).delete(IDB_KEY);
+          else tx.objectStore(IDB_STORE).put(value, IDB_KEY);
+          tx.oncomplete = function () { db.close(); resolve(true); };
+          tx.onerror = function () { db.close(); resolve(false); };
+          tx.onabort = function () { db.close(); resolve(false); };
+        });
+      });
+    }).catch(function () { return false; });
+    return idbQueue;
+  }
+
+  /* ---- 持久化 ---- */
+  function persist() {
+    if (!store) return;
+    store.updatedAt = Date.now();
+    var okLs = lsSet(LS_STORE, store);
+    idbSet(store);
+    var pill = $("aw-persist-pill");
+    if (pill) {
+      pill.textContent = okLs ? "已永久保存在本机浏览器（仅本机可读，不上传 GitHub）" : "已保存到本机 IndexedDB（localStorage 不可用，仅本机可读，不上传 GitHub）";
+      pill.classList.remove("is-flash");
+      void pill.offsetWidth;
+      pill.classList.add("is-flash");
+    }
+  }
+  function legacyMigrate() {
+    var old = lsGet(LS_API, null);
+    if (!old || typeof old !== "object") return null;
+    if (!old.baseUrl && !old.model && !old.apiKey) return null;
+    var base = normBase(old.baseUrl);
+    var pr = providerByBase(base);
+    var p = newProfile(pr ? pr.id : "custom", base, old.model || "");
+    if (old.apiKey && String(old.apiKey).trim()) {
+      var k = { id: uid("k"), label: "主力 Key", key: String(old.apiKey).trim(), enabled: true };
+      p.keys.push(k);
+      p.activeKeyId = k.id;
+    }
+    return { v: 2, updatedAt: Date.now(), activeProfileId: p.id, failover: true, profiles: [p], migratedFrom: "v1" };
+  }
+  function restoreStore() {
+    var ls = normalizeStore(lsGet(LS_STORE, null));
+    return idbGet().then(function (raw) {
+      var idb = normalizeStore(raw);
+      var chosen = null, source = "";
+      if (ls && idb) { chosen = (idb.updatedAt > ls.updatedAt) ? idb : ls; source = chosen === idb ? "idb" : "ls"; }
+      else if (ls) { chosen = ls; source = "ls"; }
+      else if (idb) { chosen = idb; source = "idb"; }
+      if (!chosen) { chosen = normalizeStore(legacyMigrate()); source = chosen ? "legacy" : "new"; }
+      if (!chosen) chosen = emptyStore();
+      store = chosen;
+      storeReady = true;
+      // 双备份互相补齐（例如 localStorage 被清除后由 IndexedDB 恢复）
+      if (source !== "new") {
+        lsSet(LS_STORE, store);
+        if (source !== "idb") idbSet(store);
+      }
+      if (source === "legacy") { try { localStorage.removeItem(LS_API); } catch (_) {} }
+      var ops = pendingOps; pendingOps = [];
+      ops.forEach(function (fn) { try { fn(); } catch (_) {} });
+      renderApiPanel();
+      if (source === "idb" && !ls) toast("已从本机 IndexedDB 恢复 API 配置");
+    });
+  }
+  function whenReady(fn) { if (storeReady) fn(); else pendingOps.push(fn); }
+
+  /* ---- 渲染 ---- */
+  function fillStaticLists() {
+    var sel = $("aw-api-provider");
+    sel.innerHTML = PROVIDERS.map(function (p) { return '<option value="' + p.id + '">' + esc(p.label) + '</option>'; }).join("");
+    $("aw-provider-pills").innerHTML = PROVIDERS.map(function (p) {
+      return '<button type="button" class="aw-pill" data-aw-provider="' + p.id + '" aria-pressed="false">' + esc(p.short || p.label) + '</button>';
+    }).join("");
+    $("aw-base-list").innerHTML = PROVIDERS.filter(function (p) { return p.baseUrl; }).map(function (p) {
+      return '<option value="' + esc(p.baseUrl) + '">' + esc(p.label) + '</option>';
+    }).join("");
+  }
+  function renderModelCandidates(p) {
+    var pr = providerById(p.provider) || providerById("custom");
+    var models = pr.models.slice();
+    // 自定义接口：汇总所有预设模型作为候选，方便挑选
+    if (!models.length) PROVIDERS.forEach(function (x) { x.models.forEach(function (m) { if (models.indexOf(m) < 0) models.push(m); }); });
+    $("aw-model-list").innerHTML = models.map(function (m) { return '<option value="' + esc(m) + '"></option>'; }).join("");
+    var inList = models.indexOf(p.model) >= 0;
+    $("aw-api-model-select").innerHTML = '<option value="">' + (models.length ? "候选模型…" : "（自定义）") + '</option>' +
+      models.map(function (m) { return '<option value="' + esc(m) + '"' + (m === p.model ? " selected" : "") + '>' + esc(m) + '</option>'; }).join("") +
+      (p.model && !inList ? '<option value="' + esc(p.model) + '" selected>自定义：' + esc(p.model) + '</option>' : "");
+    $("aw-model-chips").innerHTML = (pr.models.length ? '<span class="aw-hint">候选模型：</span>' : '<span class="aw-hint">常用模型参考：</span>') +
+      models.map(function (m) {
+        return '<button type="button" class="aw-chip' + (m === p.model ? " is-active" : "") + '" data-aw-model="' + esc(m) + '">' + esc(m) + '</button>';
+      }).join("");
+    var note = $("aw-provider-note");
+    note.textContent = pr.note || "";
+    note.hidden = !pr.note;
+  }
+  function renderProfiles() {
+    var box = $("aw-profile-list");
+    box.innerHTML = store.profiles.map(function (p) {
+      var on = p.id === store.activeProfileId;
+      var n = p.keys.length;
+      return '<span class="aw-profile' + (on ? " is-active" : "") + '" role="listitem">' +
+        '<button type="button" class="aw-profile__pick" data-aw-profile="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '" title="' + esc(p.baseUrl || "未填写 Base URL") + '">' +
+        '<strong>' + esc(p.model || "未命名模型") + '</strong><small>' + esc(providerLabel(p)) + ' · ' + n + ' 个 Key</small></button>' +
+        (store.profiles.length > 1 ? '<button type="button" class="aw-profile__del" data-aw-profile-del="' + esc(p.id) + '" title="删除该模型配置" aria-label="删除该模型配置">×</button>' : "") +
+        '</span>';
+    }).join("");
+  }
+  function renderKeys(p) {
+    var box = $("aw-key-list");
+    $("aw-keys-count").textContent = p.keys.length ? "共 " + p.keys.length + " 个 · 当前模型：" + profileTitle(p) : "当前模型：" + profileTitle(p);
+    if (!p.keys.length) { box.innerHTML = '<p class="aw-empty">尚未添加 Key。在上方输入 API Key 后点击“添加 Key”，同一模型可添加多个 Key。</p>'; return; }
+    box.innerHTML = p.keys.map(function (k, i) {
+      var isDef = k.id === p.activeKeyId;
+      return '<div class="aw-key-row' + (isDef ? " is-default" : "") + (k.enabled ? "" : " is-disabled") + '" data-key-id="' + esc(k.id) + '">' +
+        '<label class="aw-key-row__def" title="设为默认"><input type="radio" name="aw-default-key" data-aw-key-default="' + esc(k.id) + '"' + (isDef ? " checked" : "") + '><span>' + (isDef ? "默认" : "设为默认") + '</span></label>' +
+        '<code class="aw-key-row__mask">' + esc(maskKey(k.key)) + '</code>' +
+        '<input type="text" class="aw-key-row__label" data-aw-key-label="' + esc(k.id) + '" value="' + esc(k.label || "") + '" placeholder="备注，如 ' + esc(i === 0 ? "主力 Key" : "备用 Key " + i) + '" autocomplete="off">' +
+        '<label class="aw-key-row__en"><input type="checkbox" data-aw-key-enabled="' + esc(k.id) + '"' + (k.enabled ? " checked" : "") + '><span>' + (k.enabled ? "启用" : "停用") + '</span></label>' +
+        '<button type="button" class="btn sm danger" data-aw-key-del="' + esc(k.id) + '">删除</button>' +
+        '</div>';
+    }).join("");
+  }
+  function renderApiPanel() {
+    if (!store) return;
+    var p = activeProfile();
+    $("aw-api-provider").value = p.provider;
+    $("aw-api-base").value = p.baseUrl || "";
+    $("aw-api-model").value = p.model || "";
+    $("aw-failover").checked = store.failover !== false;
+    root.querySelectorAll("[data-aw-provider]").forEach(function (b) {
+      var on = b.getAttribute("data-aw-provider") === p.provider;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderModelCandidates(p);
+    renderProfiles();
+    renderKeys(p);
     updateApiStatus();
   }
   function updateApiStatus() {
-    var c = apiCfg();
     var el = $("aw-api-status");
-    if (!el) return;
-    el.textContent = c.apiKey && c.baseUrl ? "已配置：" + (c.model || "默认模型") + " @ " + c.baseUrl : "未配置 API Key：可使用“复制期刊对标专家提示词”，在任意大模型中运行";
+    if (!el || !store) return;
+    var p = activeProfile();
+    var usable = p.keys.filter(function (k) { return k.enabled; }).length;
+    var totalKeys = store.profiles.reduce(function (n, x) { return n + x.keys.length; }, 0);
+    el.textContent = usable && p.baseUrl
+      ? "已配置：" + (p.model || "默认模型") + " @ " + p.baseUrl + " · " + usable + " 个可用 Key · 已保存 " + store.profiles.length + " 个模型配置"
+      : (totalKeys ? "当前模型尚未配置可用 Key（已保存 " + store.profiles.length + " 个模型配置）" : "未配置 API Key：可使用“复制期刊对标专家提示词”，在任意大模型中运行");
   }
-  function saveApi() {
-    var c = {
-      baseUrl: $("aw-api-base").value.trim().replace(/\/+$/, ""),
-      model: $("aw-api-model").value.trim(),
-      apiKey: $("aw-api-key").value.trim()
+
+  /* ---- 配置操作 ---- */
+  function findProfile(provider, base, model) {
+    var b = normBase(base).toLowerCase(), m = String(model || "").trim();
+    for (var i = 0; i < store.profiles.length; i++) {
+      var p = store.profiles[i];
+      if (p.provider === provider && normBase(p.baseUrl).toLowerCase() === b && p.model === m) return p;
+    }
+    return null;
+  }
+  function isBlankProfile(p) { return !p.keys.length && !p.baseUrl && !p.model; }
+  function selectProvider(id) {
+    var pr = providerById(id);
+    if (!pr) return;
+    var cur = activeProfile();
+    if (cur.provider === id && store.profiles.length) { renderApiPanel(); return; }
+    // 优先切换到该服务商已保存的配置（保留其多个 Key）
+    var saved = store.profiles.filter(function (p) { return p.provider === id && p.id !== cur.id; })
+      .sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); })[0];
+    if (saved && (saved.keys.length || !cur.keys.length)) {
+      if (!cur.keys.length && isBlankProfile(cur)) store.profiles = store.profiles.filter(function (x) { return x.id !== cur.id; });
+      store.activeProfileId = saved.id;
+      persist(); renderApiPanel();
+      toast("已切换到已保存的 " + (pr.short || pr.label) + " 配置");
+      return;
+    }
+    if (!cur.keys.length) {
+      // 当前配置还没有 Key：直接改写当前配置
+      cur.provider = id;
+      if (pr.baseUrl) cur.baseUrl = pr.baseUrl;
+      else if (isPresetBase(cur.baseUrl)) cur.baseUrl = "";
+      if (pr.models.length && pr.models.indexOf(cur.model) < 0) cur.model = pr.models[0];
+      cur.updatedAt = Date.now();
+    } else {
+      // 当前配置已有 Key：新建该服务商的配置，避免丢失原模型的 Key
+      var np = newProfile(id);
+      if (!pr.baseUrl && cur.baseUrl && !isPresetBase(cur.baseUrl)) np.baseUrl = cur.baseUrl;
+      store.profiles.push(np);
+      store.activeProfileId = np.id;
+    }
+    persist(); renderApiPanel();
+    if (!pr.baseUrl) $("aw-api-base").focus();
+  }
+  function setModel(model) {
+    var cur = activeProfile();
+    model = String(model || "").trim();
+    var other = findProfile(cur.provider, cur.baseUrl, model);
+    if (other && other.id !== cur.id && model) {
+      store.activeProfileId = other.id;
+      persist(); renderApiPanel();
+      toast("已切换到已保存的模型配置：" + profileTitle(other));
+      return;
+    }
+    cur.model = model;
+    cur.updatedAt = Date.now();
+    persist();
+    renderModelCandidates(cur);
+    renderProfiles();
+    updateApiStatus();
+  }
+  function addKeys(rawList, label) {
+    var p = activeProfile();
+    var added = 0, dup = 0;
+    var items = [];
+    rawList.forEach(function (line) {
+      String(line || "").split(/[\r\n,;，；]+/).forEach(function (s) { s = s.trim(); if (s) items.push(s); });
+    });
+    items.forEach(function (key, i) {
+      if (p.keys.some(function (k) { return k.key === key; })) { dup++; return; }
+      var lab = label ? (items.length > 1 ? label + " " + (i + 1) : label) : "";
+      var k = { id: uid("k"), label: lab, key: key, enabled: true };
+      p.keys.push(k);
+      if (!p.activeKeyId) p.activeKeyId = k.id;
+      added++;
+    });
+    if (added) { p.updatedAt = Date.now(); persist(); }
+    renderApiPanel();
+    if (added) toast("已添加 " + added + " 个 Key" + (dup ? "，跳过 " + dup + " 个重复 Key" : "") + "，已永久保存在本机");
+    else if (dup) toast("这些 Key 已存在，未重复添加");
+    else toast("请先输入 API Key");
+    return added;
+  }
+  function commitPendingKeyInput() {
+    var inp = $("aw-key-input");
+    if (inp && inp.value.trim()) {
+      var label = ($("aw-key-label").value || "").trim();
+      addKeys([inp.value], label);
+      inp.value = ""; $("aw-key-label").value = "";
+    }
+    var bulk = $("aw-key-bulk");
+    if (bulk && bulk.value.trim()) { addKeys([bulk.value], ""); bulk.value = ""; }
+  }
+
+  function exportBackup() {
+    commitPendingKeyInput();
+    var blob = new Blob([JSON.stringify({ type: "pfzhao-academic-writer-api-config", exportedAt: new Date().toISOString(), store: store }, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "academic-writer-api-config-backup.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast("已导出本机配置备份（含 Key，请妥善保管）");
+  }
+  function importBackup(file) {
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var data;
+      try { data = JSON.parse(String(fr.result || "")); } catch (_) { toast("备份文件不是有效的 JSON"); return; }
+      var incoming = normalizeStore(data && data.store ? data.store : data);
+      if (!incoming) { toast("备份文件中没有可用的 API 配置"); return; }
+      // 合并：同一 服务商+Base URL+模型 的配置合并 Key，其余追加
+      incoming.profiles.forEach(function (ip) {
+        var ex = findProfile(ip.provider, ip.baseUrl, ip.model);
+        if (!ex) { store.profiles.push(ip); return; }
+        ip.keys.forEach(function (k) {
+          if (!ex.keys.some(function (x) { return x.key === k.key; })) ex.keys.push(k);
+        });
+        if (!ex.activeKeyId && ex.keys[0]) ex.activeKeyId = ex.keys[0].id;
+      });
+      store.profiles = store.profiles.filter(function (p) { return !(isBlankProfile(p) && store.profiles.length > 1); });
+      if (incoming.activeProfileId) {
+        var act = incoming.profiles.filter(function (p) { return p.id === incoming.activeProfileId; })[0];
+        if (act) { var m = findProfile(act.provider, act.baseUrl, act.model); if (m) store.activeProfileId = m.id; }
+      }
+      if (!store.profiles.some(function (p) { return p.id === store.activeProfileId; })) store.activeProfileId = store.profiles[0].id;
+      store.failover = incoming.failover !== false;
+      persist(); renderApiPanel();
+      toast("已导入配置备份并合并保存到本机");
     };
-    lsSet(LS_API, c);
-    updateApiStatus();
-    toast("API 设置已保存到本机浏览器");
+    fr.readAsText(file);
   }
-  function clearApi() {
-    try { localStorage.removeItem(LS_API); } catch (_) {}
-    $("aw-api-base").value = "";
-    $("aw-api-model").value = "";
-    $("aw-api-key").value = "";
-    updateApiStatus();
-    toast("已清除本机保存的 API 设置");
+  function clearAllApi() {
+    if (!window.confirm("确定清除本机保存的全部 API 配置（所有模型与 Key）吗？")) return;
+    try { localStorage.removeItem(LS_STORE); localStorage.removeItem(LS_API); } catch (_) {}
+    idbSet(null);
+    store = emptyStore();
+    $("aw-key-input").value = ""; $("aw-key-label").value = ""; $("aw-key-bulk").value = "";
+    renderApiPanel();
+    toast("已清除本机保存的全部 API 配置");
   }
+
+  function bindApiPanel() {
+    fillStaticLists();
+    $("aw-provider-pills").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-aw-provider]");
+      if (b) whenReady(function () { selectProvider(b.getAttribute("data-aw-provider")); });
+    });
+    $("aw-api-provider").addEventListener("change", function () { var v = this.value; whenReady(function () { selectProvider(v); }); });
+    $("aw-model-chips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-aw-model]");
+      if (b) { var m = b.getAttribute("data-aw-model"); whenReady(function () { setModel(m); }); }
+    });
+    $("aw-api-model-select").addEventListener("change", function () { var v = this.value; if (v) whenReady(function () { setModel(v); }); });
+    $("aw-api-model").addEventListener("input", function () {
+      var v = this.value;
+      whenReady(function () { var p = activeProfile(); p.model = v.trim(); p.updatedAt = Date.now(); persist(); renderProfiles(); updateApiStatus(); });
+    });
+    $("aw-api-model").addEventListener("change", function () {
+      var v = this.value;
+      whenReady(function () { setModel(v); renderApiPanel(); });
+    });
+    $("aw-api-base").addEventListener("input", function () {
+      var v = this.value;
+      whenReady(function () {
+        var p = activeProfile();
+        p.baseUrl = normBase(v);
+        var pr = providerByBase(p.baseUrl);
+        if (pr && pr.id !== p.provider) { p.provider = pr.id; }
+        else if (!pr && p.baseUrl && providerById(p.provider) && providerById(p.provider).baseUrl) { p.provider = "custom"; }
+        p.updatedAt = Date.now();
+        persist(); renderApiPanel();
+        $("aw-api-base").value = v; // 保留用户正在输入的内容（如末尾斜杠）
+      });
+    });
+    $("aw-api-base").addEventListener("change", function () { this.value = normBase(this.value); });
+
+    $("aw-profile-list").addEventListener("click", function (e) {
+      var del = e.target.closest("[data-aw-profile-del]");
+      if (del) {
+        var did = del.getAttribute("data-aw-profile-del");
+        whenReady(function () {
+          var p = store.profiles.filter(function (x) { return x.id === did; })[0];
+          if (!p) return;
+          if (p.keys.length && !window.confirm("删除模型配置“" + profileTitle(p) + "”及其 " + p.keys.length + " 个 Key？")) return;
+          store.profiles = store.profiles.filter(function (x) { return x.id !== did; });
+          if (!store.profiles.length) store.profiles.push(newProfile("deepseek"));
+          if (store.activeProfileId === did) store.activeProfileId = store.profiles[0].id;
+          persist(); renderApiPanel();
+        });
+        return;
+      }
+      var pick = e.target.closest("[data-aw-profile]");
+      if (pick) {
+        var pid = pick.getAttribute("data-aw-profile");
+        whenReady(function () { commitPendingKeyInput(); store.activeProfileId = pid; persist(); renderApiPanel(); });
+      }
+    });
+    $("aw-profile-new").addEventListener("click", function () {
+      whenReady(function () {
+        commitPendingKeyInput();
+        var cur = activeProfile();
+        var np = newProfile(cur.provider, cur.baseUrl, "");
+        store.profiles.push(np);
+        store.activeProfileId = np.id;
+        persist(); renderApiPanel();
+        $("aw-api-model").focus();
+        toast("已新建模型配置，请选择或输入模型并添加 Key");
+      });
+    });
+
+    function doAdd() {
+      var v = $("aw-key-input").value, lab = ($("aw-key-label").value || "").trim();
+      whenReady(function () { if (addKeys([v], lab)) { $("aw-key-input").value = ""; $("aw-key-label").value = ""; } });
+    }
+    $("aw-key-add").addEventListener("click", doAdd);
+    $("aw-key-input").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); doAdd(); } });
+    $("aw-key-label").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("aw-key-input").focus(); } });
+    $("aw-key-input").addEventListener("paste", function (e) {
+      var t = e.clipboardData ? e.clipboardData.getData("text") : "";
+      if (t && /[\r\n]/.test(t.trim())) {
+        e.preventDefault();
+        var lab = ($("aw-key-label").value || "").trim();
+        whenReady(function () { if (addKeys([t], lab)) { $("aw-key-input").value = ""; $("aw-key-label").value = ""; } });
+      }
+    });
+    $("aw-key-bulk-add").addEventListener("click", function () {
+      var v = $("aw-key-bulk").value;
+      whenReady(function () { if (addKeys([v], "")) $("aw-key-bulk").value = ""; });
+    });
+    $("aw-key-list").addEventListener("click", function (e) {
+      var del = e.target.closest("[data-aw-key-del]");
+      if (!del) return;
+      var kid = del.getAttribute("data-aw-key-del");
+      whenReady(function () {
+        var p = activeProfile();
+        p.keys = p.keys.filter(function (k) { return k.id !== kid; });
+        if (p.activeKeyId === kid) { var nx = p.keys.filter(function (k) { return k.enabled; })[0] || p.keys[0]; p.activeKeyId = nx ? nx.id : ""; }
+        p.updatedAt = Date.now(); persist(); renderApiPanel();
+        toast("已删除 Key");
+      });
+    });
+    $("aw-key-list").addEventListener("change", function (e) {
+      var t = e.target;
+      var def = t.getAttribute("data-aw-key-default"), en = t.getAttribute("data-aw-key-enabled"), lab = t.getAttribute("data-aw-key-label");
+      whenReady(function () {
+        var p = activeProfile();
+        if (def) { p.activeKeyId = def; }
+        else if (en) { p.keys.forEach(function (k) { if (k.id === en) k.enabled = t.checked; }); }
+        else if (lab) { p.keys.forEach(function (k) { if (k.id === lab) k.label = t.value.trim().slice(0, 60); }); }
+        else return;
+        p.updatedAt = Date.now(); persist();
+        if (lab) { renderProfiles(); updateApiStatus(); } else renderApiPanel();
+      });
+    });
+    $("aw-failover").addEventListener("change", function () {
+      var on = this.checked;
+      whenReady(function () { store.failover = on; persist(); });
+    });
+    $("aw-api-save").addEventListener("click", function () {
+      whenReady(function () { commitPendingKeyInput(); persist(); renderApiPanel(); toast("API 配置已永久保存在本机浏览器"); });
+    });
+    $("aw-api-clear").addEventListener("click", function () { whenReady(clearAllApi); });
+    $("aw-api-export").addEventListener("click", function () { whenReady(exportBackup); });
+    $("aw-api-import").addEventListener("click", function () { $("aw-api-import-file").click(); });
+    $("aw-api-import-file").addEventListener("change", function () {
+      var f = this.files && this.files[0]; this.value = "";
+      if (f) whenReady(function () { importBackup(f); });
+    });
+    window.addEventListener("pagehide", function () {
+      if (storeReady && (($("aw-key-input") && $("aw-key-input").value.trim()) || ($("aw-key-bulk") && $("aw-key-bulk").value.trim()))) commitPendingKeyInput();
+    });
+  }
+
   function endpoint(base) {
     if (/\/chat\/completions\/?$/.test(base)) return base;
     return base.replace(/\/+$/, "") + "/chat/completions";
@@ -380,15 +895,34 @@
   }
   function setOutputStatus(s) { var el = $("aw-output-status"); if (el) el.textContent = s; }
 
+  function orderedKeys(p) {
+    var enabled = p.keys.filter(function (k) { return k.enabled !== false && k.key; });
+    var def = enabled.filter(function (k) { return k.id === p.activeKeyId; });
+    var rest = enabled.filter(function (k) { return k.id !== p.activeKeyId; });
+    return def.concat(rest);
+  }
+  function isFailoverError(status, text) {
+    if ([401, 402, 403, 429].indexOf(status) >= 0) return true;
+    return /quota|rate.?limit|insufficient|billing|balance|exceeded|invalid.{0,12}api.?key|unauthorized|额度|余额不足|限流/i.test(text || "");
+  }
+  function redact(msg, keys) {
+    msg = String(msg || "");
+    keys.forEach(function (k) { if (k.key && k.key.length >= 4) msg = msg.split(k.key).join("••••"); });
+    return msg;
+  }
+
   function runModel() {
     var input = $("aw-input").value.trim();
     if (!input) { toast("请先输入需要处理的文本"); $("aw-input").focus(); return; }
-    var c = apiCfg();
-    if (!c.apiKey || !c.baseUrl) {
-      var p = $("aw-api-panel");
-      p.open = true;
+    if (!storeReady) { toast("正在读取本机 API 配置，请稍候再试"); return; }
+    commitPendingKeyInput();
+    var p = activeProfile();
+    var keys = orderedKeys(p);
+    if (!p.baseUrl || !keys.length) {
+      var panel = $("aw-api-panel");
+      panel.open = true;
       $("aw-nokey").hidden = false;
-      p.scrollIntoView({ behavior: "smooth", block: "center" });
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     $("aw-nokey").hidden = true;
@@ -400,26 +934,49 @@
       ],
       temperature: 0.3
     };
-    if (c.model) body.model = c.model;
+    if (p.model) body.model = p.model;
+    var url = endpoint(p.baseUrl);
+    var tryAll = store.failover !== false;
+    var failures = [];
     setBusy(true);
-    setOutputStatus("正在调用 " + (c.model || "模型") + " …");
-    fetch(endpoint(c.baseUrl), {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + c.apiKey },
-      body: JSON.stringify(body)
-    }).then(function (r) {
-      if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + (t ? "：" + t.slice(0, 200) : "")); });
-      return r.json();
-    }).then(function (data) {
-      var content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-      if (!content) throw new Error("返回结果中没有文本内容");
-      $("aw-output").value = content;
-      setOutputStatus("已完成 · " + (c.model || "模型"));
-      updateCounts();
-      renderAudit("output");
-    }).catch(function (err) {
-      setOutputStatus("请求失败：" + err.message + "。若为跨域（CORS）或网络问题，可改用“复制期刊对标专家提示词”。");
-    }).then(function () { setBusy(false); });
+
+    function attempt(i) {
+      var k = keys[i];
+      var idx = p.keys.indexOf(k);
+      var name = "「" + keyName(k, idx) + "」(" + maskKey(k.key) + ")";
+      setOutputStatus("正在调用 " + (p.model || "模型") + " · 使用 Key " + name + (keys.length > 1 ? " · 第 " + (i + 1) + "/" + keys.length + " 个" : "") + " …");
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + k.key },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        if (!r.ok) return r.text().then(function (t) {
+          var err = new Error("HTTP " + r.status + (t ? "：" + t.slice(0, 200) : ""));
+          err.failover = isFailoverError(r.status, t);
+          throw err;
+        });
+        return r.json();
+      }).then(function (data) {
+        var content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        if (!content) {
+          var apiErr = data && data.error ? (data.error.message || JSON.stringify(data.error)) : "";
+          var e2 = new Error(apiErr ? "接口返回错误：" + String(apiErr).slice(0, 200) : "返回结果中没有文本内容");
+          e2.failover = !!apiErr && isFailoverError(0, apiErr);
+          throw e2;
+        }
+        $("aw-output").value = content;
+        setOutputStatus("已完成 · " + (p.model || "模型") + " · 使用 Key " + name + (failures.length ? " · 已自动切换 " + failures.length + " 次" : ""));
+        updateCounts();
+        renderAudit("output");
+      }).catch(function (err) {
+        failures.push(name + " " + redact(err.message, keys));
+        if (tryAll && err.failover && i + 1 < keys.length) return attempt(i + 1);
+        var cors = !err.failover && /Failed to fetch|NetworkError|Load failed/i.test(err.message || "");
+        setOutputStatus((failures.length > 1 ? "全部 " + failures.length + " 个 Key 均失败：" : "请求失败：") + failures.join("；") +
+          (cors ? "。若为跨域（CORS）或网络问题，可改用“复制期刊对标专家提示词”。" : "。可改用“复制期刊对标专家提示词”。"));
+      });
+    }
+    attempt(0).then(function () { setBusy(false); }, function () { setBusy(false); });
   }
 
   /* ---------------- 术语 ---------------- */
@@ -569,16 +1126,7 @@
       updateCounts();
       renderAudit();
     });
-    $("aw-api-save").addEventListener("click", saveApi);
-    $("aw-api-clear").addEventListener("click", clearApi);
-    root.querySelectorAll("[data-aw-preset]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var p = b.getAttribute("data-aw-preset");
-        if (p === "deepseek") { $("aw-api-base").value = "https://api.deepseek.com/v1"; if (!$("aw-api-model").value) $("aw-api-model").value = "deepseek-chat"; }
-        else if (p === "openai") { $("aw-api-base").value = "https://api.openai.com/v1"; if (!$("aw-api-model").value) $("aw-api-model").value = "gpt-4o"; }
-        else { $("aw-api-base").value = ""; $("aw-api-base").focus(); }
-      });
-    });
+    bindApiPanel();
 
     $("aw-term-search").addEventListener("input", renderTerms);
     $("aw-term-list").addEventListener("click", function (e) {
@@ -639,7 +1187,7 @@
     });
     $("aw-show-table").checked = state.showTable;
     bind();
-    loadApiForm();
+    restoreStore();
     updateSampleBtn();
     renderBenchmark();
     renderTerms();
