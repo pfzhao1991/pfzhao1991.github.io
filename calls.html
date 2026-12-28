@@ -6,7 +6,7 @@
   <title>征稿与招标 · 赵鹏飞科研科普</title>
   <meta name="description" content="交通、物流、低空、停车与电动汽车充电方向的高水平期刊专刊征稿、国际权威学术会议 CFP 及招标开标与科研项目申报动态追踪与官方入口汇总。">
   <link rel="stylesheet" href="assets/style.css?v=20261228b">
-  <link rel="stylesheet" href="assets/calls-hub.css?v=20261228del1">
+  <link rel="stylesheet" href="assets/calls-hub.css?v=20261228f1">
 </head>
 <body data-page="calls" data-root="">
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
@@ -113,47 +113,118 @@
     </div>
 
     <section class="calls-toolbar" aria-label="征稿与招标筛选控制条">
-      <div class="calls-toolbar__row calls-toolbar__tabs" role="tablist" aria-label="内容分类">
-        <button type="button" class="calls-tab is-active" role="tab" data-cat="all" aria-selected="true">
+      <div class="calls-toolbar__row calls-toolbar__tabs" role="group" aria-label="内容视图">
+        <button type="button" class="calls-tab is-active" data-cat="all" aria-pressed="true">
           全部有效动态 <span class="calls-tab__count" data-cat-count="all">0</span>
         </button>
-        <button type="button" class="calls-tab" role="tab" data-cat="journal_si" aria-selected="false">
+        <button type="button" class="calls-tab" data-cat="journal_si" aria-pressed="false">
           期刊专刊征稿 <span class="calls-tab__count" data-cat-count="journal_si">0</span>
         </button>
-        <button type="button" class="calls-tab" role="tab" data-cat="conference" aria-selected="false">
+        <button type="button" class="calls-tab" data-cat="conference" aria-pressed="false">
           国际会议征稿 <span class="calls-tab__count" data-cat-count="conference">0</span>
         </button>
-        <button type="button" class="calls-tab" role="tab" data-cat="tender" aria-selected="false">
+        <button type="button" class="calls-tab" data-cat="tender" aria-pressed="false">
           招标与可申请项目 <span class="calls-tab__count" data-cat-count="tender">0</span>
         </button>
-        <button type="button" class="calls-tab" role="tab" data-cat="portals" aria-selected="false">
+        <button type="button" class="calls-tab" data-cat="portals" aria-pressed="false">
           官方入口汇总 <span class="calls-tab__count" data-cat-count="portals">0</span>
         </button>
       </div>
 
-      <div class="calls-toolbar__row calls-toolbar__controls">
-        <div class="calls-domains" role="group" aria-label="研究与业务方向">
-          <button type="button" class="calls-pill is-active" data-domain="ALL">全部方向</button>
-          <button type="button" class="calls-pill" data-domain="交通">交通</button>
-          <button type="button" class="calls-pill" data-domain="物流">物流</button>
-          <button type="button" class="calls-pill" data-domain="低空">低空</button>
-          <button type="button" class="calls-pill" data-domain="停车">停车</button>
-          <button type="button" class="calls-pill" data-domain="电动汽车充电">电动汽车充电</button>
+      <div class="cf-panel" id="calls-filter-panel">
+        <div class="cf-row">
+          <span class="cf-label" id="cf-type-label">类型</span>
+          <div class="cf-chips" id="cf-type-chips" role="group" aria-labelledby="cf-type-label"></div>
+          <span class="cf-hint">单击切换多选 · 双击或点「仅」只看该类型</span>
         </div>
 
-        <div class="calls-toolbar__right">
-          <div class="calls-search-wrap">
-            <input type="search" id="calls-search-input" class="calls-search" placeholder="筛选标题、期刊、会议、地区或单位... (按 / 聚焦)" aria-label="关键词筛选">
-            <kbd class="calls-kbd" aria-hidden="true">/</kbd>
+        <div class="cf-row">
+          <span class="cf-label" id="cf-domain-label">研究方向</span>
+          <div class="cf-chips" id="cf-domain-chips" role="group" aria-labelledby="cf-domain-label">
+            <button type="button" class="calls-pill cf-chip is-active" data-domain="ALL" aria-pressed="true">全部方向</button>
+            <span class="cf-split" data-domain-wrap="交通"><button type="button" class="calls-pill cf-chip" data-domain="交通" aria-pressed="false">交通 <span class="cf-count" data-domain-count="交通">0</span></button><button type="button" class="cf-only" data-domain-only="交通" title="仅看交通" aria-label="仅看交通方向">仅</button></span>
+            <span class="cf-split" data-domain-wrap="物流"><button type="button" class="calls-pill cf-chip" data-domain="物流" aria-pressed="false">物流 <span class="cf-count" data-domain-count="物流">0</span></button><button type="button" class="cf-only" data-domain-only="物流" title="仅看物流" aria-label="仅看物流方向">仅</button></span>
+            <span class="cf-split" data-domain-wrap="低空"><button type="button" class="calls-pill cf-chip" data-domain="低空" aria-pressed="false">低空 <span class="cf-count" data-domain-count="低空">0</span></button><button type="button" class="cf-only" data-domain-only="低空" title="仅看低空" aria-label="仅看低空方向">仅</button></span>
+            <span class="cf-split" data-domain-wrap="停车"><button type="button" class="calls-pill cf-chip" data-domain="停车" aria-pressed="false">停车 <span class="cf-count" data-domain-count="停车">0</span></button><button type="button" class="cf-only" data-domain-only="停车" title="仅看停车" aria-label="仅看停车方向">仅</button></span>
+            <span class="cf-split" data-domain-wrap="电动汽车充电"><button type="button" class="calls-pill cf-chip" data-domain="电动汽车充电" aria-pressed="false">电动汽车充电 <span class="cf-count" data-domain-count="电动汽车充电">0</span></button><button type="button" class="cf-only" data-domain-only="电动汽车充电" title="仅看电动汽车充电" aria-label="仅看电动汽车充电方向">仅</button></span>
           </div>
-          <select id="calls-sort-select" class="calls-select" aria-label="排序方式">
-            <option value="deadline">即将截止优先</option>
-            <option value="fetched">最新抓取</option>
-            <option value="domain">按方向分组</option>
-          </select>
-          <button type="button" id="calls-saved-toggle" class="calls-saved-btn" aria-pressed="false" title="仅显示已收藏条目">
-            ★ 仅看已收藏 <span id="calls-saved-count">0</span>
-          </button>
+        </div>
+
+        <div class="cf-row">
+          <span class="cf-label" id="cf-time-label">截止时间</span>
+          <div class="cf-chips" id="cf-time-chips" role="group" aria-labelledby="cf-time-label">
+            <button type="button" class="cf-chip cf-time is-active" data-time="all" aria-pressed="true">全部时间</button>
+            <button type="button" class="cf-chip cf-time" data-time="7" aria-pressed="false">7天内截止 <span class="cf-count" data-time-count="7">0</span></button>
+            <button type="button" class="cf-chip cf-time" data-time="14" aria-pressed="false">14天内截止 <span class="cf-count" data-time-count="14">0</span></button>
+            <button type="button" class="cf-chip cf-time" data-time="30" aria-pressed="false">30天内截止 <span class="cf-count" data-time-count="30">0</span></button>
+            <button type="button" class="cf-chip cf-time" data-time="90" aria-pressed="false">90天内截止 <span class="cf-count" data-time-count="90">0</span></button>
+            <button type="button" class="cf-chip cf-time" data-time="rolling" aria-pressed="false">长期 / 滚动开放 <span class="cf-count" data-time-count="rolling">0</span></button>
+          </div>
+        </div>
+
+        <div class="cf-row cf-row--custom">
+          <span class="cf-label">自定义时间</span>
+          <div class="cf-custom">
+            <label class="cf-field">
+              <span>自定义</span>
+              <input type="number" id="cf-custom-days" class="cf-input cf-input--num" min="0" max="3650" step="1" inputmode="numeric" placeholder="N" aria-label="自定义 N 天内截止">
+              <span>天内截止</span>
+            </label>
+            <label class="cf-field">
+              <span>起始日期</span>
+              <input type="date" id="cf-range-from" class="cf-input" aria-label="截止日期范围起始日期">
+            </label>
+            <span class="cf-dash" aria-hidden="true">—</span>
+            <label class="cf-field">
+              <span>截止日期</span>
+              <input type="date" id="cf-range-to" class="cf-input" aria-label="截止日期范围结束日期">
+            </label>
+            <label class="cf-check">
+              <input type="checkbox" id="cf-show-expired">
+              <span>显示已截止条目</span>
+            </label>
+            <span class="cf-tz" id="cf-tz-note">按新加坡时间（UTC+8）计算</span>
+          </div>
+        </div>
+
+        <div class="cf-row cf-row--tools">
+          <span class="cf-label" aria-hidden="true">检索</span>
+          <div class="calls-toolbar__right cf-tools">
+            <div class="calls-search-wrap">
+              <input type="search" id="calls-search-input" class="calls-search" placeholder="筛选标题、期刊、会议、地区或单位... (按 / 聚焦)" aria-label="关键词筛选">
+              <kbd class="calls-kbd" aria-hidden="true">/</kbd>
+            </div>
+            <label class="cf-field cf-field--source">
+              <span class="cf-sr">来源</span>
+              <select id="cf-source-select" class="calls-select" aria-label="按来源筛选">
+                <option value="">全部来源</option>
+              </select>
+            </label>
+            <select id="calls-sort-select" class="calls-select" aria-label="排序方式">
+              <option value="deadline">按截止紧迫度（剩余天数升序）</option>
+              <option value="fetched">按最新发布</option>
+              <option value="source">按来源</option>
+              <option value="domain">按方向分组</option>
+            </select>
+            <button type="button" id="calls-saved-toggle" class="calls-saved-btn" aria-pressed="false" title="仅显示已收藏条目">
+              ★ 仅看已收藏 <span id="calls-saved-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cf-presets" id="cf-presets">
+          <span class="cf-label">筛选方案</span>
+          <div class="cf-preset-list" id="cf-preset-list" role="group" aria-label="已保存与内置筛选方案"></div>
+          <form class="cf-preset-save" id="cf-preset-form">
+            <input type="text" id="cf-preset-name" class="cf-input" maxlength="40" placeholder="方案名称，如 14天内专刊征稿" aria-label="自定义筛选方案名称">
+            <button type="submit" class="cf-btn" id="cf-preset-save">保存当前筛选</button>
+          </form>
+        </div>
+
+        <div class="cf-active" id="calls-active-bar" aria-live="polite">
+          <strong class="cf-match" id="calls-match-count">当前显示 -- / -- 条</strong>
+          <div class="cf-active-chips" id="calls-active-chips"></div>
+          <button type="button" class="cf-btn cf-btn--ghost" id="calls-clear-filters">清空全部筛选</button>
         </div>
       </div>
     </section>
@@ -236,6 +307,6 @@
     </div>
   </footer>
   <script src="assets/app.js?v=20261228"></script>
-  <script src="assets/calls-hub.js?v=20261228del1ev1"></script>
+  <script src="assets/calls-hub.js?v=20261228f1"></script>
 </body>
 </html>

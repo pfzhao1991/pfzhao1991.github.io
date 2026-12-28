@@ -17,13 +17,42 @@
   let deletedKeySet = new Set();
   let deletedWriteChain = Promise.resolve();
 
+  const PRESETS_KEY = "pfz_calls_filter_presets_v1";
+  const DOMAIN_ORDER = ["交通", "物流", "低空", "停车", "电动汽车充电"];
+  const KNOWN_TYPES = [
+    { id: "journal_si", label: "专刊征稿" },
+    { id: "conference", label: "国际会议征稿" },
+    { id: "tender", label: "招标与可申请项目" },
+  ];
+  const TIME_LABELS = {
+    all: "全部时间",
+    "7": "7天内截止",
+    "14": "14天内截止",
+    "30": "30天内截止",
+    "90": "90天内截止",
+    rolling: "长期 / 滚动开放",
+    custom: "自定义时间",
+  };
+
+  let allItems = [];
+  let typeCatalog = KNOWN_TYPES.slice();
+
   const state = {
     cat: "all",
-    domain: "ALL",
+    view: "feed",
+    types: [],
+    domains: [],
+    time: "all",
+    customDays: null,
+    rangeFrom: "",
+    rangeTo: "",
+    showExpired: false,
+    source: "",
     sort: "deadline",
     query: "",
     savedOnly: false,
     qsDomain: "交通",
+    activePreset: "",
   };
 
   const PORTAL_GROUPS = [
@@ -108,28 +137,85 @@
   }
 
   function localTodayIso() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return y + "-" + m + "-" + day;
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Singapore",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(new Date());
+      var map = {};
+      parts.forEach(function (p) { map[p.type] = p.value; });
+      if (map.year && map.month && map.day) return map.year + "-" + map.month + "-" + map.day;
+    } catch (_) {}
+    var d = new Date(Date.now() + 8 * 3600000);
+    return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+  }
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+
+  function validYmd(y, m, d) {
+    y = Number(y); m = Number(m); d = Number(d);
+    if (!y || m < 1 || m > 12 || d < 1 || d > 31) return "";
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return "";
+    return y + "-" + pad2(m) + "-" + pad2(d);
+  }
+
+  var EN_MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+
+  function parseDeadlineIso(value) {
+    if (value == null) return "";
+    var s = String(value).trim();
+    if (!s) return "";
+    var m = s.match(/(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/);
+    if (m) return validYmd(m[1], m[2], m[3]);
+    m = s.match(/(\d{1,2})\s+([A-Za-z]{3,9})\.?\s*,?\s*(\d{4})/);
+    if (m && EN_MONTHS[m[2].slice(0, 3).toLowerCase()]) return validYmd(m[3], EN_MONTHS[m[2].slice(0, 3).toLowerCase()], m[1]);
+    m = s.match(/([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\s*,?\s*(\d{4})/);
+    if (m && EN_MONTHS[m[1].slice(0, 3).toLowerCase()]) return validYmd(m[3], EN_MONTHS[m[1].slice(0, 3).toLowerCase()], m[2]);
+    return "";
+  }
+
+  function itemDeadlineIso(item) {
+    return parseDeadlineIso(item && item.deadline) || "";
+  }
+
+  function isRollingItem(item) {
+    if (itemDeadlineIso(item)) return false;
+    var label = String((item && (item.deadline_label || item.deadline)) || "");
+    if (!String((item && item.deadline) || "").trim() && !label.trim()) return true;
+    return /滚动|常年|长期|开放|待定|rolling|open|tbd|ongoing/i.test(label);
   }
 
   function daysUntil(isoDate) {
-    if (!isoDate) return null;
+    var iso = parseDeadlineIso(isoDate);
+    if (!iso) return null;
     const todayIso = localTodayIso();
     const t0 = Date.parse(todayIso + "T00:00:00Z");
-    const t1 = Date.parse(isoDate + "T00:00:00Z");
+    const t1 = Date.parse(iso + "T00:00:00Z");
     if (Number.isNaN(t0) || Number.isNaN(t1)) return null;
     return Math.round((t1 - t0) / 86400000);
   }
 
+  function itemDaysLeft(item) {
+    var iso = itemDeadlineIso(item);
+    if (!iso) return null;
+    return daysUntil(iso);
+  }
+
+  function isItemExpired(item) {
+    var diff = itemDaysLeft(item);
+    return diff !== null && diff < 0;
+  }
+
   function isItemActiveClient(item) {
-    if (item.deadline) {
-      const diff = daysUntil(item.deadline);
+    var iso = itemDeadlineIso(item);
+    if (iso) {
+      var diff = daysUntil(iso);
       return diff !== null && diff >= 0;
     }
-    return Boolean(item.deadline_label && /滚动|常年|rolling/i.test(item.deadline_label));
+    return isRollingItem(item);
   }
 
   function hostnameOf(url) {
@@ -402,6 +488,10 @@
     renderDeletedPill();
     renderFeed();
     renderPortals();
+    renderTypeChips();
+    syncDomainChips();
+    syncTimeChips();
+    renderActiveBar();
   }
 
   function deleteByKeys(keys, title, kind, cardEl) {
@@ -495,7 +585,8 @@
       return '<span class="cd-badge cd-badge--open">' + esc(item.deadline_label || "滚动/常年开放") + "</span>";
     }
     var diff = daysUntil(item.deadline);
-    if (diff === null) return "";
+    if (diff === null) return '<span class="cd-badge cd-badge--open">' + esc(item.deadline_label || item.deadline || "截止日期待定") + "</span>";
+    if (diff < 0) return '<span class="cd-badge cd-badge--expired">已截止 ' + Math.abs(diff) + " 天 · " + esc(itemDeadlineIso(item) || item.deadline) + "</span>";
     var cls = "cd-badge--open";
     if (diff <= 7) cls = "cd-badge--urgent";
     else if (diff <= 14) cls = "cd-badge--soon";
@@ -505,7 +596,7 @@
 
   function renderCard(item) {
     var isSaved = savedIds.has(item.id);
-    var catLabel = CAT_LABELS[item.category] || "动态";
+    var catLabel = typeLabelOf(item.category) || CAT_LABELS[item.category] || "动态";
     var domHtml = (item.domains || []).map(function (d) {
       return '<span class="dom-tag">' + esc(d) + "</span>";
     }).join("");
@@ -527,18 +618,395 @@
       '<a class="call-open-btn" href="' + esc(item.url) + '" target="_blank" rel="noopener">查看官方公告 ↗</a></div></div></article>';
   }
 
-  function filteredFeedItems() {
-    var q = state.query.trim().toLowerCase();
-    return visibleActiveItems().filter(function (it) {
-      if (state.cat !== "all" && state.cat !== "portals" && it.category !== state.cat) return false;
-      if (state.domain !== "ALL" && (it.domains || []).indexOf(state.domain) === -1) return false;
-      if (state.savedOnly && !savedIds.has(it.id)) return false;
-      if (q) {
-        var hay = [it.title, it.organizer, it.location_or_region, it.summary, it.source_name, (it.domains || []).join(" ")].join(" ").toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
-      }
+
+
+  /* ---------- 自定义组合筛选 ---------- */
+  function typeLabelOf(id) {
+    var found = typeCatalog.filter(function (t) { return t.id === id; })[0];
+    if (found) return found.label;
+    return (CAT_LABELS && CAT_LABELS[id]) || id;
+  }
+
+  function rebuildTypeCatalog() {
+    var seen = {};
+    var list = KNOWN_TYPES.slice();
+    list.forEach(function (t) { seen[t.id] = true; });
+    allItems.forEach(function (it) {
+      var id = it && it.category ? String(it.category) : "";
+      if (!id || seen[id]) return;
+      seen[id] = true;
+      list.push({ id: id, label: (it.category_label || it.type || CAT_LABELS[id] || id) });
+    });
+    typeCatalog = list;
+  }
+
+  function poolItems() {
+    return allItems.filter(function (it) {
+      if (isItemDeleted(it)) return false;
+      if (!state.showExpired && isItemExpired(it)) return false;
+      if (!state.showExpired && !isItemActiveClient(it) && !isItemExpired(it)) return false;
       return true;
     });
+  }
+
+  function matchesDomains(item, domains) {
+    if (!domains || !domains.length) return true;
+    var ds = item.domains || [];
+    for (var i = 0; i < domains.length; i++) if (ds.indexOf(domains[i]) !== -1) return true;
+    return false;
+  }
+
+  function matchesTypes(item, types) {
+    if (!types || !types.length) return true;
+    return types.indexOf(String(item.category || "")) !== -1;
+  }
+
+  function matchesQuery(item, q) {
+    if (!q) return true;
+    var hay = [item.title, item.organizer, item.location_or_region, item.summary, item.source_name, item.deadline_label, (item.domains || []).join(" ")].join(" ").toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function matchesSource(item) {
+    if (!state.source) return true;
+    return String(item.source_name || "") === state.source;
+  }
+
+  function matchesSaved(item) {
+    return !state.savedOnly || savedIds.has(item.id);
+  }
+
+  function normalizedRange() {
+    var a = parseDeadlineIso(state.rangeFrom);
+    var b = parseDeadlineIso(state.rangeTo);
+    if (a && b && a > b) return { from: b, to: a };
+    return { from: a, to: b };
+  }
+
+  function matchesTime(item) {
+    var iso = itemDeadlineIso(item);
+    var diff = iso ? daysUntil(iso) : null;
+    var rolling = !iso && isRollingItem(item);
+    var mode = state.time;
+
+    if (mode === "rolling") return rolling;
+
+    if (mode === "7" || mode === "14" || mode === "30" || mode === "90") {
+      if (diff === null) return false;
+      return diff >= 0 && diff <= Number(mode);
+    }
+
+    if (mode === "custom") {
+      var ok = true;
+      var hasN = state.customDays !== null && state.customDays !== "" && !Number.isNaN(Number(state.customDays));
+      var range = normalizedRange();
+      var hasRange = Boolean(range.from || range.to);
+      if (!hasN && !hasRange) return true;
+      if (hasN) {
+        var n = Math.max(0, Math.floor(Number(state.customDays)));
+        if (diff === null || diff < 0 || diff > n) ok = false;
+      }
+      if (hasRange) {
+        if (!iso) ok = false;
+        else {
+          if (range.from && iso < range.from) ok = false;
+          if (range.to && iso > range.to) ok = false;
+        }
+      }
+      return ok;
+    }
+    return true;
+  }
+
+  function matchesExcept(item, except) {
+    var q = state.query.trim().toLowerCase();
+    if (except !== "type" && !matchesTypes(item, state.types)) return false;
+    if (except !== "domain" && !matchesDomains(item, state.domains)) return false;
+    if (except !== "time" && !matchesTime(item)) return false;
+    if (except !== "source" && !matchesSource(item)) return false;
+    if (!matchesSaved(item)) return false;
+    if (!matchesQuery(item, q)) return false;
+    return true;
+  }
+
+  function facetBase(except) {
+    return poolItems().filter(function (it) { return matchesExcept(it, except); });
+  }
+
+  function toggleInList(list, value) {
+    var i = list.indexOf(value);
+    if (i === -1) list.push(value);
+    else list.splice(i, 1);
+    return list;
+  }
+
+  function snapshotFilters() {
+    return {
+      types: state.types.slice(),
+      domains: state.domains.slice(),
+      time: state.time,
+      customDays: state.customDays,
+      rangeFrom: state.rangeFrom || "",
+      rangeTo: state.rangeTo || "",
+      showExpired: !!state.showExpired,
+      source: state.source || "",
+      sort: state.sort || "deadline",
+      query: state.query || "",
+      savedOnly: !!state.savedOnly,
+    };
+  }
+
+  function applyFilterSnapshot(f) {
+    f = f || {};
+    state.types = Array.isArray(f.types) ? f.types.filter(function (x) { return typeof x === "string"; }) : [];
+    state.domains = Array.isArray(f.domains) ? f.domains.filter(function (x) { return DOMAIN_ORDER.indexOf(x) !== -1; }) : [];
+    var time = f.time || "all";
+    if (["all", "7", "14", "30", "90", "rolling", "custom"].indexOf(String(time)) === -1) time = "all";
+    state.time = String(time);
+    state.customDays = f.customDays === 0 || f.customDays ? Number(f.customDays) : null;
+    if (state.customDays !== null && Number.isNaN(state.customDays)) state.customDays = null;
+    state.rangeFrom = typeof f.rangeFrom === "string" ? f.rangeFrom : "";
+    state.rangeTo = typeof f.rangeTo === "string" ? f.rangeTo : "";
+    state.showExpired = !!f.showExpired;
+    state.source = typeof f.source === "string" ? f.source : "";
+    state.sort = ["deadline", "fetched", "source", "domain"].indexOf(f.sort) !== -1 ? f.sort : "deadline";
+    state.query = typeof f.query === "string" ? f.query : "";
+    state.savedOnly = !!f.savedOnly;
+    if (state.view === "portals") state.view = "feed";
+    state.cat = state.types.length === 1 ? state.types[0] : "all";
+  }
+
+  function resetFilters() {
+    applyFilterSnapshot({});
+    state.activePreset = "";
+    state.view = "feed";
+    state.cat = "all";
+  }
+
+  function filtersAreDefault() {
+    return !state.types.length && !state.domains.length && state.time === "all" &&
+      (state.customDays === null || state.customDays === "") && !state.rangeFrom && !state.rangeTo &&
+      !state.showExpired && !state.source && !state.query.trim() && !state.savedOnly;
+  }
+
+  var BUILTIN_PRESETS = [
+    { id: "builtin-14", name: "14天内截止", builtin: true, filters: { time: "14" } },
+    { id: "builtin-si", name: "仅看专刊征稿", builtin: true, filters: { types: ["journal_si"] } },
+    { id: "builtin-ev-si", name: "电动汽车充电专刊", builtin: true, filters: { types: ["journal_si"], domains: ["电动汽车充电"] } },
+  ];
+
+  function loadUserPresets() {
+    try {
+      var raw = localStorage.getItem(PRESETS_KEY);
+      if (!raw) return [];
+      var data = JSON.parse(raw);
+      var list = Array.isArray(data) ? data : (data && Array.isArray(data.presets) ? data.presets : []);
+      return list.filter(function (p) { return p && typeof p.name === "string" && p.name.trim() && p.filters && typeof p.filters === "object"; }).map(function (p) {
+        return { id: String(p.id || ("p-" + Math.random().toString(36).slice(2))), name: p.name.trim().slice(0, 40), builtin: false, filters: p.filters, at: Number(p.at) || 0 };
+      });
+    } catch (_) { return []; }
+  }
+
+  function saveUserPresets(list) {
+    var payload = { v: 1, presets: list.map(function (p) { return { id: p.id, name: p.name, filters: p.filters, at: p.at || Date.now() }; }) };
+    try { localStorage.setItem(PRESETS_KEY, JSON.stringify(payload)); } catch (_) {}
+  }
+
+  function renderTypeChips() {
+    var host = document.getElementById("cf-type-chips");
+    if (!host) return;
+    var base = facetBase("type");
+    var allOn = state.types.length === 0;
+    var html = '<button type="button" class="calls-pill cf-chip' + (allOn ? " is-active" : "") + '" data-type="ALL" aria-pressed="' + (allOn ? "true" : "false") + '">全部类型 <span class="cf-count" data-type-count="ALL">' + base.length + "</span></button>";
+    typeCatalog.forEach(function (t) {
+      var on = state.types.indexOf(t.id) !== -1;
+      var n = base.filter(function (it) { return String(it.category || "") === t.id; }).length;
+      html += '<span class="cf-split' + (on ? " is-active" : "") + '">' +
+        '<button type="button" class="calls-pill cf-chip' + (on ? " is-active" : "") + '" data-type="' + esc(t.id) + '" aria-pressed="' + (on ? "true" : "false") + '" title="单击切换；双击仅看「' + esc(t.label) + '」">' + esc(t.label) + ' <span class="cf-count" data-type-count="' + esc(t.id) + '">' + n + "</span></button>" +
+        '<button type="button" class="cf-only" data-type-only="' + esc(t.id) + '" title="仅看' + esc(t.label) + '" aria-label="仅看' + esc(t.label) + '">仅</button></span>';
+    });
+    var sig = typeCatalog.map(function (t) { return t.id; }).join("|");
+    if (host.getAttribute("data-sig") !== sig) {
+      host.innerHTML = html;
+      host.setAttribute("data-sig", sig);
+    } else {
+      host.querySelectorAll("[data-type]").forEach(function (btn) {
+        var t = btn.getAttribute("data-type");
+        var on = t === "ALL" ? allOn : state.types.indexOf(t) !== -1;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        var wrap = btn.closest(".cf-split");
+        if (wrap) wrap.classList.toggle("is-active", on);
+        var c = btn.querySelector(".cf-count");
+        if (c) c.textContent = t === "ALL" ? String(base.length) : String(base.filter(function (it) { return String(it.category || "") === t; }).length);
+      });
+    }
+  }
+
+  function syncDomainChips() {
+    var base = facetBase("domain");
+    document.querySelectorAll("#cf-domain-chips [data-domain]").forEach(function (btn) {
+      var d = btn.getAttribute("data-domain");
+      var on = d === "ALL" ? state.domains.length === 0 : state.domains.indexOf(d) !== -1;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var wrap = btn.closest(".cf-split");
+      if (wrap) wrap.classList.toggle("is-active", on);
+    });
+    DOMAIN_ORDER.forEach(function (d) {
+      var el = document.querySelector('[data-domain-count="' + d + '"]');
+      if (el) el.textContent = String(base.filter(function (it) { return (it.domains || []).indexOf(d) !== -1; }).length);
+    });
+  }
+
+  function syncTimeChips() {
+    var base = facetBase("time");
+    document.querySelectorAll("#cf-time-chips [data-time]").forEach(function (btn) {
+      var t = btn.getAttribute("data-time");
+      var on = state.time === t;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var counts = {
+      "7": base.filter(function (it) { var d = itemDaysLeft(it); return d !== null && d >= 0 && d <= 7; }).length,
+      "14": base.filter(function (it) { var d = itemDaysLeft(it); return d !== null && d >= 0 && d <= 14; }).length,
+      "30": base.filter(function (it) { var d = itemDaysLeft(it); return d !== null && d >= 0 && d <= 30; }).length,
+      "90": base.filter(function (it) { var d = itemDaysLeft(it); return d !== null && d >= 0 && d <= 90; }).length,
+      rolling: base.filter(function (it) { return !itemDeadlineIso(it) && isRollingItem(it); }).length,
+    };
+    Object.keys(counts).forEach(function (k) {
+      var el = document.querySelector('[data-time-count="' + k + '"]');
+      if (el) el.textContent = String(counts[k]);
+    });
+    var daysInput = document.getElementById("cf-custom-days");
+    if (daysInput && document.activeElement !== daysInput) daysInput.value = state.customDays === null || state.customDays === "" ? "" : String(state.customDays);
+    var fromInput = document.getElementById("cf-range-from");
+    if (fromInput && document.activeElement !== fromInput) fromInput.value = state.rangeFrom || "";
+    var toInput = document.getElementById("cf-range-to");
+    if (toInput && document.activeElement !== toInput) toInput.value = state.rangeTo || "";
+    var exp = document.getElementById("cf-show-expired");
+    if (exp) exp.checked = !!state.showExpired;
+    var customOn = state.time === "custom";
+    document.querySelectorAll(".cf-row--custom .cf-input").forEach(function (el) { el.classList.toggle("is-active", customOn); });
+  }
+
+  function fillSourceSelect() {
+    var sel = document.getElementById("cf-source-select");
+    if (!sel) return;
+    var names = [];
+    allItems.forEach(function (it) {
+      var n = String(it.source_name || "").trim();
+      if (n && names.indexOf(n) === -1) names.push(n);
+    });
+    names.sort(function (a, b) { return a.localeCompare(b, "zh-CN"); });
+    var current = state.source;
+    sel.innerHTML = '<option value="">全部来源</option>' + names.map(function (n) {
+      return '<option value="' + esc(n) + '">' + esc(n) + "</option>";
+    }).join("");
+    sel.value = current;
+    if (sel.value !== current) { state.source = ""; sel.value = ""; }
+  }
+
+  function syncToolControls() {
+    var searchInput = document.getElementById("calls-search-input");
+    if (searchInput && document.activeElement !== searchInput) searchInput.value = state.query || "";
+    var sortSel = document.getElementById("calls-sort-select");
+    if (sortSel) sortSel.value = state.sort || "deadline";
+    var sourceSel = document.getElementById("cf-source-select");
+    if (sourceSel) sourceSel.value = state.source || "";
+    var savedBtn = document.getElementById("calls-saved-toggle");
+    if (savedBtn) {
+      savedBtn.classList.toggle("is-active", state.savedOnly);
+      savedBtn.setAttribute("aria-pressed", state.savedOnly ? "true" : "false");
+    }
+    document.querySelectorAll(".calls-tab").forEach(function (b) {
+      var cat = b.getAttribute("data-cat");
+      var on = false;
+      if (state.view === "portals") on = cat === "portals";
+      else if (cat === "all") on = state.types.length === 0;
+      else if (cat !== "portals") on = state.types.length === 1 && state.types[0] === cat;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function activeFilterChips() {
+    var chips = [];
+    state.types.forEach(function (t) { chips.push({ key: "type", value: t, label: "类型：" + typeLabelOf(t) }); });
+    state.domains.forEach(function (d) { chips.push({ key: "domain", value: d, label: "方向：" + d }); });
+    if (state.time === "custom") {
+      if (state.customDays !== null && state.customDays !== "") chips.push({ key: "customDays", value: "", label: "自定义 " + state.customDays + " 天内截止" });
+      var range = normalizedRange();
+      if (range.from || range.to) chips.push({ key: "range", value: "", label: "截止日期 " + (range.from || "不限") + " — " + (range.to || "不限") });
+      if ((state.customDays === null || state.customDays === "") && !range.from && !range.to) chips.push({ key: "time", value: "", label: "自定义时间" });
+    } else if (state.time !== "all") {
+      chips.push({ key: "time", value: "", label: TIME_LABELS[state.time] || state.time });
+    }
+    if (state.showExpired) chips.push({ key: "expired", value: "", label: "显示已截止" });
+    if (state.source) chips.push({ key: "source", value: "", label: "来源：" + state.source });
+    if (state.savedOnly) chips.push({ key: "saved", value: "", label: "仅看已收藏" });
+    if (state.query.trim()) chips.push({ key: "query", value: "", label: "关键词：" + state.query.trim() });
+    return chips;
+  }
+
+  function renderActiveBar() {
+    var countEl = document.getElementById("calls-match-count");
+    var chipsEl = document.getElementById("calls-active-chips");
+    var shown = state.view === "portals" ? countMatchedPortals() : filteredFeedItems().length;
+    var total = state.view === "portals" ? countVisiblePortals() : poolItems().length;
+    if (countEl) countEl.textContent = "当前显示 " + shown + " / " + total + " 条";
+    if (!chipsEl) return;
+    var chips = activeFilterChips();
+    if (!chips.length) {
+      chipsEl.innerHTML = '<span class="cf-active-empty">未设置筛选条件</span>';
+      return;
+    }
+    chipsEl.innerHTML = chips.map(function (c) {
+      return '<button type="button" class="cf-active-chip" data-clear-key="' + esc(c.key) + '" data-clear-value="' + esc(c.value) + '" title="移除该筛选">' + esc(c.label) + ' <span aria-hidden="true">×</span></button>';
+    }).join("");
+  }
+
+  function renderPresets() {
+    var host = document.getElementById("cf-preset-list");
+    if (!host) return;
+    var users = loadUserPresets();
+    var all = BUILTIN_PRESETS.concat(users);
+    host.innerHTML = all.map(function (p) {
+      var on = state.activePreset === p.id;
+      return '<span class="cf-preset' + (on ? " is-active" : "") + (p.builtin ? " is-builtin" : "") + '">' +
+        '<button type="button" class="cf-preset__apply" data-preset-apply="' + esc(p.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(p.name) + "</button>" +
+        (p.builtin ? "" : '<button type="button" class="cf-preset__del" data-preset-del="' + esc(p.id) + '" title="删除方案「' + esc(p.name) + '」" aria-label="删除方案 ' + esc(p.name) + '">×</button>') +
+        "</span>";
+    }).join("");
+  }
+
+  function findPreset(id) {
+    var all = BUILTIN_PRESETS.concat(loadUserPresets());
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+
+  function refreshFiltersAndViews() {
+    renderTypeChips();
+    syncDomainChips();
+    syncTimeChips();
+    syncToolControls();
+    updateTabCounts();
+    updateSavedCounter();
+    renderFeed();
+    renderPortals();
+    renderActiveBar();
+    renderPresets();
+  }
+
+  function markPresetDirty() { state.activePreset = ""; }
+
+  function filteredFeedItems() {
+    return poolItems().filter(function (it) { return matchesExcept(it, ""); });
+  }
+
+  function sortDeadlineKey(item) {
+    return itemDeadlineIso(item) || "9999-12-31";
   }
 
   function renderFeed() {
@@ -548,40 +1016,44 @@
     var subEl = document.getElementById("calls-feed-sub");
     if (!feedSection || !grid) return;
 
-    if (state.cat === "portals") {
+    if (state.view === "portals") {
       feedSection.hidden = true;
       return;
     }
     feedSection.hidden = false;
 
     var list = filteredFeedItems();
-    var titles = {
-      all: "当前有效期内动态（专刊 · 会议 · 招标）",
-      journal_si: "高水平期刊专刊征稿（有效期内）",
-      conference: "国际学术会议征稿 CFP（有效期内）",
-      tender: "招标、开标与可申请项目（有效期内）",
-    };
-    if (titleEl) titleEl.textContent = titles[state.cat] || titles.all;
+    if (titleEl) {
+      if (state.types.length === 1) titleEl.textContent = typeLabelOf(state.types[0]) + "（组合筛选）";
+      else if (state.types.length > 1) titleEl.textContent = "已选 " + state.types.length + " 类动态（组合筛选）";
+      else titleEl.textContent = state.showExpired ? "征稿与招标动态（含已截止）" : "当前有效期内动态（专刊 · 会议 · 招标）";
+    }
     if (subEl) {
-      var hiddenNote = expiredHiddenCount > 0 ? " · 已自动过滤 " + expiredHiddenCount + " 条过期条目" : "";
-      subEl.textContent = "当前筛选命中 " + list.length + " 条（基准日期：" + localTodayIso() + "，所有截止日期均未过期" + hiddenNote + "）";
+      var hiddenNote = expiredHiddenCount > 0 && !state.showExpired ? " · 已自动隐藏 " + expiredHiddenCount + " 条过期条目" : "";
+      subEl.textContent = "当前筛选命中 " + list.length + " 条（基准日期：" + localTodayIso() + "，新加坡时间 UTC+8" + hiddenNote + "）";
     }
 
     if (!list.length) {
       var delNote = deletedRecords.length ? "已删除的条目可通过筛选栏中的「撤销上一条」或「恢复全部」找回。" : "";
-      grid.innerHTML = '<div class="calls-empty">当前筛选条件下暂无有效条目。可切换方向/清空搜索词，或使用上方「快速直达实时检索」前往官网实时查询。' + delNote + "</div>";
+      grid.innerHTML = '<div class="calls-empty">当前筛选条件下暂无匹配条目。可点击「清空全部筛选」，或放宽类型、方向与截止时间条件。' + delNote + "</div>";
       return;
     }
 
     if (state.sort === "domain") {
-      var order = ["交通", "物流", "低空", "停车", "电动汽车充电"];
       var chunks = [];
-      order.forEach(function (dom) {
+      var placed = {};
+      DOMAIN_ORDER.forEach(function (dom) {
         var group = list.filter(function (x) { return (x.domains || [])[0] === dom; });
         if (!group.length) return;
+        group.forEach(function (x) { placed[x.id] = true; });
         chunks.push('<div class="calls-group-heading">' + esc(dom) + "方向（" + group.length + " 条）</div>");
         chunks.push(group.map(renderCard).join(""));
       });
+      var rest = list.filter(function (x) { return !placed[x.id]; });
+      if (rest.length) {
+        chunks.push('<div class="calls-group-heading">其他方向（' + rest.length + " 条）</div>");
+        chunks.push(rest.map(renderCard).join(""));
+      }
       grid.innerHTML = chunks.join("");
       return;
     }
@@ -589,9 +1061,18 @@
     var sorted = list.slice().sort(function (a, b) {
       if (state.sort === "fetched") {
         return String(b.fetched_at || "").localeCompare(String(a.fetched_at || "")) ||
-          String(a.deadline || "9999-12-31").localeCompare(String(b.deadline || "9999-12-31"));
+          sortDeadlineKey(a).localeCompare(sortDeadlineKey(b));
       }
-      return String(a.deadline || "9999-12-31").localeCompare(String(b.deadline || "9999-12-31"));
+      if (state.sort === "source") {
+        return String(a.source_name || "").localeCompare(String(b.source_name || ""), "zh-CN") ||
+          sortDeadlineKey(a).localeCompare(sortDeadlineKey(b));
+      }
+      var da = itemDaysLeft(a);
+      var db = itemDaysLeft(b);
+      if (da === null && db === null) return 0;
+      if (da === null) return 1;
+      if (db === null) return -1;
+      return da - db || sortDeadlineKey(a).localeCompare(sortDeadlineKey(b));
     });
     grid.innerHTML = sorted.map(renderCard).join("");
   }
@@ -605,7 +1086,7 @@
     var html = PORTAL_GROUPS.map(function (grp) {
       var matched = grp.items.filter(function (p) {
         if (isPortalDeleted(p)) return false;
-        if (state.domain !== "ALL" && (p.domains || []).indexOf(state.domain) === -1) return false;
+        if (!matchesDomains(p, state.domains)) return false;
         if (q) {
           var hay = [p.name, p.desc, p.url, (p.domains || []).join(" ")].join(" ").toLowerCase();
           if (hay.indexOf(q) === -1) return false;
@@ -636,6 +1117,21 @@
     if (pCount) pCount.textContent = String(countVisiblePortals());
   }
 
+  function countMatchedPortals() {
+    var q = state.query.trim().toLowerCase();
+    return PORTAL_GROUPS.reduce(function (s, g) {
+      return s + g.items.filter(function (p) {
+        if (isPortalDeleted(p)) return false;
+        if (!matchesDomains(p, state.domains)) return false;
+        if (q) {
+          var hay = [p.name, p.desc, p.url, (p.domains || []).join(" ")].join(" ").toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }).length;
+    }, 0);
+  }
+
   function countVisiblePortals() {
     return PORTAL_GROUPS.reduce(function (s, g) {
       return s + g.items.filter(function (p) { return !isPortalDeleted(p); }).length;
@@ -662,40 +1158,164 @@
   function wireControls() {
     document.querySelectorAll(".calls-tab").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        state.cat = btn.getAttribute("data-cat") || "all";
-        document.querySelectorAll(".calls-tab").forEach(function (b) {
-          var on = b === btn;
-          b.classList.toggle("is-active", on);
-          b.setAttribute("aria-selected", on ? "true" : "false");
-        });
-        renderFeed();
-        if (state.cat === "portals") {
+        var cat = btn.getAttribute("data-cat") || "all";
+        if (cat === "portals") {
+          state.view = "portals";
+          state.cat = "portals";
+        } else {
+          state.view = "feed";
+          state.types = cat === "all" ? [] : [cat];
+          state.cat = cat;
+          markPresetDirty();
+        }
+        refreshFiltersAndViews();
+        if (cat === "portals") {
           var sec = document.getElementById("calls-portals-section");
           if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
     });
 
-    document.querySelectorAll(".calls-pill").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.domain = btn.getAttribute("data-domain") || "ALL";
-        document.querySelectorAll(".calls-pill").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
-        if (state.domain !== "ALL" && QUICK_SEARCH_KEYWORDS[state.domain]) {
-          state.qsDomain = state.domain;
+    var typeHost = document.getElementById("cf-type-chips");
+    if (typeHost) {
+      typeHost.addEventListener("click", function (e) {
+        var only = e.target.closest("[data-type-only]");
+        if (only) {
+          state.types = [only.getAttribute("data-type-only")];
+          state.view = "feed";
+          markPresetDirty();
+          refreshFiltersAndViews();
+          return;
+        }
+        var btn = e.target.closest("[data-type]");
+        if (!btn) return;
+        var t = btn.getAttribute("data-type");
+        if (t === "ALL") state.types = [];
+        else toggleInList(state.types, t);
+        state.view = "feed";
+        markPresetDirty();
+        refreshFiltersAndViews();
+      });
+      typeHost.addEventListener("dblclick", function (e) {
+        var btn = e.target.closest("[data-type]");
+        if (!btn) return;
+        var t = btn.getAttribute("data-type");
+        if (!t || t === "ALL") return;
+        state.types = [t];
+        state.view = "feed";
+        markPresetDirty();
+        refreshFiltersAndViews();
+      });
+    }
+
+    var domHost = document.getElementById("cf-domain-chips");
+    if (domHost) {
+      domHost.addEventListener("click", function (e) {
+        var only = e.target.closest("[data-domain-only]");
+        var btn = e.target.closest("[data-domain]");
+        var d = only ? only.getAttribute("data-domain-only") : (btn ? btn.getAttribute("data-domain") : "");
+        if (!d) return;
+        if (only || d === "ALL") state.domains = d === "ALL" ? [] : [d];
+        else toggleInList(state.domains, d);
+        if (state.domains.length === 1 && QUICK_SEARCH_KEYWORDS[state.domains[0]]) {
+          state.qsDomain = state.domains[0];
           document.querySelectorAll(".qs-dom-btn").forEach(function (b) {
             b.classList.toggle("is-active", b.getAttribute("data-qs-dom") === state.qsDomain);
           });
           renderQuickSearch();
         }
-        renderFeed();
-        renderPortals();
+        markPresetDirty();
+        refreshFiltersAndViews();
       });
-    });
+      domHost.addEventListener("dblclick", function (e) {
+        var btn = e.target.closest("[data-domain]");
+        if (!btn) return;
+        var d = btn.getAttribute("data-domain");
+        if (!d || d === "ALL") return;
+        state.domains = [d];
+        markPresetDirty();
+        refreshFiltersAndViews();
+      });
+    }
+
+    var timeHost = document.getElementById("cf-time-chips");
+    if (timeHost) {
+      timeHost.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-time]");
+        if (!btn) return;
+        state.time = btn.getAttribute("data-time") || "all";
+        if (state.time !== "custom") {
+          state.customDays = null;
+          state.rangeFrom = "";
+          state.rangeTo = "";
+        }
+        markPresetDirty();
+        refreshFiltersAndViews();
+      });
+    }
+
+    function enterCustomTime() {
+      state.time = "custom";
+      markPresetDirty();
+      refreshFiltersAndViews();
+    }
+
+    var daysInput = document.getElementById("cf-custom-days");
+    if (daysInput) {
+      daysInput.addEventListener("input", function () {
+        var v = daysInput.value.trim();
+        if (v === "") {
+          state.customDays = null;
+          if (!state.rangeFrom && !state.rangeTo) state.time = "all";
+          else state.time = "custom";
+        } else {
+          var n = Number(v);
+          if (Number.isNaN(n) || n < 0) return;
+          state.customDays = Math.floor(n);
+          state.time = "custom";
+        }
+        markPresetDirty();
+        refreshFiltersAndViews();
+      });
+    }
+
+    function onRangeChange() {
+      var fromInput = document.getElementById("cf-range-from");
+      var toInput = document.getElementById("cf-range-to");
+      state.rangeFrom = fromInput ? fromInput.value : "";
+      state.rangeTo = toInput ? toInput.value : "";
+      if (state.rangeFrom || state.rangeTo || (state.customDays !== null && state.customDays !== "")) state.time = "custom";
+      else if (state.time === "custom") state.time = "all";
+      markPresetDirty();
+      refreshFiltersAndViews();
+    }
+    var fromInput = document.getElementById("cf-range-from");
+    var toInput = document.getElementById("cf-range-to");
+    if (fromInput) fromInput.addEventListener("change", onRangeChange);
+    if (toInput) toInput.addEventListener("change", onRangeChange);
+
+    var exp = document.getElementById("cf-show-expired");
+    if (exp) {
+      exp.addEventListener("change", function () {
+        state.showExpired = !!exp.checked;
+        markPresetDirty();
+        refreshFiltersAndViews();
+      });
+    }
+
+    var sourceSel = document.getElementById("cf-source-select");
+    if (sourceSel) {
+      sourceSel.addEventListener("change", function () {
+        state.source = sourceSel.value || "";
+        markPresetDirty();
+        refreshFiltersAndViews();
+      });
+    }
 
     document.querySelectorAll(".qs-dom-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.qsDomain = btn.getAttribute("data-qs-dom") || "交通";
-        document.querySelectorAll(".qs-dom-btn").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        document.querySelectorAll(".qs-dom-btn").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-qs-dom") === state.qsDomain); });
         renderQuickSearch();
       });
     });
@@ -704,8 +1324,8 @@
     if (searchInput) {
       searchInput.addEventListener("input", function () {
         state.query = searchInput.value || "";
-        renderFeed();
-        renderPortals();
+        markPresetDirty();
+        refreshFiltersAndViews();
       });
     }
 
@@ -721,9 +1341,86 @@
     if (savedBtn) {
       savedBtn.addEventListener("click", function () {
         state.savedOnly = !state.savedOnly;
-        savedBtn.classList.toggle("is-active", state.savedOnly);
-        savedBtn.setAttribute("aria-pressed", state.savedOnly ? "true" : "false");
-        renderFeed();
+        markPresetDirty();
+        refreshFiltersAndViews();
+      });
+    }
+
+    var clearBtn = document.getElementById("calls-clear-filters");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        resetFilters();
+        refreshFiltersAndViews();
+      });
+    }
+
+    var chipsEl = document.getElementById("calls-active-chips");
+    if (chipsEl) {
+      chipsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-clear-key]");
+        if (!btn) return;
+        var key = btn.getAttribute("data-clear-key");
+        var value = btn.getAttribute("data-clear-value") || "";
+        if (key === "type") state.types = state.types.filter(function (t) { return t !== value; });
+        else if (key === "domain") state.domains = state.domains.filter(function (d) { return d !== value; });
+        else if (key === "time") state.time = "all";
+        else if (key === "customDays") {
+          state.customDays = null;
+          if (!state.rangeFrom && !state.rangeTo) state.time = "all";
+        } else if (key === "range") {
+          state.rangeFrom = "";
+          state.rangeTo = "";
+          if (state.customDays === null || state.customDays === "") state.time = "all";
+        } else if (key === "expired") state.showExpired = false;
+        else if (key === "source") state.source = "";
+        else if (key === "saved") state.savedOnly = false;
+        else if (key === "query") state.query = "";
+        markPresetDirty();
+        refreshFiltersAndViews();
+      });
+    }
+
+    var presetForm = document.getElementById("cf-preset-form");
+    if (presetForm) {
+      presetForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nameInput = document.getElementById("cf-preset-name");
+        var name = nameInput ? nameInput.value.trim() : "";
+        if (!name) {
+          if (nameInput) nameInput.focus();
+          return;
+        }
+        var users = loadUserPresets();
+        var existing = users.filter(function (p) { return p.name === name; })[0];
+        var id = existing ? existing.id : ("user-" + Date.now().toString(36));
+        var rec = { id: id, name: name.slice(0, 40), filters: snapshotFilters(), at: Date.now(), builtin: false };
+        if (existing) users = users.map(function (p) { return p.id === id ? rec : p; });
+        else users.push(rec);
+        saveUserPresets(users);
+        state.activePreset = id;
+        if (nameInput) nameInput.value = "";
+        renderPresets();
+      });
+    }
+
+    var presetList = document.getElementById("cf-preset-list");
+    if (presetList) {
+      presetList.addEventListener("click", function (e) {
+        var del = e.target.closest("[data-preset-del]");
+        if (del) {
+          var did = del.getAttribute("data-preset-del");
+          saveUserPresets(loadUserPresets().filter(function (p) { return p.id !== did; }));
+          if (state.activePreset === did) state.activePreset = "";
+          renderPresets();
+          return;
+        }
+        var apply = e.target.closest("[data-preset-apply]");
+        if (!apply) return;
+        var preset = findPreset(apply.getAttribute("data-preset-apply"));
+        if (!preset) return;
+        applyFilterSnapshot(preset.filters);
+        state.activePreset = preset.id;
+        refreshFiltersAndViews();
       });
     }
 
@@ -733,7 +1430,7 @@
         var delBtn = e.target.closest("button[data-delete-id]");
         if (delBtn) {
           var did = delBtn.getAttribute("data-delete-id");
-          var target = activeItems.filter(function (it) { return String(it.id) === did; })[0];
+          var target = allItems.filter(function (it) { return String(it.id) === did; })[0];
           if (!target) return;
           deleteByKeys(itemDeletionKeys(target), target.title, "item", delBtn.closest(".call-card"));
           return;
@@ -747,6 +1444,10 @@
         updateSavedCounter();
         saveBookmarks();
         renderFeed();
+        renderActiveBar();
+        renderTypeChips();
+        syncDomainChips();
+        syncTimeChips();
       });
     }
 
@@ -766,12 +1467,13 @@
       });
     }
 
-    // 其他标签页中删除/恢复时同步
     window.addEventListener("storage", function (e) {
-      if (e.key !== DELETED_LS_KEY) return;
-      deletedRecords = normalizeDeletedPayload(e.newValue);
-      rebuildDeletedKeySet();
-      refreshAfterDeletionChange();
+      if (e.key === DELETED_LS_KEY) {
+        deletedRecords = normalizeDeletedPayload(e.newValue);
+        rebuildDeletedKeySet();
+        refreshAfterDeletionChange();
+      }
+      if (e.key === PRESETS_KEY) renderPresets();
     });
 
     document.addEventListener("keydown", function (e) {
@@ -792,21 +1494,24 @@
     wireControls();
     renderQuickSearch();
     renderPortals();
+    renderPresets();
 
     try {
       var resp = await fetch("data/calls.json?v=" + Date.now());
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       rawData = await resp.json();
       var all = Array.isArray(rawData.items) ? rawData.items : [];
+      allItems = all;
       activeItems = all.filter(isItemActiveClient);
-      expiredHiddenCount = all.length - activeItems.length;
+      expiredHiddenCount = all.filter(isItemExpired).length;
+      rebuildTypeCatalog();
+      fillSourceSelect();
       updateSavedCounter();
 
       var updatedEl = document.getElementById("calls-stat-updated");
       if (updatedEl) updatedEl.textContent = rawData.updated_at || localTodayIso();
 
-      updateTabCounts();
-      renderFeed();
+      refreshFiltersAndViews();
     } catch (err) {
       var grid = document.getElementById("calls-feed-grid");
       if (grid) {
