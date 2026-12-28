@@ -1546,6 +1546,7 @@
       listEl.querySelectorAll("[data-lib-pdf]").forEach((btn) => {
         btn.addEventListener("click", () => openLocalPdfForPaper(items[Number(btn.dataset.libPdf)]));
       });
+      window.dispatchEvent(new CustomEvent("pfz:library-rendered"));
     }
 
     function getExportTarget() {
@@ -1593,13 +1594,43 @@
     if (tagSel) tagSel.addEventListener("change", renderLibrary);
     if (originSel) originSel.addEventListener("change", renderLibrary);
 
+    window.PfzApp = Object.assign(window.PfzApp || {}, {
+      paperKey,
+      getFilteredLibrary: getFiltered,
+      refreshLibraryUI: () => {
+        updateLibraryBadge();
+        renderLibrary();
+      },
+    });
     refreshPdfStatus();
     renderLibrary();
   }
 
+  function loadGitHubPrivateSync() {
+    if (document.getElementById("pfz-gh-sync-js")) return;
+    const ver = "20261228";
+    if (!document.getElementById("pfz-gh-sync-css")) {
+      const link = document.createElement("link");
+      link.id = "pfz-gh-sync-css";
+      link.rel = "stylesheet";
+      link.href = ROOT + "assets/github-sync.css?v=" + ver;
+      document.head.appendChild(link);
+    }
+    const script = document.createElement("script");
+    script.id = "pfz-gh-sync-js";
+    script.src = ROOT + "assets/github-sync.js?v=" + ver;
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
   async function boot() {
+    window.PfzApp = Object.assign(window.PfzApp || {}, {
+      paperKey,
+      refreshLibraryUI: updateLibraryBadge,
+    });
     initTheme();
     initNavigation();
+    loadGitHubPrivateSync();
     await Promise.all([loadRepoLibrary(), initLocalPdfState()]);
     initLiveTicker();
 

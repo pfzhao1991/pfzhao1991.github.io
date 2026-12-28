@@ -1,0 +1,550 @@
+/* GitHub Private Sync & Private PDF Cloud — Editorial Broadsheet Style */
+.gh-sync-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.gh-sync-trigger:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+.gh-sync-trigger.is-connected {
+  border-color: var(--accent-teal);
+  color: var(--accent-teal);
+  background: var(--chip-bg);
+}
+.gh-sync-trigger.is-syncing {
+  opacity: 0.85;
+}
+.gh-sync-trigger.is-error {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+.gh-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted-light);
+  flex-shrink: 0;
+}
+.gh-sync-trigger.is-connected .gh-sync-dot {
+  background: var(--accent-teal);
+}
+.gh-sync-trigger.is-syncing .gh-sync-dot {
+  background: var(--accent-gold);
+  animation: ghSyncPulse 1s infinite ease-in-out;
+}
+.gh-sync-trigger.is-error .gh-sync-dot {
+  background: var(--accent-red);
+}
+@keyframes ghSyncPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.5; }
+}
+
+@media (max-width: 560px) {
+  .gh-sync-trigger {
+    padding: 0 8px;
+    font-size: 11.5px;
+    gap: 4px;
+    height: 30px;
+  }
+  .gh-sync-trigger .gh-sync-label {
+    max-width: 56px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Modal Backdrop & Dialog */
+.gh-sync-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 16, 18, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.gh-sync-backdrop[hidden] {
+  display: none !important;
+}
+.gh-sync-modal {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gh-sync-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 2px solid var(--border-strong);
+  background: var(--surface);
+}
+.gh-sync-modal__title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gh-sync-modal__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.gh-sync-modal__sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gh-sync-close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.gh-sync-close:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.gh-sync-modal__body {
+  padding: 18px 20px 22px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Alerts & Security Banners */
+.gh-sync-alert {
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.gh-sync-alert--danger {
+  border-color: var(--accent-red);
+  background: rgba(198, 40, 40, 0.08);
+  color: var(--accent-red);
+  font-weight: 600;
+}
+.gh-sync-alert--ok {
+  border-color: var(--accent-teal);
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+}
+.gh-sync-alert--info {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+}
+
+/* Connection Box */
+.gh-sync-conn {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 14px 16px;
+  background: var(--surface);
+  margin-bottom: 16px;
+}
+.gh-sync-conn__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.gh-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+}
+.gh-sync-badge.is-ok {
+  border-color: var(--accent-teal);
+  color: var(--accent-teal);
+  background: var(--chip-bg);
+}
+.gh-sync-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 0.7fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+@media (max-width: 620px) {
+  .gh-sync-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.gh-sync-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gh-sync-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.gh-sync-field input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-family: var(--font-mono);
+}
+.gh-sync-field input:focus {
+  outline: none;
+  border-color: var(--accent-teal);
+}
+.gh-sync-conn__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+/* Guide details */
+.gh-sync-guide {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+.gh-sync-guide summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-teal);
+  user-select: none;
+}
+.gh-sync-guide ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+.gh-sync-guide code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+/* Tabs */
+.gh-sync-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.gh-sync-tab {
+  padding: 9px 16px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gh-sync-tab:hover {
+  color: var(--ink);
+}
+.gh-sync-tab.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--border-strong);
+}
+
+/* Stats Grid */
+.gh-sync-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.gh-sync-stat {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 9px 11px;
+  background: var(--card);
+}
+.gh-sync-stat__num {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.gh-sync-stat__lbl {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Sync Action Bar */
+.gh-sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gh-sync-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.gh-sync-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+.gh-sync-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.gh-sync-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+html[data-theme="dark"] .gh-sync-btn--primary {
+  color: #0f1012;
+}
+.gh-sync-btn--primary:hover:not(:disabled) {
+  opacity: 0.92;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.gh-sync-btn--danger {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+.gh-sync-btn--danger:hover:not(:disabled) {
+  background: rgba(198, 40, 40, 0.1);
+}
+.gh-sync-btn--sm {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.gh-sync-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.gh-sync-toggle-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.gh-sync-meta-line {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* PDF Dropzone & List */
+.gh-pdf-drop {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 5px;
+  padding: 18px 14px;
+  text-align: center;
+  background: var(--surface);
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.gh-pdf-drop.is-over {
+  background: var(--chip-bg);
+  border-color: var(--accent-teal);
+}
+.gh-pdf-drop__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.gh-pdf-drop__hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+.gh-pdf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gh-pdf-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+}
+.gh-pdf-item__info {
+  min-width: 0;
+  flex: 1;
+}
+.gh-pdf-item__name {
+  font-size: 13.5px;
+  font-weight: 600;
+  word-break: break-all;
+}
+.gh-pdf-item__meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.gh-pdf-item__actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Embedded Private PDF Viewer Modal */
+.gh-pdf-viewer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgba(10, 12, 16, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.gh-pdf-viewer-backdrop[hidden] {
+  display: none !important;
+}
+.gh-pdf-viewer {
+  width: 100%;
+  max-width: 1040px;
+  height: 90vh;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gh-pdf-viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.gh-pdf-viewer__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gh-pdf-viewer__frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #2b2d30;
+}
+
+/* Toast */
+.gh-sync-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1400;
+  max-width: 360px;
+  padding: 10px 14px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.gh-sync-toast.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Contextual paper / library cloud PDF button */
+.gh-cloud-pdf-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.gh-cloud-pdf-btn {
+  border-color: var(--accent-teal) !important;
+  color: var(--accent-teal) !important;
+}
