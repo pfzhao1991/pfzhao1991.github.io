@@ -34,22 +34,22 @@
         { name: "Transportation Research Part A CFP", url: "https://www.sciencedirect.com/journal/transportation-research-part-a-policy-and-practice/about/call-for-papers", desc: "政策与实践 · 中科院一区 Top", domains: ["交通", "停车"] },
         { name: "Transportation Research Part B CFP", url: "https://www.sciencedirect.com/journal/transportation-research-part-b-methodological/about/call-for-papers", desc: "交通理论与方法绝对顶刊", domains: ["交通", "停车"] },
         { name: "Transportation Research Part C CFP", url: "https://www.sciencedirect.com/journal/transportation-research-part-c-emerging-technologies/about/call-for-papers", desc: "新兴技术、自动驾驶与低空交通", domains: ["交通", "低空", "停车"] },
-        { name: "Transportation Research Part D CFP", url: "https://www.sciencedirect.com/journal/transportation-research-part-d-transport-and-environment/about/call-for-papers", desc: "交通与环境、电动化与低碳", domains: ["交通", "低空", "物流"] },
+        { name: "Transportation Research Part D CFP", url: "https://www.sciencedirect.com/journal/transportation-research-part-d-transport-and-environment/about/call-for-papers", desc: "交通与环境、电动化与低碳", domains: ["交通", "低空", "物流", "电动汽车充电"] },
         { name: "Transportation Research Part E CFP", url: "https://www.sciencedirect.com/journal/transportation-research-part-e-logistics-and-transportation-review/about/call-for-papers", desc: "物流、供应链与多式联运顶刊", domains: ["物流", "交通", "低空"] },
         { name: "Transportation Research Part F CFP", url: "https://www.sciencedirect.com/journal/transportation-research-part-f-traffic-psychology-and-behaviour/about/call-for-papers", desc: "交通心理、驾驶行为与人因", domains: ["交通", "停车"] },
         { name: "Accident Analysis & Prevention CFP", url: "https://www.sciencedirect.com/journal/accident-analysis-and-prevention/about/call-for-papers", desc: "交通安全旗舰期刊 · 中科院一区", domains: ["交通"] },
         { name: "Journal of Transport Geography CFP", url: "https://www.sciencedirect.com/journal/journal-of-transport-geography/about/call-for-papers", desc: "交通地理、TOD 与空间可达性", domains: ["交通", "停车"] },
         { name: "Expert Systems with Applications CFP", url: "https://www.sciencedirect.com/journal/expert-systems-with-applications/about/call-for-papers", desc: "智能优化算法与交通/物流应用", domains: ["交通", "物流", "低空"] },
-        { name: "Sustainable Cities and Society CFP", url: "https://www.sciencedirect.com/journal/sustainable-cities-and-society/about/call-for-papers", desc: "智慧城市交通、韧性与低碳出行", domains: ["交通", "停车", "低空"] },
-        { name: "Applied Energy CFP", url: "https://www.sciencedirect.com/journal/applied-energy/about/call-for-papers", desc: "交通能源转型与充电网络优化", domains: ["交通", "低空"] },
-        { name: "Communications in Transportation Research", url: "https://www.sciencedirect.com/journal/communications-in-transportation-research/about/call-for-papers", desc: "清华大学主办 · 钻石 OA 一区 Top", domains: ["交通", "低空", "物流"] },
-        { name: "IEEE T-ITS Special Issues", url: "https://ieee-itss.org/pub/t-its/special-issues/", desc: "IEEE 智能交通系统汇刊官方专刊", domains: ["交通", "低空", "停车"] },
+        { name: "Sustainable Cities and Society CFP", url: "https://www.sciencedirect.com/journal/sustainable-cities-and-society/about/call-for-papers", desc: "智慧城市交通、韧性与低碳出行", domains: ["交通", "停车", "低空", "电动汽车充电"] },
+        { name: "Applied Energy CFP", url: "https://www.sciencedirect.com/journal/applied-energy/about/call-for-papers", desc: "交通能源转型与充电网络优化", domains: ["交通", "低空", "电动汽车充电"] },
+        { name: "Communications in Transportation Research", url: "https://www.sciencedirect.com/journal/communications-in-transportation-research/about/call-for-papers", desc: "清华大学主办 · 钻石 OA 一区 Top", domains: ["交通", "低空", "物流", "电动汽车充电"] },
+        { name: "IEEE T-ITS Special Issues", url: "https://ieee-itss.org/pub/t-its/special-issues/", desc: "IEEE 智能交通系统汇刊官方专刊", domains: ["交通", "低空", "停车", "电动汽车充电"] },
         { name: "IEEE T-IV / ITSM (IEEE ITSS)", url: "https://ieee-itss.org/pub/t-iv/", desc: "IEEE 智能车辆汇刊与 ITS 杂志", domains: ["交通", "低空"] },
         { name: "INFORMS Transportation Science CFP", url: "https://pubsonline.informs.org/journal/trsc", desc: "UTD24 交通运筹顶刊（路径/物流/共享出行）", domains: ["交通", "物流", "低空"] },
         { name: "INFORMS Operations Research / MS", url: "https://pubsonline.informs.org/journal/opre", desc: "UTD24 运筹学与管理科学顶刊", domains: ["物流", "交通"] },
         { name: "Transportmetrica A & B / JITS (T&F)", url: "https://www.tandfonline.com/journals/ttra21", desc: "科协 T1 交通规划、动态交通流与 ITS", domains: ["交通", "停车"] },
         { name: "Springer Transportation / NETS", url: "https://link.springer.com/journal/11116", desc: "出行行为、政策评估与网络空间经济", domains: ["交通", "物流"] },
-        { name: "ASCE JTE Part A: Systems", url: "https://ascelibrary.org/journal/jtepbs", desc: "美国土木工程师学会交通系统经典刊", domains: ["交通", "停车"] },
+        { name: "ASCE JTE Part A: Systems", url: "https://ascelibrary.org/journal/jtepbs", desc: "美国土木工程师学会交通系统经典刊", domains: ["交通", "停车", "电动汽车充电"] },
         { name: "中国公路学报 / 交通运输工程学报", url: "http://zgglxb.chd.edu.cn/", desc: "国内公路与综合交通科协 T1 双璧", domains: ["交通", "物流", "低空"] },
         { name: "交通运输系统工程与信息 / 铁道学报", url: "http://www.tcsae.org/", desc: "国内智能交通与轨道交通顶级中文刊", domains: ["交通", "物流"] },
       ],
@@ -58,17 +58,17 @@
       id: "conferences",
       title: "二、国际权威学术会议征稿入口（CFP）",
       items: [
-        { name: "TRB Annual Meeting", url: "https://www.trb.org/AnnualMeeting/AnnualMeeting.aspx", desc: "美国交通研究委员会年会（全球最大交通会议）", domains: ["交通", "停车", "物流", "低空"] },
-        { name: "IEEE ITSC (ITS Conference)", url: "https://ieee-itsc.org/2027/contributions/call-for-papers/", desc: "IEEE 智能交通系统旗舰年度会议", domains: ["交通", "低空", "停车"] },
+        { name: "TRB Annual Meeting", url: "https://www.trb.org/AnnualMeeting/AnnualMeeting.aspx", desc: "美国交通研究委员会年会（全球最大交通会议）", domains: ["交通", "停车", "物流", "低空", "电动汽车充电"] },
+        { name: "IEEE ITSC (ITS Conference)", url: "https://ieee-itsc.org/2027/contributions/call-for-papers/", desc: "IEEE 智能交通系统旗舰年度会议", domains: ["交通", "低空", "停车", "电动汽车充电"] },
         { name: "IEEE IV (Intelligent Vehicles)", url: "https://ieee-iv.org/2027/contributions/call-for-papers/", desc: "IEEE 智能车辆与自动驾驶顶会", domains: ["交通", "低空"] },
         { name: "ISTTT 国际交通流理论大会", url: "https://isttt.org/", desc: "交通与交通流理论界奥林匹克（每两年一届）", domains: ["交通"] },
         { name: "WCTR 世界交通研究大会", url: "https://www.wctrs-society.com/", desc: "世界交通研究学会旗舰大会", domains: ["交通", "物流", "停车"] },
-        { name: "COTA CICTP 国际交通大会", url: "https://cota-home.org/", desc: "海外华人交通协会年度国际会议", domains: ["交通", "低空", "物流", "停车"] },
+        { name: "COTA CICTP 国际交通大会", url: "https://cota-home.org/", desc: "海外华人交通协会年度国际会议", domains: ["交通", "低空", "物流", "停车", "电动汽车充电"] },
         { name: "hEART 欧洲交通研究年会", url: "https://www.heart-web.org/", desc: "欧洲交通研究学会高水平年会", domains: ["交通", "停车", "物流"] },
         { name: "TRISTAN 交通分析三年会", url: "https://www.informs.org/Recognizing-Excellence/Community-Prizes/Transportation-Science-and-Logistics-Society", desc: "交通网络与运筹建模顶级研讨会", domains: ["交通", "物流"] },
         { name: "INFORMS TSL Workshop", url: "https://connect.informs.org/tsl/home", desc: "INFORMS 交通科学与物流分会专题会", domains: ["物流", "交通", "低空"] },
         { name: "EWGT 欧洲交通工作组年会", url: "https://www.ewgt.org/", desc: "EURO 交通建模、优化与控制年会", domains: ["交通", "物流"] },
-        { name: "ITS World Congress 世界智能交通大会", url: "https://itsworldcongress.com/", desc: "全球智能交通产学研综合旗舰大会", domains: ["交通", "停车", "低空", "物流"] },
+        { name: "ITS World Congress 世界智能交通大会", url: "https://itsworldcongress.com/", desc: "全球智能交通产学研综合旗舰大会", domains: ["交通", "停车", "低空", "物流", "电动汽车充电"] },
         { name: "WikiCFP 交通与物流征稿库", url: "http://www.wikicfp.com/cfp/call?conference=transportation", desc: "国际会议与期刊专刊实时截稿日历", domains: ["交通", "物流", "低空", "停车"] },
       ],
     },
@@ -76,13 +76,13 @@
       id: "tenders",
       title: "三、招标、开标与科研项目申报官方入口",
       items: [
-        { name: "中国政府采购网 (CCGP)", url: "https://www.ccgp.gov.cn/", desc: "全国中央及地方政府采购招标/磋商权威平台", domains: ["交通", "物流", "低空", "停车"] },
-        { name: "全国公共资源交易平台 (GGZY)", url: "https://www.ggzy.gov.cn/", desc: "全国工程建设与政府采购开标汇总入口", domains: ["交通", "物流", "低空", "停车"] },
+        { name: "中国政府采购网 (CCGP)", url: "https://www.ccgp.gov.cn/", desc: "全国中央及地方政府采购招标/磋商权威平台", domains: ["交通", "物流", "低空", "停车", "电动汽车充电"] },
+        { name: "全国公共资源交易平台 (GGZY)", url: "https://www.ggzy.gov.cn/", desc: "全国工程建设与政府采购开标汇总入口", domains: ["交通", "物流", "低空", "停车", "电动汽车充电"] },
         { name: "北京市公共资源交易服务平台", url: "https://ggzyfw.beijing.gov.cn/", desc: "北京市交通、静态交通与市政招标公告", domains: ["交通", "停车", "低空", "物流"] },
         { name: "北京市政府采购网", url: "http://www.ccgp-beijing.gov.cn/", desc: "北京市市级及区级政府采购公开招标", domains: ["交通", "停车", "低空", "物流"] },
-        { name: "交通运输部（采购与科技专栏）", url: "https://www.mot.gov.cn/", desc: "部属科技项目、行业标准与政府采购公告", domains: ["交通", "物流", "低空"] },
-        { name: "中国招标投标公共服务平台", url: "https://www.cebpubservice.com/", desc: "国企/央企及重大基础设施招标公告汇总", domains: ["交通", "物流", "低空", "停车"] },
-        { name: "国家自然科学基金委 (NSFC)", url: "https://www.nsfc.gov.cn/", desc: "面上/青年/重点/重大研究计划项目指南", domains: ["交通", "物流", "低空", "停车"] },
+        { name: "交通运输部（采购与科技专栏）", url: "https://www.mot.gov.cn/", desc: "部属科技项目、行业标准与政府采购公告", domains: ["交通", "物流", "低空", "电动汽车充电"] },
+        { name: "中国招标投标公共服务平台", url: "https://www.cebpubservice.com/", desc: "国企/央企及重大基础设施招标公告汇总", domains: ["交通", "物流", "低空", "停车", "电动汽车充电"] },
+        { name: "国家自然科学基金委 (NSFC)", url: "https://www.nsfc.gov.cn/", desc: "面上/青年/重点/重大研究计划项目指南", domains: ["交通", "物流", "低空", "停车", "电动汽车充电"] },
         { name: "北京市自然科学基金委", url: "https://kw.beijing.gov.cn/", desc: "北京市科委与自然基金项目申报通知", domains: ["交通", "低空", "停车"] },
         { name: "全国哲学社会科学工作办公室", url: "http://www.nopss.gov.cn/", desc: "国家社科基金交通政策与城市治理申报", domains: ["交通", "物流", "低空"] },
         { name: "国家科技管理信息系统公共服务平台", url: "https://service.most.gov.cn/", desc: "国家重点研发计划与科技重大专项申报", domains: ["交通", "低空", "物流"] },
@@ -95,6 +95,7 @@
     "物流": { zh: "智慧物流", en: "logistics" },
     "低空": { zh: "低空经济", en: "low-altitude UAV" },
     "停车": { zh: "智慧停车", en: "smart parking" },
+    "电动汽车充电": { zh: "电动汽车充电", en: "electric vehicle charging" },
   };
 
   function esc(str) {
@@ -573,7 +574,7 @@
     }
 
     if (state.sort === "domain") {
-      var order = ["交通", "物流", "低空", "停车"];
+      var order = ["交通", "物流", "低空", "停车", "电动汽车充电"];
       var chunks = [];
       order.forEach(function (dom) {
         var group = list.filter(function (x) { return (x.domains || [])[0] === dom; });

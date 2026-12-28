@@ -3,8 +3,8 @@
   "source": "openalex",
   "themes": [
     {
-      "key": "交能融合与快充",
-      "label": "交能融合与快充",
+      "key": "电动汽车充电",
+      "label": "电动汽车充电",
       "query": "vehicle-to-grid OR EV fast charging OR highway service area charging",
       "count": 10
     },
@@ -136,7 +136,7 @@
       "journal_id": "",
       "journal": "Vehicles",
       "journal_short": "Vehicles",
-      "category": "交能融合与快充",
+      "category": "电动汽车充电",
       "tier": "",
       "tier_label": "",
       "keywords": [
@@ -355,7 +355,7 @@
       "journal_id": "",
       "journal": "World Electric Vehicle Journal",
       "journal_short": "World Electric Vehicle Journal",
-      "category": "交能融合与快充",
+      "category": "电动汽车充电",
       "tier": "",
       "tier_label": "",
       "keywords": [
@@ -513,7 +513,7 @@
       "journal_id": "",
       "journal": "Zenodo (CERN European Organization for Nuclear Research)",
       "journal_short": "Zenodo (CERN European Organization for Nuclear Research)",
-      "category": "交能融合与快充",
+      "category": "电动汽车充电",
       "tier": "",
       "tier_label": "",
       "keywords": [
@@ -706,7 +706,7 @@
       "journal_id": "",
       "journal": "Applied Energy",
       "journal_short": "Applied Energy",
-      "category": "交能融合与快充",
+      "category": "电动汽车充电",
       "tier": "",
       "tier_label": "",
       "keywords": [
@@ -1149,7 +1149,7 @@
       "journal_id": "",
       "journal": "International Journal of Advanced Technology and Engineering Exploration",
       "journal_short": "International Journal of Advanced Technology and Engineering Exploration",
-      "category": "交能融合与快充",
+      "category": "电动汽车充电",
       "tier": "",
       "tier_label": "",
       "keywords": [
@@ -1349,7 +1349,7 @@
       "journal_id": "",
       "journal": "International Journal of Engineering Research and Science & Technology",
       "journal_short": "International Journal of Engineering Research and Science & Technology",
-      "category": "交能融合与快充",
+      "category": "电动汽车充电",
       "tier": "",
       "tier_label": "",
       "keywords": [
@@ -1572,7 +1572,7 @@
       "journal_id": "",
       "journal": "Research",
       "journal_short": "Research",
-      "category": "交能融合与快充",
+      "category": "电动汽车充电",
       "tier": "",
       "tier_label": "",
       "keywords": [
@@ -2277,7 +2277,7 @@
       "journal_id": "",
       "journal": "Utilities Policy",
       "journal_short": "Utilities Policy",
-      "category": "交能融合与快充",
+      "category": "电动汽车充电",
       "tier": "",
       "tier_label": "",
       "keywords": [
@@ -2311,7 +2311,7 @@
       "journal_id": "",
       "journal": "Energy Conversion and Management: X",
       "journal_short": "Energy Conversion and Management: X",
-      "category": "交能融合与快充",
+      "category": "电动汽车充电",
       "tier": "",
       "tier_label": "",
       "keywords": [
@@ -2442,7 +2442,7 @@
       "journal_id": "",
       "journal": "World Electric Vehicle Journal",
       "journal_short": "World Electric Vehicle Journal",
-      "category": "交能融合与快充",
+      "category": "电动汽车充电",
       "tier": "",
       "tier_label": "",
       "keywords": [
