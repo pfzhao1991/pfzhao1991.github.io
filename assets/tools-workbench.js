@@ -185,6 +185,110 @@
     renderAll();
   }
 
+
+  /* ---------- Catalog upgrade for returning visitors ----------
+     The tree is cached in localStorage, so a saved copy would otherwise hide
+     default items added later. When the shipped catalog revision changes,
+     default links whose id starts with "xlj-" and whose URL is not already in
+     the saved tree are merged in (under matching category titles, recreating
+     missing categories). User-added items, edits and earlier deletions of
+     older default items are kept. The revision is recorded so an item the
+     user deletes afterwards is not re-added on the next visit. */
+  const CATALOG_REV = "20261228-xlj";
+  const CATALOG_REV_KEY = "pfzhao_tools4science_catalog_rev";
+  const CATALOG_PREFIX = "xlj-";
+
+  function catalogUrlKey(u) {
+    const raw = String(u || "").trim();
+    if (!/^https?:\/\//i.test(raw)) return "";
+    try {
+      const x = new URL(raw);
+      const host = x.hostname.toLowerCase().replace(/^www\./, "") + (x.port ? ":" + x.port : "");
+      const path = x.pathname.replace(/\/+$/, "");
+      return host + path + x.search + x.hash;
+    } catch (_) {
+      return raw.toLowerCase();
+    }
+  }
+
+  function collectUrlKeys(node, set) {
+    const k = catalogUrlKey(node.url);
+    if (k) set.add(k);
+    for (const e of node.extra_links || []) {
+      const ek = catalogUrlKey(typeof e === "string" ? e : e && e.url);
+      if (ek) set.add(ek);
+    }
+    for (const ch of node.children || []) collectUrlKeys(ch, set);
+  }
+
+  function collectIds(node, set) {
+    set.add(node.id);
+    for (const ch of node.children || []) collectIds(ch, set);
+  }
+
+  function hasCatalogAdditions(node) {
+    if (String(node.id || "").startsWith(CATALOG_PREFIX)) return true;
+    return (node.children || []).some(hasCatalogAdditions);
+  }
+
+  function mergeCatalogAdditions(stored, defaults) {
+    const urls = new Set();
+    const ids = new Set();
+    collectUrlKeys(stored, urls);
+    collectIds(stored, ids);
+    let added = 0;
+
+    function place(parent, dn) {
+      const kids = dn.children || [];
+      const isLink = !!dn.url && kids.length === 0;
+      if (isLink) {
+        if (!String(dn.id || "").startsWith(CATALOG_PREFIX)) return;
+        const k = catalogUrlKey(dn.url);
+        if (!k || urls.has(k) || ids.has(dn.id)) return;
+        const copy = clone(dn);
+        copy.level = Math.min(6, (parent.level || 1) + 1);
+        parent.children = parent.children || [];
+        parent.children.push(copy);
+        urls.add(k);
+        ids.add(copy.id);
+        added++;
+        return;
+      }
+      if (!hasCatalogAdditions(dn)) return;
+      let target = (parent.children || []).find((c) => c.id === dn.id) ||
+        (parent.children || []).find((c) => (c.title || "") === (dn.title || "") && !(c.url && !(c.children || []).length));
+      if (!target) {
+        if (ids.has(dn.id)) return;
+        target = clone(dn);
+        target.level = Math.min(6, (parent.level || 1) + 1);
+        const freshKids = target.children || [];
+        target.children = [];
+        parent.children = parent.children || [];
+        parent.children.push(target);
+        ids.add(target.id);
+        for (const ch of freshKids) place(target, ch);
+        return;
+      }
+      for (const ch of kids) place(target, ch);
+    }
+
+    for (const ch of defaults.children || []) place(stored, ch);
+    return added;
+  }
+
+  function applyCatalogUpgrade(stored) {
+    let rev = null;
+    try { rev = localStorage.getItem(CATALOG_REV_KEY); } catch (_) {}
+    if (rev === CATALOG_REV) return stored;
+    let added = 0;
+    try { added = mergeCatalogAdditions(stored, defaultTree); } catch (_) { added = 0; }
+    try {
+      if (added > 0) localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+      localStorage.setItem(CATALOG_REV_KEY, CATALOG_REV);
+    } catch (_) {}
+    return stored;
+  }
+
   /* ---------- Icons: favicon with DuckDuckGo fallback, then monogram ---------- */
   const VIEW_KEY = "pfzhao_tools4science_view_v2";
   let sectionCollapsed = new Set();
@@ -797,7 +901,13 @@
       return;
     }
 
-    tree = loadStoredTree() || clone(defaultTree);
+    const storedTree = loadStoredTree();
+    if (storedTree) {
+      tree = applyCatalogUpgrade(storedTree);
+    } else {
+      tree = clone(defaultTree);
+      try { localStorage.setItem(CATALOG_REV_KEY, CATALOG_REV); } catch (_) {}
+    }
     // Start mindmap with level-3 branches collapsed so initial view is super readable
     (tree.children || []).forEach((c) => {
       (c.children || []).forEach((sc) => { if ((sc.children || []).length > 4) collapsedIds.add(sc.id); });
