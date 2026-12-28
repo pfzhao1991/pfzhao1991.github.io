@@ -7,6 +7,7 @@
   <meta name="description" content="8 大交通与智能系统研究热点最新论文自动追踪，支持收录即隐藏、浏览降频与打分推荐。">
   <link rel="stylesheet" href="assets/style.css?v=20261228c">
   <link rel="stylesheet" href="assets/hotspot-analytics.css?v=20261228e">
+  <link rel="stylesheet" href="assets/hotspot-intelligence.css?v=20261228f">
 </head>
 <body data-page="tracker-hotspots" data-root="">
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
@@ -80,10 +81,14 @@
 
   <main class="container">
     <div class="page-head">
-      <p class="kicker">自动热点追踪 · HOTSPOT TRACKER</p>
-      <h1>8 大研究热点最新论文追踪</h1>
-      <p class="lead">融合 63 刊滚动与历史回溯语料、2019–2026 文献计量趋势、三维交互式词云（研究主题 / 研究方法 / 高频关键词）、突现词与交叉矩阵及本机 API 智能翻译，系统研判 8 大研究热点演进趋势。</p>
+      <p class="kicker">科研热点智能分析与研究空白推断 · RESEARCH INTELLIGENCE WORKBENCH</p>
+      <h1>研究热点战略图谱与学术空白推断工作台</h1>
+      <p class="lead">基于 63 本顶刊 891 篇真实语料与 2019–2026 全球计量数据，集成 Callon 战略坐标（中心度×密度）、Burst 突现检测、5 方向×9 方法 Burt 结构洞矩阵及基于 Swanson ABC 桥接、Müller-Bloch 空白分类与问题化范式的研究空白推断工作台，同时保留三维词云、年度趋势与本机 API 翻译。</p>
       <p class="meta-line" id="tracker-updated">正在读取更新时间...</p>
+    </div>
+
+    <div id="hotspot-intelligence-root" class="hi-root" aria-live="polite">
+      <p class="note">正在加载 Callon 战略坐标、结构洞热力矩阵与研究空白推断工作台...</p>
     </div>
 
     <div id="hotspot-analytics-root" class="ha-root" aria-live="polite">
@@ -190,6 +195,7 @@
   </footer>
   <script src="assets/tracker-recommender.js?v=20261228c"></script>
   <script src="assets/app.js?v=20261228c"></script>
+  <script src="assets/hotspot-intelligence.js?v=20261228f"></script>
   <script src="assets/hotspot-analytics.js?v=20261228e"></script>
 </body>
 </html>
