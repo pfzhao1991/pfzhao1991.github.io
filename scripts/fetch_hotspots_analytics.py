@@ -19,6 +19,7 @@ import json
 import math
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -27,6 +28,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hotspots_intelligence import build_research_intelligence
 DATA_DIR = ROOT / "data"
 JOURNALS_PATH = DATA_DIR / "journals.json"
 HOTSPOTS_PATH = DATA_DIR / "hotspots.json"
@@ -552,12 +556,59 @@ def main():
         if " " in t or c >= 12
     ][:24]
 
+    # Load previous Crossref snapshot for --reuse-crossref or network fallback
+    reuse_crossref = "--reuse-crossref" in sys.argv
+    prev_themes = {}
+    if OUT_PATH.exists():
+        try:
+            prev_data = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+            for pt in (prev_data.get("themes") or []):
+                prev_themes[pt["key"]] = pt
+        except Exception:
+            prev_themes = {}
+
     # Per-theme Crossref multi-year bibliometrics + local corpus stats
     theme_results = []
     for th in THEMES:
         key = th["key"]
-        print(f"Fetching real 2019-2026 bibliometrics for [{key}]...")
-        cr = fetch_crossref_theme_stats(th)
+        cr = None
+        if reuse_crossref and key in prev_themes:
+            pt = prev_themes[key]
+            print(f"Reusing verified 2019-2026 Crossref snapshot for [{key}]...")
+            cr = {
+                "source": pt.get("bibliometric_source") or "Crossref Polite Pool (DOI Journal Articles)",
+                "query_used": pt.get("query_used") or f"title:{th['crossref_indicator']}",
+                "annual": {int(y): int((pt.get("annual_counts") or {}).get(str(y), 0)) for y in YEARS},
+                "mean_citations_recent": float(pt.get("mean_citations_recent") or 0.0),
+                "median_citations_recent": int(pt.get("median_citations_recent") or 0),
+                "high_cited_share_pct": float(pt.get("high_cited_share_pct") or 0.0),
+                "sample_size": int(pt.get("citation_sample_size") or 0),
+                "rec_titles": [],
+                "base_titles": [],
+                "_prev_burst": pt.get("burst_keywords") or [],
+            }
+        else:
+            print(f"Fetching real 2019-2026 bibliometrics for [{key}]...")
+            try:
+                cr = fetch_crossref_theme_stats(th)
+            except Exception as exc:
+                if key in prev_themes:
+                    pt = prev_themes[key]
+                    print(f"  [warn] Crossref failed ({exc}), falling back to last verified snapshot for [{key}]")
+                    cr = {
+                        "source": pt.get("bibliometric_source") or "Crossref Polite Pool (DOI Journal Articles)",
+                        "query_used": pt.get("query_used") or f"title:{th['crossref_indicator']}",
+                        "annual": {int(y): int((pt.get("annual_counts") or {}).get(str(y), 0)) for y in YEARS},
+                        "mean_citations_recent": float(pt.get("mean_citations_recent") or 0.0),
+                        "median_citations_recent": int(pt.get("median_citations_recent") or 0),
+                        "high_cited_share_pct": float(pt.get("high_cited_share_pct") or 0.0),
+                        "sample_size": int(pt.get("citation_sample_size") or 0),
+                        "rec_titles": [],
+                        "base_titles": [],
+                        "_prev_burst": pt.get("burst_keywords") or [],
+                    }
+                else:
+                    raise
         annual = cr["annual"]
         total_19_26 = sum(annual.values())
         y2021 = annual.get(2021, 0)
@@ -578,7 +629,7 @@ def main():
         top_j_counter = Counter(p.get("journal_short") or p.get("journal") or "" for p in local_th_papers if p.get("journal_short") or p.get("journal"))
         top_journals = [{"name": jn, "count": jc} for jn, jc in top_j_counter.most_common(5)]
 
-        burst_kws = compute_burst_keywords(cr["rec_titles"], cr["base_titles"], local_th_papers, top_n=12)
+        burst_kws = cr["_prev_burst"] if (cr.get("_prev_burst") and not cr["rec_titles"]) else compute_burst_keywords(cr["rec_titles"], cr["base_titles"], local_th_papers, top_n=12)
         th_topics = match_taxonomy(local_th_papers, TOPIC_TAXONOMY)[:8]
         th_methods = match_taxonomy(local_th_papers, METHOD_TAXONOMY)[:8]
         th_pairs = compute_topic_method_pairs(local_th_papers, top_n=5)
@@ -704,6 +755,18 @@ def main():
             "rising_themes": rising_list,
         },
     }
+
+    print("Computing advanced bibliometric intelligence (Callon, Burst, Structural Holes, Research Gaps)...")
+    intel = build_research_intelligence(full_corpus_list, theme_results, journals_data)
+    payload.update(intel)
+    print(
+        f"  Callon clusters: {len(intel['callon_strategic_diagram']['clusters'])} "
+        f"{intel['callon_strategic_diagram']['quadrant_counts']}"
+    )
+    print(
+        f"  Structural holes detected: {intel['structural_hole_matrix']['total_holes_detected']} | "
+        f"Research gaps synthesized: {len(intel['research_gaps'])}"
+    )
 
     OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Saved {OUT_PATH} ({OUT_PATH.stat().st_size:,} bytes)")
