@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>停车许可证的动态最优供给策略 · 赵鹏飞科研科普</title>
+  <meta name="description" content="王鹏飞、王安格、关宏志、赵磊、赵鹏飞发表于《交通运输系统工程与信息》2020 年第 20 卷第 5 期的停车许可证动态最优供给策略论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css?v=20261228">
+</head>
+<body data-page="paper-detail" data-root="../">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="../index.html">首页</a>
+      <a class="drawer-section-link" href="../publications.html">科研成果</a>
+      <a class="drawer-section-link" href="../tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="../tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="../models.html">模型与动画</a>
+      <a class="drawer-section-link" href="../tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="../calls.html">征稿与招标</a>
+      <a class="drawer-section-link" href="../library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a>
+      <a class="drawer-sub-link" href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="../library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="../index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="../library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="../tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html">科研成果</a>
+        <a href="../tracker-journals.html">期刊追踪</a>
+        <a href="../tracker-hotspots.html">热点追踪</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工作台</a>
+        <a href="../calls.html">征稿与招标</a>
+        <a href="../library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  
+  <article class="paper-detail">
+<header class="paper-hero">
+<div class="wrap">
+<p class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="../publications.html">科研成果</a><span>/</span>论文详解</p>
+<p class="kicker">精选论文详解</p>
+<p class="tags"><span class="tag">城市停车</span><span class="tag">停车许可证</span><span class="tag">随机最优控制</span><span class="tag">2020</span></p>
+<h1>停车许可证每天发多少合适？用随机最优控制做动态供给</h1>
+<p class="orig-title">Dynamic Optimal Supply Strategy of Parking Permits（停车许可证的动态最优供给策略）</p>
+<p class="meta-line">王鹏飞*（通信作者），王安格，关宏志，赵磊，赵鹏飞</p>
+<p class="meta-line">交通运输系统工程与信息，2020，20(5)：9-14</p>
+<p class="meta-line"><a href="https://doi.org/10.16097/j.cnki.1009-6744.2020.05.002">DOI: 10.16097/j.cnki.1009-6744.2020.05.002</a></p>
+<p class="license-note">原文版权归《交通运输系统工程与信息》编辑部所有。本页不提供全文 PDF。图为依据原论文数据和逻辑重绘的中文示意图，表格中的数字摘自原文表 1、表 2。</p>
+</div>
+</header>
+<section>
+<div class="wrap">
+<h2>一分钟看懂</h2>
+<div class="explain-grid">
+<article class="card"><h3>现实问题</h3><p>一个区域里既有可以预约的公共停车场，也有不能预约的停车场。政府用“停车许可证”分配可预约泊位，但部分持证者会比预约时间早到或晚走，导致入口排队。</p></article>
+<article class="card"><h3>为什么重要</h3><p>许可证发得太多，入口排队变长；发得太少，没拿到许可证的人只能巡游找车位。怎样随时间调整供给量，才能让所有人的总时间损失最小？</p></article>
+<article class="card"><h3>方法新在哪里</h3><p>把问题写成随机最优控制模型，用动态规划推导哈密尔顿-雅克比-贝尔曼（HJB）方程，再预设最优值函数的形式并求解其中参数，得到动态最优供给比例的解析解。</p></article>
+<article class="card"><h3>主要结论</h3><p>最优供给策略是排队时间的反馈控制，按是否存在排队分为两种情况。以北京国贸为例的蒙特卡洛实验中，相比完全供给策略，动态最优供给可节约 0.45~1.94 min/veh。</p></article>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>研究背景与痛点</h2>
+<p>原文引言引用《2019 北京市交通发展年度报告》：截至 2018 年底，北京市机动车保有量约为 608.4 万辆，备案停车位仅有 189.1 万个，缺口超过 68.9%。</p><p>停车许可证是在指定时间段、指定停车设施泊车的权利，由泊位管理平台（政府）分配和定价，未持证者不能在该设施泊车。原文设定：以时刻 t 为开始停车时间的许可证，只在时刻 t − Δt 预定购买，Δt 为单位停车时长，因此许可证可以在线发行。</p><p>原文指出既有研究的三点不足：除文献[3]外很少同时考虑可预约与不可预约设施；多数动态分配机制依赖对未来需求的预测，而管理者与用户之间的信息不对称会使预测偏离现实；并非所有持证者都按预约时间到达或离开，早到、晚走是入口排队的重要原因。</p><p>因此，本文在考虑持证者行为不确定性的基础上，制定基于实时观测数据的停车许可证最优动态供给策略，使所有用户时间损失的期望值最小。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心方法与模型框架</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 570" role="img" aria-label="停车许可证动态最优供给：建模与求解流程" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="570" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">停车许可证动态最优供给：建模与求解流程</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文第 2、3 节的逻辑重绘</text><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16324f"/></marker></defs><rect x="36.0" y="104" width="305.3" height="188" rx="14" fill="#ffffff" stroke="#1f6f8b" stroke-width="2"/><rect x="36.0" y="104" width="305.3" height="48" rx="14" fill="#1f6f8b"/><rect x="36.0" y="134" width="305.3" height="18" fill="#1f6f8b"/><text x="188.7" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">场景与状态</text><text x="188.7" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">可预约 + 不可预约设施共存</text><text x="188.7" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">状态变量：入口排队时间 q(t)</text><text x="188.7" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">控制变量：获证比例 r(t,q)</text><line x1="349.3" y1="198.0" x2="389.3" y2="198.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="397.3" y="104" width="305.3" height="188" rx="14" fill="#ffffff" stroke="#d9822b" stroke-width="2"/><rect x="397.3" y="104" width="305.3" height="48" rx="14" fill="#d9822b"/><rect x="397.3" y="134" width="305.3" height="18" fill="#d9822b"/><text x="550.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">随机动态方程</text><text x="550.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">dq = α dt + </text><text x="550.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">σ·r·λ dz</text><text x="550.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">q&gt;0：α = β(rλ − μ)</text><text x="550.0" y="264" text-anchor="middle" font-size="15.5" fill="#1c2834">q=0：α = 0</text><line x1="710.7" y1="198.0" x2="750.7" y2="198.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="758.7" y="104" width="305.3" height="188" rx="14" fill="#ffffff" stroke="#3a8a5b" stroke-width="2"/><rect x="758.7" y="104" width="305.3" height="48" rx="14" fill="#3a8a5b"/><rect x="758.7" y="134" width="305.3" height="18" fill="#3a8a5b"/><text x="911.3" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">动态系统最优</text><text x="911.3" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">最小化总时间损失期望</text><text x="911.3" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">最优性条件：HJB 方程</text><text x="911.3" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">按 q&gt;0 与 q=0 分两种情况</text><line x1="911.3" y1="298" x2="911.3" y2="332" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="342" width="305.3" height="162" rx="14" fill="#ffffff" stroke="#9b4d7a" stroke-width="2"/><rect x="578.0" y="342" width="305.3" height="48" rx="14" fill="#9b4d7a"/><rect x="578.0" y="372" width="305.3" height="18" fill="#9b4d7a"/><text x="730.7" y="374" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">预设值函数</text><text x="730.7" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">V_A = s·q²</text><text x="730.7" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">求解待估参数 s</text><text x="730.7" y="476" text-anchor="middle" font-size="15.5" fill="#1c2834">得到 r* 的解析解</text><line x1="570.0" y1="423.0" x2="530.0" y2="423.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="216.7" y="342" width="305.3" height="162" rx="14" fill="#ffffff" stroke="#6b6f8a" stroke-width="2"/><rect x="216.7" y="342" width="305.3" height="48" rx="14" fill="#6b6f8a"/><rect x="216.7" y="372" width="305.3" height="18" fill="#6b6f8a"/><text x="369.3" y="374" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">反馈控制策略</text><text x="369.3" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">r* 是排队时间 q 的函数</text><text x="369.3" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">并截断在 [0, φ(t)] 内</text><text x="369.3" y="476" text-anchor="middle" font-size="15.5" fill="#1c2834">上限 φ(t) 的定义见正文</text><text x="36" y="540" font-size="15" fill="#5c6b7a">σ 为干扰项标准差，λ(t) 为停车需求，μ(t) 为剩余泊位数量，β 为排队长度与排队时间的换算系数。</text></svg><figcaption>基于原文 Fig. 2 之前的模型推导逻辑重绘。</figcaption></figure><p>系统总时间损失由两部分组成：获得停车许可证用户的排队时间，以及未获得许可证用户的寻泊时间。控制变量 r(t,q) 是总停车需求中获得许可证用户的比例。</p><p>排队时间的演变同时受供给比例控制和随机干扰，干扰强度随获得许可证的用户数量 r·λ 增加而增加。</p><p>由最优供给策略的表达式，原文给出三点合理性分析：巡航时间 k 增加或排队时间 q 减少时，最优供给比例会增加；停车需求 λ 和不确定性水平 σ 增加时，最优供给比例会降低，以遏制排队时间增加；换算系数 β 增加时，最优供给比例减少。</p><p>供给量确定后，原文指出通过现有的拍卖机制（文献[3]）即可实现停车许可证的动态分配与定价。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>数据与实验设计</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>取值</th></tr></thead><tbody><tr><td>可预约泊位总数/个</td><td>9 000</td></tr><tr><td>平均寻泊时间/min</td><td>5</td></tr><tr><td>停车单位时长/min</td><td>15</td></tr><tr><td>总时间段个数/个</td><td>56</td></tr><tr><td>换算系数</td><td>0.1</td></tr><tr><td>标准差 σ</td><td>0.10~0.15</td></tr><tr><td>总停车需求/(veh/d)</td><td>42 724</td></tr><tr><td>初始排队时间/min</td><td>0</td></tr></tbody></table></div><p class="source-note">摘自原论文表 1「数值设定」。案例为北京市国贸地区，07:00-21:00 的总停车需求为 42 724 veh；每个时刻到达可预约停车设施的用户停车时长随机设置，平均寻泊时间 5 min 取自文献[8]。</p><p>原文比较三种情形：无停车预约系统、停车许可证完全供给策略和动态最优供给策略。为验证鲁棒性，在不同的持证者行为不确定性水平下分别进行 10 000 次蒙特卡洛实验。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>关键实证发现</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="不同不确定性水平下动态最优供给策略节约的时间" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">不同不确定性水平下动态最优供给策略节约的时间</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文表 2 重绘：相对完全供给策略节约时间的平均值（min/veh）</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.46</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.92</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">1.37</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">1.83</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">2.29</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">平均值 / (min/veh)</text><rect x="159.2" y="385.1" width="60.0" height="64.9" fill="#1f6f8b" rx="3"/><text x="189.2" y="378.1" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.45</text><text x="189.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.10</text><rect x="317.5" y="353.4" width="60.0" height="96.6" fill="#1f6f8b" rx="3"/><text x="347.5" y="346.4" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.67</text><text x="347.5" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.11</text><rect x="475.8" y="311.6" width="60.0" height="138.4" fill="#1f6f8b" rx="3"/><text x="505.8" y="304.6" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.96</text><text x="505.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.12</text><rect x="634.2" y="266.9" width="60.0" height="183.1" fill="#1f6f8b" rx="3"/><text x="664.2" y="259.9" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.27</text><text x="664.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.13</text><rect x="792.5" y="219.4" width="60.0" height="230.6" fill="#1f6f8b" rx="3"/><text x="822.5" y="212.4" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.6</text><text x="822.5" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.14</text><rect x="950.8" y="170.3" width="60.0" height="279.7" fill="#1f6f8b" rx="3"/><text x="980.8" y="163.3" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.94</text><text x="980.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.15</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">节约时间平均值</text></svg><figcaption>横轴为停车许可证用户行为不确定性水平 σ。数据摘自原论文表 2。</figcaption></figure><figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="节约时间的标准差与变异系数随 σ 的变化" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">节约时间的标准差与变异系数随 σ 的变化</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文表 2 重绘</text><line x1="110" y1="460.0" x2="950" y2="460.0" stroke="#dde3ea"/><text x="98" y="465.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.00</text><line x1="110" y1="392.0" x2="950" y2="392.0" stroke="#dde3ea"/><text x="98" y="397.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.40</text><line x1="110" y1="324.0" x2="950" y2="324.0" stroke="#dde3ea"/><text x="98" y="329.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.80</text><line x1="110" y1="256.0" x2="950" y2="256.0" stroke="#dde3ea"/><text x="98" y="261.0" text-anchor="end" font-size="14" fill="#5c6b7a">1.20</text><line x1="110" y1="188.0" x2="950" y2="188.0" stroke="#dde3ea"/><text x="98" y="193.0" text-anchor="end" font-size="14" fill="#5c6b7a">1.60</text><line x1="110" y1="120.0" x2="950" y2="120.0" stroke="#dde3ea"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">2.00</text><text x="110.0" y="490" text-anchor="middle" font-size="15" fill="#1c2834">0.10</text><text x="278.0" y="490" text-anchor="middle" font-size="15" fill="#1c2834">0.11</text><text x="446.0" y="490" text-anchor="middle" font-size="15" fill="#1c2834">0.12</text><text x="614.0" y="490" text-anchor="middle" font-size="15" fill="#1c2834">0.13</text><text x="782.0" y="490" text-anchor="middle" font-size="15" fill="#1c2834">0.14</text><text x="950.0" y="490" text-anchor="middle" font-size="15" fill="#1c2834">0.15</text><text x="530.0" y="522" text-anchor="middle" font-size="16" fill="#1c2834">不确定性水平 σ</text><text transform="translate(34,290.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">数值</text><polyline points="110.0,335.9 278.0,315.5 446.0,281.5 614.0,249.2 782.0,223.7 950.0,194.8" fill="none" stroke="#1f6f8b" stroke-width="3"/><circle cx="110.0" cy="335.9" r="5" fill="#1f6f8b"/><circle cx="278.0" cy="315.5" r="5" fill="#1f6f8b"/><circle cx="446.0" cy="281.5" r="5" fill="#1f6f8b"/><circle cx="614.0" cy="249.2" r="5" fill="#1f6f8b"/><circle cx="782.0" cy="223.7" r="5" fill="#1f6f8b"/><circle cx="950.0" cy="194.8" r="5" fill="#1f6f8b"/><text x="962" y="199.8" font-size="15" fill="#1f6f8b" font-weight="600">标准差/(min/veh)</text><polyline points="110.0,182.9 278.0,244.1 446.0,274.7 614.0,295.1 782.0,312.1 950.0,322.3" fill="none" stroke="#d9822b" stroke-width="3"/><circle cx="110.0" cy="182.9" r="5" fill="#d9822b"/><circle cx="278.0" cy="244.1" r="5" fill="#d9822b"/><circle cx="446.0" cy="274.7" r="5" fill="#d9822b"/><circle cx="614.0" cy="295.1" r="5" fill="#d9822b"/><circle cx="782.0" cy="312.1" r="5" fill="#d9822b"/><circle cx="950.0" cy="322.3" r="5" fill="#d9822b"/><text x="962" y="327.3" font-size="15" fill="#d9822b" font-weight="600">变异系数</text></svg><figcaption>数据摘自原论文表 2。</figcaption></figure><div class="table-wrap"><table><thead><tr><th>σ</th><th>0.10</th><th>0.11</th><th>0.12</th><th>0.13</th><th>0.14</th><th>0.15</th></tr></thead><tbody><tr><td>平均值/(min/veh)</td><td>0.45</td><td>0.67</td><td>0.96</td><td>1.27</td><td>1.60</td><td>1.94</td></tr><tr><td>标准差</td><td>0.73</td><td>0.85</td><td>1.05</td><td>1.24</td><td>1.39</td><td>1.56</td></tr><tr><td>变异系数</td><td>1.63</td><td>1.27</td><td>1.09</td><td>0.97</td><td>0.87</td><td>0.81</td></tr></tbody></table></div><p class="source-note">摘自原论文表 2「在不同的停车许可证用户行为不确定性条件下的蒙特卡洛实验结果」。</p><p>典型案例（σ = 0.1）中，相比无停车预约系统，完全供给策略可大幅降低早高峰时段的寻泊交通总量及时间损失，全天降低时间损失约 1.33 min/veh；相比完全供给策略，最优供给策略全天可节约时间约 0.63 min/veh。</p><p>原文还观察到，最优供给策略经常在泊位供给的两个端点附近取值且反复跳跃，这与控制理论中使系统消耗最低的 Bang-Bang 控制策略相似。无停车预约系统下的时间损失为 5 min/veh，与文献[8]的实际调研结果一致。</p><p>表 2 显示：随着不确定性水平增加，最优供给策略相对完全供给策略节约时间的平均值逐渐增加，变异系数逐渐减小，说明不确定性越高，最优供给策略的优势越明显、发挥越稳定。原文也指出，不确定性较小时，单次实验中可能出现最优供给策略并非最优的结果。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>工程与政策启示</h2>
+<p>管理上，许可证供给不必固定，可以根据实时观测到的入口排队时间动态调整发放比例；排队越长，越应控制获证比例，避免入口排队继续累积。</p><p>原文认为，本文策略实现了停车许可证的动态供给，补充了文献[4]关于停车许可证最优静态供给策略的研究；在此基础上利用拍卖机制即可实现停车许可证的动态最优定价；与多时间点交易市场机制相比，本文策略无需逐日迭代计算即可实现系统总时间损失期望值最小化。</p><ul><li>适用对象：同一区域内可预约与不可预约公共停车设施共存、且由同一管理者统筹的情形。</li><li>所需实时信息：入口排队时间、停车需求和剩余泊位数量。</li></ul>
+<aside class="local-pdf local-pdf-panel" data-local-pdf-key="parking-permit-dynamic-supply">
+<h2>本机原文</h2>
+<p>公开页面不提供 PDF，访客只能看到本页内容。在您自己的电脑上绑定本地论文文件夹后，可在此处打开对应的原始 PDF。绑定信息只保存在本机浏览器中，不会上传。</p>
+<div data-local-pdf-slot="parking-permit-dynamic-supply"></div>
+</aside>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>引用信息</h2>
+<div class="citation">
+<p>王鹏飞，王安格，关宏志，赵磊，赵鹏飞．停车许可证的动态最优供给策略[J]．交通运输系统工程与信息，2020，20(5)：9-14．</p>
+<p><a href="https://doi.org/10.16097/j.cnki.1009-6744.2020.05.002">https://doi.org/10.16097/j.cnki.1009-6744.2020.05.002</a></p>
+<p class="var-note">文章编号 1009-6744(2020)05-0009-06。收稿日期 2020-05-14，修回日期 2020-07-07，录用日期 2020-07-09。</p>
+</div>
+<h3>BibTeX</h3>
+<pre id="bibtex-parking-permit-dynamic-supply" style="white-space:pre-wrap;word-break:break-word;background:var(--surface-2, rgba(127,127,127,.08));padding:12px 14px;border-radius:8px;font-size:13.5px;">@article{wang2020dynamic,
+  title   = {停车许可证的动态最优供给策略},
+  author  = {王鹏飞 and 王安格 and 关宏志 and 赵磊 and 赵鹏飞},
+  journal = {交通运输系统工程与信息},
+  year    = {2020},
+  volume  = {20},
+  number  = {5},
+  pages   = {9--14},
+  doi     = {10.16097/j.cnki.1009-6744.2020.05.002}
+}</pre>
+<p><button type="button" class="btn sm" data-copy-bib="bibtex-parking-permit-dynamic-supply">复制 BibTeX</button> <span data-copy-status style="font-size:13px;color:var(--muted);"></span></p>
+<p><a href="../publications.html">返回科研成果目录</a></p>
+<h3>其他论文详解</h3>
+<ul class="showcase-links">
+<li><a href="hsa-fast-charging.html">服务区多类型快充配置优化</a></li>
+<li><a href="amdp-dual-mode-privacy.html">双模式差分隐私数据发布</a></li>
+<li><a href="semantic-spatial-charging-utilization.html">公共充电站利用率的语义-空间分析</a></li>
+<li><a href="rainbow-dqn-ebus-timetable.html">基于彩虹深度 Q 网络的电动公交时刻表优化</a></li>
+<li><a href="shared-parking-allocation-pricing-revenue.html">共享停车泊位的分配-定价-收益分配机制</a></li>
+<li><a href="group-walking-patterns-evacuation.html">结伴行走模式对行人疏散的影响</a></li>
+<li><a href="dyads-counter-flow-experiment.html">对向行人流中二人组的实验研究</a></li>
+<li><a href="subway-corridor-social-group-walking.html">地铁通道中行人社会群体的行走行为</a></li>
+<li><a href="rail-crossing-pedestrian-flow-control.html">轨道交通十字客流管控方法</a></li>
+<li><a href="driver-sleepiness-rvm-detection.html">基于相关向量机的驾驶员困倦检测</a></li>
+<li><a href="robust-shared-parking-allocation-uncertainty.html">考虑到达离开不确定性的共享泊位鲁棒分配</a></li>
+<li><a href="suburban-tourist-accessibility-beijing.html">郊区旅游景点的多模式交通可达性</a></li>
+<li><a href="resident-activity-travel-competing-risk.html">居民日常活动-出行行为：模式、持续时间与竞争</a></li>
+<li><a href="reservation-shared-parking-environmental-benefits.html">预约式共享停车的环境效益评估</a></li>
+<li><a href="left-turning-moped-behavior-yancheng.html">信号交叉口左转电动车交通行为分析</a></li>
+<li><a href="night-supplemental-light-young-drivers.html">道路监控补光灯对青年驾驶员夜间行车安全的影响</a></li>
+<li><a href="drt-cancellation-bounded-rationality.html">考虑有限理性乘客取消行为的需求响应公交两阶段模型</a></li>
+</ul>
+</div>
+</section>
+</article>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="../publications.html">科研成果目录</a></li>
+          <li><a href="../tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="../tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="../tools.html">科研工作台</a></li>
+          <li><a href="../calls.html">征稿与招标</a></li>
+          <li><a href="../library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js?v=20261228"></script>
+<script>
+document.querySelectorAll("[data-copy-bib]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var el = document.getElementById(btn.getAttribute("data-copy-bib"));
+    var st = btn.parentNode.querySelector("[data-copy-status]");
+    var txt = el ? el.textContent : "";
+    function ok(){ if(st) st.textContent = "已复制"; }
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); ok();}catch(e){ if(st) st.textContent="请手动复制"; } document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body>
+</html>

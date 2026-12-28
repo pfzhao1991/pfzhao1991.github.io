@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>共享停车泊位的分配-定价-收益分配机制 · 赵鹏飞科研科普</title>
+  <meta name="description" content="王鹏飞、关宏志、刘鹏、赵鹏飞、韩艳、岳昊发表于《中国公路学报》2020 年第 33 卷第 2 期的共享停车泊位分配-定价-收益分配机制论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css?v=20261228">
+</head>
+<body data-page="paper-detail" data-root="../">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="../index.html">首页</a>
+      <a class="drawer-section-link" href="../publications.html">科研成果</a>
+      <a class="drawer-section-link" href="../tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="../tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="../models.html">模型与动画</a>
+      <a class="drawer-section-link" href="../tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="../calls.html">征稿与招标</a>
+      <a class="drawer-section-link" href="../library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a>
+      <a class="drawer-sub-link" href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="../library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="../index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="../library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="../tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html">科研成果</a>
+        <a href="../tracker-journals.html">期刊追踪</a>
+        <a href="../tracker-hotspots.html">热点追踪</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工作台</a>
+        <a href="../calls.html">征稿与招标</a>
+        <a href="../library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  
+  <article class="paper-detail">
+<header class="paper-hero">
+<div class="wrap">
+<p class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="../publications.html">科研成果</a><span>/</span>论文详解</p>
+<p class="kicker">精选论文详解</p>
+<p class="tags"><span class="tag">城市停车</span><span class="tag">共享停车</span><span class="tag">组合拍卖</span><span class="tag">沙普利值</span><span class="tag">2020</span></p>
+<h1>共享车位怎么分、怎么定价、收益怎么分：拍卖与沙普利值的组合机制</h1>
+<p class="orig-title">Mechanisms of Allocation/Pricing/Revenue Distribution for Shared Parking Lots（共享停车泊位的分配-定价-收益分配机制）</p>
+<p class="meta-line">王鹏飞，关宏志，刘鹏*（通信作者），赵鹏飞，韩艳，岳昊</p>
+<p class="meta-line">中国公路学报，2020，33(2)：158-169</p>
+<p class="meta-line"><a href="https://doi.org/10.19721/j.cnki.1001-7372.2020.02.015">DOI: 10.19721/j.cnki.1001-7372.2020.02.015</a></p>
+<p class="license-note">原文版权归《中国公路学报》编辑部所有。本页不提供全文 PDF。图为依据原论文数据和逻辑重绘的中文示意图，表格中的数字摘自原文表 1、表 3、表 4。</p>
+</div>
+</header>
+<section>
+<div class="wrap">
+<h2>一分钟看懂</h2>
+<div class="explain-grid">
+<article class="card"><h3>现实问题</h3><p>共享停车把闲置泊位拿出来给别人用，但一个区域里有多个地块、多种停车时间模式，谁该拿到哪个时段的泊位、收多少钱、收益又怎样在泊位提供者之间分配？</p></article>
+<article class="card"><h3>为什么重要</h3><p>分配不公或定价不当，会让出行者隐瞒真实偏好，也会让泊位提供者缺乏共享积极性。</p></article>
+<article class="card"><h3>方法新在哪里</h3><p>构建停车许可证的最优分配-定价模型（最优分配是组合拍卖竞胜标确定问题，NP 困难）；用 Benders 分解原理、对偶理论和新型升价拍卖代理系统构造“调优法”进行拍卖；再用沙普利值法按对社会福利的贡献分配收益。</p></article>
+<article class="card"><h3>主要结论</h3><p>数值试验中调优法在 5 步之内收敛，并得到与直接求解固定时间容量问题一致的最小竞争均衡价格；收益按贡献分配，各地块泊位提供者的收益并不相同。</p></article>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>研究背景与痛点</h2>
+<p>原文指出，共享停车泊位（简称“共享泊位”）制度可以有效地盘活闲置的停车资源、满足出行者的错时停车需求，又可以节约用地。共享泊位的收费定价则一直是学术界及政府关心的热点问题。</p><p>原文归纳既有研究的不足：均以单一居住区为研究对象，未考虑多块性质相同或不同的地块；先行研究中假定单位时间段停车价格已预先确定；未指明通过何种机制可以保证出行者对自己选择偏好的真实申报；不同时间模式的共享停车资源提供者对社会福利、地块收益的贡献程度不同，需要有针对性的收益分配机制。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心方法与模型框架</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 544" role="img" aria-label="分配-定价-收益分配机制" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="544" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">分配-定价-收益分配机制</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文摘要与模型框架重绘</text><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16324f"/></marker></defs><rect x="36.0" y="104" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#1f6f8b" stroke-width="2"/><rect x="36.0" y="104" width="486.0" height="48" rx="14" fill="#1f6f8b"/><rect x="36.0" y="134" width="486.0" height="18" fill="#1f6f8b"/><text x="279.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">出行者偏好</text><text x="279.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">选择地块与停车时间模式</text><text x="279.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">效用 = 评价额度 − 许可证价格</text><text x="279.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">各地块、各时间模式的许可证</text><line x1="530.0" y1="185.0" x2="570.0" y2="185.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="104" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#d9822b" stroke-width="2"/><rect x="578.0" y="104" width="486.0" height="48" rx="14" fill="#d9822b"/><rect x="578.0" y="134" width="486.0" height="18" fill="#d9822b"/><text x="821.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">最优分配-定价</text><text x="821.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">组合拍卖竞胜标确定问题</text><text x="821.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">NP 困难问题</text><text x="821.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">目标：社会福利最大化</text><line x1="821.0" y1="272" x2="821.0" y2="306" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="316" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#3a8a5b" stroke-width="2"/><rect x="578.0" y="316" width="486.0" height="48" rx="14" fill="#3a8a5b"/><rect x="578.0" y="346" width="486.0" height="18" fill="#3a8a5b"/><text x="821.0" y="348" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">调优法拍卖</text><text x="821.0" y="398" text-anchor="middle" font-size="15.5" fill="#1c2834">Benders 分解原理</text><text x="821.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">对偶理论</text><text x="821.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">新型升价拍卖代理系统</text><line x1="570.0" y1="397.0" x2="530.0" y2="397.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="36.0" y="316" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#9b4d7a" stroke-width="2"/><rect x="36.0" y="316" width="486.0" height="48" rx="14" fill="#9b4d7a"/><rect x="36.0" y="346" width="486.0" height="18" fill="#9b4d7a"/><text x="279.0" y="348" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">收益分配</text><text x="279.0" y="398" text-anchor="middle" font-size="15.5" fill="#1c2834">沙普利值法</text><text x="279.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">按对社会福利的贡献程度</text><text x="279.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">不同提供者组合下的社会福利</text><text x="36" y="514" font-size="15" fill="#5c6b7a">平台管理者、泊位提供者和泊位使用者三方参与；许可证限定在指定时间段与指定地块停车。</text></svg><figcaption>依据原论文的机制框架重绘。</figcaption></figure><p>购买地块 i、停车时间模式 r 的许可证的出行者 a 所获得的效用，定义为各地块及停车时间模式的许可证评价额度与相应许可证价格之差。</p><p>原文结果表明：相较 VCG 机制与 Leonard 机制，调优法不仅可精确求解停车许可证的最优分配-定价，而且在算法最坏时间复杂度方面拥有更高效率；在调优法的每个步骤中，即使分配并非最优，机制给出的收费定价依然具有防止策略性操作的性质；新型升价拍卖代理系统拥有多项式型的最坏时间复杂度。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>数据与实验设计</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>数值</th><th>说明（摘录）</th></tr></thead><tbody><tr><td>出行者数量</td><td>30</td><td>—</td></tr><tr><td>地块数量</td><td>3</td><td>A，B，C</td></tr><tr><td>参与者种类数（等同于停车许可证种类数）</td><td>6</td><td>A，B1，B2，C1，C2，C3（泊位提供种类见图 4）</td></tr><tr><td>各参与者提供的泊位总数</td><td>30</td><td>A，B1，B2，C1，C2，C3 类泊位提供者的数量均为 5 人</td></tr><tr><td>停车时间模式种类数</td><td>4</td><td>白天/夜间（各 8 h）、上午/下午（各 4 h）</td></tr><tr><td>出行者对本次出行意愿支付的最高额度 w^a/(元·h⁻¹)</td><td>10~15</td><td>[10,15] 区间内的随机整数</td></tr><tr><td>距离价值 γ/(元·km·次⁻¹)</td><td>0（最希望）~1（其他选择）</td><td>假设出行者最希望停车地块距离目的地的地块步行距离均为 1 km</td></tr><tr><td>距离价值 γ′/(元·km·次⁻¹)</td><td>[8,12] 区间内的随机整数</td><td>单位“次”表示停车次数</td></tr><tr><td>时间价值 β^a/(元·h⁻¹)</td><td>0（最希望）~5（其他选择）</td><td>出行者对于其计划停车时间模式以外的停车时间模式的时间价值为 5 元·h⁻¹</td></tr><tr><td>停车许可证的单位价格/元</td><td>1</td><td>—</td></tr></tbody></table></div><p class="source-note">摘自原论文表 1「试验数值设定」。</p><p>数值试验中，出行者数量为 30 名，地块为 A、B、C 三块，停车许可证种类共 6 种。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>关键实证发现</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="各类停车许可证的最优价格" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">各类停车许可证的最优价格</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文表 3 重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">22</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">44</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">66</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">88</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">110</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">最优价格 / 元</text><rect x="159.2" y="186.0" width="60.0" height="264.0" fill="#1f6f8b" rx="3"/><text x="189.2" y="179.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">88</text><text x="189.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">A</text><rect x="317.5" y="321.0" width="60.0" height="129.0" fill="#1f6f8b" rx="3"/><text x="347.5" y="314.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">43</text><text x="347.5" y="480" text-anchor="middle" font-size="15" fill="#1c2834">B1</text><rect x="475.8" y="321.0" width="60.0" height="129.0" fill="#1f6f8b" rx="3"/><text x="505.8" y="314.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">43</text><text x="505.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">B2</text><rect x="634.2" y="324.0" width="60.0" height="126.0" fill="#1f6f8b" rx="3"/><text x="664.2" y="317.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">42</text><text x="664.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">C1</text><rect x="792.5" y="318.0" width="60.0" height="132.0" fill="#1f6f8b" rx="3"/><text x="822.5" y="311.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">44</text><text x="822.5" y="480" text-anchor="middle" font-size="15" fill="#1c2834">C2</text><rect x="950.8" y="195.0" width="60.0" height="255.0" fill="#1f6f8b" rx="3"/><text x="980.8" y="188.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">85</text><text x="980.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">C3</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">最优价格/元</text></svg><figcaption>数据摘自原论文表 3「停车许可证的最优收费定价」。</figcaption></figure><figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="每类泊位提供者的总收益分配" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">每类泊位提供者的总收益分配</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文表 4 重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">52</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">104</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">156</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">208</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">260</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">总收益 / 元</text><rect x="159.2" y="180.7" width="60.0" height="269.3" fill="#1f6f8b" rx="3"/><text x="189.2" y="173.7" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">212.21</text><text x="189.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">A</text><rect x="317.5" y="347.8" width="60.0" height="102.2" fill="#1f6f8b" rx="3"/><text x="347.5" y="340.8" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">80.54</text><text x="347.5" y="480" text-anchor="middle" font-size="15" fill="#1c2834">B1</text><rect x="475.8" y="187.5" width="60.0" height="262.5" fill="#1f6f8b" rx="3"/><text x="505.8" y="180.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">206.81</text><text x="505.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">B2</text><rect x="634.2" y="332.4" width="60.0" height="117.6" fill="#1f6f8b" rx="3"/><text x="664.2" y="325.4" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">92.68</text><text x="664.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">C1</text><rect x="792.5" y="318.2" width="60.0" height="131.8" fill="#1f6f8b" rx="3"/><text x="822.5" y="311.2" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">103.88</text><text x="822.5" y="480" text-anchor="middle" font-size="15" fill="#1c2834">C2</text><rect x="950.8" y="190.1" width="60.0" height="259.9" fill="#1f6f8b" rx="3"/><text x="980.8" y="183.1" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">204.75</text><text x="980.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">C3</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">总收益/元</text></svg><figcaption>数据摘自原论文表 4「每类泊位提供者的总收益分配」。</figcaption></figure><div class="table-wrap"><table><thead><tr><th>种类</th><th>A</th><th>B1</th><th>B2</th><th>C1</th><th>C2</th><th>C3</th></tr></thead><tbody><tr><td>最优价格/元</td><td>88</td><td>43</td><td>43</td><td>42</td><td>44</td><td>85</td></tr><tr><td>总收益/元</td><td>212.21</td><td>80.54</td><td>206.81</td><td>92.68</td><td>103.88</td><td>204.75</td></tr></tbody></table></div><p class="source-note">分别摘自原论文表 3 与表 4。</p><p>原文说明，由于共享泊位数量与出行者数量相等，每位出行者都分配到了 1 枚停车许可证；即便停车时间模式相同，不同用地的停车许可证最优定价也会存在差异（如 A 与 C3，B1 与 C1），原因是出行者的选择偏好造成的。</p><p>调优法的计算过程显示：即使初始假设值并不理想（仅实现社会福利最大值的 20%），调优法也可以使社会福利在较少步骤之内达到较高值，并在有限的步骤之内（共 5 步）收敛。</p><p>收益分配方面，原文指出不同类别泊位提供者获得的总收益一般不同；可提供全白天、夜间和全夜间（A、C3 类）的共享停车资源的地块收益相对较高，每位泊位提供者的收益分别为 42.44 元·人⁻¹、40.95 元·人⁻¹、41.36 元·人⁻¹；只能提供上午或下午的 B1、C1、C2 类地块收益相对较低，分别为 16.11 元·人⁻¹、18.54 元·人⁻¹、20.78 元·人⁻¹。</p><p>原文还指出，固定时间容量条件下的新型升价拍卖代理系统计算结果与直接求解固定时间容量问题所得结果一致，调优法的计算结果与 VCG 机制、Leonard 机制的计算结果一致，都得出了最小竞争均衡价格。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>工程与政策启示</h2>
+<p>对共享停车平台：可以通过拍卖机制同时决定“分给谁”和“收多少钱”，并诱导出行者如实申报偏好；收益分配则可以按各泊位提供者对社会福利的贡献来计算。</p><p>原文在结语中说明，机制构建的目的是为了平衡共享停车资源的供需矛盾，保证共享泊位社会福利最大化，提高泊位提供者参与共享泊位的积极性。</p><p>原文也列出局限：持有停车许可证的出行者可能在比指定时间早到或迟到；尚未考虑区域中共享泊位与社会公共停车泊位共存的情况。</p>
+<aside class="local-pdf local-pdf-panel" data-local-pdf-key="shared-parking-allocation-pricing-revenue">
+<h2>本机原文</h2>
+<p>公开页面不提供 PDF，访客只能看到本页内容。在您自己的电脑上绑定本地论文文件夹后，可在此处打开对应的原始 PDF。绑定信息只保存在本机浏览器中，不会上传。</p>
+<div data-local-pdf-slot="shared-parking-allocation-pricing-revenue"></div>
+</aside>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>引用信息</h2>
+<div class="citation">
+<p>王鹏飞，关宏志，刘鹏，赵鹏飞，韩艳，岳昊．共享停车泊位的分配-定价-收益分配机制[J]．中国公路学报，2020，33(2)：158-169．</p>
+<p><a href="https://doi.org/10.19721/j.cnki.1001-7372.2020.02.015">https://doi.org/10.19721/j.cnki.1001-7372.2020.02.015</a></p>
+<p class="var-note">文章编号 1001-7372(2020)02-0158-12。收稿日期 2018-10-21。</p>
+</div>
+<h3>BibTeX</h3>
+<pre id="bibtex-shared-parking-allocation-pricing-revenue" style="white-space:pre-wrap;word-break:break-word;background:var(--surface-2, rgba(127,127,127,.08));padding:12px 14px;border-radius:8px;font-size:13.5px;">@article{wang2020allocation,
+  title   = {共享停车泊位的分配-定价-收益分配机制},
+  author  = {王鹏飞 and 关宏志 and 刘鹏 and 赵鹏飞 and 韩艳 and 岳昊},
+  journal = {中国公路学报},
+  year    = {2020},
+  volume  = {33},
+  number  = {2},
+  pages   = {158--169},
+  doi     = {10.19721/j.cnki.1001-7372.2020.02.015}
+}</pre>
+<p><button type="button" class="btn sm" data-copy-bib="bibtex-shared-parking-allocation-pricing-revenue">复制 BibTeX</button> <span data-copy-status style="font-size:13px;color:var(--muted);"></span></p>
+<p><a href="../publications.html">返回科研成果目录</a></p>
+<h3>其他论文详解</h3>
+<ul class="showcase-links">
+<li><a href="hsa-fast-charging.html">服务区多类型快充配置优化</a></li>
+<li><a href="amdp-dual-mode-privacy.html">双模式差分隐私数据发布</a></li>
+<li><a href="semantic-spatial-charging-utilization.html">公共充电站利用率的语义-空间分析</a></li>
+<li><a href="rainbow-dqn-ebus-timetable.html">基于彩虹深度 Q 网络的电动公交时刻表优化</a></li>
+<li><a href="parking-permit-dynamic-supply.html">停车许可证的动态最优供给策略</a></li>
+<li><a href="group-walking-patterns-evacuation.html">结伴行走模式对行人疏散的影响</a></li>
+<li><a href="dyads-counter-flow-experiment.html">对向行人流中二人组的实验研究</a></li>
+<li><a href="subway-corridor-social-group-walking.html">地铁通道中行人社会群体的行走行为</a></li>
+<li><a href="rail-crossing-pedestrian-flow-control.html">轨道交通十字客流管控方法</a></li>
+<li><a href="driver-sleepiness-rvm-detection.html">基于相关向量机的驾驶员困倦检测</a></li>
+<li><a href="robust-shared-parking-allocation-uncertainty.html">考虑到达离开不确定性的共享泊位鲁棒分配</a></li>
+<li><a href="suburban-tourist-accessibility-beijing.html">郊区旅游景点的多模式交通可达性</a></li>
+<li><a href="resident-activity-travel-competing-risk.html">居民日常活动-出行行为：模式、持续时间与竞争</a></li>
+<li><a href="reservation-shared-parking-environmental-benefits.html">预约式共享停车的环境效益评估</a></li>
+<li><a href="left-turning-moped-behavior-yancheng.html">信号交叉口左转电动车交通行为分析</a></li>
+<li><a href="night-supplemental-light-young-drivers.html">道路监控补光灯对青年驾驶员夜间行车安全的影响</a></li>
+<li><a href="drt-cancellation-bounded-rationality.html">考虑有限理性乘客取消行为的需求响应公交两阶段模型</a></li>
+</ul>
+</div>
+</section>
+</article>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="../publications.html">科研成果目录</a></li>
+          <li><a href="../tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="../tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="../tools.html">科研工作台</a></li>
+          <li><a href="../calls.html">征稿与招标</a></li>
+          <li><a href="../library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js?v=20261228"></script>
+<script>
+document.querySelectorAll("[data-copy-bib]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var el = document.getElementById(btn.getAttribute("data-copy-bib"));
+    var st = btn.parentNode.querySelector("[data-copy-status]");
+    var txt = el ? el.textContent : "";
+    function ok(){ if(st) st.textContent = "已复制"; }
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); ok();}catch(e){ if(st) st.textContent="请手动复制"; } document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body>
+</html>

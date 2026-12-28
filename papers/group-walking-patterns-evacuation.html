@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>结伴行走模式对行人疏散的影响 · 赵鹏飞科研科普</title>
+  <meta name="description" content="赵鹏飞、孙立山、姚丽亚、崔丽、张开力发表于 Transportation Research Record 2604（2017）的结伴行走模式对行人疏散影响论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css?v=20261228">
+</head>
+<body data-page="paper-detail" data-root="../">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="../index.html">首页</a>
+      <a class="drawer-section-link" href="../publications.html">科研成果</a>
+      <a class="drawer-section-link" href="../tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="../tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="../models.html">模型与动画</a>
+      <a class="drawer-section-link" href="../tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="../calls.html">征稿与招标</a>
+      <a class="drawer-section-link" href="../library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a>
+      <a class="drawer-sub-link" href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="../library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="../index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="../library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="../tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html">科研成果</a>
+        <a href="../tracker-journals.html">期刊追踪</a>
+        <a href="../tracker-hotspots.html">热点追踪</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工作台</a>
+        <a href="../calls.html">征稿与招标</a>
+        <a href="../library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  
+  <article class="paper-detail">
+<header class="paper-hero">
+<div class="wrap">
+<p class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="../publications.html">科研成果</a><span>/</span>论文详解</p>
+<p class="kicker">精选论文详解</p>
+<p class="tags"><span class="tag">行人交通</span><span class="tag">疏散仿真</span><span class="tag">社会群体</span><span class="tag">多智能体</span><span class="tag">2017</span></p>
+<h1>结伴疏散时并排走还是前后走？三种行走模式的仿真比较</h1>
+<p class="orig-title">Analysis of Impact of Group Walking Patterns on Pedestrian Evacuation</p>
+<p class="meta-line">Pengfei Zhao，Lishan Sun，Liya Yao，Li Cui，Kaili Zhang</p>
+<p class="meta-line">Transportation Research Record: Journal of the Transportation Research Board, No. 2604, 2017, pp. 71–81</p>
+<p class="meta-line"><a href="https://doi.org/10.3141/2604-09">DOI: 10.3141/2604-09</a></p>
+<p class="license-note">原文版权归原出版方所有。本页不提供全文 PDF。图为依据原论文数据和逻辑重绘的中文示意图，表格中的数字摘自原文 Table 1 及正文。</p>
+</div>
+</header>
+<section>
+<div class="wrap">
+<h2>一分钟看懂</h2>
+<div class="explain-grid">
+<article class="card"><h3>现实问题</h3><p>疏散时很多人是结伴而行的，群体成员为保持聚合会相互约束。并排、前后成链或两者混合，哪种走法更有利于疏散？</p></article>
+<article class="card"><h3>为什么重要</h3><p>疏散预案和设施设计如果只把行人当作互不相关的个体，可能低估或误判群体行为对疏散时间和安全的影响。</p></article>
+<article class="card"><h3>方法新在哪里</h3><p>基于行为理论提出多智能体人群仿真模型，考察并排（line-abreast）、链式（chain）和混合（mixed）三种结伴行走模式，并在不同密度、不同群体规模比例分布和速度同质/异质条件下定量评估。</p></article>
+<article class="card"><h3>主要结论</h3><p>高密度下链式模式疏散时间最短，中等密度下混合模式表现更好；不同群体规模分布下混合模式的疏散效率最高；速度同质时疏散效率高于速度异质。原文推荐链式模式配合速度同质作为疏散中的最优行走模式。</p></article>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>研究背景与痛点</h2>
+<p>原文指出，理解疏散中结伴行人的行走模式，对于制定有效应对突发事件的政策、程序和组织安排十分重要。结伴行人组成的人群中，行人的运动受到保持聚合的明显约束。</p><p>原文所说的“群体”是社会学意义上的群体，不仅指碰巧走在一起的行人，也包括有社会联系、有意一起行走的行人。</p><p>研究目标是考察影响疏散中行人流动态的因素，包括群体行走模式、行人密度、不同规模子群体的比例分布以及速度异质性。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心方法与模型框架</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 568" role="img" aria-label="多智能体群体疏散仿真框架" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="568" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">多智能体群体疏散仿真框架</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文研究设计重绘</text><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16324f"/></marker></defs><rect x="36.0" y="104" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#1f6f8b" stroke-width="2"/><rect x="36.0" y="104" width="486.0" height="48" rx="14" fill="#1f6f8b"/><rect x="36.0" y="134" width="486.0" height="18" fill="#1f6f8b"/><text x="279.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">行为理论基础</text><text x="279.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">群体保持聚合</text><text x="279.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">社会联系下的结伴行走</text><text x="279.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">个体、二人、三人、四人群体</text><line x1="530.0" y1="185.0" x2="570.0" y2="185.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="104" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#d9822b" stroke-width="2"/><rect x="578.0" y="104" width="486.0" height="48" rx="14" fill="#d9822b"/><rect x="578.0" y="134" width="486.0" height="18" fill="#d9822b"/><text x="821.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">三种行走模式</text><text x="821.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">并排模式</text><text x="821.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">链式模式</text><text x="821.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">混合模式</text><line x1="821.0" y1="272" x2="821.0" y2="306" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="316" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#3a8a5b" stroke-width="2"/><rect x="578.0" y="316" width="486.0" height="48" rx="14" fill="#3a8a5b"/><rect x="578.0" y="346" width="486.0" height="18" fill="#3a8a5b"/><text x="821.0" y="348" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">情景变量</text><text x="821.0" y="398" text-anchor="middle" font-size="15.5" fill="#1c2834">初始密度 1、3、5、7 人/m²</text><text x="821.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">四种群体规模比例方案</text><text x="821.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">速度同质 / 速度异质</text><line x1="570.0" y1="397.0" x2="530.0" y2="397.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="36.0" y="316" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#9b4d7a" stroke-width="2"/><rect x="36.0" y="316" width="486.0" height="48" rx="14" fill="#9b4d7a"/><rect x="36.0" y="346" width="486.0" height="18" fill="#9b4d7a"/><text x="279.0" y="348" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">评价指标</text><text x="279.0" y="398" text-anchor="middle" font-size="15.5" fill="#1c2834">疏散剩余人数</text><text x="279.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">总疏散时间</text><text x="279.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">疏散时间-密度拟合</text><text x="36" y="514" font-size="15" fill="#5c6b7a">速度设定：个体、二人、三人、四人群体分别为 1.22 ± 0.16、0.92 </text><text x="36" y="538" font-size="15" fill="#5c6b7a">± 0.18、0.73 ± 0.10、0.65 ± 0.04 m/s（原文引自文献[17]）。</text></svg><figcaption>依据原论文的模型与实验设计重绘。</figcaption></figure><p>原文用疏散过程中的剩余人数和总疏散时间衡量疏散效率，并用 Belehradek 模型、线性模型和幂函数模型拟合疏散时间 T 与行人密度 ρ 的关系。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>数据与实验设计</h2>
+<div class="table-wrap"><table><thead><tr><th>模型</th><th>混合模式</th><th>并排模式</th><th>链式模式</th></tr></thead><tbody><tr><td>Belehradek 方程</td><td>T = 209.30344 × (ρ − 1)^1.13583</td><td>T = 230.9286 × (ρ − 1)^1.11651</td><td>T = 194.87324 × (ρ − 1)^1.11371</td></tr><tr><td>Belehradek R²</td><td>0.80546</td><td>0.91954</td><td>0.87472</td></tr><tr><td>线性方程</td><td>T = −627.4 + 334.6ρ</td><td>T = −584.05 + 331.45ρ</td><td>T = −499.99 + 288.1ρ</td></tr><tr><td>线性 R²</td><td>0.81250</td><td>0.91994</td><td>0.87995</td></tr><tr><td>幂函数方程</td><td>T = 1.49553ρ^3.72411</td><td>T = 18.43205ρ^2.40524</td><td>T = 6.72733ρ^2.86197</td></tr><tr><td>幂函数 R²</td><td>0.99846</td><td>0.99616</td><td>0.99994</td></tr></tbody></table></div><p class="source-note">摘自原论文 Table 1「Modeling Evacuation Time and Pedestrian Density」。</p><p>群体规模比例方案来自北京的实地场景：方案 1 为大王路地铁站工作日高峰，方案 2 为北京工业大学，方案 3 为大王路地铁站非工作日高峰，方案 4 为北京展览馆（原文 Figure 7 图注）。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>关键实证发现</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="三种拟合模型的决定系数 R²" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">三种拟合模型的决定系数 R²</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文 Table 1 重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.23</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.46</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.69</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.92</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">1.15</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">R²</text><rect x="174.3" y="218.9" width="60.0" height="231.1" fill="#1f6f8b" rx="3"/><text x="204.3" y="211.9" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.80546</text><rect x="238.3" y="186.1" width="60.0" height="263.9" fill="#d9822b" rx="3"/><text x="268.3" y="179.1" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.91954</text><rect x="302.3" y="199.0" width="60.0" height="251.0" fill="#3a8a5b" rx="3"/><text x="332.3" y="192.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.87472</text><text x="268.3" y="480" text-anchor="middle" font-size="15" fill="#1c2834">Belehradek 模型</text><rect x="491.0" y="216.8" width="60.0" height="233.2" fill="#1f6f8b" rx="3"/><text x="521.0" y="209.8" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.8125</text><rect x="555.0" y="186.0" width="60.0" height="264.0" fill="#d9822b" rx="3"/><text x="585.0" y="179.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.91994</text><rect x="619.0" y="197.5" width="60.0" height="252.5" fill="#3a8a5b" rx="3"/><text x="649.0" y="190.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.87995</text><text x="585.0" y="480" text-anchor="middle" font-size="15" fill="#1c2834">线性模型</text><rect x="807.7" y="163.5" width="60.0" height="286.5" fill="#1f6f8b" rx="3"/><text x="837.7" y="156.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.99846</text><rect x="871.7" y="164.1" width="60.0" height="285.9" fill="#d9822b" rx="3"/><text x="901.7" y="157.1" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.99616</text><rect x="935.7" y="163.1" width="60.0" height="286.9" fill="#3a8a5b" rx="3"/><text x="965.7" y="156.1" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.99994</text><text x="901.7" y="480" text-anchor="middle" font-size="15" fill="#1c2834">幂函数模型</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">混合模式</text><rect x="212.0" y="513" width="18" height="18" rx="3" fill="#d9822b"/><text x="238.0" y="528" font-size="15" fill="#1c2834">并排模式</text><rect x="314.0" y="513" width="18" height="18" rx="3" fill="#3a8a5b"/><text x="340.0" y="528" font-size="15" fill="#1c2834">链式模式</text></svg><figcaption>幂函数模型在三种模式中拟合最好。数据摘自原论文 Table 1。</figcaption></figure><figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="速度异质相对速度同质时疏散时间的增幅" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">速度异质相对速度同质时疏散时间的增幅</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文正文数据重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">9</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">18</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">27</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">36</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">45</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">增幅 / %</text><rect x="238.3" y="312.1" width="60.0" height="137.9" fill="#1f6f8b" rx="3"/><text x="268.3" y="305.1" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">18.8%</text><text x="268.3" y="480" text-anchor="middle" font-size="15" fill="#1c2834">混合模式</text><rect x="555.0" y="257.9" width="60.0" height="192.1" fill="#1f6f8b" rx="3"/><text x="585.0" y="250.9" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">26.2%</text><text x="585.0" y="480" text-anchor="middle" font-size="15" fill="#1c2834">并排模式</text><rect x="871.7" y="197.7" width="60.0" height="252.3" fill="#1f6f8b" rx="3"/><text x="901.7" y="190.7" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">34.4%</text><text x="901.7" y="480" text-anchor="middle" font-size="15" fill="#1c2834">链式模式</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">疏散时间增幅</text></svg><figcaption>原文：混合、并排、链式模式的疏散时间分别增加 18.8%、26.2%、34.4%。</figcaption></figure><p>密度效应：低密度条件下，三种模式的疏散剩余人数几乎相同；中等密度下，混合模式疏散效率最高，链式次之，并排最低；高密度下，链式效率最高，并排次之，混合最低。原文解释，并排行走的行人容易阻挡后面的人，而混合模式在高密度下随机变换队形会造成混乱。</p><p>总疏散时间方面，原文指出高密度下混合模式疏散时间最长、并排次之、链式最短；中等密度下并排最长，链式略长于混合；低密度下三者基本相同。</p><p>群体规模分布：原文指出，无论哪种方案，在所研究的疏散房间布局和人数下，最优行走模式都是混合模式。最不利情形的疏散时间是最有利情形的 2.426 倍。</p><p>速度异质性：所有模式中，速度异质都比速度同质产生更长的疏散时间。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>工程与政策启示</h2>
+<p>原文结论认为，链式模式配合速度同质，是在考虑不同行走模式下行人交通疏散方案与设计的安全性和效率时推荐的最优行走模式。</p><p>该模型可用于行人设施规划、人群管理和为行人提供行走引导。未来工作将评估模型在数万人规模复杂场景（如体育赛事或宗教集会）中的表现。</p>
+<aside class="local-pdf local-pdf-panel" data-local-pdf-key="group-walking-patterns-evacuation">
+<h2>本机原文</h2>
+<p>公开页面不提供 PDF，访客只能看到本页内容。在您自己的电脑上绑定本地论文文件夹后，可在此处打开对应的原始 PDF。绑定信息只保存在本机浏览器中，不会上传。</p>
+<div data-local-pdf-slot="group-walking-patterns-evacuation"></div>
+</aside>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>引用信息</h2>
+<div class="citation">
+<p>Zhao, P., Sun, L., Yao, L., Cui, L., &amp; Zhang, K. (2017). Analysis of Impact of Group Walking Patterns on Pedestrian Evacuation. <em>Transportation Research Record, 2604</em>(1), 71–81.</p>
+<p><a href="https://doi.org/10.3141/2604-09">https://doi.org/10.3141/2604-09</a></p>
+<p class="var-note">卷期与页码依据原文页眉「Transportation Research Record 2604」及原文所载引用格式「No. 2604, 2017, pp. 71–81」。</p>
+</div>
+<h3>BibTeX</h3>
+<pre id="bibtex-group-walking-patterns-evacuation" style="white-space:pre-wrap;word-break:break-word;background:var(--surface-2, rgba(127,127,127,.08));padding:12px 14px;border-radius:8px;font-size:13.5px;">@article{zhao2017group,
+  title   = {Analysis of Impact of Group Walking Patterns on Pedestrian Evacuation},
+  author  = {Zhao, Pengfei and Sun, Lishan and Yao, Liya and Cui, Li and Zhang, Kaili},
+  journal = {Transportation Research Record},
+  year    = {2017},
+  volume  = {2604},
+  number  = {1},
+  pages   = {71--81},
+  doi     = {10.3141/2604-09}
+}</pre>
+<p><button type="button" class="btn sm" data-copy-bib="bibtex-group-walking-patterns-evacuation">复制 BibTeX</button> <span data-copy-status style="font-size:13px;color:var(--muted);"></span></p>
+<p><a href="../publications.html">返回科研成果目录</a></p>
+<h3>其他论文详解</h3>
+<ul class="showcase-links">
+<li><a href="hsa-fast-charging.html">服务区多类型快充配置优化</a></li>
+<li><a href="amdp-dual-mode-privacy.html">双模式差分隐私数据发布</a></li>
+<li><a href="semantic-spatial-charging-utilization.html">公共充电站利用率的语义-空间分析</a></li>
+<li><a href="rainbow-dqn-ebus-timetable.html">基于彩虹深度 Q 网络的电动公交时刻表优化</a></li>
+<li><a href="parking-permit-dynamic-supply.html">停车许可证的动态最优供给策略</a></li>
+<li><a href="shared-parking-allocation-pricing-revenue.html">共享停车泊位的分配-定价-收益分配机制</a></li>
+<li><a href="dyads-counter-flow-experiment.html">对向行人流中二人组的实验研究</a></li>
+<li><a href="subway-corridor-social-group-walking.html">地铁通道中行人社会群体的行走行为</a></li>
+<li><a href="rail-crossing-pedestrian-flow-control.html">轨道交通十字客流管控方法</a></li>
+<li><a href="driver-sleepiness-rvm-detection.html">基于相关向量机的驾驶员困倦检测</a></li>
+<li><a href="robust-shared-parking-allocation-uncertainty.html">考虑到达离开不确定性的共享泊位鲁棒分配</a></li>
+<li><a href="suburban-tourist-accessibility-beijing.html">郊区旅游景点的多模式交通可达性</a></li>
+<li><a href="resident-activity-travel-competing-risk.html">居民日常活动-出行行为：模式、持续时间与竞争</a></li>
+<li><a href="reservation-shared-parking-environmental-benefits.html">预约式共享停车的环境效益评估</a></li>
+<li><a href="left-turning-moped-behavior-yancheng.html">信号交叉口左转电动车交通行为分析</a></li>
+<li><a href="night-supplemental-light-young-drivers.html">道路监控补光灯对青年驾驶员夜间行车安全的影响</a></li>
+<li><a href="drt-cancellation-bounded-rationality.html">考虑有限理性乘客取消行为的需求响应公交两阶段模型</a></li>
+</ul>
+</div>
+</section>
+</article>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="../publications.html">科研成果目录</a></li>
+          <li><a href="../tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="../tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="../tools.html">科研工作台</a></li>
+          <li><a href="../calls.html">征稿与招标</a></li>
+          <li><a href="../library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js?v=20261228"></script>
+<script>
+document.querySelectorAll("[data-copy-bib]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var el = document.getElementById(btn.getAttribute("data-copy-bib"));
+    var st = btn.parentNode.querySelector("[data-copy-status]");
+    var txt = el ? el.textContent : "";
+    function ok(){ if(st) st.textContent = "已复制"; }
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); ok();}catch(e){ if(st) st.textContent="请手动复制"; } document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body>
+</html>

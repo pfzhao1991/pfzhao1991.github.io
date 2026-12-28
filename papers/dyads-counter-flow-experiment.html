@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>对向行人流中二人组的实验研究 · 赵鹏飞科研科普</title>
+  <meta name="description" content="Andrea Gorrini、Luca Crociani、Claudio Feliciani、赵鹏飞、Katsuhiro Nishinari、Stefania Bandini 在 PED2016 会议论文集发表的对向行人流中二人组实验论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css?v=20261228">
+</head>
+<body data-page="paper-detail" data-root="../">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="../index.html">首页</a>
+      <a class="drawer-section-link" href="../publications.html">科研成果</a>
+      <a class="drawer-section-link" href="../tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="../tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="../models.html">模型与动画</a>
+      <a class="drawer-section-link" href="../tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="../calls.html">征稿与招标</a>
+      <a class="drawer-section-link" href="../library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a>
+      <a class="drawer-sub-link" href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="../library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="../index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="../library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="../tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html">科研成果</a>
+        <a href="../tracker-journals.html">期刊追踪</a>
+        <a href="../tracker-hotspots.html">热点追踪</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工作台</a>
+        <a href="../calls.html">征稿与招标</a>
+        <a href="../library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  
+  <article class="paper-detail">
+<header class="paper-hero">
+<div class="wrap">
+<p class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="../publications.html">科研成果</a><span>/</span>论文详解</p>
+<p class="kicker">精选论文详解</p>
+<p class="tags"><span class="tag">行人交通</span><span class="tag">对向行人流</span><span class="tag">社会群体</span><span class="tag">控制实验</span><span class="tag">2016</span></p>
+<h1>两个人一起走，遇到对面来的人流会慢多少？一次对向行人流实验</h1>
+<p class="orig-title">Social Groups and Pedestrian Crowds: Experiment on Dyads in a Counter Flow Scenario</p>
+<p class="meta-line">Andrea Gorrini*（通讯作者），Luca Crociani，Claudio Feliciani，Pengfei Zhao，Katsuhiro Nishinari，Stefania Bandini</p>
+<p class="meta-line">Proceedings of the 8th International Conference on Pedestrian and Evacuation Dynamics (PED2016)，合肥，2016 年 10 月 17–21 日，Paper No. 41</p>
+<p class="meta-line">原文 PDF 未标注 DOI</p>
+<p class="license-note">原文版权归原出版方所有。本页不提供全文 PDF。图为依据原论文数据和逻辑重绘的中文示意图，表格中的数字摘自原文 Table 1。</p>
+</div>
+</header>
+<section>
+<div class="wrap">
+<h2>一分钟看懂</h2>
+<div class="explain-grid">
+<article class="card"><h3>现实问题</h3><p>行人群中很多是结伴的二人组。当两股方向相反的人流相遇时，二人组的速度和成员之间的距离会怎样变化？</p></article>
+<article class="card"><h3>为什么重要</h3><p>行人仿真模型的标定和验证需要真实的行为数据，而对向流与结伴行为的共同影响还缺少实验证据。</p></article>
+<article class="card"><h3>方法新在哪里</h3><p>在东京大学开展控制实验，设置 4 种流量比（0、0.167、0.333、0.5），用高处摄像机记录并用 PeTrack 软件追踪轨迹，比较单独行人和二人组成员的速度及二人组成员间的横向、纵向距离。</p></article>
+<article class="card"><h3>主要结论</h3><p>流量比增加会降低行人速度；双向流中二人组平均比单独行人慢 4%。无对向流时，二人组与单独行人的速度差异不显著。</p></article>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>研究背景与痛点</h2>
+<p>原文指出，行人动力学仿真系统可以测试拥挤城市设施的效率、舒适和安全，但模型需要根据人类行为的实证证据进行标定和验证。</p><p>研究目标是分析对向流量比与结伴（二人组）对行人群动态的潜在共同影响，为模型验证提供数据。二人组是人群中最常观察到的基本社会群体。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心方法与模型框架</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 622" role="img" aria-label="对向流二人组实验设计" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="622" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">对向流二人组实验设计</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文实验设置重绘</text><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16324f"/></marker></defs><rect x="36.0" y="104" width="486.0" height="188" rx="14" fill="#ffffff" stroke="#1f6f8b" stroke-width="2"/><rect x="36.0" y="104" width="486.0" height="48" rx="14" fill="#1f6f8b"/><rect x="36.0" y="134" width="486.0" height="18" fill="#1f6f8b"/><text x="279.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">参与者</text><text x="279.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">54 名参与者</text><text x="279.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">18 至 25 岁</text><text x="279.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">东京大学日本男学生</text><text x="279.0" y="264" text-anchor="middle" font-size="15.5" fill="#1c2834">24 人随机配对为二人组（44%）</text><line x1="530.0" y1="198.0" x2="570.0" y2="198.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="104" width="486.0" height="188" rx="14" fill="#ffffff" stroke="#d9822b" stroke-width="2"/><rect x="578.0" y="104" width="486.0" height="48" rx="14" fill="#d9822b"/><rect x="578.0" y="134" width="486.0" height="18" fill="#d9822b"/><text x="821.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">实验场地</text><text x="821.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">中央测量区 10 m × 3 m</text><text x="821.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">两侧缓冲 2 m × 3 m</text><text x="821.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">两个出发区 12 m × 3 m</text><text x="821.0" y="264" text-anchor="middle" font-size="15.5" fill="#1c2834">横向间距 0.5 m，纵向间距 1.5 m</text><line x1="821.0" y1="298" x2="821.0" y2="332" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="342" width="486.0" height="214" rx="14" fill="#ffffff" stroke="#3a8a5b" stroke-width="2"/><rect x="578.0" y="342" width="486.0" height="48" rx="14" fill="#3a8a5b"/><rect x="578.0" y="372" width="486.0" height="18" fill="#3a8a5b"/><text x="821.0" y="374" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">四种流量比</text><text x="821.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">0（单向）</text><text x="821.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">0.167</text><text x="821.0" y="476" text-anchor="middle" font-size="15.5" fill="#1c2834">0.333</text><text x="821.0" y="502" text-anchor="middle" font-size="15.5" fill="#1c2834">0.5（平衡对向流）</text><text x="821.0" y="528" text-anchor="middle" font-size="15.5" fill="#1c2834">每种程序重复 4 次</text><line x1="570.0" y1="449.0" x2="530.0" y2="449.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="36.0" y="342" width="486.0" height="214" rx="14" fill="#ffffff" stroke="#9b4d7a" stroke-width="2"/><rect x="36.0" y="342" width="486.0" height="48" rx="14" fill="#9b4d7a"/><rect x="36.0" y="372" width="486.0" height="18" fill="#9b4d7a"/><text x="279.0" y="374" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">观测与分析</text><text x="279.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">天顶位置高 21 m 的高清广角摄像机</text><text x="279.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">PeTrack 轨迹追踪</text><text x="279.0" y="476" text-anchor="middle" font-size="15.5" fill="#1c2834">双因素方差分析与回归</text><text x="36" y="592" font-size="15" fill="#5c6b7a">流量比指双向场景中较小流量占总流量的比例。</text></svg><figcaption>依据原论文第 2 节实验设置重绘。</figcaption></figure>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>数据与实验设计</h2>
+<div class="table-wrap"><table><thead><tr><th>程序</th><th>流量比</th><th>分组</th><th>速度 [m/s]</th><th>X 距离 [m]</th><th>Y 距离 [m]</th></tr></thead><tbody><tr><td>No. 1</td><td>0</td><td>合计</td><td>1.31 ± .10 SD</td><td>-</td><td>-</td></tr><tr><td>No. 1</td><td>0</td><td>单独行人</td><td>1.32 ± .11 SD</td><td>-</td><td>-</td></tr><tr><td>No. 1</td><td>0</td><td>二人组</td><td>1.30 ± .09 SD</td><td>.53 ± .21 SD</td><td>.23 ± .25 SD</td></tr><tr><td>No. 2</td><td>.167</td><td>合计</td><td>1.20 ± .13 SD</td><td>-</td><td>-</td></tr><tr><td>No. 2</td><td>.167</td><td>单独行人</td><td>1.22 ± .15 SD</td><td>-</td><td>-</td></tr><tr><td>No. 2</td><td>.167</td><td>二人组</td><td>1.16 ± .10 SD</td><td>.42 ± .13 SD</td><td>.23 ± .24 SD</td></tr><tr><td>No. 3</td><td>.333</td><td>合计</td><td>1.07 ± .09 SD</td><td>-</td><td>-</td></tr><tr><td>No. 3</td><td>.333</td><td>单独行人</td><td>1.08 ± .10 SD</td><td>-</td><td>-</td></tr><tr><td>No. 3</td><td>.333</td><td>二人组</td><td>1.05 ± .09 SD</td><td>.35 ± .17 SD</td><td>.31 ± .22 SD</td></tr><tr><td>No. 4</td><td>.5</td><td>合计</td><td>1.08 ± .10 SD</td><td>-</td><td>-</td></tr><tr><td>No. 4</td><td>.5</td><td>单独行人</td><td>1.10 ± .10 SD</td><td>-</td><td>-</td></tr><tr><td>No. 4</td><td>.5</td><td>二人组</td><td>1.07 ± .11 SD</td><td>.41 ± .13 SD</td><td>.26 ± .20 SD</td></tr></tbody></table></div><p class="source-note">摘自原论文 Table 1「Mean and standard deviation of results」。X、Y 距离为二人组成员相对群体几何中心（质心）的间距。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>关键实证发现</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="不同流量比下单独行人与二人组的平均速度" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">不同流量比下单独行人与二人组的平均速度</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文 Table 1 重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.32</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.64</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.96</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">1.28</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">1.6</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">速度 / (m/s)</text><rect x="166.8" y="177.8" width="60.0" height="272.2" fill="#1f6f8b" rx="3"/><text x="196.8" y="170.8" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.32</text><rect x="230.8" y="181.9" width="60.0" height="268.1" fill="#d9822b" rx="3"/><text x="260.8" y="174.9" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.3</text><text x="228.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0</text><rect x="404.2" y="198.4" width="60.0" height="251.6" fill="#1f6f8b" rx="3"/><text x="434.2" y="191.4" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.22</text><rect x="468.2" y="210.8" width="60.0" height="239.2" fill="#d9822b" rx="3"/><text x="498.2" y="203.8" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.16</text><text x="466.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.167</text><rect x="641.8" y="227.2" width="60.0" height="222.8" fill="#1f6f8b" rx="3"/><text x="671.8" y="220.2" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.08</text><rect x="705.8" y="233.4" width="60.0" height="216.6" fill="#d9822b" rx="3"/><text x="735.8" y="226.4" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.05</text><text x="703.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.333</text><rect x="879.2" y="223.1" width="60.0" height="226.9" fill="#1f6f8b" rx="3"/><text x="909.2" y="216.1" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.1</text><rect x="943.2" y="229.3" width="60.0" height="220.7" fill="#d9822b" rx="3"/><text x="973.2" y="222.3" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">1.07</text><text x="941.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.5</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">单独行人</text><rect x="212.0" y="513" width="18" height="18" rx="3" fill="#d9822b"/><text x="238.0" y="528" font-size="15" fill="#1c2834">二人组</text></svg><figcaption>横轴为流量比。数据摘自原论文 Table 1。</figcaption></figure><figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="二人组成员相对质心的 X、Y 距离" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">二人组成员相对质心的 X、Y 距离</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文 Table 1 重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.14</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.28</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.42</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.56</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">0.7</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">距离 / m</text><rect x="166.8" y="200.1" width="60.0" height="249.9" fill="#1f6f8b" rx="3"/><text x="196.8" y="193.1" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.53</text><rect x="230.8" y="341.6" width="60.0" height="108.4" fill="#d9822b" rx="3"/><text x="260.8" y="334.6" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.23</text><text x="228.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0</text><rect x="404.2" y="252.0" width="60.0" height="198.0" fill="#1f6f8b" rx="3"/><text x="434.2" y="245.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.42</text><rect x="468.2" y="341.6" width="60.0" height="108.4" fill="#d9822b" rx="3"/><text x="498.2" y="334.6" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.23</text><text x="466.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.167</text><rect x="641.8" y="285.0" width="60.0" height="165.0" fill="#1f6f8b" rx="3"/><text x="671.8" y="278.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.35</text><rect x="705.8" y="303.9" width="60.0" height="146.1" fill="#d9822b" rx="3"/><text x="735.8" y="296.9" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.31</text><text x="703.8" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.333</text><rect x="879.2" y="256.7" width="60.0" height="193.3" fill="#1f6f8b" rx="3"/><text x="909.2" y="249.7" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.41</text><rect x="943.2" y="327.4" width="60.0" height="122.6" fill="#d9822b" rx="3"/><text x="973.2" y="320.4" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">0.26</text><text x="941.2" y="480" text-anchor="middle" font-size="15" fill="#1c2834">0.5</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">X 距离</text><rect x="212.0" y="513" width="18" height="18" rx="3" fill="#d9822b"/><text x="238.0" y="528" font-size="15" fill="#1c2834">Y 距离</text></svg><figcaption>数据摘自原论文 Table 1。</figcaption></figure><p>双因素方差分析显示，流量比因素影响显著 [F(3,856) = 242.777, p &lt; .000]，分组因素影响显著 [F(1,856) = 26.946, p &lt; .000]，两者交互作用不显著 [F(3,856) = 1.008, p = .388]。</p><p>线性回归显示总体速度受流量比增加影响 [F(1,862) = 546.039, p &lt; .000，R² 为 .388；speed = 1.287 − .489 × flow ratio]。事后 Tukey 检验显示，程序 No. 3（流量比 .333）与 No. 4（流量比 .5）的速度差异不显著（p = .406）。</p><p>单向流（流量比 0）中单独行人与二人组速度差异不显著（p = .05056）；程序 No. 2、No. 3、No. 4 中单独行人平均速度（1.13 m/s ± .08）与二人组（1.09 m/s ± .06）差异显著（p &lt; .000）。</p><p>流量比对二人组 X 距离影响显著 [F(3,188) = 9.531, p &lt; .000]，对 Y 距离影响不显著 [F(3,188) = 1.197, p = .312]。X 距离对二人组速度有显著影响 [speed of dyads = 1.017 + .381 × X-distance]。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>工程与政策启示</h2>
+<p>原文结论：关于对向流的假设得到部分证实，对向流会降低行人速度；不平衡流量比 .333 与平衡流量比 .5 表现出相同的特性。</p><p>关于结伴的假设也得到部分证实：无对向流时，二人组成员以并排模式自由行走，平均欧氏距离为 .64 m ± .18 SD；双向流中二人组平均比单独行人慢 4%，成员走得更近，平均欧氏距离为 .56 m ± .12 SD，并会从并排调整为斜向和/或河流状队形。</p><p>这些结果可为行人群建模与仿真的验证提供数据。</p>
+<aside class="local-pdf local-pdf-panel" data-local-pdf-key="dyads-counter-flow-experiment">
+<h2>本机原文</h2>
+<p>公开页面不提供 PDF，访客只能看到本页内容。在您自己的电脑上绑定本地论文文件夹后，可在此处打开对应的原始 PDF。绑定信息只保存在本机浏览器中，不会上传。</p>
+<div data-local-pdf-slot="dyads-counter-flow-experiment"></div>
+</aside>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>引用信息</h2>
+<div class="citation">
+<p>Gorrini, A., Crociani, L., Feliciani, C., Zhao, P., Nishinari, K., &amp; Bandini, S. (2016). Social Groups and Pedestrian Crowds: Experiment on Dyads in a Counter Flow Scenario. <em>Proceedings of the 8th International Conference on Pedestrian and Evacuation Dynamics (PED2016)</em>, Paper No. 41.</p>
+
+<p class="var-note">会议信息与论文编号依据原文首页。原文 PDF 未标注 DOI。</p>
+</div>
+<h3>BibTeX</h3>
+<pre id="bibtex-dyads-counter-flow-experiment" style="white-space:pre-wrap;word-break:break-word;background:var(--surface-2, rgba(127,127,127,.08));padding:12px 14px;border-radius:8px;font-size:13.5px;">@inproceedings{gorrini2016dyads,
+  title     = {Social Groups and Pedestrian Crowds: Experiment on Dyads in a Counter Flow Scenario},
+  author    = {Gorrini, Andrea and Crociani, Luca and Feliciani, Claudio and Zhao, Pengfei and Nishinari, Katsuhiro and Bandini, Stefania},
+  booktitle = {Proceedings of the 8th International Conference on Pedestrian and Evacuation Dynamics (PED2016)},
+  year      = {2016},
+  note      = {Paper No. 41}
+}</pre>
+<p><button type="button" class="btn sm" data-copy-bib="bibtex-dyads-counter-flow-experiment">复制 BibTeX</button> <span data-copy-status style="font-size:13px;color:var(--muted);"></span></p>
+<p><a href="../publications.html">返回科研成果目录</a></p>
+<h3>其他论文详解</h3>
+<ul class="showcase-links">
+<li><a href="hsa-fast-charging.html">服务区多类型快充配置优化</a></li>
+<li><a href="amdp-dual-mode-privacy.html">双模式差分隐私数据发布</a></li>
+<li><a href="semantic-spatial-charging-utilization.html">公共充电站利用率的语义-空间分析</a></li>
+<li><a href="rainbow-dqn-ebus-timetable.html">基于彩虹深度 Q 网络的电动公交时刻表优化</a></li>
+<li><a href="parking-permit-dynamic-supply.html">停车许可证的动态最优供给策略</a></li>
+<li><a href="shared-parking-allocation-pricing-revenue.html">共享停车泊位的分配-定价-收益分配机制</a></li>
+<li><a href="group-walking-patterns-evacuation.html">结伴行走模式对行人疏散的影响</a></li>
+<li><a href="subway-corridor-social-group-walking.html">地铁通道中行人社会群体的行走行为</a></li>
+<li><a href="rail-crossing-pedestrian-flow-control.html">轨道交通十字客流管控方法</a></li>
+<li><a href="driver-sleepiness-rvm-detection.html">基于相关向量机的驾驶员困倦检测</a></li>
+<li><a href="robust-shared-parking-allocation-uncertainty.html">考虑到达离开不确定性的共享泊位鲁棒分配</a></li>
+<li><a href="suburban-tourist-accessibility-beijing.html">郊区旅游景点的多模式交通可达性</a></li>
+<li><a href="resident-activity-travel-competing-risk.html">居民日常活动-出行行为：模式、持续时间与竞争</a></li>
+<li><a href="reservation-shared-parking-environmental-benefits.html">预约式共享停车的环境效益评估</a></li>
+<li><a href="left-turning-moped-behavior-yancheng.html">信号交叉口左转电动车交通行为分析</a></li>
+<li><a href="night-supplemental-light-young-drivers.html">道路监控补光灯对青年驾驶员夜间行车安全的影响</a></li>
+<li><a href="drt-cancellation-bounded-rationality.html">考虑有限理性乘客取消行为的需求响应公交两阶段模型</a></li>
+</ul>
+</div>
+</section>
+</article>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="../publications.html">科研成果目录</a></li>
+          <li><a href="../tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="../tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="../tools.html">科研工作台</a></li>
+          <li><a href="../calls.html">征稿与招标</a></li>
+          <li><a href="../library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js?v=20261228"></script>
+<script>
+document.querySelectorAll("[data-copy-bib]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var el = document.getElementById(btn.getAttribute("data-copy-bib"));
+    var st = btn.parentNode.querySelector("[data-copy-status]");
+    var txt = el ? el.textContent : "";
+    function ok(){ if(st) st.textContent = "已复制"; }
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); ok();}catch(e){ if(st) st.textContent="请手动复制"; } document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
