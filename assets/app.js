@@ -456,7 +456,7 @@
         if (timeEl) timeEl.textContent = "更新 " + formatShortDate(data.updated_at);
       }
     } catch (_) {
-      headlineEl.textContent = "点击查看 10 本交通与能源核心期刊最新论文追踪";
+      headlineEl.textContent = "点击查看 63 本交通与运筹核心期刊最新论文追踪";
     }
   }
 
@@ -525,95 +525,370 @@
     const updatedEl = document.getElementById("tracker-updated");
     const searchEl = document.getElementById("tracker-search");
     const sortEl = document.getElementById("tracker-sort");
+    const journalEl = document.getElementById("tracker-journal");
+    const yearEl = document.getElementById("tracker-year");
+    const sourceEl = document.getElementById("tracker-source");
+    const savedHiddenCntEl = document.getElementById("tracker-saved-hidden-cnt");
+    const paginationEl = document.getElementById("tracker-pagination");
+    const refreshBtn = document.getElementById("tracker-refresh-batch");
+    const prefToggleBtn = document.getElementById("tracker-pref-toggle");
+    const prefDrawer = document.getElementById("tracker-pref-drawer");
+    const prefStatsEl = document.getElementById("pref-stats");
+    const prefPosEl = document.getElementById("pref-pos-topics");
+    const prefNegEl = document.getElementById("pref-neg-topics");
+    const prefExportBtn = document.getElementById("pref-export-btn");
+    const prefImportBtn = document.getElementById("pref-import-btn");
+    const prefImportFile = document.getElementById("pref-import-file");
+    const prefResetBtn = document.getElementById("pref-reset-btn");
+    const toastEl = document.getElementById("tracker-toast");
     if (!pillsEl || !listEl) return;
+
+    const rec = window.TrackerRecommender || null;
+    if (rec && typeof rec.ready === "function") {
+      try { await rec.ready(); } catch (_) {}
+    }
 
     const dataFile = mode === "journals" ? "data/journals.json" : "data/hotspots.json";
     let data;
+    let stateData = null;
     try {
-      data = await fetchJson(dataFile);
+      const reqs = [fetchJson(dataFile)];
+      if (mode === "journals") {
+        reqs.push(fetchJson("data/tracker-state.json").catch(() => null));
+      }
+      const res = await Promise.all(reqs);
+      data = res[0];
+      stateData = res[1] || null;
     } catch (err) {
       listEl.innerHTML = '<p class="note">数据加载失败：' + esc(err.message) + '</p>';
       return;
     }
 
-    const items = data.items || [];
-    const groups = mode === "journals"
-      ? (data.journals || []).map((j) => ({ key: j.name, label: j.short || j.name, count: j.count }))
-      : (data.themes || []).map((t) => ({ key: t.key, label: t.label, count: t.count }));
+    const allItems = Array.isArray(data.items) ? data.items : [];
+    const tiers = mode === "journals" && Array.isArray(data.tiers) ? data.tiers : [];
+    const journalsMeta = mode === "journals" && Array.isArray(data.journals) ? data.journals : [];
+    const journalById = new Map(journalsMeta.map((j) => [j.id, j]));
+    const themes = mode === "hotspots" && Array.isArray(data.themes) ? data.themes : [];
 
     if (updatedEl) {
-      updatedEl.textContent = "最近自动更新：" + formatShortDate(data.updated_at) + "（数据源：" + (data.source || "OpenAlex") + "）";
+      const runInfo = data.run_count ? " · 累计滚动运行 " + data.run_count + " 次" : "";
+      const poolInfo = mode === "journals"
+        ? " · 滚动池 " + allItems.length + " 篇 / " + journalsMeta.length + " 本期刊"
+        : " · 共 " + allItems.length + " 篇热点论文";
+      updatedEl.textContent = "最近自动更新：" + formatShortDate(data.updated_at) + "（数据源：" + (data.source || "OpenAlex") + poolInfo + runInfo + "）";
     }
 
+    const PAGE_SIZE = 24;
     const params = new URLSearchParams(window.location.search);
-    let activeKey = params.get(mode === "journals" ? "journal" : "theme") || "ALL";
-    if (activeKey !== "ALL" && !groups.some((g) => g.key === activeKey)) activeKey = "ALL";
+    let activeTier = "ALL";
+    let activeJournal = "ALL";
+    let activeTheme = "ALL";
+    let activeYear = "ALL";
+    let activeSource = "ALL";
+    let currentPage = 1;
+    let currentPageItems = [];
+    let toastTimer = null;
+
+    if (mode === "journals") {
+      const qTier = params.get("tier");
+      if (qTier && tiers.some((t) => t.id === qTier)) activeTier = qTier;
+      const qJournal = params.get("journal");
+      if (qJournal) {
+        const matchJ = journalsMeta.find((j) => j.id === qJournal || j.name === qJournal || j.short === qJournal);
+        if (matchJ) activeJournal = matchJ.id;
+      }
+    } else {
+      const qTheme = params.get("theme");
+      if (qTheme && themes.some((t) => t.key === qTheme)) activeTheme = qTheme;
+    }
     if (searchEl && params.get("q")) searchEl.value = params.get("q");
 
-    function renderPills() {
-      const allBtn = '<button type="button" class="pill-btn ' + (activeKey === "ALL" ? "is-active" : "") + '" data-key="ALL">全部 <span class="cnt">' + items.length + '</span></button>';
-      const rest = groups.map((g) =>
-        '<button type="button" class="pill-btn ' + (activeKey === g.key ? "is-active" : "") + '" data-key="' + esc(g.key) + '">' +
-          esc(g.label) + ' <span class="cnt">' + esc(g.count) + '</span>' +
-        '</button>'
-      ).join("");
-      pillsEl.innerHTML = allBtn + rest;
-      pillsEl.querySelectorAll(".pill-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          activeKey = b.dataset.key;
-          renderPills();
-          renderList();
+    function showToast(htmlMsg) {
+      if (!toastEl) return;
+      toastEl.innerHTML = htmlMsg;
+      toastEl.hidden = false;
+      toastEl.classList.add("is-visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("is-visible");
+        setTimeout(() => { toastEl.hidden = true; }, 240);
+      }, 4200);
+    }
+
+    function getVisiblePool() {
+      const visible = [];
+      let hiddenCount = 0;
+      for (const p of allItems) {
+        if (isSavedInLibrary(p)) {
+          hiddenCount += 1;
+        } else {
+          visible.push(p);
+        }
+      }
+      return { visible, hiddenCount };
+    }
+
+    function populateYearOptions(visible) {
+      if (!yearEl) return;
+      const years = Array.from(new Set(visible.map((p) => Number(p.year) || Number(String(p.date || "").slice(0, 4)) || 0).filter((y) => y > 1900))).sort((a, b) => b - a);
+      const prev = activeYear;
+      yearEl.innerHTML = '<option value="ALL">全部年份 (' + years.length + ')</option>' +
+        years.map((y) => '<option value="' + y + '">' + y + ' 年</option>').join("");
+      if (prev !== "ALL" && years.includes(Number(prev))) yearEl.value = String(prev);
+      else { yearEl.value = "ALL"; activeYear = "ALL"; }
+    }
+
+    function populateJournalOptions(visible) {
+      if (!journalEl || mode !== "journals") return;
+      const counts = new Map();
+      visible.forEach((p) => {
+        const jid = p.journal_id || "";
+        counts.set(jid, (counts.get(jid) || 0) + 1);
+      });
+      const tierList = activeTier === "ALL" ? tiers : tiers.filter((t) => t.id === activeTier);
+      let html = '<option value="ALL">全部期刊 (' + (activeTier === "ALL" ? journalsMeta.length : journalsMeta.filter((j) => j.tier === activeTier).length) + ')</option>';
+      tierList.forEach((t) => {
+        const js = journalsMeta.filter((j) => j.tier === t.id);
+        if (!js.length) return;
+        html += '<optgroup label="' + esc(t.full || t.label) + '">';
+        js.forEach((j) => {
+          const c = counts.get(j.id) || 0;
+          const badge = j.badge ? " [" + j.badge + "]" : "";
+          html += '<option value="' + esc(j.id) + '">' + esc(j.short) + badge + ' (' + c + ' 篇)</option>';
+        });
+        html += '</optgroup>';
+      });
+      journalEl.innerHTML = html;
+      if (activeJournal !== "ALL") {
+        const exists = Array.from(journalEl.options).some((o) => o.value === activeJournal);
+        if (exists) journalEl.value = activeJournal;
+        else { activeJournal = "ALL"; journalEl.value = "ALL"; }
+      }
+    }
+
+    function renderPills(visible) {
+      if (mode === "journals") {
+        const tierCounts = new Map();
+        visible.forEach((p) => tierCounts.set(p.tier || "tier0", (tierCounts.get(p.tier || "tier0") || 0) + 1));
+        const allBtn = '<button type="button" class="pill-btn ' + (activeTier === "ALL" ? "is-active" : "") + '" data-key="ALL">全部梯队 <span class="cnt">' + visible.length + '</span></button>';
+        const rest = tiers.map((t) =>
+          '<button type="button" class="pill-btn ' + (activeTier === t.id ? "is-active" : "") + '" data-key="' + esc(t.id) + '">' +
+            esc(t.label) + ' <span class="cnt">' + (tierCounts.get(t.id) || 0) + '</span>' +
+          '</button>'
+        ).join("");
+        pillsEl.innerHTML = allBtn + rest;
+        pillsEl.querySelectorAll(".pill-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeTier = b.dataset.key;
+            activeJournal = "ALL";
+            currentPage = 1;
+            renderAll();
+          });
+        });
+      } else {
+        const themeCounts = new Map();
+        visible.forEach((p) => themeCounts.set(p.category || "", (themeCounts.get(p.category || "") || 0) + 1));
+        const allBtn = '<button type="button" class="pill-btn ' + (activeTheme === "ALL" ? "is-active" : "") + '" data-key="ALL">全部热点 <span class="cnt">' + visible.length + '</span></button>';
+        const rest = themes.map((t) =>
+          '<button type="button" class="pill-btn ' + (activeTheme === t.key ? "is-active" : "") + '" data-key="' + esc(t.key) + '">' +
+            esc(t.label) + ' <span class="cnt">' + (themeCounts.get(t.key) || 0) + '</span>' +
+          '</button>'
+        ).join("");
+        pillsEl.innerHTML = allBtn + rest;
+        pillsEl.querySelectorAll(".pill-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeTheme = b.dataset.key;
+            currentPage = 1;
+            renderAll();
+          });
+        });
+      }
+    }
+
+    function renderPrefDrawer(hiddenCount) {
+      if (!prefDrawer || !rec) return;
+      const sum = rec.getSummary();
+      let bfText = "按 2 天周期滚动";
+      if (stateData && stateData.journals) {
+        const bfYears = Object.values(stateData.journals).map((x) => x.backfill_year).filter((y) => typeof y === "number" && y >= 2018);
+        if (bfYears.length) {
+          bfText = "回溯至 " + Math.min.apply(null, bfYears) + "–" + Math.max.apply(null, bfYears) + " 年";
+        }
+      }
+      if (prefStatsEl) {
+        prefStatsEl.innerHTML =
+          '<div class="pref-stat"><strong>' + allItems.length + '</strong><span>滚动池论文</span></div>' +
+          (mode === "journals" ? '<div class="pref-stat"><strong>' + journalsMeta.length + '</strong><span>覆盖核心期刊</span></div>' : '') +
+          '<div class="pref-stat"><strong>' + sum.viewedCount + '</strong><span>已阅降频</span></div>' +
+          '<div class="pref-stat"><strong>' + sum.ratedCount + '</strong><span>已打分</span></div>' +
+          '<div class="pref-stat"><strong>' + hiddenCount + '</strong><span>已收资源库(隐藏)</span></div>' +
+          (mode === "journals" ? '<div class="pref-stat"><strong>' + esc(bfText) + '</strong><span>历史回溯进度</span></div>' : '');
+      }
+      if (prefPosEl) {
+        prefPosEl.innerHTML = sum.posTopics.length
+          ? sum.posTopics.map((t) =>
+              '<span class="pref-chip pref-chip--pos">' + esc(t.label) + ' <em>+' + esc(t.score) + '</em>' +
+              '<button type="button" class="pref-chip__del" data-rm-topic="' + esc(t.key) + '" aria-label="移除主题 ' + esc(t.label) + '">&times;</button></span>'
+            ).join("")
+          : '<span class="note">给感兴趣的论文打 4–5 星后自动记忆相关主题。</span>';
+      }
+      if (prefNegEl) {
+        prefNegEl.innerHTML = sum.negTopics.length
+          ? sum.negTopics.map((t) =>
+              '<span class="pref-chip pref-chip--neg">' + esc(t.label) + ' <em>' + esc(t.score) + '</em>' +
+              '<button type="button" class="pref-chip__del" data-rm-topic="' + esc(t.key) + '" aria-label="移除主题 ' + esc(t.label) + '">&times;</button></span>'
+            ).join("")
+          : '<span class="note">给不关注的论文打 1–2 星后自动降频相似主题。</span>';
+      }
+      prefDrawer.querySelectorAll("[data-rm-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          rec.removeTopic(btn.dataset.rmTopic);
+          renderAll();
+          showToast("已从推荐记忆中移除该主题。");
         });
       });
     }
 
-    function renderList() {
+    function renderStarButtons(paperIdx, currentStars) {
+      let out = '<div class="star-rating" role="group" aria-label="为该论文打 1 到 5 星">';
+      for (let s = 1; s <= 5; s++) {
+        const filled = s <= currentStars;
+        const hint = s === 1 ? "1星（大幅降频）" : s === 2 ? "2星（低频展示）" : s === 3 ? "3星（中性）" : s === 4 ? "4星（偏好推荐）" : "5星（强烈推荐并记忆主题）";
+        out += '<button type="button" class="star-btn ' + (filled ? "is-filled" : "") + '" data-rate-idx="' + paperIdx + '" data-rate-star="' + s + '" title="' + hint + '" aria-label="' + hint + '" aria-pressed="' + (currentStars === s ? "true" : "false") + '">&#9733;</button>';
+      }
+      if (currentStars > 0) {
+        out += '<span class="star-label">' + currentStars + '★</span>';
+      }
+      out += '</div>';
+      return out;
+    }
+
+    function renderAll() {
+      const { visible, hiddenCount } = getVisiblePool();
+      if (savedHiddenCntEl) savedHiddenCntEl.textContent = String(hiddenCount);
+      renderPills(visible);
+      populateJournalOptions(visible);
+      populateYearOptions(visible);
+      renderPrefDrawer(hiddenCount);
+
       const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
-      const sortBy = sortEl ? sortEl.value : "date-desc";
-      let filtered = items.filter((p) => {
-        if (activeKey !== "ALL" && p.category !== activeKey) return false;
+      const sortBy = sortEl ? sortEl.value : "smart";
+
+      let filtered = visible.filter((p) => {
+        if (mode === "journals") {
+          if (activeTier !== "ALL" && p.tier !== activeTier) return false;
+          if (activeJournal !== "ALL" && p.journal_id !== activeJournal) return false;
+          if (activeSource !== "ALL" && (p.source_mode || "latest") !== activeSource) return false;
+        } else {
+          if (activeTheme !== "ALL" && p.category !== activeTheme) return false;
+        }
+        if (activeYear !== "ALL") {
+          const py = Number(p.year) || Number(String(p.date || "").slice(0, 4)) || 0;
+          if (String(py) !== String(activeYear)) return false;
+        }
         if (q) {
-          const hay = (p.title + " " + (p.authors || []).join(" ") + " " + p.journal + " " + (p.abstract || "") + " " + p.category).toLowerCase();
+          const hay = (
+            (p.title || "") + " " +
+            (p.authors || []).join(" ") + " " +
+            (p.journal || "") + " " +
+            (p.journal_short || "") + " " +
+            (p.keywords || []).join(" ") + " " +
+            (p.abstract || "") + " " +
+            (p.category || "")
+          ).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      filtered = filtered.slice().sort((a, b) => {
-        if (sortBy === "date-asc") return String(a.date || "").localeCompare(String(b.date || ""));
-        if (sortBy === "cited-desc") return (b.cited_by_count || 0) - (a.cited_by_count || 0);
-        return String(b.date || "").localeCompare(String(a.date || ""));
+      const scored = filtered.map((p) => ({
+        paper: p,
+        info: rec ? rec.scorePaper(p) : { score: 1, views: 0, impressions: 0, stars: 0, matchedTopics: [], hasNegativeTopic: false },
+      }));
+
+      scored.sort((a, b) => {
+        if (sortBy === "smart") {
+          if (b.info.score !== a.info.score) return b.info.score - a.info.score;
+          return String(b.paper.date || "").localeCompare(String(a.paper.date || ""));
+        }
+        if (sortBy === "date-desc") return String(b.paper.date || "").localeCompare(String(a.paper.date || ""));
+        if (sortBy === "year-desc") {
+          const dy = (Number(b.paper.year) || 0) - (Number(a.paper.year) || 0);
+          return dy !== 0 ? dy : String(b.paper.date || "").localeCompare(String(a.paper.date || ""));
+        }
+        if (sortBy === "rating-desc") {
+          if (b.info.stars !== a.info.stars) return b.info.stars - a.info.stars;
+          return b.info.score - a.info.score;
+        }
+        if (sortBy === "backfill-first") {
+          const ba = a.paper.source_mode === "backfill" ? 1 : 0;
+          const bb = b.paper.source_mode === "backfill" ? 1 : 0;
+          if (bb !== ba) return bb - ba;
+          return String(b.paper.date || "").localeCompare(String(a.paper.date || ""));
+        }
+        if (sortBy === "cited-desc") return (b.paper.cited_by_count || 0) - (a.paper.cited_by_count || 0);
+        return String(b.paper.date || "").localeCompare(String(a.paper.date || ""));
       });
 
-      if (countEl) countEl.textContent = "共显示 " + filtered.length + " / " + items.length + " 篇论文";
-      if (!filtered.length) {
-        listEl.innerHTML = '<p class="note">当前筛选条件下暂无匹配论文。</p>';
+      const totalPages = Math.max(1, Math.ceil(scored.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageEntries = scored.slice(start, start + PAGE_SIZE);
+      currentPageItems = pageEntries.map((x) => x.paper);
+
+      if (countEl) {
+        countEl.textContent = "当前筛选 " + scored.length + " 篇（第 " + currentPage + "/" + totalPages + " 页 · 追踪池未收录 " + visible.length + " 篇）";
+      }
+
+      if (!pageEntries.length) {
+        listEl.innerHTML = '<p class="note">当前筛选条件下暂无未收录论文。' + (hiddenCount > 0 ? ' 您已收入资源库的 ' + hiddenCount + ' 篇论文请在<a href="library.html">我的资源库</a>中查看。' : '') + '</p>';
+        if (paginationEl) paginationEl.innerHTML = "";
         return;
       }
 
-      listEl.innerHTML = filtered.map((p, idx) => {
-        const saved = isSavedInLibrary(p);
-        const authors = (p.authors || []).slice(0, 6).join(", ") + ((p.authors || []).length > 6 ? " et al." : "");
+      listEl.innerHTML = pageEntries.map((entry, idx) => {
+        const p = entry.paper;
+        const info = entry.info;
+        const jMeta = p.journal_id ? journalById.get(p.journal_id) : null;
+        const authors = (p.authors || []).slice(0, 5).join(", ") + ((p.authors || []).length >= 5 ? " et al." : "");
         const hasAbs = Boolean(p.abstract && p.abstract.trim());
+        const kws = Array.isArray(p.keywords) ? p.keywords.slice(0, 5) : [];
+        const reasonChips = [];
+        if (info.matchedTopics && info.matchedTopics.length) {
+          reasonChips.push('<span class="reason-chip reason-chip--match">推荐匹配: ' + esc(info.matchedTopics.join(" / ")) + '</span>');
+        }
+        if (info.stars === 1 || info.stars === 2) {
+          reasonChips.push('<span class="reason-chip reason-chip--low">★ ' + info.stars + ' · 低频展示</span>');
+        }
+        if (info.views > 0) {
+          reasonChips.push('<span class="reason-chip reason-chip--viewed">已阅 ' + info.views + ' 次 · 已降频</span>');
+        }
+        if (p.source_mode === "backfill") {
+          reasonChips.push('<span class="reason-chip reason-chip--bf">历史回溯 ' + esc(p.year || String(p.date || "").slice(0, 4)) + '</span>');
+        }
+
         return (
-          '<article class="paper" data-idx="' + idx + '">' +
+          '<article class="paper tracker-card ' + (info.views > 0 ? "is-viewed" : "") + (info.stars > 0 && info.stars <= 2 ? " is-low-rated" : "") + '" data-idx="' + idx + '" data-paper-key="' + esc(rec ? rec.paperKey(p) : paperKey(p)) + '" data-score="' + esc(info.score) + '">' +
             '<div class="paper-badges">' +
               '<span class="tag year">' + esc(formatShortDate(p.date) || "日期未知") + '</span>' +
-              '<span class="tag">' + esc(p.category) + '</span>' +
+              (p.tier_label ? '<span class="tag tier-tag tier-' + esc(p.tier || "tier0") + '">' + esc(p.tier_label) + '</span>' : '') +
+              '<span class="tag">' + esc(p.journal_short || p.category) + '</span>' +
+              (jMeta && jMeta.badge ? '<span class="tag oa-tag">' + esc(jMeta.badge) + '</span>' : '') +
               (p.cited_by_count ? '<span class="tag unverified">被引 ' + esc(p.cited_by_count) + '</span>' : '') +
+              reasonChips.join("") +
             '</div>' +
-            '<h3><a href="' + esc(p.url || "#") + '" target="_blank" rel="noopener">' + esc(p.title) + '</a></h3>' +
+            '<h3><a href="' + esc(p.url || "#") + '" target="_blank" rel="noopener" data-view-link="' + idx + '">' + esc(p.title) + '</a></h3>' +
             '<p class="meta-line">' +
               '<span>' + esc(authors || "作者待补充") + '</span>' +
               (p.journal ? '<span>· ' + esc(p.journal) + '</span>' : '') +
-              (p.doi ? '<span>· <a href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener">DOI: ' + esc(p.doi) + '</a></span>' : '') +
+              (p.doi ? '<span>· <a href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener" data-view-link="' + idx + '">DOI: ' + esc(p.doi) + '</a></span>' : '') +
             '</p>' +
-            '<div class="paper-actions">' +
-              '<label class="btn sm ' + (saved ? "saved" : "") + '" style="cursor:pointer;">' +
-                '<input type="checkbox" data-save-chk="' + idx + '" ' + (saved ? "checked" : "") + ' style="margin-right:4px;">' +
-                '<span>' + (saved ? "已收录到资源库" : "收录到资源库") + '</span>' +
-              '</label>' +
+            (kws.length ? '<div class="paper-keywords">' + kws.map((kw) => '<button type="button" class="kw-chip" data-kw="' + esc(kw) + '">' + esc(kw) + '</button>').join("") + '</div>' : '') +
+            '<div class="paper-actions tracker-card__actions">' +
+              '<button type="button" class="btn sm save-lib-btn" data-save-btn="' + idx + '">+ 收入资源库</button>' +
+              renderStarButtons(idx, info.stars) +
               (hasAbs ? '<button type="button" class="btn sm" data-abs-btn="' + idx + '">展开摘要</button>' : '') +
+              '<button type="button" class="btn sm mark-read-btn" data-mark-read="' + idx + '">' + (info.views > 0 ? "已阅 (" + info.views + ")" : "标为已阅") + '</button>' +
               (localPdfState.bound ? '<button type="button" class="btn sm local-pdf-btn" data-pdf-btn="' + idx + '">打开本机 PDF</button>' : '') +
             '</div>' +
             (hasAbs ? '<div class="abstract-box" id="abs-' + idx + '" hidden>' + esc(p.abstract) + '</div>' : '') +
@@ -621,40 +896,225 @@
         );
       }).join("");
 
-      listEl.querySelectorAll("[data-save-chk]").forEach((chk) => {
-        chk.addEventListener("change", () => {
-          const p = filtered[Number(chk.dataset.saveChk)];
-          const nowSaved = toggleSavePaper(Object.assign({}, p, { source_page: PAGE }));
-          chk.checked = nowSaved;
-          const lbl = chk.closest("label");
-          if (lbl) {
-            lbl.classList.toggle("saved", nowSaved);
-            const sp = lbl.querySelector("span");
-            if (sp) sp.textContent = nowSaved ? "已收录到资源库" : "收录到资源库";
+      // Bind save-to-library (immediate hide!)
+      listEl.querySelectorAll("[data-save-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = currentPageItems[Number(btn.dataset.saveBtn)];
+          if (!p) return;
+          toggleSavePaper(Object.assign({}, p, { source_page: PAGE }));
+          renderAll();
+          showToast('已收入资源库并从追踪列表移出，可在「资源库」中查看 · <a href="library.html">前往资源库 &rarr;</a>');
+        });
+      });
+
+      // Bind 1-5 star ratings
+      listEl.querySelectorAll("[data-rate-star]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!rec) return;
+          const idx = Number(btn.dataset.rateIdx);
+          const star = Number(btn.dataset.rateStar);
+          const p = currentPageItems[idx];
+          if (!p) return;
+          const newStar = rec.setRating(p, star);
+          // Update card stars and preference drawer immediately without jarring jump
+          const card = btn.closest("article");
+          if (card) {
+            const grp = card.querySelector(".star-rating");
+            if (grp) grp.outerHTML = renderStarButtons(idx, newStar);
+            card.classList.toggle("is-low-rated", newStar > 0 && newStar <= 2);
+            const updatedScore = rec.scorePaper(p);
+            card.dataset.score = String(updatedScore.score);
+            // Re-bind stars on this card
+            card.querySelectorAll("[data-rate-star]").forEach((nb) => {
+              nb.addEventListener("click", () => {
+                rec.setRating(p, Number(nb.dataset.rateStar));
+                renderAll();
+              });
+            });
+          }
+          const { hiddenCount: hc } = getVisiblePool();
+          renderPrefDrawer(hc);
+          if (newStar === 0) showToast("已取消该论文评分，偏好权重已同步更新。");
+          else if (newStar <= 2) showToast("已评 " + newStar + "★：该论文及相关主题将在后续推荐中大幅降频。");
+          else if (newStar >= 4) showToast("已评 " + newStar + "★：已记忆该论文的主题与期刊偏好，相似新文将优先推荐。");
+          else showToast("已评 3★（中性）。");
+        });
+      });
+
+      // Bind abstract toggle -> records view
+      listEl.querySelectorAll("[data-abs-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.absBtn);
+          const box = document.getElementById("abs-" + idx);
+          if (!box) return;
+          const opening = box.hidden;
+          box.hidden = !box.hidden;
+          btn.textContent = box.hidden ? "展开摘要" : "收起摘要";
+          if (opening && rec && currentPageItems[idx]) {
+            const v = rec.recordView(currentPageItems[idx]);
+            const card = btn.closest("article");
+            if (card) {
+              card.classList.add("is-viewed");
+              const mbtn = card.querySelector("[data-mark-read]");
+              if (mbtn) mbtn.textContent = "已阅 (" + v + ")";
+              card.dataset.score = String(rec.scorePaper(currentPageItems[idx]).score);
+            }
+            const { hiddenCount: hc } = getVisiblePool();
+            renderPrefDrawer(hc);
           }
         });
       });
 
-      listEl.querySelectorAll("[data-abs-btn]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const box = document.getElementById("abs-" + btn.dataset.absBtn);
-          if (!box) return;
-          box.hidden = !box.hidden;
-          btn.textContent = box.hidden ? "展开摘要" : "收起摘要";
+      // Bind title/DOI link clicks -> records view
+      listEl.querySelectorAll("[data-view-link]").forEach((a) => {
+        a.addEventListener("click", () => {
+          const idx = Number(a.dataset.viewLink);
+          if (rec && currentPageItems[idx]) {
+            rec.recordView(currentPageItems[idx]);
+          }
         });
       });
 
+      // Bind explicit "标为已阅"
+      listEl.querySelectorAll("[data-mark-read]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.markRead);
+          if (!rec || !currentPageItems[idx]) return;
+          const v = rec.recordView(currentPageItems[idx]);
+          btn.textContent = "已阅 (" + v + ")";
+          const card = btn.closest("article");
+          if (card) {
+            card.classList.add("is-viewed");
+            card.dataset.score = String(rec.scorePaper(currentPageItems[idx]).score);
+          }
+          const { hiddenCount: hc } = getVisiblePool();
+          renderPrefDrawer(hc);
+          showToast("已记录阅读（累计 " + v + " 次），后续推荐频率已降低。");
+        });
+      });
+
+      // Bind keyword chips -> quick search
+      listEl.querySelectorAll("[data-kw]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          if (searchEl) {
+            searchEl.value = chip.dataset.kw;
+            currentPage = 1;
+            renderAll();
+          }
+        });
+      });
+
+      // Bind local PDF
       listEl.querySelectorAll("[data-pdf-btn]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          openLocalPdfForPaper(filtered[Number(btn.dataset.pdfBtn)]);
+          const p = currentPageItems[Number(btn.dataset.pdfBtn)];
+          if (p) openLocalPdfForPaper(p);
         });
+      });
+
+      // Render pagination
+      if (paginationEl) {
+        if (totalPages <= 1) {
+          paginationEl.innerHTML = "";
+        } else {
+          let pHtml = '<button type="button" class="btn sm" data-page="' + Math.max(1, currentPage - 1) + '"' + (currentPage === 1 ? " disabled" : "") + '>&larr; 上一页</button>';
+          pHtml += '<span class="pagination-info">第 ' + currentPage + ' / ' + totalPages + ' 页</span>';
+          pHtml += '<button type="button" class="btn sm" data-page="' + Math.min(totalPages, currentPage + 1) + '"' + (currentPage === totalPages ? " disabled" : "") + '>下一页 &rarr;</button>';
+          paginationEl.innerHTML = pHtml;
+          paginationEl.querySelectorAll("[data-page]").forEach((pb) => {
+            pb.addEventListener("click", () => {
+              if (rec && currentPageItems.length) rec.recordImpressions(currentPageItems);
+              currentPage = Number(pb.dataset.page);
+              renderAll();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+          });
+        }
+      }
+    }
+
+    if (journalEl) {
+      journalEl.addEventListener("change", () => {
+        activeJournal = journalEl.value;
+        currentPage = 1;
+        renderAll();
+      });
+    }
+    if (yearEl) {
+      yearEl.addEventListener("change", () => {
+        activeYear = yearEl.value;
+        currentPage = 1;
+        renderAll();
+      });
+    }
+    if (sourceEl) {
+      sourceEl.addEventListener("change", () => {
+        activeSource = sourceEl.value;
+        currentPage = 1;
+        renderAll();
+      });
+    }
+    if (searchEl) {
+      searchEl.addEventListener("input", () => {
+        currentPage = 1;
+        renderAll();
+      });
+    }
+    if (sortEl) {
+      sortEl.addEventListener("change", () => {
+        currentPage = 1;
+        renderAll();
+      });
+    }
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", () => {
+        if (rec && currentPageItems.length) rec.recordImpressions(currentPageItems);
+        if (sortEl) sortEl.value = "smart";
+        currentPage = 1;
+        renderAll();
+        showToast("已记录当前批次展示并换入新一轮推荐。");
+      });
+    }
+    if (prefToggleBtn && prefDrawer) {
+      prefToggleBtn.addEventListener("click", () => {
+        const opening = prefDrawer.hidden;
+        prefDrawer.hidden = !opening;
+        prefToggleBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+        prefToggleBtn.classList.toggle("is-active", opening);
+      });
+    }
+    if (prefExportBtn && rec) {
+      prefExportBtn.addEventListener("click", () => {
+        downloadFile("pfzhao-tracker-preferences.json", rec.exportJson(), "application/json;charset=utf-8");
+        showToast("已导出本机推荐偏好与浏览记忆备份。");
+      });
+    }
+    if (prefImportBtn && prefImportFile && rec) {
+      prefImportBtn.addEventListener("click", () => prefImportFile.click());
+      prefImportFile.addEventListener("change", async () => {
+        const file = prefImportFile.files && prefImportFile.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          rec.importJson(text);
+          renderAll();
+          showToast("已成功导入推荐偏好与浏览记忆。");
+        } catch (err) {
+          showToast("导入失败：JSON 格式无效。");
+        }
+        prefImportFile.value = "";
+      });
+    }
+    if (prefResetBtn && rec) {
+      prefResetBtn.addEventListener("click", () => {
+        if (!window.confirm("确认清空本机所有浏览次数、星级评分与主题偏好记忆？")) return;
+        rec.resetAll();
+        renderAll();
+        showToast("已重置全部浏览与推荐记忆。");
       });
     }
 
-    if (searchEl) searchEl.addEventListener("input", renderList);
-    if (sortEl) sortEl.addEventListener("change", renderList);
-    renderPills();
-    renderList();
+    renderAll();
   }
 
   function initPublicationsPage() {
