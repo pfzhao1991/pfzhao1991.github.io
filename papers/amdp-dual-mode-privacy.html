@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双模式学习的差分隐私保护 · 赵鹏飞科研科普</title>
+  <meta name="description" content="赵鹏飞等发表于 Expert Systems With Applications 的双模式差分隐私论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">赵鹏飞科研科普<span>交通工程 · 北京建筑大学</span></a>
+      <nav aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html" aria-current="page">科研成果</a>
+        <a href="../frontiers.html">前沿模型与方法</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工具台</a>
+      </nav>
+    </div>
+  </header>
+
+  <article class="paper-detail">
+    <header class="paper-hero">
+      <div class="wrap">
+        <p class="kicker">精选论文详解</p>
+        <p class="tags"><span class="tag">其他研究</span><span class="tag">隐私保护</span><span class="tag">2025</span></p>
+        <h1>让数据分析和数据发布一起保护隐私</h1>
+        <p class="orig-title">Alternating minimization differential privacy protection algorithm for the novel dual-mode learning tasks model</p>
+        <p class="meta-line">Pengfei Zhao，Kaili Zhang，Haibin Zhang，Haibin Chen</p>
+        <p class="meta-line">Expert Systems With Applications，259 (2025) 125279</p>
+        <p class="meta-line"><a href="https://doi.org/10.1016/j.eswa.2024.125279">DOI: 10.1016/j.eswa.2024.125279</a></p>
+        <p class="license-note">原文版权页写明 © 2024 Elsevier Ltd. All rights reserved。本页不提供全文 PDF，图表均为依据原文重绘的示意图。</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="wrap">
+        <h2>一分钟看懂</h2>
+        <div class="explain-grid">
+          <article class="card">
+            <h3>现实问题</h3>
+            <p>医疗、金融等数据很有用，但直接拿来分析或对外发布，可能暴露个人信息。差分隐私的思路，是在结果里加入经过控制的扰动，使外界难以判断某一个人是否在数据中。</p>
+          </article>
+          <article class="card">
+            <h3>为什么重要</h3>
+            <p>已有方法常常只做一件事：要么回答查询、发布数据，要么训练一个带隐私保护的模型。论文指出，领域里缺少把这两类操作协同起来的统一框架和高效算法。</p>
+          </article>
+          <article class="card">
+            <h3>方法新在哪里</h3>
+            <p>论文提出双模式经验风险最小化模型 D-ERM，让差分隐私数据分析与合成数据发布同时进行；再用交替最小化差分隐私保护算法 AMDPPA 求解。算法在模型参数和合成数据之间交替更新。</p>
+          </article>
+          <article class="card">
+            <h3>主要结论</h3>
+            <p>理论分析确认 AMDPPA 满足差分隐私和准确性要求，并在有限步内终止。数值实验表明，它能在隐私保护与学习效率之间取得平衡；与对照算法 ADPA 相比，AMDPPA 更稳定，受隐私预算的影响更小。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>核心数据速览</h2>
+        <div class="highlight-grid">
+          <article class="highlight">
+            <b>45,211</b>
+            <span>真实医疗数据集的记录数</span>
+            <small>每条记录 11 个维度。数据来源：原论文第 7 节</small>
+          </article>
+          <article class="highlight">
+            <b>10,000</b>
+            <span>计算机生成的合成记录数</span>
+            <small>每条记录 7 个维度。数据来源：原论文第 7 节</small>
+          </article>
+          <article class="highlight">
+            <b>1,000</b>
+            <span>参数实验使用的医疗数据子集</span>
+            <small>整理为 8 维属性、2 个标签。数据来源：原论文第 7.1 节</small>
+          </article>
+          <article class="highlight">
+            <b>20 次</b>
+            <span>每个算法的重复次数</span>
+            <small>配合 5 折交叉验证后取平均。数据来源：原论文第 7 节</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>模型与方法框架</h2>
+        <figure class="figure-card">
+          <img src="../assets/papers/amdp-dual-mode-privacy/framework.svg" alt="差分隐私研究框架：数据发布与数据分析，以及本文同时处理的合成数据发布和私有学习">
+          <figcaption>依据原论文 Fig. 1 绘制。橙色框标出本文同时处理的两部分：合成数据发布，以及私有学习框架。</figcaption>
+        </figure>
+        <p>原文把差分隐私研究分成数据发布和数据分析。发布一侧又分为查询答案发布和合成数据发布；分析一侧包括私有学习框架，以及拉普拉斯或指数机制框架。本文的工作落在合成数据发布与私有学习框架上，目标是在同一数据集上同时完成这两件事。</p>
+        <p>D-ERM 以分类任务为例，要求两件事同时成立。第一，学习过程满足差分隐私，并且学到的模型尽可能准确。第二，在完成数据分析的同时发布差分隐私合成数据集，使后续分析者难以在这份合成数据上把其他分类任务做得很好。原文还要求：合成数据与数据分析任务同时发布，并使后续分析者难以在这份合成数据上把其他分类任务做得很好。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/papers/amdp-dual-mode-privacy/workflow.svg" alt="AMDPPA 在模型参数和直方图数据之间交替更新的流程">
+          <figcaption>依据原论文 Algorithm 1 与 Algorithm 2 绘制。</figcaption>
+        </figure>
+        <p>AMDPPA 的输入包括原始数据集，以及与之对应的直方图数据。算法先用差分隐私子算法得到候选参数，再检查这个参数是否达到准确性要求。如果已经足够准确，就输出该参数，并用原始数据更新后发布合成数据集。如果还不够准确，就调用 Algorithm 2 更新直方图，再根据更新后的直方图调整模型参数。这个过程交替进行，直到找到满意的解，或者达到预先给定的迭代次数 T。</p>
+        <p>原文说明，输出结果不仅满足学习任务的要求，合成数据所对应的直方图也用于保证发布数据的隐私。理论部分进一步说明：AMDPPA 在有限次迭代内终止，并满足 (ε, δ)-差分隐私和 (α, β)-准确性。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>重要图表与结果解读</h2>
+        <p class="note">原文没有编号表格。下面两张表根据第 7 节正文整理实验设置和文字结论，不补写原文没有给出的逐点数值。</p>
+
+        <h3>实验数据与设置</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>项目</th>
+                <th>原文记载</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>合成数据集</td>
+                <td>由计算机随机生成，10,000 条记录，每条 7 个维度；每次实验选取其中两个维度作为标签。</td>
+              </tr>
+              <tr>
+                <td>真实数据集</td>
+                <td>healthcare-dataset，来自 https://www.kaggle.com/datasets，45,211 条患者健康相关记录，每条 11 个维度。实验使用与卒中和心脏病发作对应的两个维度作为标签。</td>
+              </tr>
+              <tr>
+                <td>参数实验子集</td>
+                <td>从医疗数据集中任取 1,000 条，整理为 8 维属性、2 个标签。</td>
+              </tr>
+              <tr>
+                <td>重复方式</td>
+                <td>每个算法重复 20 次，并做 5 折交叉验证，比较各算法结果的平均值。</td>
+              </tr>
+              <tr>
+                <td>固定参数</td>
+                <td>私有参数 δ 与准确参数 β 均固定为 10<sup>−8</sup>。后续实验取 α = 0.6、α′ = 0.1、S = 0.2。</td>
+              </tr>
+              <tr>
+                <td>比较对象</td>
+                <td>AMDPPA；由差分隐私子算法直接得到参数的 AMDPPA_DP；对照算法 ADPA。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">数据来源：原论文第 7 节正文。原文未设编号表格。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/papers/amdp-dual-mode-privacy/fig2-parameters.svg" alt="参数 α、α′ 和 S 的比较范围，以及后文采用的取值">
+          <figcaption>依据原论文 Fig. 2 及第 7.1、7.2 节文字绘制。</figcaption>
+        </figure>
+        <p class="takeaway"><strong>阅读提示：</strong>Fig. 2 用来观察参数怎样影响准确率和最终目标损失。原文认为，α = 0.1 时表现相对最好，但可能没有充分利用迭代数据，因此后文固定 α = 0.6。α′ 固定为 0.1，S 固定为 0.2。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/papers/amdp-dual-mode-privacy/fig3-trends.svg" alt="AMDPPA、AMDPPA_DP 与 ADPA 在三个数据集上的准确率和目标损失走势示意">
+          <figcaption>依据原论文 Fig. 3 绘制。曲线只表示原文图中可见的相对走势，不标注逐点读数。</figcaption>
+        </figure>
+
+        <h3>原文对 Fig. 3 的文字结论</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比较内容</th>
+                <th>原文结论</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>准确率</td>
+                <td>在所考察的 ε 范围内，AMDPPA 的准确率优于 ADPA。AMDPPA 与 AMDPPA_DP 的准确率几乎一致。</td>
+              </tr>
+              <tr>
+                <td>最终目标函数值</td>
+                <td>AMDPPA 的最终目标函数值略高于 AMDPPA_DP。除最后一个数据集外，AMDPPA 和 AMDPPA_DP 的目标函数值都小于 ADPA。</td>
+              </tr>
+              <tr>
+                <td>随隐私预算的变化</td>
+                <td>AMDPPA 更稳定，受隐私预算影响更小；ADPA 波动明显，并且更受隐私预算影响。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">数据来源：原论文 Fig. 3 及第 7.2 节正文。</p>
+        <p class="takeaway"><strong>阅读提示：</strong>看这组比较时，重点不是某一个坐标读数，而是两条关系。第一，AMDPPA 与只调用差分隐私子算法的 AMDPPA_DP 在准确率上几乎一样。第二，AMDPPA 的准确率高于 ADPA，并且随隐私预算变化时更平稳。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>研究启示与引用</h2>
+        <p>这篇论文把“训练时保护隐私”和“发布一份可供别人使用的合成数据”放进同一个模型。对需要共享敏感数据的场景，这意味着不必把分析和发布拆成两套互不衔接的流程。原文在结论中也把交通、生物信息、金融和医疗列为值得继续考察差分隐私应用的领域。</p>
+        <p>原文同时列出后续方向：继续提高差分隐私算法的效率和准确性；把差分隐私与多方计算结合；以及在深度学习中平衡模型准确性和隐私保护。</p>
+        <div class="citation">
+          <p>Zhao, P., Zhang, K., Zhang, H., &amp; Chen, H. (2025). Alternating minimization differential privacy protection algorithm for the novel dual-mode learning tasks model. <em>Expert Systems With Applications, 259</em>, 125279.</p>
+          <p><a href="https://doi.org/10.1016/j.eswa.2024.125279">https://doi.org/10.1016/j.eswa.2024.125279</a></p>
+        </div>
+        <p><a href="../publications.html">返回科研成果目录</a></p>
+      </div>
+    </section>
+  </article>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+      <p>本站为科研科普页面。论文条目依据公开来源核对，不提供期刊全文。</p>
+    </div>
+  </footer>
+</body>
+</html>

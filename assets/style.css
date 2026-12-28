@@ -126,3 +126,65 @@ h2 { font-size: 28px; margin: 0 0 8px; color: var(--navy); }
   .hero { padding: 36px 0 32px; }
   nav { width: 100%; }
 }
+
+
+/* 论文详解页 */
+.paper-hero {
+  background: linear-gradient(160deg, #16324f 0%, #1d4a62 60%, #0f6e6b 100%);
+  color: #f7f4ee;
+  padding: 42px 0 36px;
+}
+.paper-hero h1 { margin: 8px 0 10px; font-size: clamp(28px, 4.5vw, 44px); line-height: 1.25; }
+.paper-hero .orig-title { font-size: 18px; color: #e6eef4; margin: 0 0 12px; }
+.paper-hero .meta-line { color: #d5dee8; margin: 4px 0; }
+.paper-hero a { color: #f3d7a1; }
+.license-note { margin-top: 14px; color: #e6eef4; font-size: 14px; }
+.tags { margin: 0; }
+.paper-hero .tag { background: rgba(255,255,255,0.12); color: #f7f4ee; }
+.explain-grid, .highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+.highlight-grid { grid-template-columns: repeat(4, 1fr); }
+.highlight {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+.highlight b { display: block; font-size: 32px; color: var(--navy); line-height: 1.2; }
+.highlight span { display: block; margin-top: 6px; }
+.highlight small { display: block; margin-top: 8px; color: var(--muted); }
+.figure-card {
+  margin: 18px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+}
+.figure-card img { display: block; width: 100%; height: auto; }
+.figure-card figcaption, .source-note { color: var(--muted); font-size: 14px; margin: 8px 4px 0; }
+.takeaway { background: #eef4f3; border-radius: 12px; padding: 12px 14px; }
+.table-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { background: #f3efe7; color: var(--navy); }
+.citation { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.detail-link { display: inline-block; margin-top: 10px; font-weight: 700; }
+.featured {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 18px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+}
+.featured h3 { margin-top: 0; }
+@media (max-width: 800px) {
+  .explain-grid, .highlight-grid, .featured { grid-template-columns: 1fr; }
+  .paper-hero { padding: 28px 0 24px; }
+}
