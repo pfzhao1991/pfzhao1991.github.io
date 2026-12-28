@@ -1,0 +1,5 @@
+*.pdf
+local-pdfs/
+data/local-files.json
+__pycache__/
+.DS_Store
