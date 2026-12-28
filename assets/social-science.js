@@ -13,7 +13,7 @@
     traffic: "交通强国",
     logistics: "现代物流",
     low_altitude: "低空经济",
-    energy_ev: "新能源与V2G",
+    energy_ev: "电动汽车充电与V2G",
     parking_urban: "城市停车",
     governance_fund: "国家治理",
   };

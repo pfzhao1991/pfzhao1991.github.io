@@ -3,6 +3,7 @@
 Dynamic fetcher for active Calls for Papers (Journal Special Issues & International Conferences)
 and active Tenders / Bidding Notices / Research Grants in:
   交通 (Transportation) · 物流 (Logistics) · 低空 (Low-Altitude/UAV/UAM) · 停车 (Parking)
+  · 电动汽车充电 (EV Charging / Charging Infrastructure / V2G / Battery Swapping)
 
 Writes data/calls.json.
 Strict data integrity:
@@ -50,6 +51,13 @@ DOMAIN_PATTERNS: dict[str, re.Pattern[str]] = {
         r"(logistic|supply\s+chain|freight|delivery|last[-\s]?mile|warehouse|maritime|shipping|intermodal|cargo|物流|供应链|货运|配送|冷链|多式联运|仓储)",
         re.I,
     ),
+    "电动汽车充电": re.compile(
+        r"(electric\s+vehicle\s+charg|evs?\s+charg|charging\s+(station|infrastructure|facilit|demand|network|schedul|behaviou?r|point|pile|load|pric)|"
+        r"fast\s+charg|ultra[-\s]?fast\s+charg|wireless\s+charg|battery\s+swap|swapping\s+station|vehicle[-\s]?to[-\s]?grid|\bv2g\b|\bv2l\b|"
+        r"smart\s+charg|bidirectional\s+charg|coordinated\s+charg|public\s+charg|chargers?\b|"
+        r"电动汽车充电|充电桩|充电站|充电设施|充电需求|充电调度|充换电|换电|车网互动)",
+        re.I,
+    ),
     "交通": re.compile(
         r"(transport|traffic|mobility|vehicle|vehicular|autonomous\s+driv|connected\s+vehicle|intelligent\s+transport|its\b|transit|railway|rail|highway|road|aviation|pedestrian|smart\s+cit|交通|公交|轨交|铁道|公路|出行|车联网|自动驾驶|智能网联|交管)",
         re.I,
@@ -58,7 +66,7 @@ DOMAIN_PATTERNS: dict[str, re.Pattern[str]] = {
 
 # Relevance filter for WikiCFP (drop unrelated hits like pure education/math conferences)
 RELEVANT_RE = re.compile(
-    r"(transport|traffic|mobility|logistics|supply\s+chain|freight|vehic|autonomous|connected\s+system|drone|uav|uam|evtol|low[-\s]?altitude|parking|smart\s+cit|aerospace|aviation|rail|maritime|its\b)",
+    r"(transport|traffic|mobility|logistics|supply\s+chain|freight|vehic|autonomous|connected\s+system|drone|uav|uam|evtol|low[-\s]?altitude|parking|smart\s+cit|aerospace|aviation|rail|maritime|its\b|charg|battery\s+swap|vehicle[-\s]?to[-\s]?grid|v2g)",
     re.I,
 )
 EXCLUDE_RE = re.compile(
@@ -69,7 +77,7 @@ EXCLUDE_RE = re.compile(
 
 def classify_domains(text: str) -> list[str]:
     found: list[str] = []
-    for dom in ("低空", "停车", "物流", "交通"):
+    for dom in ("低空", "停车", "物流", "电动汽车充电", "交通"):
         if DOMAIN_PATTERNS[dom].search(text):
             found.append(dom)
     return found or ["交通"]
@@ -177,6 +185,9 @@ def fetch_wikicfp() -> tuple[list[dict[str, Any]], str]:
         "uav",
         "autonomous vehicles",
         "smart mobility",
+        "electric vehicle charging",
+        "charging infrastructure",
+        "vehicle-to-grid",
     ]
     items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
@@ -614,6 +625,120 @@ VERIFIED_SEED_ITEMS: list[dict[str, Any]] = [
         "source_name": "北京市政府采购公告（标讯e点通）",
         "fetched_at": "2026-12-28",
     },
+    # --- 电动汽车充电方向：期刊专刊征稿（2026-12-28 逐条打开官网核对截稿日期） ---
+    {
+        "id": "si-wevj-ev-charging-consumer-behavior",
+        "category": "journal_si",
+        "domains": ["电动汽车充电", "交通"],
+        "title": "Consumer Behavior and Engagement in EV Charging and Grid Integration",
+        "organizer": "World Electric Vehicle Journal (MDPI WEVJ · 开放获取)",
+        "deadline": "2027-02-28",
+        "deadline_label": None,
+        "event_date": None,
+        "location_or_region": "国际期刊专刊",
+        "budget": None,
+        "summary": "聚焦电动汽车充电行为与用户参与、充电与电网互动（Grid Integration）及智能充电的开放获取专刊，截稿 2027-02-28。",
+        "url": "https://www.mdpi.com/journal/wevj/special_issues/D6YP8YDE27",
+        "source_name": "MDPI WEVJ Special Issues",
+        "fetched_at": "2026-12-28",
+    },
+    {
+        "id": "si-wevj-electric-hydrogen-mobility-charging",
+        "category": "journal_si",
+        "domains": ["电动汽车充电", "交通"],
+        "title": "Electric and Hydrogen Mobility: Charging, Energy Storage, and Sustainable Transportation",
+        "organizer": "World Electric Vehicle Journal (MDPI WEVJ · 开放获取)",
+        "deadline": "2027-02-20",
+        "deadline_label": None,
+        "event_date": None,
+        "location_or_region": "国际期刊专刊",
+        "budget": None,
+        "summary": "面向电动与氢能出行的充电、储能与可持续交通研究专刊，截稿 2027-02-20。",
+        "url": "https://www.mdpi.com/journal/wevj/special_issues/Z499P6XX95",
+        "source_name": "MDPI WEVJ Special Issues",
+        "fetched_at": "2026-12-28",
+    },
+    {
+        "id": "si-techscience-energy-advanced-ev-charging",
+        "category": "journal_si",
+        "domains": ["电动汽车充电"],
+        "title": "Advanced EV Charging Technologies: Power Conversion, Wireless Charging, Renewable Integration and Smart Grids",
+        "organizer": "ENERGY (Tech Science Press)",
+        "deadline": "2027-06-01",
+        "deadline_label": None,
+        "event_date": None,
+        "location_or_region": "国际期刊专刊",
+        "budget": None,
+        "summary": "征集快充与超快充、无线充电、可再生能源耦合充电站、V2G/双向充电、智能充电与电网集成等电动汽车充电技术研究，截稿 2027-06-01。",
+        "url": "https://www.techscience.com/energy/special_detail/electric-vehicle-charging",
+        "source_name": "Tech Science Press ENERGY",
+        "fetched_at": "2026-12-28",
+    },
+    {
+        "id": "si-mdpi-electricity-ev-charging-traction-grids",
+        "category": "journal_si",
+        "domains": ["电动汽车充电", "交通"],
+        "title": "Electric Vehicle Charging from Traction Grids",
+        "organizer": "Electricity (MDPI · 开放获取)",
+        "deadline": "2027-06-30",
+        "deadline_label": None,
+        "event_date": None,
+        "location_or_region": "国际期刊专刊",
+        "budget": None,
+        "summary": "讨论利用轨道交通牵引电网为电动汽车充电的技术与系统研究专刊，截稿 2027-06-30。",
+        "url": "https://www.mdpi.com/journal/electricity/special_issues/OX1450SE28",
+        "source_name": "MDPI Electricity Special Issues",
+        "fetched_at": "2026-12-28",
+    },
+    {
+        "id": "si-wevj-smart-bidirectional-ev-charging",
+        "category": "journal_si",
+        "domains": ["电动汽车充电"],
+        "title": "Smart, Advanced and Bidirectional Electric Vehicle Charging Technologies",
+        "organizer": "World Electric Vehicle Journal (MDPI WEVJ · 开放获取)",
+        "deadline": "2027-08-31",
+        "deadline_label": None,
+        "event_date": None,
+        "location_or_region": "国际期刊专刊",
+        "budget": None,
+        "summary": "面向智能充电、先进充电与双向（V2G）电动汽车充电技术的开放获取专刊，截稿 2027-08-31。",
+        "url": "https://www.mdpi.com/journal/wevj/special_issues/9043UL7410",
+        "source_name": "MDPI WEVJ Special Issues",
+        "fetched_at": "2026-12-28",
+    },
+    # --- 电动汽车充电方向：国内招标（南方电网供应链统一服务平台，2026-12-28 核对投标截止时间） ---
+    {
+        "id": "tender-csg-yunnan-charging-om-2027",
+        "category": "tender",
+        "domains": ["电动汽车充电"],
+        "title": "云南电网有限责任公司2027-2028年充电设施委托运维运营服务类框架采购（公开招标）招标公告",
+        "organizer": "云南电网有限责任公司（项目编号 CG0500022002481526）",
+        "deadline": "2027-01-20",
+        "deadline_label": None,
+        "event_date": "投标文件递交截止 2027-01-20 09:30",
+        "location_or_region": "云南省",
+        "budget": "预估金额 6701.42 万元",
+        "summary": "采购云南电网公司及下属单位在运充电设施（截至2026年9月底共7195台）2027—2028年的巡检、故障处理、维护保养与充电场站运营管理服务，投标文件递交截止 2027-01-20 09:30。",
+        "url": "https://www.bidding.csg.cn/zbgg/1200456334.jhtml",
+        "source_name": "中国南方电网供应链统一服务平台",
+        "fetched_at": "2026-12-28",
+    },
+    {
+        "id": "tender-csg-hainan-v2l-charging-rd",
+        "category": "tender",
+        "domains": ["电动汽车充电"],
+        "title": "南方电网（海南）电动汽车服务有限公司2026-2029年便携式V2L电动车并联组网充电系统关键技术研发专项公开招标项目招标公告",
+        "organizer": "南方电网（海南）电动汽车服务有限公司（项目编号 CG0700022002452471）",
+        "deadline": "2027-01-18",
+        "deadline_label": None,
+        "event_date": "投标文件递交截止 2027-01-18 09:00",
+        "location_or_region": "海南省",
+        "budget": None,
+        "summary": "面向大规模电动汽车同时快充的冲击性负荷，采购便携式V2L电动车并联组网充电系统关键技术研发（含现状调研、系统完善、设备试制等），投标文件递交截止 2027-01-18 09:00。",
+        "url": "https://www.bidding.csg.cn/zbgg/1200455494.jhtml",
+        "source_name": "中国南方电网供应链统一服务平台",
+        "fetched_at": "2026-12-28",
+    },
 ]
 
 
@@ -646,6 +771,13 @@ def merge_and_prune(
             by_url[key] = it
 
     merged = list(by_url.values())
+    # 重新识别「电动汽车充电」方向：历史保留条目与实时条目统一按标题+摘要关键词补充该方向标签
+    for it in merged:
+        text = f"{it.get('title') or ''} {it.get('summary') or ''}"
+        doms = list(it.get("domains") or [])
+        if DOMAIN_PATTERNS["电动汽车充电"].search(text) and "电动汽车充电" not in doms:
+            doms.append("电动汽车充电")
+        it["domains"] = doms
     # Sort: nearest deadline first, rolling (deadline=None) at the end
     merged.sort(key=lambda x: (x.get("deadline") is None, x.get("deadline") or "9999-12-31", x.get("category", ""), x.get("title", "")))
     return merged
