@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 770" role="img" aria-labelledby="t3 d3">
+  <title id="t3">三种算法准确率与目标损失的走势示意</title>
+  <desc id="d3">依据原论文 Fig. 3 重绘的走势示意，不表示逐点读数。</desc>
+  <rect width="940" height="770" fill="#fffdf9"/>
+  <text x="30" y="34" fill="#16324f" font-size="20" font-family="Microsoft YaHei, sans-serif">准确率走势示意</text>
+  <text x="500" y="34" fill="#16324f" font-size="20" font-family="Microsoft YaHei, sans-serif">目标损失走势示意</text>
+
+  <g>
+    <rect x="24" y="50" width="430" height="210" rx="12" fill="#fff" stroke="#e4e0d8"/>
+    <text x="40" y="76" fill="#16324f" font-size="15" font-family="Microsoft YaHei, sans-serif">小规模医疗数据子集</text>
+    <line x1="72" y1="96" x2="72" y2="226" stroke="#cfc6b8"/>
+    <line x1="72" y1="226" x2="424" y2="226" stroke="#cfc6b8"/>
+    <text x="248" y="250" text-anchor="middle" fill="#5c6b7a" font-size="12" font-family="Microsoft YaHei, sans-serif">隐私预算 ε 增大 →</text>
+    <path d="M90 148 L120 168 L150 112 L200 108 L270 106 L340 106 L400 106" fill="none" stroke="#16324f" stroke-width="2.5"/>
+    <path d="M90 140 L120 160 L150 110 L200 106 L270 105 L340 104 L400 104" fill="none" stroke="#c46b2c" stroke-width="2.5"/>
+    <path d="M90 196 L140 190 L200 186 L270 176 L340 168 L400 158" fill="none" stroke="#3d7ea6" stroke-width="2.5"/>
+  </g>
+  <g>
+    <rect x="486" y="50" width="430" height="210" rx="12" fill="#fff" stroke="#e4e0d8"/>
+    <text x="502" y="76" fill="#16324f" font-size="15" font-family="Microsoft YaHei, sans-serif">小规模医疗数据子集</text>
+    <line x1="534" y1="96" x2="534" y2="226" stroke="#cfc6b8"/>
+    <line x1="534" y1="226" x2="886" y2="226" stroke="#cfc6b8"/>
+    <text x="710" y="250" text-anchor="middle" fill="#5c6b7a" font-size="12" font-family="Microsoft YaHei, sans-serif">隐私预算 ε 增大 →</text>
+    <path d="M552 118 L602 132 L662 140 L732 144 L792 146 L852 147" fill="none" stroke="#16324f" stroke-width="2.5"/>
+    <path d="M552 150 L602 154 L662 156 L732 157 L792 158 L852 158" fill="none" stroke="#c46b2c" stroke-width="2.5"/>
+    <path d="M552 78 L602 82 L662 84 L732 86 L792 88 L852 90" fill="none" stroke="#3d7ea6" stroke-width="2.5"/>
+  </g>
+
+  <g>
+    <rect x="24" y="280" width="430" height="210" rx="12" fill="#fff" stroke="#e4e0d8"/>
+    <text x="40" y="306" fill="#16324f" font-size="15" font-family="Microsoft YaHei, sans-serif">完整医疗数据集</text>
+    <line x1="72" y1="326" x2="72" y2="456" stroke="#cfc6b8"/>
+    <line x1="72" y1="456" x2="424" y2="456" stroke="#cfc6b8"/>
+    <text x="248" y="480" text-anchor="middle" fill="#5c6b7a" font-size="12" font-family="Microsoft YaHei, sans-serif">隐私预算 ε 增大 →</text>
+    <path d="M90 338 L140 336 L200 336 L270 335 L340 335 L400 335" fill="none" stroke="#16324f" stroke-width="2.5"/>
+    <path d="M90 340 L140 338 L200 337 L270 337 L340 336 L400 336" fill="none" stroke="#c46b2c" stroke-width="2.5"/>
+    <path d="M90 430 L140 418 L200 414 L270 400 L340 378 L400 352" fill="none" stroke="#3d7ea6" stroke-width="2.5"/>
+  </g>
+  <g>
+    <rect x="486" y="280" width="430" height="210" rx="12" fill="#fff" stroke="#e4e0d8"/>
+    <text x="502" y="306" fill="#16324f" font-size="15" font-family="Microsoft YaHei, sans-serif">完整医疗数据集</text>
+    <line x1="534" y1="326" x2="534" y2="456" stroke="#cfc6b8"/>
+    <line x1="534" y1="456" x2="886" y2="456" stroke="#cfc6b8"/>
+    <text x="710" y="480" text-anchor="middle" fill="#5c6b7a" font-size="12" font-family="Microsoft YaHei, sans-serif">隐私预算 ε 增大 →</text>
+    <path d="M552 372 L602 373 L662 373 L732 374 L792 374 L852 375" fill="none" stroke="#16324f" stroke-width="2.5"/>
+    <path d="M552 378 L602 378 L662 379 L732 379 L792 380 L852 380" fill="none" stroke="#c46b2c" stroke-width="2.5"/>
+    <path d="M552 318 L602 332 L662 338 L732 346 L792 358 L852 368" fill="none" stroke="#3d7ea6" stroke-width="2.5"/>
+  </g>
+
+  <g>
+    <rect x="24" y="510" width="430" height="210" rx="12" fill="#fff" stroke="#e4e0d8"/>
+    <text x="40" y="536" fill="#16324f" font-size="15" font-family="Microsoft YaHei, sans-serif">10,000 条合成数据</text>
+    <line x1="72" y1="556" x2="72" y2="686" stroke="#cfc6b8"/>
+    <line x1="72" y1="686" x2="424" y2="686" stroke="#cfc6b8"/>
+    <text x="248" y="710" text-anchor="middle" fill="#5c6b7a" font-size="12" font-family="Microsoft YaHei, sans-serif">隐私预算 ε 增大 →</text>
+    <path d="M90 568 L140 566 L200 566 L270 565 L340 565 L400 565" fill="none" stroke="#16324f" stroke-width="2.5"/>
+    <path d="M90 570 L140 568 L200 567 L270 567 L340 566 L400 566" fill="none" stroke="#c46b2c" stroke-width="2.5"/>
+    <path d="M90 662 L140 656 L200 650 L270 636 L340 624 L400 612" fill="none" stroke="#3d7ea6" stroke-width="2.5"/>
+  </g>
+  <g>
+    <rect x="486" y="510" width="430" height="210" rx="12" fill="#fff" stroke="#e4e0d8"/>
+    <text x="502" y="536" fill="#16324f" font-size="15" font-family="Microsoft YaHei, sans-serif">10,000 条合成数据</text>
+    <line x1="534" y1="556" x2="534" y2="686" stroke="#cfc6b8"/>
+    <line x1="534" y1="686" x2="886" y2="686" stroke="#cfc6b8"/>
+    <text x="710" y="710" text-anchor="middle" fill="#5c6b7a" font-size="12" font-family="Microsoft YaHei, sans-serif">隐私预算 ε 增大 →</text>
+    <path d="M552 604 L602 605 L662 605 L732 606 L792 606 L852 607" fill="none" stroke="#16324f" stroke-width="2.5"/>
+    <path d="M552 628 L602 629 L662 629 L732 630 L792 630 L852 631" fill="none" stroke="#c46b2c" stroke-width="2.5"/>
+    <path d="M552 556 L602 568 L662 576 L732 584 L792 592 L852 600" fill="none" stroke="#3d7ea6" stroke-width="2.5"/>
+  </g>
+
+  <g font-family="Microsoft YaHei, sans-serif" font-size="14">
+    <line x1="30" y1="748" x2="62" y2="748" stroke="#16324f" stroke-width="3"/>
+    <text x="70" y="753" fill="#16324f">AMDPPA</text>
+    <line x1="180" y1="748" x2="212" y2="748" stroke="#c46b2c" stroke-width="3"/>
+    <text x="220" y="753" fill="#16324f">AMDPPA_DP</text>
+    <line x1="360" y1="748" x2="392" y2="748" stroke="#3d7ea6" stroke-width="3"/>
+    <text x="400" y="753" fill="#16324f">ADPA</text>
+    <text x="500" y="753" fill="#5c6b7a">示意曲线，不标注逐点数值</text>
+  </g>
+</svg>

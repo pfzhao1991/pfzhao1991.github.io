@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="t2 d2">
+  <title id="t2">AMDPPA 交替更新流程</title>
+  <desc id="d2">依据原论文 Algorithm 1 与 Algorithm 2 绘制的流程示意。</desc>
+  <rect width="980" height="540" fill="#fffdf9"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#16324f"/>
+    </marker>
+  </defs>
+  <rect x="40" y="30" width="250" height="78" rx="12" fill="#16324f"/>
+  <text x="165" y="62" text-anchor="middle" fill="#fff" font-size="18" font-family="Microsoft YaHei, sans-serif">输入原始数据集 D</text>
+  <text x="165" y="88" text-anchor="middle" fill="#d5dee8" font-size="14" font-family="Microsoft YaHei, sans-serif">以及对应的直方图数据</text>
+  <path d="M290 69 H350" stroke="#16324f" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="350" y="30" width="270" height="78" rx="12" fill="#e7f2f1" stroke="#0f6e6b"/>
+  <text x="485" y="62" text-anchor="middle" fill="#16324f" font-size="18" font-family="Microsoft YaHei, sans-serif">初始化均匀直方图</text>
+  <text x="485" y="88" text-anchor="middle" fill="#5c6b7a" font-size="14" font-family="Microsoft YaHei, sans-serif">作为合成数据的起点</text>
+  <path d="M620 69 H680" stroke="#16324f" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="680" y="30" width="260" height="78" rx="12" fill="#fff6ea" stroke="#c46b2c"/>
+  <text x="810" y="62" text-anchor="middle" fill="#16324f" font-size="18" font-family="Microsoft YaHei, sans-serif">差分隐私子算法</text>
+  <text x="810" y="88" text-anchor="middle" fill="#5c6b7a" font-size="14" font-family="Microsoft YaHei, sans-serif">在原始数据上求候选参数</text>
+  <path d="M810 108 V160" stroke="#16324f" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="300" y="160" width="380" height="86" rx="12" fill="#fff" stroke="#16324f"/>
+  <text x="490" y="196" text-anchor="middle" fill="#16324f" font-size="18" font-family="Microsoft YaHei, sans-serif">检查当前参数是否足够准确</text>
+  <text x="490" y="222" text-anchor="middle" fill="#5c6b7a" font-size="14" font-family="Microsoft YaHei, sans-serif">比较误差与精度要求</text>
+  <path d="M300 203 H180 V300" stroke="#16324f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="210" y="190" fill="#0f6e6b" font-size="15" font-family="Microsoft YaHei, sans-serif">满足</text>
+  <path d="M680 203 H820 V300" stroke="#16324f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="730" y="190" fill="#c46b2c" font-size="15" font-family="Microsoft YaHei, sans-serif">不满足</text>
+  <rect x="40" y="300" width="280" height="100" rx="12" fill="#e7f2f1" stroke="#0f6e6b"/>
+  <text x="180" y="340" text-anchor="middle" fill="#16324f" font-size="18" font-family="Microsoft YaHei, sans-serif">输出学习参数</text>
+  <text x="180" y="368" text-anchor="middle" fill="#5c6b7a" font-size="14" font-family="Microsoft YaHei, sans-serif">并更新、发布合成数据集</text>
+  <rect x="660" y="300" width="280" height="100" rx="12" fill="#fff6ea" stroke="#c46b2c"/>
+  <text x="800" y="338" text-anchor="middle" fill="#16324f" font-size="18" font-family="Microsoft YaHei, sans-serif">Algorithm 2 更新直方图</text>
+  <text x="800" y="366" text-anchor="middle" fill="#5c6b7a" font-size="14" font-family="Microsoft YaHei, sans-serif">再据此更新模型参数</text>
+  <path d="M800 400 V500 H18 V246 H300" stroke="#c46b2c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="520" y="528" text-anchor="middle" fill="#c46b2c" font-size="14" font-family="Microsoft YaHei, sans-serif">交替进行，直到满足精度，或达到迭代上限 T</text>
+  <rect x="350" y="320" width="280" height="78" rx="12" fill="#f4efe6" stroke="#d9d1c4"/>
+  <text x="490" y="352" text-anchor="middle" fill="#16324f" font-size="16" font-family="Microsoft YaHei, sans-serif">两个任务同时完成</text>
+  <text x="490" y="378" text-anchor="middle" fill="#5c6b7a" font-size="14" font-family="Microsoft YaHei, sans-serif">数据分析得到模型，发布得到合成数据</text>
+</svg>
