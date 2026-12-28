@@ -1,0 +1,2841 @@
+{
+  "generated_at": "2026-12-28T07:17:43+00:00",
+  "years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "bibliometric_source": "Crossref Polite Pool (DOI Journal Articles 2019–2026) + 63-Journal Rolling Corpus",
+  "corpus_summary": {
+    "journals_count": 63,
+    "journals_papers_total": 811,
+    "hotspot_feed_total": 80,
+    "full_corpus_unique": 891,
+    "screened_into_8_themes": 544,
+    "journal_63_newly_matched": 464
+  },
+  "lifecycle_rules": {
+    "explosive": "近两年增速 ≥ 65% 或 2024–2026 发文占比 ≥ 58%",
+    "rising": "近两年增速 ≥ 22% 或 2024–2026 发文占比 ≥ 46%",
+    "mature": "2019–2026 指标期刊发文 ≥ 5,000 篇且近两年增速 < 22%",
+    "steady": "其余稳步演化方向"
+  },
+  "methodology_sources": [
+    {
+      "title": "如何寻找学术热点和趋势？工具和方法请查收",
+      "source": "埃米编辑 SCI 论文写作专栏",
+      "date": "2024-06-05",
+      "url": "https://www.aimieditor.com.cn/sci_writing_article/404",
+      "key_methods": [
+        "高影响力期刊实时发文追踪与前沿衍生选题识别",
+        "跨方向文献拓宽与「新问题×新方法 / 老问题×新方法 / 新问题×老方法」组合创新矩阵",
+        "基于 CiteSpace 的合作网络、关键词共现网络、共被引网络与时间线演进视图"
+      ]
+    },
+    {
+      "title": "十月科研月报上新，热点赛道不容错过（AI 知识树方法）",
+      "source": "智源社区 BAAI Hub",
+      "date": "2026-10-15",
+      "url": "http://hub.baai.ac.cn/view/58694",
+      "key_methods": [
+        "主干—细分方向知识树架构与全局赛道全景映射",
+        "精准计量跨方向交叉研究产出热度，自动生成热门交叉融合图谱",
+        "「领域脉络 + 周期性趋势研判 + 实时前沿论文」三模块联动与历史纵向回溯对照"
+      ]
+    },
+    {
+      "title": "技术预测：国内外研究热点与前沿分析",
+      "source": "桂倩, 仲伟冰, 何玄, 张楚逸 · 《知识管理论坛》2025, 10(5): 375-396",
+      "date": "2025-09-10",
+      "url": "https://www.kmf.ac.cn/CN/10.13266/j.issn.2095-5472.2025.025",
+      "key_methods": [
+        "结合 VOSviewer 与 CiteSpace 的多年期（2001–2024）文献特征、热点聚类与前沿突现分析",
+        "区分「核心研究热点（高体量成熟主题）」与「研究前沿（新兴/颠覆性技术识别与技术融合）」",
+        "围绕技术发展趋势、技术融合情报与技术机会发现构建量化预测闭环"
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "key": "交能融合与快充",
+      "short": "交能融合与快充",
+      "color": "#0d7a70",
+      "query_used": "title:v2g",
+      "bibliometric_source": "Crossref Polite Pool (DOI Journal Articles)",
+      "annual_counts": {
+        "2019": 57,
+        "2020": 61,
+        "2021": 46,
+        "2022": 68,
+        "2023": 104,
+        "2024": 145,
+        "2025": 177,
+        "2026": 286
+      },
+      "total_2019_2026": 944,
+      "growth_2yr_pct": 70.2,
+      "cagr_2021_2025_pct": 40.1,
+      "recent_share_pct": 64.4,
+      "mean_citations_recent": 10.9,
+      "median_citations_recent": 3,
+      "high_cited_share_pct": 17.5,
+      "citation_sample_size": 40,
+      "lifecycle": {
+        "stage": "爆发增长期",
+        "code": "explosive",
+        "color": "#dc2626"
+      },
+      "corpus_counts": {
+        "journal_63_matched": 34,
+        "hotspot_feed": 10,
+        "combined_unique": 44,
+        "top_journals": [
+          {
+            "name": "Applied Energy",
+            "count": 9
+          },
+          {
+            "name": "Energy",
+            "count": 5
+          },
+          {
+            "name": "TR Part D",
+            "count": 4
+          },
+          {
+            "name": "World Electric Vehicle Journal",
+            "count": 2
+          },
+          {
+            "name": "TR Part B",
+            "count": 2
+          }
+        ]
+      },
+      "burst_keywords": [
+        {
+          "term": "charging",
+          "recent_count": 31,
+          "baseline_count": 4,
+          "burst_ratio": 3.69,
+          "score": 64.36
+        },
+        {
+          "term": "electric",
+          "recent_count": 33,
+          "baseline_count": 10,
+          "burst_ratio": 1.66,
+          "score": 41.71
+        },
+        {
+          "term": "infrastructure",
+          "recent_count": 14,
+          "baseline_count": 0,
+          "burst_ratio": 18.07,
+          "score": 30.8
+        },
+        {
+          "term": "energy",
+          "recent_count": 21,
+          "baseline_count": 6,
+          "burst_ratio": 1.74,
+          "score": 27.22
+        },
+        {
+          "term": "power",
+          "recent_count": 11,
+          "baseline_count": 0,
+          "burst_ratio": 14.41,
+          "score": 24.2
+        },
+        {
+          "term": "grid",
+          "recent_count": 13,
+          "baseline_count": 2,
+          "burst_ratio": 2.93,
+          "score": 23.04
+        },
+        {
+          "term": "storage",
+          "recent_count": 9,
+          "baseline_count": 1,
+          "burst_ratio": 3.54,
+          "score": 18.14
+        },
+        {
+          "term": "adoption",
+          "recent_count": 8,
+          "baseline_count": 0,
+          "burst_ratio": 10.76,
+          "score": 17.6
+        },
+        {
+          "term": "batteries",
+          "recent_count": 6,
+          "baseline_count": 0,
+          "burst_ratio": 8.32,
+          "score": 13.2
+        },
+        {
+          "term": "bidirectional",
+          "recent_count": 6,
+          "baseline_count": 0,
+          "burst_ratio": 8.32,
+          "score": 13.2
+        },
+        {
+          "term": "support",
+          "recent_count": 6,
+          "baseline_count": 0,
+          "burst_ratio": 8.32,
+          "score": 13.2
+        },
+        {
+          "term": "demand",
+          "recent_count": 6,
+          "baseline_count": 0,
+          "burst_ratio": 8.32,
+          "score": 13.2
+        }
+      ],
+      "top_topics": [
+        {
+          "term": "交能融合 / EV快充与V2G",
+          "en": "EV Charging & V2G",
+          "count": 34,
+          "recent_count": 32,
+          "share_pct": 77.3
+        },
+        {
+          "term": "多式联运 / 轨道与港航",
+          "en": "Multimodal & Rail / Maritime",
+          "count": 17,
+          "recent_count": 17,
+          "share_pct": 38.6
+        },
+        {
+          "term": "低碳交通与碳排放",
+          "en": "Decarbonization & Emissions",
+          "count": 8,
+          "recent_count": 8,
+          "share_pct": 18.2
+        },
+        {
+          "term": "枢纽行人流与空间寻路",
+          "en": "Hub & Pedestrian Crowd",
+          "count": 5,
+          "recent_count": 4,
+          "share_pct": 11.4
+        },
+        {
+          "term": "出行行为与交通公平",
+          "en": "Travel Behavior & Equity",
+          "count": 3,
+          "recent_count": 3,
+          "share_pct": 6.8
+        },
+        {
+          "term": "城市物流与路径规划 (VRP)",
+          "en": "Urban Logistics & VRP",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 4.5
+        },
+        {
+          "term": "交通网络韧性与可靠性",
+          "en": "Network Resilience & Reliability",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 4.5
+        },
+        {
+          "term": "低空交通与无人机 (UAM)",
+          "en": "Low-Altitude & UAM / UAV",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 2.3
+        }
+      ],
+      "top_methods": [
+        {
+          "term": "随机优化与鲁棒优化 (DRO)",
+          "en": "Stochastic & Robust Opt.",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 4.5
+        },
+        {
+          "term": "微观仿真与数字孪生",
+          "en": "Simulation & Digital Twin",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 4.5
+        },
+        {
+          "term": "深度学习与神经网络",
+          "en": "Deep Learning & Neural Nets",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 2.3
+        },
+        {
+          "term": "Transformer / 大语言模型",
+          "en": "Transformer & LLM",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 2.3
+        },
+        {
+          "term": "分支定价 / 列生成 / Benders",
+          "en": "Exact Decomposition / B&P",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 2.3
+        },
+        {
+          "term": "离散选择与计量统计建模",
+          "en": "Discrete Choice & Econometrics",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 2.3
+        },
+        {
+          "term": "模型预测控制 (MPC) 与最优控制",
+          "en": "MPC & Optimal Control",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 2.3
+        }
+      ],
+      "topic_method_pairs": [
+        {
+          "topic": "交能融合 / EV快充与V2G",
+          "method": "随机优化与鲁棒优化 (DRO)",
+          "count": 2
+        },
+        {
+          "topic": "交能融合 / EV快充与V2G",
+          "method": "微观仿真与数字孪生",
+          "count": 2
+        },
+        {
+          "topic": "低碳交通与碳排放",
+          "method": "微观仿真与数字孪生",
+          "count": 2
+        },
+        {
+          "topic": "交能融合 / EV快充与V2G",
+          "method": "深度学习与神经网络",
+          "count": 1
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "深度学习与神经网络",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "key": "低空交通与垂直起降场",
+      "short": "低空交通与起降场",
+      "color": "#2563eb",
+      "query_used": "title:vertiport",
+      "bibliometric_source": "Crossref Polite Pool (DOI Journal Articles)",
+      "annual_counts": {
+        "2019": 1,
+        "2020": 0,
+        "2021": 5,
+        "2022": 15,
+        "2023": 16,
+        "2024": 21,
+        "2025": 27,
+        "2026": 58
+      },
+      "total_2019_2026": 143,
+      "growth_2yr_pct": 68.8,
+      "cagr_2021_2025_pct": 52.4,
+      "recent_share_pct": 74.1,
+      "mean_citations_recent": 11.7,
+      "median_citations_recent": 6,
+      "high_cited_share_pct": 20.0,
+      "citation_sample_size": 40,
+      "lifecycle": {
+        "stage": "爆发增长期",
+        "code": "explosive",
+        "color": "#dc2626"
+      },
+      "corpus_counts": {
+        "journal_63_matched": 19,
+        "hotspot_feed": 10,
+        "combined_unique": 29,
+        "top_journals": [
+          {
+            "name": "IEEE TVT",
+            "count": 3
+          },
+          {
+            "name": "Transportation Research Part E: Logistics and Transportation Review",
+            "count": 2
+          },
+          {
+            "name": "Omega",
+            "count": 2
+          },
+          {
+            "name": "Chinese Journal of Aeronautics",
+            "count": 1
+          },
+          {
+            "name": "Journal of Shenzhen University Science and Engineering",
+            "count": 1
+          }
+        ]
+      },
+      "burst_keywords": [
+        {
+          "term": "vertiport",
+          "recent_count": 47,
+          "baseline_count": 19,
+          "burst_ratio": 0.77,
+          "score": 42.68
+        },
+        {
+          "term": "optimization",
+          "recent_count": 8,
+          "baseline_count": 0,
+          "burst_ratio": 12.76,
+          "score": 17.6
+        },
+        {
+          "term": "low-altitude",
+          "recent_count": 6,
+          "baseline_count": 0,
+          "burst_ratio": 9.82,
+          "score": 13.2
+        },
+        {
+          "term": "development",
+          "recent_count": 5,
+          "baseline_count": 0,
+          "burst_ratio": 8.35,
+          "score": 11.0
+        },
+        {
+          "term": "location",
+          "recent_count": 9,
+          "baseline_count": 2,
+          "burst_ratio": 1.35,
+          "score": 10.26
+        },
+        {
+          "term": "considering",
+          "recent_count": 4,
+          "baseline_count": 0,
+          "burst_ratio": 6.88,
+          "score": 8.8
+        },
+        {
+          "term": "service",
+          "recent_count": 4,
+          "baseline_count": 0,
+          "burst_ratio": 6.88,
+          "score": 8.8
+        },
+        {
+          "term": "integrated",
+          "recent_count": 4,
+          "baseline_count": 0,
+          "burst_ratio": 6.88,
+          "score": 8.8
+        },
+        {
+          "term": "operational",
+          "recent_count": 4,
+          "baseline_count": 0,
+          "burst_ratio": 6.88,
+          "score": 8.8
+        },
+        {
+          "term": "siting",
+          "recent_count": 4,
+          "baseline_count": 0,
+          "burst_ratio": 6.88,
+          "score": 8.8
+        },
+        {
+          "term": "logistics",
+          "recent_count": 4,
+          "baseline_count": 0,
+          "burst_ratio": 6.88,
+          "score": 8.8
+        },
+        {
+          "term": "delivery",
+          "recent_count": 4,
+          "baseline_count": 0,
+          "burst_ratio": 6.88,
+          "score": 8.8
+        }
+      ],
+      "top_topics": [
+        {
+          "term": "低空交通与无人机 (UAM)",
+          "en": "Low-Altitude & UAM / UAV",
+          "count": 27,
+          "recent_count": 26,
+          "share_pct": 93.1
+        },
+        {
+          "term": "多式联运 / 轨道与港航",
+          "en": "Multimodal & Rail / Maritime",
+          "count": 13,
+          "recent_count": 12,
+          "share_pct": 44.8
+        },
+        {
+          "term": "城市物流与路径规划 (VRP)",
+          "en": "Urban Logistics & VRP",
+          "count": 6,
+          "recent_count": 6,
+          "share_pct": 20.7
+        },
+        {
+          "term": "枢纽行人流与空间寻路",
+          "en": "Hub & Pedestrian Crowd",
+          "count": 3,
+          "recent_count": 3,
+          "share_pct": 10.3
+        },
+        {
+          "term": "交通流预测与信号控制",
+          "en": "Traffic Flow & Signal Control",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 6.9
+        },
+        {
+          "term": "低碳交通与碳排放",
+          "en": "Decarbonization & Emissions",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 6.9
+        },
+        {
+          "term": "交通网络韧性与可靠性",
+          "en": "Network Resilience & Reliability",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 6.9
+        },
+        {
+          "term": "交能融合 / EV快充与V2G",
+          "en": "EV Charging & V2G",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 3.4
+        }
+      ],
+      "top_methods": [
+        {
+          "term": "分支定价 / 列生成 / Benders",
+          "en": "Exact Decomposition / B&P",
+          "count": 3,
+          "recent_count": 3,
+          "share_pct": 10.3
+        },
+        {
+          "term": "混合整数规划 (MILP/MIP)",
+          "en": "MILP & Integer Programming",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 6.9
+        },
+        {
+          "term": "深度学习与神经网络",
+          "en": "Deep Learning & Neural Nets",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 3.4
+        },
+        {
+          "term": "离散选择与计量统计建模",
+          "en": "Discrete Choice & Econometrics",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 3.4
+        },
+        {
+          "term": "因果推断与可解释机器学习 (SHAP)",
+          "en": "Causal Inference & Explainable AI",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 3.4
+        },
+        {
+          "term": "模型预测控制 (MPC) 与最优控制",
+          "en": "MPC & Optimal Control",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 3.4
+        }
+      ],
+      "topic_method_pairs": [
+        {
+          "topic": "低空交通与无人机 (UAM)",
+          "method": "混合整数规划 (MILP/MIP)",
+          "count": 2
+        },
+        {
+          "topic": "低空交通与无人机 (UAM)",
+          "method": "分支定价 / 列生成 / Benders",
+          "count": 2
+        },
+        {
+          "topic": "城市物流与路径规划 (VRP)",
+          "method": "分支定价 / 列生成 / Benders",
+          "count": 2
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "离散选择与计量统计建模",
+          "count": 1
+        },
+        {
+          "topic": "低空交通与无人机 (UAM)",
+          "method": "离散选择与计量统计建模",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "key": "共享停车与博弈优化",
+      "short": "共享停车与博弈",
+      "color": "#b45309",
+      "query_used": "title:parking",
+      "bibliometric_source": "Crossref Polite Pool (DOI Journal Articles)",
+      "annual_counts": {
+        "2019": 554,
+        "2020": 715,
+        "2021": 739,
+        "2022": 729,
+        "2023": 867,
+        "2024": 904,
+        "2025": 997,
+        "2026": 1005
+      },
+      "total_2019_2026": 6510,
+      "growth_2yr_pct": 15.0,
+      "cagr_2021_2025_pct": 7.8,
+      "recent_share_pct": 44.6,
+      "mean_citations_recent": 3.1,
+      "median_citations_recent": 0,
+      "high_cited_share_pct": 7.5,
+      "citation_sample_size": 40,
+      "lifecycle": {
+        "stage": "高体量成熟期",
+        "code": "mature",
+        "color": "#2563eb"
+      },
+      "corpus_counts": {
+        "journal_63_matched": 5,
+        "hotspot_feed": 10,
+        "combined_unique": 15,
+        "top_journals": [
+          {
+            "name": "Urban Science",
+            "count": 1
+          },
+          {
+            "name": "兰州交通大学学报",
+            "count": 1
+          },
+          {
+            "name": "AFRICA HABITAT REVIEW",
+            "count": 1
+          },
+          {
+            "name": "Journal Of Social Research",
+            "count": 1
+          },
+          {
+            "name": "Zenodo (CERN European Organization for Nuclear Research)",
+            "count": 1
+          }
+        ]
+      },
+      "burst_keywords": [
+        {
+          "term": "parking",
+          "recent_count": 50,
+          "baseline_count": 40,
+          "burst_ratio": 0.95,
+          "score": 49.0
+        },
+        {
+          "term": "management",
+          "recent_count": 8,
+          "baseline_count": 2,
+          "burst_ratio": 2.69,
+          "score": 13.41
+        },
+        {
+          "term": "slot",
+          "recent_count": 4,
+          "baseline_count": 0,
+          "burst_ratio": 8.41,
+          "score": 8.8
+        },
+        {
+          "term": "users",
+          "recent_count": 4,
+          "baseline_count": 0,
+          "burst_ratio": 8.41,
+          "score": 8.8
+        },
+        {
+          "term": "efficient",
+          "recent_count": 3,
+          "baseline_count": 0,
+          "burst_ratio": 6.56,
+          "score": 6.6
+        },
+        {
+          "term": "detection",
+          "recent_count": 3,
+          "baseline_count": 0,
+          "burst_ratio": 6.56,
+          "score": 6.6
+        },
+        {
+          "term": "challenges",
+          "recent_count": 3,
+          "baseline_count": 0,
+          "burst_ratio": 6.56,
+          "score": 6.6
+        },
+        {
+          "term": "infrastructure",
+          "recent_count": 3,
+          "baseline_count": 0,
+          "burst_ratio": 6.56,
+          "score": 6.6
+        },
+        {
+          "term": "evolutionary game",
+          "recent_count": 2,
+          "baseline_count": 0,
+          "burst_ratio": 4.7,
+          "score": 6.38
+        },
+        {
+          "term": "shared",
+          "recent_count": 4,
+          "baseline_count": 2,
+          "burst_ratio": 1.43,
+          "score": 4.69
+        },
+        {
+          "term": "allocation",
+          "recent_count": 4,
+          "baseline_count": 2,
+          "burst_ratio": 1.43,
+          "score": 4.69
+        },
+        {
+          "term": "pricing",
+          "recent_count": 3,
+          "baseline_count": 1,
+          "burst_ratio": 1.91,
+          "score": 4.09
+        }
+      ],
+      "top_topics": [
+        {
+          "term": "共享停车与路侧管理",
+          "en": "Smart Parking & Curbside",
+          "count": 11,
+          "recent_count": 10,
+          "share_pct": 73.3
+        },
+        {
+          "term": "多式联运 / 轨道与港航",
+          "en": "Multimodal & Rail / Maritime",
+          "count": 6,
+          "recent_count": 6,
+          "share_pct": 40.0
+        },
+        {
+          "term": "出行行为与交通公平",
+          "en": "Travel Behavior & Equity",
+          "count": 3,
+          "recent_count": 3,
+          "share_pct": 20.0
+        },
+        {
+          "term": "交通流预测与信号控制",
+          "en": "Traffic Flow & Signal Control",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 13.3
+        },
+        {
+          "term": "自动驾驶与智能网联 (CAV)",
+          "en": "Autonomous & Connected Vehicles",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 6.7
+        },
+        {
+          "term": "城市物流与路径规划 (VRP)",
+          "en": "Urban Logistics & VRP",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 6.7
+        },
+        {
+          "term": "低碳交通与碳排放",
+          "en": "Decarbonization & Emissions",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 6.7
+        },
+        {
+          "term": "交通大模型与智能体",
+          "en": "LLM & Embodied Traffic AI",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 6.7
+        }
+      ],
+      "top_methods": [
+        {
+          "term": "博弈论 / 双层规划",
+          "en": "Game Theory & Bi-Level",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 13.3
+        },
+        {
+          "term": "离散选择与计量统计建模",
+          "en": "Discrete Choice & Econometrics",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 13.3
+        },
+        {
+          "term": "因果推断与可解释机器学习 (SHAP)",
+          "en": "Causal Inference & Explainable AI",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 6.7
+        }
+      ],
+      "topic_method_pairs": [
+        {
+          "topic": "共享停车与路侧管理",
+          "method": "博弈论 / 双层规划",
+          "count": 2
+        },
+        {
+          "topic": "交通流预测与信号控制",
+          "method": "离散选择与计量统计建模",
+          "count": 2
+        },
+        {
+          "topic": "交通大模型与智能体",
+          "method": "博弈论 / 双层规划",
+          "count": 1
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "博弈论 / 双层规划",
+          "count": 1
+        },
+        {
+          "topic": "出行行为与交通公平",
+          "method": "博弈论 / 双层规划",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "key": "交通大模型与智能体",
+      "short": "交通大模型与智能体",
+      "color": "#7c3aed",
+      "query_used": "title:llm",
+      "bibliometric_source": "Crossref Polite Pool (DOI Journal Articles)",
+      "annual_counts": {
+        "2019": 15,
+        "2020": 12,
+        "2021": 14,
+        "2022": 29,
+        "2023": 84,
+        "2024": 577,
+        "2025": 2482,
+        "2026": 7544
+      },
+      "total_2019_2026": 10757,
+      "growth_2yr_pct": 2854.8,
+      "cagr_2021_2025_pct": 264.9,
+      "recent_share_pct": 98.6,
+      "mean_citations_recent": 16.4,
+      "median_citations_recent": 1,
+      "high_cited_share_pct": 15.0,
+      "citation_sample_size": 40,
+      "lifecycle": {
+        "stage": "爆发增长期",
+        "code": "explosive",
+        "color": "#dc2626"
+      },
+      "corpus_counts": {
+        "journal_63_matched": 34,
+        "hotspot_feed": 10,
+        "combined_unique": 44,
+        "top_journals": [
+          {
+            "name": "CACAIE",
+            "count": 3
+          },
+          {
+            "name": "COMMTR",
+            "count": 3
+          },
+          {
+            "name": "IEEE T-ITS",
+            "count": 3
+          },
+          {
+            "name": "TR Part D",
+            "count": 2
+          },
+          {
+            "name": "COR",
+            "count": 2
+          }
+        ]
+      },
+      "burst_keywords": [
+        {
+          "term": "language",
+          "recent_count": 14,
+          "baseline_count": 3,
+          "burst_ratio": 2.15,
+          "score": 20.44
+        },
+        {
+          "term": "these",
+          "recent_count": 9,
+          "baseline_count": 0,
+          "burst_ratio": 11.84,
+          "score": 19.8
+        },
+        {
+          "term": "reinforcement learning",
+          "recent_count": 6,
+          "baseline_count": 0,
+          "burst_ratio": 8.23,
+          "score": 19.14
+        },
+        {
+          "term": "control",
+          "recent_count": 8,
+          "baseline_count": 0,
+          "burst_ratio": 10.64,
+          "score": 17.6
+        },
+        {
+          "term": "llms",
+          "recent_count": 8,
+          "baseline_count": 0,
+          "burst_ratio": 10.64,
+          "score": 17.6
+        },
+        {
+          "term": "multi-agent",
+          "recent_count": 8,
+          "baseline_count": 0,
+          "burst_ratio": 10.64,
+          "score": 17.6
+        },
+        {
+          "term": "critical",
+          "recent_count": 7,
+          "baseline_count": 0,
+          "burst_ratio": 9.43,
+          "score": 15.4
+        },
+        {
+          "term": "challenges",
+          "recent_count": 7,
+          "baseline_count": 0,
+          "burst_ratio": 9.43,
+          "score": 15.4
+        },
+        {
+          "term": "significant",
+          "recent_count": 6,
+          "baseline_count": 0,
+          "burst_ratio": 8.23,
+          "score": 13.2
+        },
+        {
+          "term": "artificial intelligence",
+          "recent_count": 4,
+          "baseline_count": 0,
+          "burst_ratio": 5.82,
+          "score": 12.76
+        },
+        {
+          "term": "survey",
+          "recent_count": 5,
+          "baseline_count": 0,
+          "burst_ratio": 7.02,
+          "score": 11.0
+        },
+        {
+          "term": "crucial",
+          "recent_count": 5,
+          "baseline_count": 0,
+          "burst_ratio": 7.02,
+          "score": 11.0
+        }
+      ],
+      "top_topics": [
+        {
+          "term": "交通大模型与智能体",
+          "en": "LLM & Embodied Traffic AI",
+          "count": 34,
+          "recent_count": 33,
+          "share_pct": 77.3
+        },
+        {
+          "term": "多式联运 / 轨道与港航",
+          "en": "Multimodal & Rail / Maritime",
+          "count": 20,
+          "recent_count": 20,
+          "share_pct": 45.5
+        },
+        {
+          "term": "交通流预测与信号控制",
+          "en": "Traffic Flow & Signal Control",
+          "count": 10,
+          "recent_count": 10,
+          "share_pct": 22.7
+        },
+        {
+          "term": "城市物流与路径规划 (VRP)",
+          "en": "Urban Logistics & VRP",
+          "count": 7,
+          "recent_count": 7,
+          "share_pct": 15.9
+        },
+        {
+          "term": "交通安全与事故致因",
+          "en": "Traffic Safety & Crash Risk",
+          "count": 4,
+          "recent_count": 4,
+          "share_pct": 9.1
+        },
+        {
+          "term": "自动驾驶与智能网联 (CAV)",
+          "en": "Autonomous & Connected Vehicles",
+          "count": 3,
+          "recent_count": 3,
+          "share_pct": 6.8
+        },
+        {
+          "term": "交通网络韧性与可靠性",
+          "en": "Network Resilience & Reliability",
+          "count": 3,
+          "recent_count": 3,
+          "share_pct": 6.8
+        },
+        {
+          "term": "出行行为与交通公平",
+          "en": "Travel Behavior & Equity",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 4.5
+        }
+      ],
+      "top_methods": [
+        {
+          "term": "Transformer / 大语言模型",
+          "en": "Transformer & LLM",
+          "count": 23,
+          "recent_count": 23,
+          "share_pct": 52.3
+        },
+        {
+          "term": "强化学习 / 深度强化学习 (DRL)",
+          "en": "Reinforcement Learning / DRL",
+          "count": 10,
+          "recent_count": 10,
+          "share_pct": 22.7
+        },
+        {
+          "term": "深度学习与神经网络",
+          "en": "Deep Learning & Neural Nets",
+          "count": 4,
+          "recent_count": 3,
+          "share_pct": 9.1
+        },
+        {
+          "term": "元启发式算法 (GA/ALNS/PSO)",
+          "en": "Metaheuristics & ALNS",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 4.5
+        },
+        {
+          "term": "混合整数规划 (MILP/MIP)",
+          "en": "MILP & Integer Programming",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 2.3
+        },
+        {
+          "term": "博弈论 / 双层规划",
+          "en": "Game Theory & Bi-Level",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 2.3
+        },
+        {
+          "term": "因果推断与可解释机器学习 (SHAP)",
+          "en": "Causal Inference & Explainable AI",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 2.3
+        },
+        {
+          "term": "微观仿真与数字孪生",
+          "en": "Simulation & Digital Twin",
+          "count": 1,
+          "recent_count": 0,
+          "share_pct": 2.3
+        }
+      ],
+      "topic_method_pairs": [
+        {
+          "topic": "交通大模型与智能体",
+          "method": "Transformer / 大语言模型",
+          "count": 19
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "Transformer / 大语言模型",
+          "count": 10
+        },
+        {
+          "topic": "交通大模型与智能体",
+          "method": "强化学习 / 深度强化学习 (DRL)",
+          "count": 9
+        },
+        {
+          "topic": "交通流预测与信号控制",
+          "method": "Transformer / 大语言模型",
+          "count": 7
+        },
+        {
+          "topic": "交通流预测与信号控制",
+          "method": "强化学习 / 深度强化学习 (DRL)",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "key": "差分隐私与数据安全",
+      "short": "差分隐私与安全",
+      "color": "#dc2626",
+      "query_used": "title:federated",
+      "bibliometric_source": "Crossref Polite Pool (DOI Journal Articles)",
+      "annual_counts": {
+        "2019": 97,
+        "2020": 291,
+        "2021": 693,
+        "2022": 1487,
+        "2023": 2328,
+        "2024": 3897,
+        "2025": 5640,
+        "2026": 8374
+      },
+      "total_2019_2026": 22807,
+      "growth_2yr_pct": 142.3,
+      "cagr_2021_2025_pct": 68.9,
+      "recent_share_pct": 78.5,
+      "mean_citations_recent": 56.1,
+      "median_citations_recent": 7,
+      "high_cited_share_pct": 27.5,
+      "citation_sample_size": 40,
+      "lifecycle": {
+        "stage": "爆发增长期",
+        "code": "explosive",
+        "color": "#dc2626"
+      },
+      "corpus_counts": {
+        "journal_63_matched": 11,
+        "hotspot_feed": 10,
+        "combined_unique": 21,
+        "top_journals": [
+          {
+            "name": "Zenodo (CERN European Organization for Nuclear Research)",
+            "count": 3
+          },
+          {
+            "name": "IEEE T-ITS",
+            "count": 3
+          },
+          {
+            "name": "International Journal of Engineering Research and Science & Technology",
+            "count": 2
+          },
+          {
+            "name": "Scientific Reports",
+            "count": 1
+          },
+          {
+            "name": "INTERANTIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT",
+            "count": 1
+          }
+        ]
+      },
+      "burst_keywords": [
+        {
+          "term": "federated",
+          "recent_count": 50,
+          "baseline_count": 40,
+          "burst_ratio": 0.86,
+          "score": 47.2
+        },
+        {
+          "term": "learning",
+          "recent_count": 37,
+          "baseline_count": 24,
+          "burst_ratio": 1.05,
+          "score": 37.74
+        },
+        {
+          "term": "privacy",
+          "recent_count": 16,
+          "baseline_count": 3,
+          "burst_ratio": 3.33,
+          "score": 30.91
+        },
+        {
+          "term": "secure",
+          "recent_count": 10,
+          "baseline_count": 1,
+          "burst_ratio": 5.14,
+          "score": 22.0
+        },
+        {
+          "term": "machine",
+          "recent_count": 10,
+          "baseline_count": 2,
+          "burst_ratio": 3.01,
+          "score": 18.04
+        },
+        {
+          "term": "differential",
+          "recent_count": 7,
+          "baseline_count": 0,
+          "burst_ratio": 12.67,
+          "score": 15.4
+        },
+        {
+          "term": "adaptive",
+          "recent_count": 6,
+          "baseline_count": 1,
+          "burst_ratio": 3.2,
+          "score": 11.28
+        },
+        {
+          "term": "training",
+          "recent_count": 6,
+          "baseline_count": 1,
+          "burst_ratio": 3.2,
+          "score": 11.28
+        },
+        {
+          "term": "computing",
+          "recent_count": 5,
+          "baseline_count": 0,
+          "burst_ratio": 9.33,
+          "score": 11.0
+        },
+        {
+          "term": "datasets",
+          "recent_count": 5,
+          "baseline_count": 0,
+          "burst_ratio": 9.33,
+          "score": 11.0
+        },
+        {
+          "term": "heterogeneous",
+          "recent_count": 5,
+          "baseline_count": 0,
+          "burst_ratio": 9.33,
+          "score": 11.0
+        },
+        {
+          "term": "sharing",
+          "recent_count": 5,
+          "baseline_count": 0,
+          "burst_ratio": 9.33,
+          "score": 11.0
+        }
+      ],
+      "top_topics": [
+        {
+          "term": "隐私保护与数据安全",
+          "en": "Privacy & Cybersecurity",
+          "count": 17,
+          "recent_count": 16,
+          "share_pct": 81.0
+        },
+        {
+          "term": "多式联运 / 轨道与港航",
+          "en": "Multimodal & Rail / Maritime",
+          "count": 9,
+          "recent_count": 9,
+          "share_pct": 42.9
+        },
+        {
+          "term": "交通网络韧性与可靠性",
+          "en": "Network Resilience & Reliability",
+          "count": 3,
+          "recent_count": 3,
+          "share_pct": 14.3
+        },
+        {
+          "term": "交通流预测与信号控制",
+          "en": "Traffic Flow & Signal Control",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 9.5
+        },
+        {
+          "term": "自动驾驶与智能网联 (CAV)",
+          "en": "Autonomous & Connected Vehicles",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 4.8
+        },
+        {
+          "term": "共享出行与网约车调度",
+          "en": "Shared Mobility & Ride-Hailing",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 4.8
+        },
+        {
+          "term": "交通大模型与智能体",
+          "en": "LLM & Embodied Traffic AI",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 4.8
+        }
+      ],
+      "top_methods": [
+        {
+          "term": "联邦学习与差分隐私机制",
+          "en": "Federated & Privacy ML",
+          "count": 15,
+          "recent_count": 15,
+          "share_pct": 71.4
+        },
+        {
+          "term": "深度学习与神经网络",
+          "en": "Deep Learning & Neural Nets",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 9.5
+        },
+        {
+          "term": "强化学习 / 深度强化学习 (DRL)",
+          "en": "Reinforcement Learning / DRL",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 4.8
+        },
+        {
+          "term": "图神经网络 (GNN/GCN/GAT)",
+          "en": "Graph Neural Networks (GNN)",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 4.8
+        },
+        {
+          "term": "Transformer / 大语言模型",
+          "en": "Transformer & LLM",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 4.8
+        },
+        {
+          "term": "随机优化与鲁棒优化 (DRO)",
+          "en": "Stochastic & Robust Opt.",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 4.8
+        },
+        {
+          "term": "离散选择与计量统计建模",
+          "en": "Discrete Choice & Econometrics",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 4.8
+        }
+      ],
+      "topic_method_pairs": [
+        {
+          "topic": "隐私保护与数据安全",
+          "method": "联邦学习与差分隐私机制",
+          "count": 15
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "联邦学习与差分隐私机制",
+          "count": 6
+        },
+        {
+          "topic": "交通网络韧性与可靠性",
+          "method": "联邦学习与差分隐私机制",
+          "count": 3
+        },
+        {
+          "topic": "隐私保护与数据安全",
+          "method": "深度学习与神经网络",
+          "count": 2
+        },
+        {
+          "topic": "交通流预测与信号控制",
+          "method": "联邦学习与差分隐私机制",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "key": "交通物流",
+      "short": "交通物流与货运",
+      "color": "#059669",
+      "query_used": "title:logistics",
+      "bibliometric_source": "Crossref Polite Pool (DOI Journal Articles)",
+      "annual_counts": {
+        "2019": 1890,
+        "2020": 2397,
+        "2021": 2716,
+        "2022": 3009,
+        "2023": 3420,
+        "2024": 4233,
+        "2025": 5386,
+        "2026": 6455
+      },
+      "total_2019_2026": 29506,
+      "growth_2yr_pct": 57.5,
+      "cagr_2021_2025_pct": 18.7,
+      "recent_share_pct": 54.5,
+      "mean_citations_recent": 2.2,
+      "median_citations_recent": 0,
+      "high_cited_share_pct": 2.5,
+      "citation_sample_size": 40,
+      "lifecycle": {
+        "stage": "快速上升期",
+        "code": "rising",
+        "color": "#0d7a70"
+      },
+      "corpus_counts": {
+        "journal_63_matched": 314,
+        "hotspot_feed": 10,
+        "combined_unique": 324,
+        "top_journals": [
+          {
+            "name": "TR Part A",
+            "count": 16
+          },
+          {
+            "name": "TR Part E",
+            "count": 14
+          },
+          {
+            "name": "MEL",
+            "count": 12
+          },
+          {
+            "name": "IET ITS",
+            "count": 12
+          },
+          {
+            "name": "Transport Policy",
+            "count": 11
+          }
+        ]
+      },
+      "burst_keywords": [
+        {
+          "term": "problem",
+          "recent_count": 44,
+          "baseline_count": 1,
+          "burst_ratio": 5.17,
+          "score": 96.8
+        },
+        {
+          "term": "demand",
+          "recent_count": 34,
+          "baseline_count": 0,
+          "burst_ratio": 10.88,
+          "score": 74.8
+        },
+        {
+          "term": "these",
+          "recent_count": 32,
+          "baseline_count": 0,
+          "burst_ratio": 10.3,
+          "score": 70.4
+        },
+        {
+          "term": "learning",
+          "recent_count": 28,
+          "baseline_count": 0,
+          "burst_ratio": 9.14,
+          "score": 61.6
+        },
+        {
+          "term": "challenges",
+          "recent_count": 27,
+          "baseline_count": 0,
+          "burst_ratio": 8.85,
+          "score": 59.4
+        },
+        {
+          "term": "efficiency",
+          "recent_count": 29,
+          "baseline_count": 1,
+          "burst_ratio": 3.54,
+          "score": 58.46
+        },
+        {
+          "term": "travel",
+          "recent_count": 29,
+          "baseline_count": 1,
+          "burst_ratio": 3.54,
+          "score": 58.46
+        },
+        {
+          "term": "planning",
+          "recent_count": 25,
+          "baseline_count": 0,
+          "burst_ratio": 8.27,
+          "score": 55.0
+        },
+        {
+          "term": "logistics",
+          "recent_count": 74,
+          "baseline_count": 40,
+          "burst_ratio": 0.33,
+          "score": 54.17
+        },
+        {
+          "term": "public",
+          "recent_count": 24,
+          "baseline_count": 0,
+          "burst_ratio": 7.98,
+          "score": 52.8
+        },
+        {
+          "term": "often",
+          "recent_count": 24,
+          "baseline_count": 0,
+          "burst_ratio": 7.98,
+          "score": 52.8
+        },
+        {
+          "term": "supply",
+          "recent_count": 22,
+          "baseline_count": 0,
+          "burst_ratio": 7.4,
+          "score": 48.4
+        }
+      ],
+      "top_topics": [
+        {
+          "term": "多式联运 / 轨道与港航",
+          "en": "Multimodal & Rail / Maritime",
+          "count": 269,
+          "recent_count": 250,
+          "share_pct": 83.0
+        },
+        {
+          "term": "城市物流与路径规划 (VRP)",
+          "en": "Urban Logistics & VRP",
+          "count": 83,
+          "recent_count": 76,
+          "share_pct": 25.6
+        },
+        {
+          "term": "出行行为与交通公平",
+          "en": "Travel Behavior & Equity",
+          "count": 36,
+          "recent_count": 36,
+          "share_pct": 11.1
+        },
+        {
+          "term": "交通网络韧性与可靠性",
+          "en": "Network Resilience & Reliability",
+          "count": 36,
+          "recent_count": 36,
+          "share_pct": 11.1
+        },
+        {
+          "term": "低碳交通与碳排放",
+          "en": "Decarbonization & Emissions",
+          "count": 29,
+          "recent_count": 29,
+          "share_pct": 9.0
+        },
+        {
+          "term": "交通流预测与信号控制",
+          "en": "Traffic Flow & Signal Control",
+          "count": 27,
+          "recent_count": 22,
+          "share_pct": 8.3
+        },
+        {
+          "term": "枢纽行人流与空间寻路",
+          "en": "Hub & Pedestrian Crowd",
+          "count": 20,
+          "recent_count": 19,
+          "share_pct": 6.2
+        },
+        {
+          "term": "交通安全与事故致因",
+          "en": "Traffic Safety & Crash Risk",
+          "count": 19,
+          "recent_count": 19,
+          "share_pct": 5.9
+        }
+      ],
+      "top_methods": [
+        {
+          "term": "深度学习与神经网络",
+          "en": "Deep Learning & Neural Nets",
+          "count": 20,
+          "recent_count": 20,
+          "share_pct": 6.2
+        },
+        {
+          "term": "混合整数规划 (MILP/MIP)",
+          "en": "MILP & Integer Programming",
+          "count": 18,
+          "recent_count": 18,
+          "share_pct": 5.6
+        },
+        {
+          "term": "分支定价 / 列生成 / Benders",
+          "en": "Exact Decomposition / B&P",
+          "count": 17,
+          "recent_count": 17,
+          "share_pct": 5.2
+        },
+        {
+          "term": "元启发式算法 (GA/ALNS/PSO)",
+          "en": "Metaheuristics & ALNS",
+          "count": 15,
+          "recent_count": 15,
+          "share_pct": 4.6
+        },
+        {
+          "term": "强化学习 / 深度强化学习 (DRL)",
+          "en": "Reinforcement Learning / DRL",
+          "count": 14,
+          "recent_count": 14,
+          "share_pct": 4.3
+        },
+        {
+          "term": "随机优化与鲁棒优化 (DRO)",
+          "en": "Stochastic & Robust Opt.",
+          "count": 14,
+          "recent_count": 14,
+          "share_pct": 4.3
+        },
+        {
+          "term": "离散选择与计量统计建模",
+          "en": "Discrete Choice & Econometrics",
+          "count": 14,
+          "recent_count": 14,
+          "share_pct": 4.3
+        },
+        {
+          "term": "因果推断与可解释机器学习 (SHAP)",
+          "en": "Causal Inference & Explainable AI",
+          "count": 10,
+          "recent_count": 10,
+          "share_pct": 3.1
+        }
+      ],
+      "topic_method_pairs": [
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "深度学习与神经网络",
+          "count": 20
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "随机优化与鲁棒优化 (DRO)",
+          "count": 12
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "元启发式算法 (GA/ALNS/PSO)",
+          "count": 11
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "离散选择与计量统计建模",
+          "count": 11
+        },
+        {
+          "topic": "城市物流与路径规划 (VRP)",
+          "method": "混合整数规划 (MILP/MIP)",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "key": "数学优化方法",
+      "short": "数学优化方法",
+      "color": "#0369a1",
+      "query_used": "title:milp",
+      "bibliometric_source": "Crossref Polite Pool (DOI Journal Articles)",
+      "annual_counts": {
+        "2019": 59,
+        "2020": 72,
+        "2021": 67,
+        "2022": 83,
+        "2023": 74,
+        "2024": 82,
+        "2025": 128,
+        "2026": 223
+      },
+      "total_2019_2026": 788,
+      "growth_2yr_pct": 73.0,
+      "cagr_2021_2025_pct": 17.6,
+      "recent_share_pct": 54.9,
+      "mean_citations_recent": 5.5,
+      "median_citations_recent": 4,
+      "high_cited_share_pct": 10.0,
+      "citation_sample_size": 40,
+      "lifecycle": {
+        "stage": "爆发增长期",
+        "code": "explosive",
+        "color": "#dc2626"
+      },
+      "corpus_counts": {
+        "journal_63_matched": 85,
+        "hotspot_feed": 10,
+        "combined_unique": 95,
+        "top_journals": [
+          {
+            "name": "TR Part E",
+            "count": 10
+          },
+          {
+            "name": "TR Part B",
+            "count": 9
+          },
+          {
+            "name": "EJOR",
+            "count": 7
+          },
+          {
+            "name": "IJOC",
+            "count": 6
+          },
+          {
+            "name": "TS",
+            "count": 5
+          }
+        ]
+      },
+      "burst_keywords": [
+        {
+          "term": "optimization",
+          "recent_count": 45,
+          "baseline_count": 1,
+          "burst_ratio": 10.3,
+          "score": 99.0
+        },
+        {
+          "term": "problem",
+          "recent_count": 36,
+          "baseline_count": 3,
+          "burst_ratio": 3.45,
+          "score": 71.28
+        },
+        {
+          "term": "robust",
+          "recent_count": 15,
+          "baseline_count": 0,
+          "burst_ratio": 12.28,
+          "score": 33.0
+        },
+        {
+          "term": "logistics",
+          "recent_count": 13,
+          "baseline_count": 0,
+          "burst_ratio": 10.77,
+          "score": 28.6
+        },
+        {
+          "term": "milp",
+          "recent_count": 36,
+          "baseline_count": 30,
+          "burst_ratio": 0.39,
+          "score": 27.22
+        },
+        {
+          "term": "considering",
+          "recent_count": 12,
+          "baseline_count": 0,
+          "burst_ratio": 10.02,
+          "score": 26.4
+        },
+        {
+          "term": "service",
+          "recent_count": 12,
+          "baseline_count": 0,
+          "burst_ratio": 10.02,
+          "score": 26.4
+        },
+        {
+          "term": "programming",
+          "recent_count": 13,
+          "baseline_count": 1,
+          "burst_ratio": 3.19,
+          "score": 24.39
+        },
+        {
+          "term": "decision",
+          "recent_count": 11,
+          "baseline_count": 0,
+          "burst_ratio": 9.27,
+          "score": 24.2
+        },
+        {
+          "term": "uncertainty",
+          "recent_count": 11,
+          "baseline_count": 0,
+          "burst_ratio": 9.27,
+          "score": 24.2
+        },
+        {
+          "term": "planning",
+          "recent_count": 16,
+          "baseline_count": 2,
+          "burst_ratio": 2.26,
+          "score": 24.06
+        },
+        {
+          "term": "scheduling",
+          "recent_count": 22,
+          "baseline_count": 6,
+          "burst_ratio": 1.15,
+          "score": 23.32
+        }
+      ],
+      "top_topics": [
+        {
+          "term": "多式联运 / 轨道与港航",
+          "en": "Multimodal & Rail / Maritime",
+          "count": 40,
+          "recent_count": 40,
+          "share_pct": 42.1
+        },
+        {
+          "term": "城市物流与路径规划 (VRP)",
+          "en": "Urban Logistics & VRP",
+          "count": 26,
+          "recent_count": 26,
+          "share_pct": 27.4
+        },
+        {
+          "term": "自动驾驶与智能网联 (CAV)",
+          "en": "Autonomous & Connected Vehicles",
+          "count": 9,
+          "recent_count": 9,
+          "share_pct": 9.5
+        },
+        {
+          "term": "交通网络韧性与可靠性",
+          "en": "Network Resilience & Reliability",
+          "count": 8,
+          "recent_count": 8,
+          "share_pct": 8.4
+        },
+        {
+          "term": "低空交通与无人机 (UAM)",
+          "en": "Low-Altitude & UAM / UAV",
+          "count": 6,
+          "recent_count": 6,
+          "share_pct": 6.3
+        },
+        {
+          "term": "低碳交通与碳排放",
+          "en": "Decarbonization & Emissions",
+          "count": 5,
+          "recent_count": 5,
+          "share_pct": 5.3
+        },
+        {
+          "term": "交能融合 / EV快充与V2G",
+          "en": "EV Charging & V2G",
+          "count": 4,
+          "recent_count": 4,
+          "share_pct": 4.2
+        },
+        {
+          "term": "枢纽行人流与空间寻路",
+          "en": "Hub & Pedestrian Crowd",
+          "count": 4,
+          "recent_count": 4,
+          "share_pct": 4.2
+        }
+      ],
+      "top_methods": [
+        {
+          "term": "混合整数规划 (MILP/MIP)",
+          "en": "MILP & Integer Programming",
+          "count": 29,
+          "recent_count": 29,
+          "share_pct": 30.5
+        },
+        {
+          "term": "分支定价 / 列生成 / Benders",
+          "en": "Exact Decomposition / B&P",
+          "count": 23,
+          "recent_count": 23,
+          "share_pct": 24.2
+        },
+        {
+          "term": "随机优化与鲁棒优化 (DRO)",
+          "en": "Stochastic & Robust Opt.",
+          "count": 22,
+          "recent_count": 21,
+          "share_pct": 23.2
+        },
+        {
+          "term": "元启发式算法 (GA/ALNS/PSO)",
+          "en": "Metaheuristics & ALNS",
+          "count": 22,
+          "recent_count": 21,
+          "share_pct": 23.2
+        },
+        {
+          "term": "博弈论 / 双层规划",
+          "en": "Game Theory & Bi-Level",
+          "count": 12,
+          "recent_count": 12,
+          "share_pct": 12.6
+        },
+        {
+          "term": "强化学习 / 深度强化学习 (DRL)",
+          "en": "Reinforcement Learning / DRL",
+          "count": 5,
+          "recent_count": 5,
+          "share_pct": 5.3
+        },
+        {
+          "term": "模型预测控制 (MPC) 与最优控制",
+          "en": "MPC & Optimal Control",
+          "count": 4,
+          "recent_count": 4,
+          "share_pct": 4.2
+        },
+        {
+          "term": "深度学习与神经网络",
+          "en": "Deep Learning & Neural Nets",
+          "count": 3,
+          "recent_count": 2,
+          "share_pct": 3.2
+        }
+      ],
+      "topic_method_pairs": [
+        {
+          "topic": "城市物流与路径规划 (VRP)",
+          "method": "混合整数规划 (MILP/MIP)",
+          "count": 12
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "混合整数规划 (MILP/MIP)",
+          "count": 12
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "分支定价 / 列生成 / Benders",
+          "count": 11
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "随机优化与鲁棒优化 (DRO)",
+          "count": 10
+        },
+        {
+          "topic": "多式联运 / 轨道与港航",
+          "method": "元启发式算法 (GA/ALNS/PSO)",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "key": "交通安全",
+      "short": "交通安全与风险",
+      "color": "#be123c",
+      "query_used": "title:crash",
+      "bibliometric_source": "Crossref Polite Pool (DOI Journal Articles)",
+      "annual_counts": {
+        "2019": 729,
+        "2020": 737,
+        "2021": 781,
+        "2022": 846,
+        "2023": 823,
+        "2024": 915,
+        "2025": 1045,
+        "2026": 1166
+      },
+      "total_2019_2026": 7042,
+      "growth_2yr_pct": 27.0,
+      "cagr_2021_2025_pct": 7.6,
+      "recent_share_pct": 44.4,
+      "mean_citations_recent": 2.1,
+      "median_citations_recent": 0,
+      "high_cited_share_pct": 0.0,
+      "citation_sample_size": 40,
+      "lifecycle": {
+        "stage": "快速上升期",
+        "code": "rising",
+        "color": "#0d7a70"
+      },
+      "corpus_counts": {
+        "journal_63_matched": 87,
+        "hotspot_feed": 10,
+        "combined_unique": 97,
+        "top_journals": [
+          {
+            "name": "AMAR",
+            "count": 12
+          },
+          {
+            "name": "AAP",
+            "count": 10
+          },
+          {
+            "name": "TR Part F",
+            "count": 5
+          },
+          {
+            "name": "IET ITS",
+            "count": 5
+          },
+          {
+            "name": "COMMTR",
+            "count": 4
+          }
+        ]
+      },
+      "burst_keywords": [
+        {
+          "term": "safety",
+          "recent_count": 39,
+          "baseline_count": 1,
+          "burst_ratio": 9.69,
+          "score": 85.8
+        },
+        {
+          "term": "crash",
+          "recent_count": 63,
+          "baseline_count": 37,
+          "burst_ratio": 0.6,
+          "score": 52.92
+        },
+        {
+          "term": "autonomous",
+          "recent_count": 16,
+          "baseline_count": 1,
+          "burst_ratio": 4.16,
+          "score": 35.2
+        },
+        {
+          "term": "risk",
+          "recent_count": 28,
+          "baseline_count": 6,
+          "burst_ratio": 1.59,
+          "score": 34.61
+        },
+        {
+          "term": "control",
+          "recent_count": 12,
+          "baseline_count": 1,
+          "burst_ratio": 3.2,
+          "score": 22.56
+        },
+        {
+          "term": "accidents",
+          "recent_count": 10,
+          "baseline_count": 0,
+          "burst_ratio": 8.63,
+          "score": 22.0
+        },
+        {
+          "term": "collision",
+          "recent_count": 10,
+          "baseline_count": 0,
+          "burst_ratio": 8.63,
+          "score": 22.0
+        },
+        {
+          "term": "learning",
+          "recent_count": 9,
+          "baseline_count": 0,
+          "burst_ratio": 7.87,
+          "score": 19.8
+        },
+        {
+          "term": "challenges",
+          "recent_count": 9,
+          "baseline_count": 0,
+          "burst_ratio": 7.87,
+          "score": 19.8
+        },
+        {
+          "term": "efficiency",
+          "recent_count": 9,
+          "baseline_count": 0,
+          "burst_ratio": 7.87,
+          "score": 19.8
+        },
+        {
+          "term": "approaches",
+          "recent_count": 9,
+          "baseline_count": 0,
+          "burst_ratio": 7.87,
+          "score": 19.8
+        },
+        {
+          "term": "conditions",
+          "recent_count": 9,
+          "baseline_count": 0,
+          "burst_ratio": 7.87,
+          "score": 19.8
+        }
+      ],
+      "top_topics": [
+        {
+          "term": "交通安全与事故致因",
+          "en": "Traffic Safety & Crash Risk",
+          "count": 79,
+          "recent_count": 75,
+          "share_pct": 81.4
+        },
+        {
+          "term": "多式联运 / 轨道与港航",
+          "en": "Multimodal & Rail / Maritime",
+          "count": 32,
+          "recent_count": 32,
+          "share_pct": 33.0
+        },
+        {
+          "term": "自动驾驶与智能网联 (CAV)",
+          "en": "Autonomous & Connected Vehicles",
+          "count": 21,
+          "recent_count": 19,
+          "share_pct": 21.6
+        },
+        {
+          "term": "枢纽行人流与空间寻路",
+          "en": "Hub & Pedestrian Crowd",
+          "count": 15,
+          "recent_count": 15,
+          "share_pct": 15.5
+        },
+        {
+          "term": "交通流预测与信号控制",
+          "en": "Traffic Flow & Signal Control",
+          "count": 13,
+          "recent_count": 12,
+          "share_pct": 13.4
+        },
+        {
+          "term": "交通网络韧性与可靠性",
+          "en": "Network Resilience & Reliability",
+          "count": 10,
+          "recent_count": 10,
+          "share_pct": 10.3
+        },
+        {
+          "term": "出行行为与交通公平",
+          "en": "Travel Behavior & Equity",
+          "count": 7,
+          "recent_count": 7,
+          "share_pct": 7.2
+        },
+        {
+          "term": "共享出行与网约车调度",
+          "en": "Shared Mobility & Ride-Hailing",
+          "count": 3,
+          "recent_count": 3,
+          "share_pct": 3.1
+        }
+      ],
+      "top_methods": [
+        {
+          "term": "离散选择与计量统计建模",
+          "en": "Discrete Choice & Econometrics",
+          "count": 9,
+          "recent_count": 9,
+          "share_pct": 9.3
+        },
+        {
+          "term": "深度学习与神经网络",
+          "en": "Deep Learning & Neural Nets",
+          "count": 7,
+          "recent_count": 6,
+          "share_pct": 7.2
+        },
+        {
+          "term": "模型预测控制 (MPC) 与最优控制",
+          "en": "MPC & Optimal Control",
+          "count": 5,
+          "recent_count": 3,
+          "share_pct": 5.2
+        },
+        {
+          "term": "强化学习 / 深度强化学习 (DRL)",
+          "en": "Reinforcement Learning / DRL",
+          "count": 4,
+          "recent_count": 4,
+          "share_pct": 4.1
+        },
+        {
+          "term": "Transformer / 大语言模型",
+          "en": "Transformer & LLM",
+          "count": 4,
+          "recent_count": 4,
+          "share_pct": 4.1
+        },
+        {
+          "term": "微观仿真与数字孪生",
+          "en": "Simulation & Digital Twin",
+          "count": 3,
+          "recent_count": 2,
+          "share_pct": 3.1
+        },
+        {
+          "term": "因果推断与可解释机器学习 (SHAP)",
+          "en": "Causal Inference & Explainable AI",
+          "count": 2,
+          "recent_count": 2,
+          "share_pct": 2.1
+        },
+        {
+          "term": "混合整数规划 (MILP/MIP)",
+          "en": "MILP & Integer Programming",
+          "count": 1,
+          "recent_count": 1,
+          "share_pct": 1.0
+        }
+      ],
+      "topic_method_pairs": [
+        {
+          "topic": "交通安全与事故致因",
+          "method": "离散选择与计量统计建模",
+          "count": 7
+        },
+        {
+          "topic": "交通安全与事故致因",
+          "method": "深度学习与神经网络",
+          "count": 6
+        },
+        {
+          "topic": "交通安全与事故致因",
+          "method": "Transformer / 大语言模型",
+          "count": 4
+        },
+        {
+          "topic": "交通安全与事故致因",
+          "method": "强化学习 / 深度强化学习 (DRL)",
+          "count": 4
+        },
+        {
+          "topic": "交通安全与事故致因",
+          "method": "模型预测控制 (MPC) 与最优控制",
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "cross_links": [
+    {
+      "source": "交通物流",
+      "target": "数学优化方法",
+      "count": 48
+    },
+    {
+      "source": "交通安全",
+      "target": "交通物流",
+      "count": 23
+    },
+    {
+      "source": "交通大模型与智能体",
+      "target": "交通物流",
+      "count": 18
+    },
+    {
+      "source": "交能融合与快充",
+      "target": "交通物流",
+      "count": 9
+    },
+    {
+      "source": "交通物流",
+      "target": "低空交通与垂直起降场",
+      "count": 8
+    },
+    {
+      "source": "交通物流",
+      "target": "差分隐私与数据安全",
+      "count": 7
+    },
+    {
+      "source": "交通大模型与智能体",
+      "target": "数学优化方法",
+      "count": 5
+    },
+    {
+      "source": "交能融合与快充",
+      "target": "数学优化方法",
+      "count": 4
+    },
+    {
+      "source": "交通安全",
+      "target": "数学优化方法",
+      "count": 3
+    },
+    {
+      "source": "交通大模型与智能体",
+      "target": "交通安全",
+      "count": 3
+    },
+    {
+      "source": "低空交通与垂直起降场",
+      "target": "数学优化方法",
+      "count": 3
+    },
+    {
+      "source": "交通大模型与智能体",
+      "target": "差分隐私与数据安全",
+      "count": 2
+    },
+    {
+      "source": "交通物流",
+      "target": "共享停车与博弈优化",
+      "count": 1
+    },
+    {
+      "source": "交能融合与快充",
+      "target": "低空交通与垂直起降场",
+      "count": 1
+    },
+    {
+      "source": "交能融合与快充",
+      "target": "交通安全",
+      "count": 1
+    },
+    {
+      "source": "交通安全",
+      "target": "低空交通与垂直起降场",
+      "count": 1
+    }
+  ],
+  "cross_matrix": {
+    "交能融合与快充": {
+      "交能融合与快充": 44,
+      "低空交通与垂直起降场": 1,
+      "共享停车与博弈优化": 1,
+      "交通大模型与智能体": 0,
+      "差分隐私与数据安全": 0,
+      "交通物流": 9,
+      "数学优化方法": 4,
+      "交通安全": 1
+    },
+    "低空交通与垂直起降场": {
+      "交能融合与快充": 1,
+      "低空交通与垂直起降场": 29,
+      "共享停车与博弈优化": 0,
+      "交通大模型与智能体": 0,
+      "差分隐私与数据安全": 0,
+      "交通物流": 8,
+      "数学优化方法": 3,
+      "交通安全": 1
+    },
+    "共享停车与博弈优化": {
+      "交能融合与快充": 1,
+      "低空交通与垂直起降场": 0,
+      "共享停车与博弈优化": 15,
+      "交通大模型与智能体": 0,
+      "差分隐私与数据安全": 0,
+      "交通物流": 1,
+      "数学优化方法": 0,
+      "交通安全": 0
+    },
+    "交通大模型与智能体": {
+      "交能融合与快充": 0,
+      "低空交通与垂直起降场": 0,
+      "共享停车与博弈优化": 0,
+      "交通大模型与智能体": 44,
+      "差分隐私与数据安全": 2,
+      "交通物流": 18,
+      "数学优化方法": 5,
+      "交通安全": 3
+    },
+    "差分隐私与数据安全": {
+      "交能融合与快充": 0,
+      "低空交通与垂直起降场": 0,
+      "共享停车与博弈优化": 0,
+      "交通大模型与智能体": 2,
+      "差分隐私与数据安全": 21,
+      "交通物流": 7,
+      "数学优化方法": 0,
+      "交通安全": 1
+    },
+    "交通物流": {
+      "交能融合与快充": 9,
+      "低空交通与垂直起降场": 8,
+      "共享停车与博弈优化": 1,
+      "交通大模型与智能体": 18,
+      "差分隐私与数据安全": 7,
+      "交通物流": 324,
+      "数学优化方法": 48,
+      "交通安全": 23
+    },
+    "数学优化方法": {
+      "交能融合与快充": 4,
+      "低空交通与垂直起降场": 3,
+      "共享停车与博弈优化": 0,
+      "交通大模型与智能体": 5,
+      "差分隐私与数据安全": 0,
+      "交通物流": 48,
+      "数学优化方法": 95,
+      "交通安全": 3
+    },
+    "交通安全": {
+      "交能融合与快充": 1,
+      "低空交通与垂直起降场": 1,
+      "共享停车与博弈优化": 0,
+      "交通大模型与智能体": 3,
+      "差分隐私与数据安全": 1,
+      "交通物流": 23,
+      "数学优化方法": 3,
+      "交通安全": 97
+    }
+  },
+  "overall_wordcloud": {
+    "topics": [
+      {
+        "term": "多式联运 / 轨道与港航",
+        "en": "Multimodal & Rail / Maritime",
+        "count": 366,
+        "recent_count": 339,
+        "share_pct": 41.1
+      },
+      {
+        "term": "城市物流与路径规划 (VRP)",
+        "en": "Urban Logistics & VRP",
+        "count": 89,
+        "recent_count": 82,
+        "share_pct": 10.0
+      },
+      {
+        "term": "交通安全与事故致因",
+        "en": "Traffic Safety & Crash Risk",
+        "count": 80,
+        "recent_count": 76,
+        "share_pct": 9.0
+      },
+      {
+        "term": "交通网络韧性与可靠性",
+        "en": "Network Resilience & Reliability",
+        "count": 78,
+        "recent_count": 75,
+        "share_pct": 8.8
+      },
+      {
+        "term": "交通流预测与信号控制",
+        "en": "Traffic Flow & Signal Control",
+        "count": 71,
+        "recent_count": 62,
+        "share_pct": 8.0
+      },
+      {
+        "term": "出行行为与交通公平",
+        "en": "Travel Behavior & Equity",
+        "count": 60,
+        "recent_count": 60,
+        "share_pct": 6.7
+      },
+      {
+        "term": "枢纽行人流与空间寻路",
+        "en": "Hub & Pedestrian Crowd",
+        "count": 57,
+        "recent_count": 53,
+        "share_pct": 6.4
+      },
+      {
+        "term": "自动驾驶与智能网联 (CAV)",
+        "en": "Autonomous & Connected Vehicles",
+        "count": 56,
+        "recent_count": 52,
+        "share_pct": 6.3
+      },
+      {
+        "term": "低碳交通与碳排放",
+        "en": "Decarbonization & Emissions",
+        "count": 47,
+        "recent_count": 46,
+        "share_pct": 5.3
+      },
+      {
+        "term": "交通大模型与智能体",
+        "en": "LLM & Embodied Traffic AI",
+        "count": 36,
+        "recent_count": 35,
+        "share_pct": 4.0
+      },
+      {
+        "term": "交能融合 / EV快充与V2G",
+        "en": "EV Charging & V2G",
+        "count": 34,
+        "recent_count": 32,
+        "share_pct": 3.8
+      },
+      {
+        "term": "低空交通与无人机 (UAM)",
+        "en": "Low-Altitude & UAM / UAV",
+        "count": 33,
+        "recent_count": 32,
+        "share_pct": 3.7
+      },
+      {
+        "term": "共享出行与网约车调度",
+        "en": "Shared Mobility & Ride-Hailing",
+        "count": 22,
+        "recent_count": 22,
+        "share_pct": 2.5
+      },
+      {
+        "term": "隐私保护与数据安全",
+        "en": "Privacy & Cybersecurity",
+        "count": 20,
+        "recent_count": 19,
+        "share_pct": 2.2
+      },
+      {
+        "term": "共享停车与路侧管理",
+        "en": "Smart Parking & Curbside",
+        "count": 11,
+        "recent_count": 10,
+        "share_pct": 1.2
+      }
+    ],
+    "methods": [
+      {
+        "term": "深度学习与神经网络",
+        "en": "Deep Learning & Neural Nets",
+        "count": 45,
+        "recent_count": 41,
+        "share_pct": 5.1
+      },
+      {
+        "term": "离散选择与计量统计建模",
+        "en": "Discrete Choice & Econometrics",
+        "count": 34,
+        "recent_count": 34,
+        "share_pct": 3.8
+      },
+      {
+        "term": "强化学习 / 深度强化学习 (DRL)",
+        "en": "Reinforcement Learning / DRL",
+        "count": 32,
+        "recent_count": 32,
+        "share_pct": 3.6
+      },
+      {
+        "term": "Transformer / 大语言模型",
+        "en": "Transformer & LLM",
+        "count": 31,
+        "recent_count": 31,
+        "share_pct": 3.5
+      },
+      {
+        "term": "混合整数规划 (MILP/MIP)",
+        "en": "MILP & Integer Programming",
+        "count": 30,
+        "recent_count": 30,
+        "share_pct": 3.4
+      },
+      {
+        "term": "元启发式算法 (GA/ALNS/PSO)",
+        "en": "Metaheuristics & ALNS",
+        "count": 28,
+        "recent_count": 27,
+        "share_pct": 3.1
+      },
+      {
+        "term": "随机优化与鲁棒优化 (DRO)",
+        "en": "Stochastic & Robust Opt.",
+        "count": 27,
+        "recent_count": 26,
+        "share_pct": 3.0
+      },
+      {
+        "term": "分支定价 / 列生成 / Benders",
+        "en": "Exact Decomposition / B&P",
+        "count": 24,
+        "recent_count": 24,
+        "share_pct": 2.7
+      },
+      {
+        "term": "因果推断与可解释机器学习 (SHAP)",
+        "en": "Causal Inference & Explainable AI",
+        "count": 21,
+        "recent_count": 21,
+        "share_pct": 2.4
+      },
+      {
+        "term": "微观仿真与数字孪生",
+        "en": "Simulation & Digital Twin",
+        "count": 19,
+        "recent_count": 14,
+        "share_pct": 2.1
+      },
+      {
+        "term": "模型预测控制 (MPC) 与最优控制",
+        "en": "MPC & Optimal Control",
+        "count": 17,
+        "recent_count": 14,
+        "share_pct": 1.9
+      },
+      {
+        "term": "联邦学习与差分隐私机制",
+        "en": "Federated & Privacy ML",
+        "count": 16,
+        "recent_count": 16,
+        "share_pct": 1.8
+      },
+      {
+        "term": "博弈论 / 双层规划",
+        "en": "Game Theory & Bi-Level",
+        "count": 14,
+        "recent_count": 14,
+        "share_pct": 1.6
+      },
+      {
+        "term": "图神经网络 (GNN/GCN/GAT)",
+        "en": "Graph Neural Networks (GNN)",
+        "count": 11,
+        "recent_count": 11,
+        "share_pct": 1.2
+      }
+    ],
+    "keywords": [
+      {
+        "term": "learning",
+        "count": 82
+      },
+      {
+        "term": "optimization",
+        "count": 76
+      },
+      {
+        "term": "problem",
+        "count": 74
+      },
+      {
+        "term": "these",
+        "count": 73
+      },
+      {
+        "term": "safety",
+        "count": 66
+      },
+      {
+        "term": "control",
+        "count": 64
+      },
+      {
+        "term": "autonomous",
+        "count": 59
+      },
+      {
+        "term": "challenges",
+        "count": 58
+      },
+      {
+        "term": "management",
+        "count": 57
+      },
+      {
+        "term": "planning",
+        "count": 56
+      },
+      {
+        "term": "demand",
+        "count": 54
+      },
+      {
+        "term": "often",
+        "count": 51
+      },
+      {
+        "term": "travel",
+        "count": 50
+      },
+      {
+        "term": "critical",
+        "count": 49
+      },
+      {
+        "term": "efficiency",
+        "count": 49
+      },
+      {
+        "term": "conditions",
+        "count": 48
+      },
+      {
+        "term": "electric",
+        "count": 48
+      },
+      {
+        "term": "infrastructure",
+        "count": 47
+      },
+      {
+        "term": "address",
+        "count": 47
+      },
+      {
+        "term": "intelligent",
+        "count": 46
+      },
+      {
+        "term": "energy",
+        "count": 45
+      },
+      {
+        "term": "risk",
+        "count": 42
+      },
+      {
+        "term": "operations",
+        "count": 42
+      },
+      {
+        "term": "information",
+        "count": 41
+      }
+    ],
+    "topic_method_pairs": [
+      {
+        "topic": "多式联运 / 轨道与港航",
+        "method": "深度学习与神经网络",
+        "count": 22
+      },
+      {
+        "topic": "交通大模型与智能体",
+        "method": "Transformer / 大语言模型",
+        "count": 20
+      },
+      {
+        "topic": "隐私保护与数据安全",
+        "method": "联邦学习与差分隐私机制",
+        "count": 16
+      },
+      {
+        "topic": "多式联运 / 轨道与港航",
+        "method": "离散选择与计量统计建模",
+        "count": 14
+      },
+      {
+        "topic": "多式联运 / 轨道与港航",
+        "method": "混合整数规划 (MILP/MIP)",
+        "count": 13
+      },
+      {
+        "topic": "多式联运 / 轨道与港航",
+        "method": "元启发式算法 (GA/ALNS/PSO)",
+        "count": 12
+      },
+      {
+        "topic": "多式联运 / 轨道与港航",
+        "method": "随机优化与鲁棒优化 (DRO)",
+        "count": 12
+      },
+      {
+        "topic": "多式联运 / 轨道与港航",
+        "method": "分支定价 / 列生成 / Benders",
+        "count": 12
+      },
+      {
+        "topic": "城市物流与路径规划 (VRP)",
+        "method": "混合整数规划 (MILP/MIP)",
+        "count": 12
+      },
+      {
+        "topic": "多式联运 / 轨道与港航",
+        "method": "Transformer / 大语言模型",
+        "count": 11
+      }
+    ]
+  },
+  "overall_conclusions": [
+    "前沿增长动能分化显著：「交通大模型与智能体」近两年（2023→2025）全球期刊发文增速达 +2854.8%（2024–2026 年占比 98.6%），位居 8 大专题增速首位，处于爆发增长期。",
+    "学术影响力与高被引重心：「差分隐私与数据安全」近三年（2023–2025）代表性期刊论文篇均被引 56.1 次（高被引≥20次占比 27.5%），是当前学术引用产出最突出的方向。",
+    "研究体量与成熟底座：「交通物流」2019–2026 年累计期刊发文 29,506 篇，体量最大（快速上升期），适合结合新兴方法（如大模型、因果推断或鲁棒优化）切入「老问题×新方法」创新。",
+    "63 刊滚动语料交叉融合信号：在本站 63 本核心期刊与热点池的 891 篇去重论文中，「交通物流 × 数学优化方法」共现 48 篇居首，提示跨专题方法迁移具有高发文潜力。",
+    "方法论主导趋势：63 刊实测语料中「深度学习与神经网络」出现 45 篇（占比 5.1%）最为高频；「多式联运 / 轨道与港航 × 深度学习与神经网络」是最活跃的主题—方法组合（22 篇）。"
+  ],
+  "summary_kpis": {
+    "total_bibliometric_works": 78497,
+    "fastest_theme": {
+      "key": "交通大模型与智能体",
+      "growth_2yr_pct": 2854.8,
+      "stage": "爆发增长期"
+    },
+    "highest_impact_theme": {
+      "key": "差分隐私与数据安全",
+      "mean_citations_recent": 56.1
+    },
+    "top_convergence": {
+      "source": "交通物流",
+      "target": "数学优化方法",
+      "count": 48
+    },
+    "explosive_themes": [
+      "交能融合与快充",
+      "低空交通与垂直起降场",
+      "交通大模型与智能体",
+      "差分隐私与数据安全",
+      "数学优化方法"
+    ],
+    "rising_themes": [
+      "交通物流",
+      "交通安全"
+    ]
+  }
+}
