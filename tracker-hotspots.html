@@ -6,6 +6,7 @@
   <title>研究热点追踪 · 赵鹏飞科研科普</title>
   <meta name="description" content="8 大交通与智能系统研究热点最新论文自动追踪，支持收录即隐藏、浏览降频与打分推荐。">
   <link rel="stylesheet" href="assets/style.css?v=20261228c">
+  <link rel="stylesheet" href="assets/hotspot-analytics.css?v=20261228e">
 </head>
 <body data-page="tracker-hotspots" data-root="">
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
@@ -79,8 +80,12 @@
     <div class="page-head">
       <p class="kicker">自动热点追踪 · HOTSPOT TRACKER</p>
       <h1>8 大研究热点最新论文追踪</h1>
-      <p class="lead">聚焦交能融合与快充、低空交通与垂直起降场、共享停车与博弈优化、交通大模型与智能体、差分隐私与数据安全、交通物流、数学优化方法与交通安全。</p>
+      <p class="lead">融合 63 刊滚动与历史回溯语料、2019–2026 文献计量趋势、三维交互式词云（研究主题 / 研究方法 / 高频关键词）、突现词与交叉矩阵及本机 API 智能翻译，系统研判 8 大研究热点演进趋势。</p>
       <p class="meta-line" id="tracker-updated">正在读取更新时间...</p>
+    </div>
+
+    <div id="hotspot-analytics-root" class="ha-root" aria-live="polite">
+      <p class="note">正在加载热点趋势图谱、三维词云与 63 刊筛选分析...</p>
     </div>
 
     <div class="filter-bar tracker-filter-bar">
@@ -182,5 +187,6 @@
   </footer>
   <script src="assets/tracker-recommender.js?v=20261228c"></script>
   <script src="assets/app.js?v=20261228c"></script>
+  <script src="assets/hotspot-analytics.js?v=20261228e"></script>
 </body>
 </html>
