@@ -40,8 +40,8 @@ YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 # 8 core hotspot themes aligned with fetch_tracker.py & data/hotspots.json
 THEMES = [
     {
-        "key": "交能融合与快充",
-        "short": "交能融合与快充",
+        "key": "电动汽车充电",
+        "short": "电动汽车充电",
         "color": "#0d7a70",
         "openalex_query": "vehicle-to-grid OR EV fast charging OR highway service area charging",
         "crossref_indicator": "v2g",
@@ -49,6 +49,9 @@ THEMES = [
             "vehicle-to-grid", "v2g", "fast charging", "charging station", "charging network",
             "charging infrastructure", "electric vehicle charging", "ev charging", "battery swapping",
             "charging demand", "highway service area", "microgrid", "photovoltaic", "grid integration",
+            "charging pile", "charging facility", "charging facilities", "charging scheduling", "charging behavior",
+            "charging behaviour", "battery swap", "swapping station", "ultra-fast charging", "wireless charging",
+            "electric bus charging", "electric truck charging", "coordinated charging", "charging", "充电桩", "充电设施", "充换电", "换电", "电动汽车充电",
             "power grid", "smart charging", "bidirectional charging", "energy storage", "交能融合", "快充", "充电站", "车网互动",
         ],
     },
@@ -147,7 +150,7 @@ THEMES = [
 # Explicit controlled vocabularies for 3-dimension Word Cloud extraction:
 # Dimension 1: Research Topics (研究主题)
 TOPIC_TAXONOMY = [
-    ("EV Charging & V2G", "交能融合 / EV快充与V2G", [r"vehicle-to-grid", r"v2g", r"fast charg", r"ev charg", r"electric vehicle charg", r"charging station", r"charging network", r"charging infrastructure", r"battery swap", r"快充", r"充电站", r"交能融合"]),
+    ("EV Charging & V2G", "电动汽车充电 / EV快充与V2G", [r"vehicle-to-grid", r"v2g", r"fast charg", r"ev charg", r"electric vehicle charg", r"charging station", r"charging network", r"charging infrastructure", r"battery swap", r"快充", r"充电站", r"交能融合"]),
     ("Autonomous & Connected Vehicles", "自动驾驶与智能网联 (CAV)", [r"autonomous vehicl", r"automated vehicl", r"connected.+vehicl", r"cav", r"cavs", r"self-driving", r"v2x", r"platoon", r"车路协同", r"自动驾驶", r"智能网联"]),
     ("Traffic Safety & Crash Risk", "交通安全与事故致因", [r"traffic safety", r"road safety", r"crash", r"collision", r"injury severity", r"accident", r"surrogate safety", r"pedestrian.+conflict", r"vulnerable road user", r"交通安全", r"事故"]),
     ("Urban Logistics & VRP", "城市物流与路径规划 (VRP)", [r"vehicle routing", r"vrp", r"urban logistics", r"last[- ]mile", r"freight", r"delivery", r"crowdshipping", r"supply chain", r"物流", r"配送", r"货运"]),

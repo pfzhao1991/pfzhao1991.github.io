@@ -25,7 +25,7 @@
   };
 
   const CLIENT_TOPICS = [
-    ["交能融合 / EV快充与V2G", "EV Charging", /vehicle-to-grid|\bv2g\b|fast charg|ev charg|electric vehicle charg|charging station|charging network|battery swap|快充|充电站|交能融合/i],
+    ["电动汽车充电 / EV快充与V2G", "EV Charging", /vehicle-to-grid|\bv2g\b|fast charg|ev charg|electric vehicle charg|charging station|charging network|battery swap|快充|充电站|交能融合/i],
     ["自动驾驶与智能网联 (CAV)", "Autonomous Vehicle", /autonomous vehicl|automated vehicl|connected.+vehicl|\bcav\b|\bv2x\b|self-driving|platoon|车路协同|自动驾驶|智能网联/i],
     ["交通安全与事故致因", "Traffic Safety", /traffic safety|road safety|crash|collision|injury severity|accident|surrogate safety|pedestrian.+conflict|交通安全|事故/i],
     ["城市物流与路径规划 (VRP)", "Urban Logistics", /vehicle routing|\bvrp\b|urban logistics|last[- ]mile|freight|delivery|crowdshipping|supply chain|物流|配送|货运/i],
@@ -60,7 +60,7 @@
   ];
 
   const THEME_SCREEN_RULES = {
-    "交能融合与快充": /vehicle-to-grid|\bv2g\b|fast charg|charging station|charging network|charging infrastructure|ev charg|electric vehicle charg|battery swap|highway service area|microgrid|photovoltaic|smart charg|energy storage|交能融合|快充|充电站/i,
+    "电动汽车充电": /vehicle-to-grid|\bv2g\b|fast charg|charging station|charging network|charging infrastructure|ev charg|electric vehicle charg|battery swap|swapping station|highway service area|microgrid|photovoltaic|smart charg|energy storage|charging pile|charging facilit|ultra[- ]fast charg|wireless charg|chargers?\b|交能融合|快充|充电站|充电桩|充电设施|充换电|换电|车网互动|电动汽车充电/i,
     "低空交通与垂直起降场": /urban air mobility|\buam\b|vertiport|evtol|low[- ]altitude|drone delivery|uav routing|uav traffic|unmanned aerial|airspace|air taxi|drone logistics|低空|垂直起降|无人机/i,
     "共享停车与博弈优化": /shared parking|parking allocation|parking pricing|parking reservation|parking demand|parking management|curbside|curb space|parking lot|smart parking|共享停车|停车泊位|停车定价/i,
     "交通大模型与智能体": /large language model|\bllm\b|foundation model|vision[- ]language|\bvlm\b|generative ai|\bgpt\b|ai agent|multi[- ]agent|embodied ai|world model|diffusion model|大模型|智能体|语言模型/i,

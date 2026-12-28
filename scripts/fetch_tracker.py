@@ -125,8 +125,8 @@ JOURNALS = [
 
 HOTSPOTS = [
     {
-        "key": "交能融合与快充",
-        "query": "vehicle-to-grid OR EV fast charging OR highway service area charging",
+        "key": "电动汽车充电",
+        "query": "electric vehicle charging OR charging station OR vehicle-to-grid OR battery swapping OR EV fast charging",
         "crossref_query": "electric vehicle fast charging vehicle-to-grid highway service area",
     },
     {

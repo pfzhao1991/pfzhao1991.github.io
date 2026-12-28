@@ -1614,3 +1614,8 @@ html[data-theme="dark"] .save-lib-btn:hover { color: #0f1012 !important; }
 
 
 @media (max-width: 720px) { .showcase-more-list { columns: 1 !important; } }
+
+/* 期刊追踪：研究方向筛选条（交通 · 物流 · 低空 · 停车 · 电动汽车充电） */
+.tracker-dir-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--line, #d8dee6); }
+.tracker-dir-label { font-size: 13px; font-weight: 600; color: var(--muted, #5b6673); margin-right: 4px; }
+.tracker-dir-bar .pill-btn[data-dir-key="电动汽车充电"] { border-color: #0d7a70; }
