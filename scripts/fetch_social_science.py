@@ -416,7 +416,7 @@ DOMAIN_RULES: list[tuple[str, str, int, list[str]]] = [
     ),
     (
         "energy_ev",
-        "新能源与V2G",
+        "电动汽车充电与V2G",
         9,
         [
             "新能源汽车", "电动汽车", "充电", "换电", "车网互动", "V2G", "超充", "重卡",
