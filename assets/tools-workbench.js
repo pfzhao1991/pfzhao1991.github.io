@@ -185,109 +185,304 @@
     renderAll();
   }
 
-  /* ---------- Render Tile View ---------- */
-  function renderLeafChips(node) {
-    const chips = [];
-    function collect(n) {
-      if (!n.children || !n.children.length) {
-        chips.push(n);
+  /* ---------- Icons: favicon with DuckDuckGo fallback, then monogram ---------- */
+  const VIEW_KEY = "pfzhao_tools4science_view_v2";
+  let sectionCollapsed = new Set();
+
+  function hostnameOf(url) {
+    const u = String(url || "").trim();
+    if (!/^https?:\/\//i.test(u)) return "";
+    try {
+      const h = new URL(u).hostname.toLowerCase();
+      return h.replace(/^www\./, "");
+    } catch (_) {
+      const m = u.match(/^https?:\/\/([^\/\s:?#]+)/i);
+      return m ? m[1].toLowerCase().replace(/^www\./, "") : "";
+    }
+  }
+
+  function isUrlTitle(t) {
+    return /^https?:\/\//i.test(String(t || "").trim());
+  }
+
+  function displayTitle(n) {
+    const t = String(n.title || "").trim();
+    if (isUrlTitle(t)) {
+      const h = hostnameOf(t);
+      if (h) return h;
+    }
+    return t || hostnameOf(n.url) || "(未命名)";
+  }
+
+  function hashHue(str) {
+    let h = 0;
+    const s = String(str || "");
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    // muted, evenly spread palette
+    const hues = [210, 168, 28, 262, 340, 140, 12, 190, 48, 300, 96, 230];
+    return hues[h % hues.length];
+  }
+
+  function monogramOf(n, host) {
+    let src = "";
+    if (host) {
+      src = host.replace(/^\d+\.\d+\.\d+\.\d+$/, "") || host;
+      const parts = src.split(".").filter(Boolean);
+      // use the registrable-ish label
+      src = parts.length >= 2 ? parts[parts.length - 2] : parts[0] || src;
+      if (/^(com|net|org|edu|gov|ac)$/.test(src) && parts.length >= 3) src = parts[parts.length - 3];
+    }
+    if (!src) src = displayTitle(n);
+    src = src.replace(/^[\s\[\]【】（）()《》"'“”]+/, "");
+    const chars = Array.from(src);
+    if (!chars.length) return "·";
+    const first = chars[0];
+    if (/[\u3400-\u9fff\uf900-\ufaff]/.test(first)) return first;
+    let out = first;
+    if (chars[1] && /[a-z0-9]/i.test(chars[1]) && /[a-z]/i.test(first)) out += chars[1];
+    return out;
+  }
+
+  function iconHtml(n, sizeCls) {
+    const host = hostnameOf(n.url);
+    const mono = monogramOf(n, host);
+    const hue = hashHue(host || displayTitle(n));
+    const note = !n.url;
+    const img = host
+      ? '<img src="https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&amp;sz=64" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fav-host="' + esc(host) + '" data-fav-step="0">'
+      : "";
+    return (
+      '<span class="t4s-ico ' + (sizeCls || "") + (note ? " is-note" : "") + '" style="--mh:' + hue + '" aria-hidden="true">' +
+        '<span class="t4s-mono">' + esc(mono) + "</span>" + img +
+      "</span>"
+    );
+  }
+
+  function onFavLoad(img) {
+    // Google returns a 16px generic globe when it has no icon; treat that as a miss.
+    if (img.dataset.favStep === "0" && img.naturalWidth > 0 && img.naturalWidth <= 16 && img.dataset.favHost && !/^\d/.test(img.dataset.favHost)) {
+      tryDuck(img);
+      return;
+    }
+    img.classList.add("is-loaded");
+  }
+  function tryDuck(img) {
+    img.dataset.favStep = "1";
+    img.classList.remove("is-loaded");
+    img.src = "https://icons.duckduckgo.com/ip3/" + encodeURIComponent(img.dataset.favHost) + ".ico";
+  }
+  function onFavError(img) {
+    if (img.dataset.favStep === "0") tryDuck(img);
+    else img.remove();
+  }
+  function bindFavicons(scope) {
+    (scope || document).querySelectorAll("img[data-fav-host]").forEach((img) => {
+      if (img.dataset.favBound) return;
+      img.dataset.favBound = "1";
+      img.addEventListener("load", () => onFavLoad(img));
+      img.addEventListener("error", () => onFavError(img));
+      if (img.complete) {
+        if (img.naturalWidth > 0) onFavLoad(img);
+        else onFavError(img);
+      }
+    });
+  }
+
+  function highlight(text) {
+    const s = String(text == null ? "" : text);
+    const q = searchQuery.toLowerCase();
+    if (!q) return esc(s);
+    const lower = s.toLowerCase();
+    let out = "";
+    let i = 0;
+    while (i < s.length) {
+      const j = lower.indexOf(q, i);
+      if (j < 0) { out += esc(s.slice(i)); break; }
+      out += esc(s.slice(i, j)) + '<mark class="t4s-hit">' + esc(s.slice(j, j + q.length)) + "</mark>";
+      i = j + q.length;
+      if (q.length === 0) break;
+    }
+    return out;
+  }
+
+  function opsHtml(id, cls) {
+    return (
+      '<span class="' + cls + '">' +
+        '<button type="button" class="t4s-op" data-edit="' + esc(id) + '" title="编辑" aria-label="编辑">✎</button>' +
+        '<button type="button" class="t4s-op is-del" data-del="' + esc(id) + '" title="删除" aria-label="删除">×</button>' +
+      "</span>"
+    );
+  }
+
+  function metaLine(n) {
+    const host = hostnameOf(n.url);
+    if (host) {
+      const t = String(n.title || "").trim();
+      if (isUrlTitle(t)) {
+        try { const p = new URL(t).pathname; if (p && p !== "/") return host + p; } catch (_) {}
+      }
+      return host;
+    }
+    if (n.url) return n.url;
+    return "备注";
+  }
+
+  function cardHtml(n) {
+    const title = displayTitle(n);
+    const meta = metaLine(n);
+    const tip = (n.title || "") + (n.url ? "\n" + n.url : "");
+    const inner =
+      iconHtml(n, "") +
+      '<span class="t4s-card__text">' +
+        '<span class="t4s-card__title">' + highlight(title) + "</span>" +
+        '<span class="t4s-card__meta">' + highlight(meta) + "</span>" +
+      "</span>";
+    const main = n.url
+      ? '<a class="t4s-card__main" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + inner + "</a>"
+      : '<span class="t4s-card__main" title="' + esc(tip) + '">' + inner + "</span>";
+    return '<div class="t4s-card' + (n.url ? "" : " is-note") + '" data-node="' + esc(n.id) + '">' + main + opsHtml(n.id, "t4s-card__ops") + "</div>";
+  }
+
+  function chipHtml(n) {
+    const title = displayTitle(n);
+    const tip = (n.title || "") + (n.url ? "\n" + n.url : "");
+    const inner = iconHtml(n, "t4s-ico--sm") + '<span class="t4s-dchip__label">' + highlight(title) + "</span>";
+    const ops = opsHtml(n.id, "t4s-dchip__ops");
+    if (n.url) {
+      return '<a class="t4s-dchip" data-node="' + esc(n.id) + '" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + inner + ops + "</a>";
+    }
+    return '<span class="t4s-dchip is-note" data-node="' + esc(n.id) + '" title="' + esc(tip) + '">' + inner + ops + "</span>";
+  }
+
+  function hasKids(n) { return !!(n.children && n.children.length); }
+
+  function leafCount(n) {
+    let c = 0;
+    if (!hasKids(n)) return 1;
+    if (n.url) c++;
+    for (const ch of n.children) c += leafCount(ch);
+    return c;
+  }
+
+  function subHeadHtml(n, nested, pathPrefix) {
+    const label = (pathPrefix ? esc(pathPrefix) + " › " : "") + (n.url
+      ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + highlight(n.title) + "</a>"
+      : highlight(n.title));
+    return (
+      '<div class="t4s-sub' + (nested ? " t4s-sub--nested" : "") + '">' +
+        '<span class="t4s-sub__label">' + label + "</span>" +
+        '<span class="t4s-sub__cnt">' + leafCount(n) + "</span>" +
+        '<span class="t4s-sub__line"></span>' +
+        '<span class="t4s-sub__ops">' +
+        '<button type="button" class="t4s-op" data-add-under="' + esc(n.id) + '" title="在此分类下新增">+</button>' +
+        '<button type="button" class="t4s-op" data-edit="' + esc(n.id) + '" title="编辑">✎</button>' +
+        '<button type="button" class="t4s-op is-del" data-del="' + esc(n.id) + '" title="删除">×</button>' +
+        "</span>" +
+      "</div>"
+    );
+  }
+
+  /* Emit children in source order: leaves become cards; groups become inline sub-labels. */
+  function emitChildren(node, out, itemFn, depth) {
+    for (const ch of node.children || []) {
+      if (hasKids(ch)) {
+        out.push(subHeadHtml(ch, depth > 0, ""));
+        emitChildren(ch, out, itemFn, depth + 1);
       } else {
-        if (n.url) chips.push(n);
-        for (const c of n.children) collect(c);
+        out.push(itemFn(ch));
       }
     }
-    for (const c of node.children || []) collect(c);
-    if (!chips.length && node.url) chips.push(node);
+  }
 
-    return chips.map((c) => {
-      const inner = c.url
-        ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.title) + '</a>'
-        : '<span>' + esc(c.title) + '</span>';
+  function categoryHeadHtml(cat, collapsible) {
+    const collapsed = collapsible && sectionCollapsed.has(cat.id) && !searchQuery;
+    const st = countStats(cat);
+    const title = cat.url
+      ? '<a href="' + esc(cat.url) + '" target="_blank" rel="noopener noreferrer">' + highlight(cat.title) + "</a>"
+      : highlight(cat.title);
+    return {
+      collapsed,
+      html:
+        '<div class="t4s-cat__head">' +
+          (collapsible ? '<button type="button" class="t4s-cat__toggle" data-sec-toggle="' + esc(cat.id) + '" aria-expanded="' + (!collapsed) + '" title="' + (collapsed ? "展开" : "折叠") + '">' + (collapsed ? "+" : "−") + "</button>" : "") +
+          '<span class="t4s-cat__bar" aria-hidden="true"></span>' +
+          '<h2 class="t4s-cat__title">' + title + "</h2>" +
+          '<span class="t4s-count" title="' + st.nodes + " 个节点，" + st.links + ' 个网址">' + leafCount(cat) + " 项 · " + st.links + " 链接</span>" +
+          '<span class="t4s-cat__ops">' +
+            '<button type="button" class="t4s-op" data-add-under="' + esc(cat.id) + '" title="在此分类下新增">+</button>' +
+            '<button type="button" class="t4s-op" data-edit="' + esc(cat.id) + '" title="编辑分类">✎</button>' +
+            '<button type="button" class="t4s-op is-del" data-del="' + esc(cat.id) + '" title="删除分类">×</button>' +
+          "</span>" +
+        "</div>",
+    };
+  }
+
+  function visibleCats(viewRoot) {
+    return (viewRoot.children || []).filter((c) => activeCategory === "ALL" || c.id === activeCategory);
+  }
+
+  function bindCommon(container) {
+    container.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); editNode(b.dataset.edit); }));
+    container.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); deleteNode(b.dataset.del); }));
+    container.querySelectorAll("[data-add-under]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openAddUnder(b.dataset.addUnder); }));
+    container.querySelectorAll("[data-sec-toggle]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.secToggle;
+      if (sectionCollapsed.has(id)) sectionCollapsed.delete(id); else sectionCollapsed.add(id);
+      renderAll();
+    }));
+    // chips are <a>: prevent navigation when clicking their edit/delete buttons
+    bindFavicons(container);
+  }
+
+  function renderSectionedView(viewRoot, container, itemFn, gridCls, wrapCls) {
+    const cats = visibleCats(viewRoot);
+    if (!cats.length) {
+      container.innerHTML = '<p class="t4s-empty">当前搜索或分类下暂无工具条目。</p>';
+      return;
+    }
+    const html = cats.map((cat) => {
+      const head = categoryHeadHtml(cat, true);
+      const out = [];
+      if (cat.url && !hasKids(cat)) out.push(itemFn(cat));
+      emitChildren(cat, out, itemFn, 0);
+      if (!out.length) out.push('<p class="t4s-empty" style="grid-column:1/-1;padding:10px;">此分类下暂无条目</p>');
       return (
-        '<span class="wb-chip ' + (c.url ? "" : "is-note") + '">' +
-          inner +
-          '<button type="button" class="wb-mini-btn" data-edit="' + esc(c.id) + '" title="编辑">✎</button>' +
-          '<button type="button" class="wb-mini-btn" data-del="' + esc(c.id) + '" title="删除">×</button>' +
-        '</span>'
+        '<section class="t4s-cat' + (head.collapsed ? " is-collapsed" : "") + '" id="t4s-cat-' + esc(cat.id) + '">' +
+          head.html +
+          '<div class="t4s-cat__body ' + gridCls + '">' + out.join("") + "</div>" +
+        "</section>"
       );
     }).join("");
+    container.innerHTML = wrapCls ? '<div class="' + wrapCls + '">' + html + "</div>" : html;
+    bindCommon(container);
   }
 
   function renderTileView(viewRoot, container) {
-    const cats = (viewRoot.children || []).filter((c) => activeCategory === "ALL" || c.id === activeCategory);
-    if (!cats.length) {
-      container.innerHTML = '<p class="note">当前搜索或分类下暂无工具条目。</p>';
-      return;
-    }
+    renderSectionedView(viewRoot, container, cardHtml, "t4s-grid", "");
+  }
 
-    container.innerHTML = cats.map((cat) => {
-      const directLeaves = [];
-      const subGroups = [];
-      for (const ch of cat.children || []) {
-        if (ch.children && ch.children.length) subGroups.push(ch);
-        else directLeaves.push(ch);
-      }
-
-      const subCardsHtml = subGroups.map((sg) => {
-        // Check if sg itself has sub-subgroups (like #### 国外 / #### 国产)
-        const nestedGroups = (sg.children || []).filter((x) => x.children && x.children.length);
-        const nestedLeaves = (sg.children || []).filter((x) => !x.children || !x.children.length);
-        let body = "";
-        if (nestedGroups.length) {
-          if (nestedLeaves.length) {
-            body += '<div class="wb-chips" style="margin-bottom:8px;">' + renderLeafChips({ children: nestedLeaves }) + '</div>';
-          }
-          body += nestedGroups.map((ng) =>
-            '<div style="margin-top:8px;">' +
-              '<div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between;">' +
-                '<span>' + esc(ng.title) + '</span>' +
-                '<span><button type="button" class="wb-mini-btn" data-edit="' + esc(ng.id) + '">✎</button><button type="button" class="wb-mini-btn" data-del="' + esc(ng.id) + '">×</button></span>' +
-              '</div>' +
-              '<div class="wb-chips">' + renderLeafChips(ng) + '</div>' +
-            '</div>'
-          ).join("");
-        } else {
-          body = '<div class="wb-chips">' + renderLeafChips(sg) + '</div>';
-        }
-        return (
-          '<div class="wb-subcard">' +
-            '<div class="wb-subcard__head">' +
-              '<h3>' + (sg.url ? '<a href="' + esc(sg.url) + '" target="_blank" rel="noopener">' + esc(sg.title) + '</a>' : esc(sg.title)) + '</h3>' +
-              '<span><button type="button" class="wb-mini-btn" data-edit="' + esc(sg.id) + '" title="编辑">✎</button><button type="button" class="wb-mini-btn" data-del="' + esc(sg.id) + '" title="删除">×</button></span>' +
-            '</div>' +
-            body +
-          '</div>'
-        );
-      }).join("");
-
-      const directHtml = directLeaves.length
-        ? '<div class="wb-subcard"><div class="wb-subcard__head"><h3>常用入口</h3></div><div class="wb-chips">' + renderLeafChips({ children: directLeaves }) + '</div></div>'
-        : "";
-
-      return (
-        '<section class="wb-tile-section">' +
-          '<h2>' +
-            '<span>' + esc(cat.title) + '</span>' +
-            '<span><button type="button" class="btn sm" data-edit="' + esc(cat.id) + '">✎ 编辑分类</button> <button type="button" class="btn sm danger" data-del="' + esc(cat.id) + '">× 删除</button></span>' +
-          '</h2>' +
-          '<div class="wb-subgrid">' + subCardsHtml + directHtml + '</div>' +
-        '</section>'
-      );
-    }).join("");
-
-    container.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => editNode(b.dataset.edit)));
-    container.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => deleteNode(b.dataset.del)));
+  function renderDirectoryView(viewRoot, container) {
+    renderSectionedView(viewRoot, container, chipHtml, "t4s-dirgrid", "t4s-dir");
   }
 
   /* ---------- Render Interactive Mind Map (SVG Horizontal Tree) ---------- */
+  let mmBounds = null;
+  let mmFitted = false;
+  const mmPan = { bound: false };
+
+  function textWidth(str, size) {
+    let w = 0;
+    for (const ch of Array.from(str)) w += /[\u2e80-\u9fff\uff00-\uffef]/.test(ch) ? size : size * 0.58;
+    return w;
+  }
+
   function renderMindMapView(viewRoot, container) {
     const mmRoot = activeCategory === "ALL"
       ? viewRoot
       : Object.assign({}, viewRoot, { children: (viewRoot.children || []).filter((c) => c.id === activeCategory) });
 
-    // Compute layout coordinates
-    const ROW_H = 34;
-    const COL_GAP = 230;
+    const ROW_H = 36;
+    const COL_GAP = 250;
     const nodes = [];
     const edges = [];
     let leafRow = 0;
@@ -303,11 +498,13 @@
         const childYs = kids.map((c) => layout(c, depth + 1));
         y = (childYs[0] + childYs[childYs.length - 1]) / 2;
       }
-      const boxW = Math.min(200, Math.max(84, (n.title || "").length * 11 + 26));
-      nodes.push({ node: n, x, y, depth, w: boxW, hasKids: (n.children || []).length > 0, collapsed: collapsedIds.has(n.id) });
-      for (const c of kids) {
-        edges.push({ fromId: n.id, toId: c.id });
-      }
+      const label = displayTitle(n);
+      const shown = label.length > 24 ? label.slice(0, 23) + "…" : label;
+      const isLeafLink = !hasKids(n);
+      const iconW = isLeafLink ? 24 : 0;
+      const boxW = Math.min(230, Math.max(70, Math.ceil(textWidth(shown, 12.5)) + 20 + iconW));
+      nodes.push({ node: n, x, y, depth, w: boxW, shown, icon: isLeafLink, hasKids: hasKids(n), collapsed: collapsedIds.has(n.id) });
+      for (const c of kids) edges.push({ fromId: n.id, toId: c.id });
       return y;
     }
 
@@ -318,84 +515,138 @@
       const a = byId.get(e.fromId);
       const b = byId.get(e.toId);
       if (!a || !b) return "";
-      const x1 = a.x + a.w;
+      const x1 = a.x + a.w + (a.hasKids ? 18 : 0);
       const y1 = a.y;
       const x2 = b.x;
       const y2 = b.y;
       const mx = (x1 + x2) / 2;
-      return '<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="var(--border-strong)" stroke-opacity="0.38" stroke-width="1.5"/>';
+      const stroke = a.depth === 0 ? "var(--accent)" : "var(--muted)";
+      return '<path d="M' + x1 + " " + y1 + " C" + mx + " " + y1 + " " + mx + " " + y2 + " " + x2 + " " + y2 + '" fill="none" stroke="' + stroke + '" stroke-opacity="' + (a.depth === 0 ? "0.45" : "0.35") + '" stroke-width="' + (a.depth === 0 ? "1.6" : "1.2") + '"/>';
     }).join("");
 
     const nodeEls = nodes.map((nd) => {
       const n = nd.node;
-      const fill = nd.depth === 0 ? "var(--accent)" : (nd.depth === 1 ? "var(--chip-bg)" : "var(--card)");
-      const stroke = nd.depth === 0 ? "var(--accent)" : (n.url ? "var(--accent-teal)" : "var(--border)");
-      const textFill = nd.depth === 0 ? "#ffffff" : (n.url ? "var(--accent-teal)" : "var(--ink)");
-      const label = (n.title || "").length > 22 ? (n.title.slice(0, 21) + "…") : (n.title || "");
-      const rect = '<rect x="' + nd.x + '" y="' + (nd.y - 13) + '" width="' + nd.w + '" height="26" rx="4" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>';
-      const txt = '<text x="' + (nd.x + 10) + '" y="' + (nd.y + 4) + '" font-size="12" font-weight="' + (nd.depth <= 1 ? "700" : "500") + '" fill="' + textFill + '">' + esc(label) + '</text>';
+      const isRoot = nd.depth === 0;
+      const fill = isRoot ? "var(--accent)" : (nd.depth === 1 ? "var(--chip-bg)" : "var(--card)");
+      const stroke = isRoot ? "var(--accent)" : (nd.depth === 1 ? "var(--accent-teal)" : (n.url ? "var(--border)" : "var(--border)"));
+      const textFill = isRoot ? "var(--bg)" : (n.url ? "var(--accent-teal)" : (nd.hasKids ? "var(--ink)" : "var(--muted)"));
+      const h = nd.depth <= 1 ? 28 : 26;
+      const rect = '<rect x="' + nd.x + '" y="' + (nd.y - h / 2) + '" width="' + nd.w + '" height="' + h + '" rx="' + (nd.depth <= 1 ? 5 : 4) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1"/>';
+      const icon = nd.icon
+        ? '<foreignObject class="t4s-mm-fo" x="' + (nd.x + 5) + '" y="' + (nd.y - 9) + '" width="18" height="18">' + iconHtml(n, "") + "</foreignObject>"
+        : "";
+      const tx = nd.x + (nd.icon ? 28 : 10);
+      const txt = '<text x="' + tx + '" y="' + (nd.y + 4.5) + '" font-size="' + (nd.depth <= 1 ? "13" : "12.5") + '" font-weight="' + (nd.depth <= 1 ? "700" : (n.url ? "600" : "400")) + '" fill="' + textFill + '">' + highlight(nd.shown) + "</text>";
+      const tip = "<title>" + esc((n.title || "") + (n.url ? "\n" + n.url : "")) + "</title>";
       const wrapped = n.url
-        ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + rect + txt + '</a>'
-        : (rect + txt);
+        ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + tip + rect + icon + txt + "</a>"
+        : (tip + rect + icon + txt);
       const toggle = nd.hasKids
         ? '<g data-mm-toggle="' + esc(n.id) + '" style="cursor:pointer;">' +
-            '<circle cx="' + (nd.x + nd.w + 9) + '" cy="' + nd.y + '" r="8" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
-            '<text x="' + (nd.x + nd.w + 9) + '" y="' + (nd.y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">' + (nd.collapsed ? "+" : "−") + '</text>' +
-          '</g>'
+            '<circle cx="' + (nd.x + nd.w + 9) + '" cy="' + nd.y + '" r="7.5" fill="var(--bg)" stroke="var(--muted)" stroke-width="1"/>' +
+            '<text x="' + (nd.x + nd.w + 9) + '" y="' + (nd.y + 3.8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">' + (nd.collapsed ? "+" : "−") + "</text>" +
+          "</g>"
         : "";
-      return '<g>' + wrapped + toggle + '</g>';
+      return "<g>" + wrapped + toggle + "</g>";
     }).join("");
+
+    let minY = Infinity, maxY = -Infinity, maxX = 0;
+    nodes.forEach((nd) => {
+      minY = Math.min(minY, nd.y - 16);
+      maxY = Math.max(maxY, nd.y + 16);
+      maxX = Math.max(maxX, nd.x + nd.w + 22);
+    });
+    mmBounds = { minX: -6, minY: minY - 4, maxX, maxY: maxY + 4 };
 
     container.innerHTML =
       '<div class="mindmap-wrap" id="mm-wrap">' +
         '<div class="mindmap-toolbar">' +
-          '<button type="button" class="btn sm" id="mm-zoom-in">+</button>' +
-          '<button type="button" class="btn sm" id="mm-zoom-out">−</button>' +
-          '<button type="button" class="btn sm" id="mm-reset">重置视图</button>' +
+          '<button type="button" class="btn sm" id="mm-zoom-in" title="放大">+</button>' +
+          '<button type="button" class="btn sm" id="mm-zoom-out" title="缩小">−</button>' +
+          '<button type="button" class="btn sm" id="mm-fit" title="适应屏幕">适应屏幕</button>' +
+          '<button type="button" class="btn sm" id="mm-reset" title="重置视图">重置</button>' +
           '<button type="button" class="btn sm" id="mm-expand-all">全部展开</button>' +
           '<button type="button" class="btn sm" id="mm-collapse-l2">折叠至二级</button>' +
-        '</div>' +
+        "</div>" +
         '<svg class="mindmap-svg" id="mm-svg">' +
-          '<g id="mm-viewport" transform="translate(' + mmTx + ',' + mmTy + ') scale(' + mmScale + ')">' +
+          '<g id="mm-viewport" transform="translate(' + mmTx + "," + mmTy + ") scale(" + mmScale + ')">' +
             edgePaths + nodeEls +
-          '</g>' +
-        '</svg>' +
-      '</div>' +
-      '<p class="source-note">提示：拖拽空白区域可平移，滚轮或右上角按钮可缩放，点击节点右侧 + / − 可折叠或展开分支，点击青色文字节点直接打开网站。</p>';
+          "</g>" +
+        "</svg>" +
+      "</div>" +
+      '<p class="t4s-mm-hint">拖拽空白处平移 · 滚轮缩放 · 点击节点旁 + / − 折叠或展开分支 · 点击带图标的节点直接打开网站。</p>';
 
     const wrap = document.getElementById("mm-wrap");
     const vp = document.getElementById("mm-viewport");
     const updateVp = () => { if (vp) vp.setAttribute("transform", "translate(" + mmTx + "," + mmTy + ") scale(" + mmScale + ")"); };
+    const fit = () => {
+      if (!wrap || !mmBounds) return;
+      const W = wrap.clientWidth, H = wrap.clientHeight;
+      if (!W || !H) return;
+      const pad = 20;
+      const bw = Math.max(1, mmBounds.maxX - mmBounds.minX);
+      const bh = Math.max(1, mmBounds.maxY - mmBounds.minY);
+      const s = Math.min((W - pad * 2) / bw, (H - pad * 2) / bh);
+      mmScale = Math.min(1.25, Math.max(0.2, s));
+      // If fitting makes text unreadably small, fit width and align to top instead.
+      if (mmScale < 0.45 && bh * 0.45 > H) {
+        mmScale = Math.min(1, Math.max(0.45, (W - pad * 2) / bw));
+        mmTx = pad - mmBounds.minX * mmScale;
+        mmTy = pad - mmBounds.minY * mmScale;
+      } else {
+        mmTx = (W - bw * mmScale) / 2 - mmBounds.minX * mmScale;
+        mmTy = (H - bh * mmScale) / 2 - mmBounds.minY * mmScale;
+      }
+      updateVp();
+    };
+    if (!mmFitted) { fit(); mmFitted = true; }
 
-    wrap.addEventListener("mousedown", (e) => {
+    wrap.addEventListener("pointerdown", (e) => {
       if (e.target.closest("a") || e.target.closest("button") || e.target.closest("[data-mm-toggle]")) return;
       dragging = true;
       dragStart = { x: e.clientX, y: e.clientY, tx: mmTx, ty: mmTy };
+      try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
     });
-    window.addEventListener("mousemove", (e) => {
+    wrap.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       mmTx = dragStart.tx + (e.clientX - dragStart.x);
       mmTy = dragStart.ty + (e.clientY - dragStart.y);
       updateVp();
     });
-    window.addEventListener("mouseup", () => { dragging = false; });
+    const endDrag = () => { dragging = false; };
+    wrap.addEventListener("pointerup", endDrag);
+    wrap.addEventListener("pointercancel", endDrag);
 
     wrap.addEventListener("wheel", (e) => {
       e.preventDefault();
+      const rect = wrap.getBoundingClientRect();
+      const px = e.clientX - rect.left, py = e.clientY - rect.top;
       const factor = e.deltaY < 0 ? 1.12 : 0.89;
-      mmScale = Math.min(2.2, Math.max(0.3, mmScale * factor));
+      const next = Math.min(2.5, Math.max(0.15, mmScale * factor));
+      const k = next / mmScale;
+      mmTx = px - (px - mmTx) * k;
+      mmTy = py - (py - mmTy) * k;
+      mmScale = next;
       updateVp();
     }, { passive: false });
 
-    document.getElementById("mm-zoom-in").addEventListener("click", () => { mmScale = Math.min(2.2, mmScale * 1.18); updateVp(); });
-    document.getElementById("mm-zoom-out").addEventListener("click", () => { mmScale = Math.max(0.3, mmScale * 0.85); updateVp(); });
-    document.getElementById("mm-reset").addEventListener("click", () => { mmScale = 0.9; mmTx = 40; mmTy = 40; updateVp(); });
+    const zoomAt = (factor) => {
+      const W = wrap.clientWidth / 2, H = wrap.clientHeight / 2;
+      const next = Math.min(2.5, Math.max(0.15, mmScale * factor));
+      const k = next / mmScale;
+      mmTx = W - (W - mmTx) * k;
+      mmTy = H - (H - mmTy) * k;
+      mmScale = next;
+      updateVp();
+    };
+    document.getElementById("mm-zoom-in").addEventListener("click", () => zoomAt(1.2));
+    document.getElementById("mm-zoom-out").addEventListener("click", () => zoomAt(1 / 1.2));
+    document.getElementById("mm-fit").addEventListener("click", fit);
+    document.getElementById("mm-reset").addEventListener("click", fit);
     document.getElementById("mm-expand-all").addEventListener("click", () => { collapsedIds.clear(); renderAll(); });
     document.getElementById("mm-collapse-l2").addEventListener("click", () => {
       collapsedIds.clear();
-      (tree.children || []).forEach((c) => {
-        (c.children || []).forEach((sc) => { if ((sc.children || []).length) collapsedIds.add(sc.id); });
-      });
+      (tree.children || []).forEach((c) => collapsedIds.add(c.id));
       renderAll();
     });
 
@@ -407,36 +658,45 @@
         renderAll();
       });
     });
+    bindFavicons(container);
+    if (!mmPan.bound) {
+      mmPan.bound = true;
+      window.addEventListener("resize", () => { if (currentView === "mindmap" && document.getElementById("mm-wrap") && !document.getElementById("ws-tools").hidden) { /* keep user transform */ } });
+    }
   }
 
   /* ---------- Render Outline Tree View ---------- */
   function renderOutlineView(viewRoot, container) {
-    const cats = (viewRoot.children || []).filter((c) => activeCategory === "ALL" || c.id === activeCategory);
+    const cats = visibleCats(viewRoot);
     if (!cats.length) {
-      container.innerHTML = '<p class="note">当前搜索或分类下暂无工具条目。</p>';
+      container.innerHTML = '<p class="t4s-empty">当前搜索或分类下暂无工具条目。</p>';
       return;
     }
 
-    function renderBranch(n) {
-      const hasKids = (n.children || []).length > 0;
+    function renderBranch(n, depth) {
+      const kids = hasKids(n);
       const isCollapsed = collapsedIds.has(n.id);
+      const icon = kids && depth === 0 ? "" : iconHtml(n, "t4s-ico--md");
+      const labelText = kids ? highlight(n.title) : highlight(displayTitle(n));
       const label = n.url
-        ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a>'
-        : '<strong>' + esc(n.title) + '</strong>';
+        ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(n.url) + '">' + labelText + "</a>"
+        : (kids ? '<strong' + (depth === 0 ? ' class="outline-cat"' : "") + ">" + labelText + "</strong>" : "<span>" + labelText + "</span>");
+      const host = hostnameOf(n.url);
+      const dom = host && !kids ? '<span class="t4s-domain">' + esc(host) + "</span>" : "";
       return (
         '<li class="outline-node">' +
           '<div class="outline-row">' +
-            (hasKids ? '<button type="button" class="outline-toggle" data-ol-toggle="' + esc(n.id) + '">' + (isCollapsed ? "+" : "−") + '</button>' : '<span style="display:inline-block;width:20px;text-align:center;color:var(--muted);">·</span>') +
-            label +
+            (kids ? '<button type="button" class="outline-toggle" data-ol-toggle="' + esc(n.id) + '">' + (isCollapsed ? "+" : "−") + "</button>" : '<span style="display:inline-block;width:20px;text-align:center;color:var(--muted);">·</span>') +
+            icon + label + dom +
             '<button type="button" class="wb-mini-btn" data-edit="' + esc(n.id) + '" title="编辑">✎</button>' +
             '<button type="button" class="wb-mini-btn" data-del="' + esc(n.id) + '" title="删除">×</button>' +
-          '</div>' +
-          (hasKids && !isCollapsed ? '<ul>' + n.children.map(renderBranch).join("") + '</ul>' : "") +
-        '</li>'
+          "</div>" +
+          (kids && !isCollapsed ? "<ul>" + n.children.map((c) => renderBranch(c, depth + 1)).join("") + "</ul>" : "") +
+        "</li>"
       );
     }
 
-    container.innerHTML = '<ul class="outline-tree">' + cats.map(renderBranch).join("") + '</ul>';
+    container.innerHTML = '<ul class="outline-tree">' + cats.map((c) => renderBranch(c, 0)).join("") + "</ul>";
     container.querySelectorAll("[data-ol-toggle]").forEach((b) => {
       b.addEventListener("click", () => {
         const id = b.dataset.olToggle;
@@ -444,8 +704,21 @@
         renderAll();
       });
     });
-    container.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => editNode(b.dataset.edit)));
-    container.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => deleteNode(b.dataset.del)));
+    bindCommon(container);
+  }
+
+  function openAddUnder(id) {
+    const addPanel = document.getElementById("wb-add-panel");
+    const importPanel = document.getElementById("wb-import-panel");
+    if (!addPanel) return;
+    addPanel.hidden = false;
+    if (importPanel) importPanel.hidden = true;
+    refreshParentSelect();
+    const sel = document.getElementById("wb-add-parent");
+    if (sel && id) sel.value = id;
+    const t = document.getElementById("wb-add-title");
+    if (t) t.focus();
+    addPanel.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
   /* ---------- Main Render ---------- */
@@ -453,10 +726,10 @@
     const el = document.getElementById("wb-cat-pills");
     if (!el || !tree) return;
     const allStats = countStats(tree);
-    let html = '<button type="button" class="pill-btn ' + (activeCategory === "ALL" ? "is-active" : "") + '" data-cat="ALL">全部 <span class="cnt">' + allStats.links + '</span></button>';
+    let html = '<button type="button" class="pill-btn ' + (activeCategory === "ALL" ? "is-active" : "") + '" data-cat="ALL">全部 <span class="cnt">' + allStats.links + "</span></button>";
     for (const c of tree.children || []) {
       const st = countStats(c);
-      html += '<button type="button" class="pill-btn ' + (activeCategory === c.id ? "is-active" : "") + '" data-cat="' + esc(c.id) + '">' + esc(c.title) + ' <span class="cnt">' + st.links + '</span></button>';
+      html += '<button type="button" class="pill-btn ' + (activeCategory === c.id ? "is-active" : "") + '" data-cat="' + esc(c.id) + '" title="' + esc(c.title) + "：" + st.links + ' 个网址">' + esc(c.title) + ' <span class="cnt">' + st.links + "</span></button>";
     }
     el.innerHTML = html;
     el.querySelectorAll(".pill-btn").forEach((b) => {
@@ -491,8 +764,13 @@
     if (!mount) return;
 
     if (currentView === "tile") renderTileView(viewRoot, mount);
+    else if (currentView === "directory") renderDirectoryView(viewRoot, mount);
     else if (currentView === "mindmap") renderMindMapView(viewRoot, mount);
     else renderOutlineView(viewRoot, mount);
+    if (searchQuery) {
+      const shown = mount.querySelectorAll(".t4s-card, .t4s-dchip, .outline-node").length;
+      if (metaEl) metaEl.textContent = "搜索「" + searchQuery + "」· 匹配 " + shown + " 项";
+    }
   }
 
   function downloadFile(name, content, mime) {
@@ -525,13 +803,52 @@
       (c.children || []).forEach((sc) => { if ((sc.children || []).length > 4) collapsedIds.add(sc.id); });
     });
 
+    try {
+      const savedView = localStorage.getItem(VIEW_KEY);
+      if (["tile", "directory", "mindmap", "outline"].includes(savedView)) currentView = savedView;
+    } catch (_) {}
+    const syncViewButtons = () => {
+      document.querySelectorAll("[data-wb-view]").forEach((b) => {
+        const on = b.dataset.wbView === currentView;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    };
+    syncViewButtons();
     document.querySelectorAll("[data-wb-view]").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentView = btn.dataset.wbView;
-        document.querySelectorAll("[data-wb-view]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        try { localStorage.setItem(VIEW_KEY, currentView); } catch (_) {}
+        syncViewButtons();
         renderAll();
       });
     });
+
+    // "/" focuses the tool search; Esc clears it.
+    document.addEventListener("keydown", (e) => {
+      const panel = document.getElementById("ws-tools");
+      if (!panel || panel.hidden) return;
+      const t = e.target;
+      const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+      if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const se = document.getElementById("wb-search");
+        if (se) { e.preventDefault(); se.focus(); se.select(); }
+      } else if (e.key === "Escape" && t && t.id === "wb-search" && t.value) {
+        t.value = "";
+        searchQuery = "";
+        renderAll();
+      }
+    });
+
+    const ioMenu = document.getElementById("wb-io-menu");
+    if (ioMenu) {
+      ioMenu.addEventListener("click", (e) => {
+        if (e.target.closest(".t4s-menu__panel button")) ioMenu.open = false;
+      });
+      document.addEventListener("click", (e) => {
+        if (ioMenu.open && !ioMenu.contains(e.target)) ioMenu.open = false;
+      });
+    }
 
     const searchEl = document.getElementById("wb-search");
     if (searchEl) {

@@ -6,6 +6,7 @@
   <title>科研工作台 · 赵鹏飞科研科普</title>
   <meta name="description" content="科研工作台：学术中英文翻译与写作窗口，以及 Tools4Science 平铺视图、交互思维导图与大纲目录三视图科研网站导航。">
   <link rel="stylesheet" href="assets/style.css?v=20261228b">
+  <link rel="stylesheet" href="assets/tools-workbench.css?v=20261228d">
 </head>
 <body data-page="tools" data-root="">
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
@@ -275,25 +276,41 @@
       <p class="kicker">科研网站导航 · TOOLS4SCIENCE</p>
       <h2 class="aw-title">Tools4Science 工具知识树</h2>
     </div>
-    <div class="wb-controls">
-      <div class="wb-views" role="tablist" aria-label="切换视图">
-        <button type="button" class="wb-view-btn is-active" data-wb-view="tile">平铺视图</button>
-        <button type="button" class="wb-view-btn" data-wb-view="mindmap">思维导图视图</button>
-        <button type="button" class="wb-view-btn" data-wb-view="outline">大纲目录视图</button>
+    <div class="wb-controls t4s-bar" id="wb-bar">
+      <div class="t4s-bar__row">
+        <label class="t4s-search" for="wb-search">
+          <span class="t4s-search__icon" aria-hidden="true">⌕</span>
+          <input type="search" id="wb-search" data-page-search placeholder="搜索工具名称、网址、分类或备注…" autocomplete="off" aria-label="搜索工具">
+          <kbd class="t4s-search__kbd" title="按 / 快速搜索">/</kbd>
+        </label>
+        <div class="wb-views t4s-views" role="tablist" aria-label="切换视图">
+          <button type="button" class="wb-view-btn is-active" data-wb-view="tile" role="tab" aria-selected="true">▦ 平铺卡片</button>
+          <button type="button" class="wb-view-btn" data-wb-view="directory" role="tab" aria-selected="false">≡ 紧凑目录</button>
+          <button type="button" class="wb-view-btn" data-wb-view="mindmap" role="tab" aria-selected="false">⑂ 思维导图</button>
+          <button type="button" class="wb-view-btn" data-wb-view="outline" role="tab" aria-selected="false">☰ 大纲目录</button>
+        </div>
+        <div class="t4s-actions">
+          <button type="button" class="btn sm primary" id="wb-toggle-add">+ 新增工具</button>
+          <details class="t4s-menu" id="wb-io-menu">
+            <summary class="btn sm">导入导出 ▾</summary>
+            <div class="t4s-menu__panel">
+              <button type="button" class="btn sm" id="wb-toggle-import">导入 Markdown</button>
+              <button type="button" class="btn sm" id="wb-exp-md">导出 .md</button>
+              <button type="button" class="btn sm" id="wb-exp-json">导出 .json</button>
+              <button type="button" class="btn sm danger" id="wb-reset-default">恢复默认</button>
+            </div>
+          </details>
+        </div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-        <input type="search" id="wb-search" data-page-search placeholder="搜索工具名称或网址..." style="border:1px solid var(--border);background:var(--bg);padding:6px 10px;font-size:13px;border-radius:3px;min-width:200px;">
-        <button type="button" class="btn sm primary" id="wb-toggle-add">+ 添加网站/分类</button>
-        <button type="button" class="btn sm" id="wb-toggle-import">导入 Markdown</button>
-        <button type="button" class="btn sm" id="wb-exp-md">导出 .md</button>
-        <button type="button" class="btn sm" id="wb-exp-json">导出 .json</button>
-        <button type="button" class="btn sm danger" id="wb-reset-default">恢复默认</button>
+      <div class="t4s-bar__row t4s-bar__row--cats">
+        <div class="pill-bar t4s-cats" id="wb-cat-pills" aria-label="分类快捷筛选"></div>
+        <span class="t4s-stats" id="wb-stats">正在加载工具树...</span>
       </div>
     </div>
 
     <div class="wb-form-panel" id="wb-add-panel" hidden>
       <h3 style="margin:0 0 6px;font-family:var(--font-serif);">添加新网站或子分类</h3>
-      <p style="margin:0;font-size:12.5px;color:var(--muted);">留空网址即为新建分类或纯文字备注；填写网址即为可点击网站节点，会同步显示在平铺视图和思维导图中。</p>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);">留空网址即为新建分类或纯文字备注；填写网址即为可点击网站节点，会同步显示在平铺卡片、紧凑目录和思维导图中。</p>
       <form id="wb-add-form">
         <div class="wb-form-grid">
           <select id="wb-add-parent" aria-label="选择父节点"></select>
@@ -306,18 +323,12 @@
 
     <div class="wb-form-panel" id="wb-import-panel" hidden>
       <h3 style="margin:0 0 6px;font-family:var(--font-serif);">导入 Markdown 工具树 (.md)</h3>
-      <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">可上传或粘贴任意 <code>#</code>–<code>#####</code> 层级的 Markdown 文件，立即更新平铺视图与思维导图。</p>
+      <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">可上传或粘贴任意 <code>#</code>–<code>#####</code> 层级的 Markdown 文件，立即更新平铺卡片、紧凑目录与思维导图。</p>
       <input type="file" id="wb-import-file" accept=".md,.txt" style="margin-bottom:8px;">
       <textarea id="wb-import-text" rows="6" placeholder="# Tools4Science&#10;&#10;## 新分类&#10;&#10;### [示例网站](https://example.com)"></textarea>
       <div style="margin-top:8px;">
         <button type="button" class="btn sm primary" id="wb-import-apply">解析并应用</button>
       </div>
-    </div>
-
-    <div class="pill-bar" id="wb-cat-pills" style="margin-bottom:14px;"></div>
-    <div class="results-meta">
-      <span id="wb-stats">正在加载工具树...</span>
-      <span>支持点击条目右侧 ✎ 编辑、× 删除</span>
     </div>
 
     <div id="wb-mount">
@@ -360,7 +371,7 @@
     </div>
   </footer>
   <script src="assets/app.js?v=20261228"></script>
-  <script src="assets/tools-workbench.js?v=20261228"></script>
+  <script src="assets/tools-workbench.js?v=20261228d"></script>
   <script src="assets/academic-writer.js?v=20261228b"></script>
 </body>
 </html>
