@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" role="img" aria-labelledby="t d">
+  <title id="t">语义—空间一体化分析框架</title>
+  <desc id="d">依据原论文 Fig. 2 的方法框架重绘：多源数据、Word2Vec 功能区识别、OPGD 因子与交互探测、MGWR 多尺度回归。</desc>
+  <rect width="1100" height="720" fill="#fffdf9"/>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16324f"/></marker>
+  </defs>
+  <g font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif">
+    <text x="40" y="46" font-size="26" font-weight="700" fill="#16324f">语义—空间一体化分析框架</text>
+    <text x="40" y="74" font-size="15" fill="#5c6b7a">基于原文 Fig. 2 的逻辑重绘 · 北京中心城区 6 个区、134 个街道</text>
+
+    <!-- data -->
+    <rect x="40" y="110" width="230" height="520" rx="16" fill="#eef2f7" stroke="#16324f" stroke-width="1.5"/>
+    <text x="155" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#16324f">多源数据</text>
+    <g font-size="15" fill="#1c2834">
+      <rect x="60" y="168" width="190" height="70" rx="10" fill="#fffdf9" stroke="#c9d3df"/>
+      <text x="155" y="196" text-anchor="middle">充电订单（Echargenet）</text>
+      <text x="155" y="222" text-anchor="middle" fill="#5c6b7a">2023 年一周</text>
+      <rect x="60" y="250" width="190" height="70" rx="10" fill="#fffdf9" stroke="#c9d3df"/>
+      <text x="155" y="278" text-anchor="middle">POI（高德地图）</text>
+      <text x="155" y="304" text-anchor="middle" fill="#5c6b7a">2023</text>
+      <rect x="60" y="332" width="190" height="70" rx="10" fill="#fffdf9" stroke="#c9d3df"/>
+      <text x="155" y="360" text-anchor="middle">路网（OpenStreetMap）</text>
+      <text x="155" y="386" text-anchor="middle" fill="#5c6b7a">2023</text>
+      <rect x="60" y="414" width="190" height="70" rx="10" fill="#fffdf9" stroke="#c9d3df"/>
+      <text x="155" y="442" text-anchor="middle">人口密度（WorldPop）</text>
+      <text x="155" y="468" text-anchor="middle" fill="#5c6b7a">2020</text>
+      <rect x="60" y="496" width="190" height="70" rx="10" fill="#fffdf9" stroke="#c9d3df"/>
+      <text x="155" y="524" text-anchor="middle">二手房价格（贝壳）</text>
+      <text x="155" y="550" text-anchor="middle" fill="#5c6b7a">2023</text>
+    </g>
+    <text x="155" y="604" text-anchor="middle" font-size="14" fill="#5c6b7a">约 35.7 万条订单 · 470 座充电站</text>
+
+    <!-- step 1 -->
+    <rect x="320" y="110" width="740" height="160" rx="16" fill="#e7f2f1" stroke="#0f6e6b" stroke-width="1.5"/>
+    <rect x="340" y="124" width="210" height="32" rx="16" fill="#0f6e6b"/>
+    <text x="445" y="146" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">第一步：数据与 Word2Vec</text>
+    <g font-size="15" fill="#16324f">
+      <rect x="345" y="176" width="150" height="70" rx="10" fill="#fffdf9" stroke="#0f6e6b"/>
+      <text x="420" y="206" text-anchor="middle">POI 语料</text>
+      <text x="420" y="230" text-anchor="middle" font-size="13" fill="#5c6b7a">最短路径构建</text>
+      <path d="M495 211 H525" stroke="#16324f" stroke-width="2" marker-end="url(#a)"/>
+      <rect x="528" y="176" width="160" height="70" rx="10" fill="#fffdf9" stroke="#0f6e6b"/>
+      <text x="608" y="206" text-anchor="middle">CBOW 语义向量</text>
+      <text x="608" y="230" text-anchor="middle" font-size="13" fill="#5c6b7a">街道向量取均值</text>
+      <path d="M688 211 H718" stroke="#16324f" stroke-width="2" marker-end="url(#a)"/>
+      <rect x="721" y="176" width="150" height="70" rx="10" fill="#fffdf9" stroke="#0f6e6b"/>
+      <text x="796" y="206" text-anchor="middle">K-means 聚类</text>
+      <text x="796" y="230" text-anchor="middle" font-size="13" fill="#5c6b7a">余弦距离 · 轮廓系数</text>
+      <path d="M871 211 H901" stroke="#16324f" stroke-width="2" marker-end="url(#a)"/>
+      <rect x="904" y="176" width="136" height="70" rx="10" fill="#0f6e6b"/>
+      <text x="972" y="206" text-anchor="middle" fill="#fff">功能区 X12</text>
+      <text x="972" y="230" text-anchor="middle" font-size="13" fill="#e7f2f1">K = 5 类</text>
+    </g>
+
+    <!-- step 2 -->
+    <rect x="320" y="300" width="470" height="330" rx="16" fill="#fff6ea" stroke="#c46b2c" stroke-width="1.5"/>
+    <rect x="340" y="314" width="250" height="32" rx="16" fill="#c46b2c"/>
+    <text x="465" y="336" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">第二步：最优参数地理探测器</text>
+    <g font-size="15">
+      <rect x="345" y="366" width="420" height="76" rx="10" fill="#fffdf9" stroke="#c46b2c"/>
+      <text x="365" y="396" font-weight="700" fill="#16324f">参数优化</text>
+      <text x="365" y="424" fill="#33404c">为每个连续变量选择离散化方法与分类数</text>
+      <rect x="345" y="456" width="420" height="76" rx="10" fill="#fffdf9" stroke="#c46b2c"/>
+      <text x="365" y="486" font-weight="700" fill="#16324f">因子探测（Q 统计量）</text>
+      <text x="365" y="514" fill="#33404c">X12 街道功能区 Q = 0.49，单因子解释力最高</text>
+      <rect x="345" y="546" width="420" height="66" rx="10" fill="#fffdf9" stroke="#c46b2c"/>
+      <text x="365" y="574" font-weight="700" fill="#16324f">交互探测</text>
+      <text x="365" y="600" fill="#33404c">X13 × X16 交互 Q = 0.67，为最强交互</text>
+    </g>
+
+    <!-- step 3 -->
+    <rect x="820" y="300" width="240" height="330" rx="16" fill="#f3eef7" stroke="#6b4c8a" stroke-width="1.5"/>
+    <rect x="838" y="314" width="204" height="32" rx="16" fill="#6b4c8a"/>
+    <text x="940" y="336" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">第三步：MGWR</text>
+    <g font-size="15" fill="#16324f" text-anchor="middle">
+      <text x="940" y="382">多尺度地理加权回归</text>
+      <rect x="842" y="400" width="196" height="58" rx="10" fill="#fffdf9" stroke="#6b4c8a"/>
+      <text x="940" y="424">每个变量单独带宽</text>
+      <text x="940" y="448" font-size="13" fill="#5c6b7a">区分近全局与局部效应</text>
+      <rect x="842" y="470" width="196" height="58" rx="10" fill="#fffdf9" stroke="#6b4c8a"/>
+      <text x="940" y="494">加入交互项</text>
+      <text x="940" y="518" font-size="13" fill="#5c6b7a">X17、X18、X19</text>
+      <rect x="842" y="540" width="196" height="70" rx="10" fill="#6b4c8a"/>
+      <text x="940" y="568" fill="#fff">空间异质性</text>
+      <text x="940" y="592" fill="#fff" font-size="13">R² = 0.661</text>
+    </g>
+
+    <path d="M270 190 H316" stroke="#16324f" stroke-width="2.5" marker-end="url(#a)"/>
+    <path d="M270 460 H316" stroke="#16324f" stroke-width="2.5" marker-end="url(#a)"/>
+    <path d="M972 270 V286 H555 V296" stroke="#16324f" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+    <path d="M790 465 H816" stroke="#16324f" stroke-width="2.5" marker-end="url(#a)"/>
+
+    <text x="40" y="690" font-size="14" fill="#5c6b7a">基于原文数据/逻辑重绘。OPGD 先筛选关键因子与交互项，再交给 MGWR，以避免直接回归全部高维变量带来的局部多重共线性。</text>
+  </g>
+</svg>
