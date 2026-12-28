@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的资源库 · 赵鹏飞科研科普</title>
+  <meta name="description" content="个人文献收藏、笔记、BibTeX/RIS 导出与仅本机生效的 PDF 关联。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="library" data-root="">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="index.html">首页</a>
+      <a class="drawer-section-link" href="publications.html">科研成果</a>
+      <a class="drawer-section-link" href="tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="models.html">模型与动画</a>
+      <a class="drawer-section-link" href="tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="library.html" aria-current="page">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="index.html">首页</a>
+        <a href="publications.html">科研成果</a>
+        <a href="tracker-journals.html">期刊追踪</a>
+        <a href="tracker-hotspots.html">热点追踪</a>
+        <a href="models.html">模型与动画</a>
+        <a href="tools.html">科研工作台</a>
+        <a href="library.html" aria-current="page">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  <main class="container">
+    <div class="page-head">
+      <p class="kicker">个人文献策展 · RESOURCE LIBRARY</p>
+      <h1>我的资源库</h1>
+      <p class="lead">汇总你在全站勾选收藏的论文（自动合并仓库 <code>data/library.json</code> 与当前浏览器本地收藏），支持个人标签、阅读笔记、多格式导出与一键同步到 GitHub。</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-row">
+        <input type="search" id="lib-search" data-page-search placeholder="搜索已收藏论文、标签或笔记..." aria-label="搜索资源库">
+        <select id="lib-tag-filter" aria-label="按标签筛选"><option value="ALL">全部标签</option></select>
+        <select id="lib-origin-filter" aria-label="按来源筛选">
+          <option value="ALL">全部来源</option>
+          <option value="local">仅本机浏览器</option>
+          <option value="repo">GitHub 已同步</option>
+          <option value="both">已同步 + 本地修改</option>
+        </select>
+      </div>
+      <div class="lib-toolbar" style="margin-bottom:0;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn sm" id="exp-bib">导出 BibTeX (.bib)</button>
+          <button type="button" class="btn sm" id="exp-ris">导出 RIS (.ris / Zotero)</button>
+          <button type="button" class="btn sm" id="exp-md">导出 Markdown (.md)</button>
+          <button type="button" class="btn sm" id="exp-json">导出 JSON (.json)</button>
+        </div>
+        <button type="button" class="btn sm primary" id="sync-github-btn">同步到 GitHub 资源库 &rarr;</button>
+      </div>
+    </div>
+
+    <div class="results-meta">
+      <span id="lib-count">加载中...</span>
+      <span>未勾选时导出/同步当前筛选出的全部条目；勾选后仅导出/同步已选条目。</span>
+    </div>
+
+    <div class="paper-list" id="lib-list"></div>
+
+    <section class="local-pdf-panel" id="local-pdf">
+      <p class="kicker">LOCAL-ONLY · PRIVATE TO THIS PC</p>
+      <h2>本机原文 PDF 关联（仅本机生效）</h2>
+      <p class="lead">使用 Chrome / Edge 的 File System Access API，直接在本机浏览器中关联你电脑上的论文文件夹（例如坚果云图书馆 <code>论文库</code>，支持最多 3 层子目录）。文件夹句柄仅保存在你当前电脑的浏览器 IndexedDB 中，<strong>绝不上传任何文件</strong>，公开访客完全看不到任何本机 PDF 入口。</p>
+      <p id="local-pdf-status" class="note">正在检测本机关联状态...</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+        <button type="button" class="btn primary" id="bind-local-pdf-btn">选择本机 PDF 文件夹</button>
+        <button type="button" class="btn danger" id="unbind-local-pdf-btn" hidden>解除本机文件夹关联</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="publications.html">科研成果目录</a></li>
+          <li><a href="tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="tools.html">科研工作台</a></li>
+          <li><a href="library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
