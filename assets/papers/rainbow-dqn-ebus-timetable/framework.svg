@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" role="img" aria-labelledby="t d">
+  <title id="t">电动公交时刻表动态优化与发车-充电协同框架</title>
+  <desc id="d">基于原文图1、图2及马尔可夫决策过程描述重绘。</desc>
+  <rect width="1100" height="640" fill="#fffdf9"/>
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#16324f"/></marker>
+    <marker id="arrt" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0f6e6b"/></marker>
+  </defs>
+  <g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="36" y="42" font-size="24" font-weight="700" fill="#16324f">DRL-EBS：每分钟决定发不发车，并和充电一起安排</text>
+    <text x="36" y="70" font-size="15" fill="#5c6b7a">基于原文图 1、图 2 及第 1–2 节逻辑重绘</text>
+
+    <rect x="36" y="96" width="250" height="168" rx="14" fill="#eef2f7" stroke="#16324f"/>
+    <text x="161" y="128" text-anchor="middle" font-size="18" font-weight="700" fill="#16324f">观测状态</text>
+    <text x="56" y="158" font-size="14" fill="#33404c">时刻、在车人数、候车人数</text>
+    <text x="56" y="182" font-size="14" fill="#33404c">未来 15 min 预测到站客流</text>
+    <text x="56" y="206" font-size="14" fill="#33404c">发车间隔、最大断面满载率</text>
+    <text x="56" y="230" font-size="14" fill="#33404c">车辆利用率、最近发车 SoC</text>
+    <text x="56" y="252" font-size="13" fill="#5c6b7a">各分量归一化到 [0, 1]</text>
+
+    <path d="M286 180 H332" stroke="#16324f" stroke-width="2.2" marker-end="url(#arr)"/>
+
+    <rect x="336" y="96" width="250" height="168" rx="14" fill="#16324f"/>
+    <text x="461" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Rainbow DQN</text>
+    <text x="461" y="164" text-anchor="middle" font-size="14" fill="#d5dee8">双重 Q 学习 · 多步回报</text>
+    <text x="461" y="188" text-anchor="middle" font-size="14" fill="#d5dee8">竞争网络 · 优先经验回放</text>
+    <text x="461" y="220" text-anchor="middle" font-size="15" fill="#f3d7a1">输出动作：发车 / 不发车</text>
+    <text x="461" y="244" text-anchor="middle" font-size="13" fill="#d5dee8">决策步长 1 min</text>
+
+    <path d="M586 150 H640" stroke="#16324f" stroke-width="2.2" marker-end="url(#arr)"/>
+    <path d="M586 214 H640" stroke="#16324f" stroke-width="2.2" marker-end="url(#arr)"/>
+
+    <rect x="644" y="96" width="200" height="78" rx="12" fill="#e7f2f1" stroke="#0f6e6b"/>
+    <text x="744" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#0f6e6b">发车 at = 1</text>
+    <text x="744" y="154" text-anchor="middle" font-size="13" fill="#33404c">从缓冲池选 SoC 最高的车</text>
+
+    <rect x="644" y="186" width="200" height="78" rx="12" fill="#fff6ea" stroke="#c46b2c"/>
+    <text x="744" y="218" text-anchor="middle" font-size="17" font-weight="700" fill="#c46b2c">不发车 at = 0</text>
+    <text x="744" y="244" text-anchor="middle" font-size="13" fill="#33404c">间隔继续拉长，节省能耗</text>
+
+    <path d="M844 135 H888" stroke="#16324f" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="892" y="96" width="172" height="168" rx="14" fill="#fff" stroke="#16324f"/>
+    <text x="978" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#16324f">间隔约束</text>
+    <text x="978" y="160" text-anchor="middle" font-size="14" fill="#33404c">最短 5 min</text>
+    <text x="978" y="186" text-anchor="middle" font-size="14" fill="#33404c">最长 22 min</text>
+    <text x="978" y="216" text-anchor="middle" font-size="13" fill="#5c6b7a">二元动作连成</text>
+    <text x="978" y="238" text-anchor="middle" font-size="13" fill="#5c6b7a">可变发车间隔</text>
+
+    <rect x="36" y="300" width="1028" height="250" rx="16" fill="#f7f4ee" stroke="#e4e0d8"/>
+    <text x="56" y="334" font-size="18" font-weight="700" fill="#16324f">场站：缓冲池与充电池（基于原文图 2）</text>
+
+    <rect x="64" y="360" width="180" height="86" rx="12" fill="#fff" stroke="#16324f"/>
+    <text x="154" y="396" text-anchor="middle" font-size="16" fill="#16324f">车辆完成单程</text>
+    <text x="154" y="422" text-anchor="middle" font-size="16" fill="#16324f">返回场站</text>
+
+    <path d="M244 403 H300" stroke="#0f6e6b" stroke-width="2.2" marker-end="url(#arrt)"/>
+
+    <rect x="304" y="356" width="210" height="94" rx="12" fill="#e7f2f1" stroke="#0f6e6b"/>
+    <text x="409" y="392" text-anchor="middle" font-size="16" font-weight="700" fill="#0f6e6b">判断当前 SoC</text>
+    <text x="409" y="420" text-anchor="middle" font-size="13" fill="#33404c">能否再完成一个单程</text>
+
+    <path d="M514 380 H575" stroke="#0f6e6b" stroke-width="2.2" marker-end="url(#arrt)"/>
+    <text x="530" y="370" font-size="13" fill="#0f6e6b">是</text>
+    <rect x="580" y="348" width="220" height="78" rx="12" fill="#fff" stroke="#0f6e6b"/>
+    <text x="690" y="380" text-anchor="middle" font-size="16" font-weight="700" fill="#16324f">进入缓冲池待发</text>
+    <text x="690" y="406" text-anchor="middle" font-size="13" fill="#33404c">发车时优先电量最高者</text>
+
+    <path d="M409 450 V486" stroke="#c46b2c" stroke-width="2.2" marker-end="url(#arr)"/>
+    <text x="420" y="476" font-size="13" fill="#c46b2c">否</text>
+    <rect x="304" y="490" width="210" height="42" rx="10" fill="#fff6ea" stroke="#c46b2c"/>
+    <text x="409" y="517" text-anchor="middle" font-size="15" fill="#16324f">进入充电池补能</text>
+
+    <path d="M514 511 H575" stroke="#c46b2c" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="580" y="468" width="220" height="64" rx="12" fill="#fff" stroke="#c46b2c"/>
+    <text x="690" y="496" text-anchor="middle" font-size="15" fill="#16324f">充至目标 SoC</text>
+    <text x="690" y="518" text-anchor="middle" font-size="13" fill="#33404c">再返回缓冲池</text>
+
+    <rect x="828" y="356" width="208" height="176" rx="12" fill="#fff" stroke="#16324f"/>
+    <text x="932" y="388" text-anchor="middle" font-size="16" font-weight="700" fill="#16324f">安全与资源约束</text>
+    <text x="848" y="420" font-size="14" fill="#33404c">SoC 下限 20%</text>
+    <text x="848" y="446" font-size="14" fill="#33404c">SoC 上限 80%</text>
+    <text x="848" y="472" font-size="14" fill="#33404c">充电设施 4 个</text>
+    <text x="848" y="498" font-size="14" fill="#33404c">同时充电不超过桩数</text>
+    <text x="848" y="522" font-size="13" fill="#5c6b7a">并受场站供电功率限制</text>
+  </g>
+  <text x="36" y="612" fill="#5c6b7a" font-size="14" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">奖励同时考虑满载率、乘客等待、滞留乘客和能耗。结论写明，全天运营中电池 SoC 保持在 [0.2, 0.8]。</text>
+</svg>

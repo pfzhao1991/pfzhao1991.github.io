@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电动公交什么时候发车、什么时候充电 · 赵鹏飞科研科普</title>
+  <meta name="description" content="孙煦、来雨豪、赵鹏飞、胡启洲发表于重庆交通大学学报（自然科学版）的彩虹深度Q网络电动公交时刻表动态优化论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="paper-detail" data-root="../">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="../index.html">首页</a>
+      <a class="drawer-section-link" href="../publications.html">科研成果</a>
+      <a class="drawer-section-link" href="../tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="../tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="../models.html">模型与动画</a>
+      <a class="drawer-section-link" href="../tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="../library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="../library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="../index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="../library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="../tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html">科研成果</a>
+        <a href="../tracker-journals.html">期刊追踪</a>
+        <a href="../tracker-hotspots.html">热点追踪</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工作台</a>
+        <a href="../library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  <article class="paper-detail">
+<header class="paper-hero">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">首页</a> / <a href="../publications.html">科研成果</a> / 论文详解</p>
+<p class="kicker">精选论文详解</p>
+<p class="tags"><span class="tag">交能融合</span><span class="tag">电动公交</span><span class="tag">深度强化学习</span><span class="tag">2026</span></p>
+<h1>电动公交什么时候发车、什么时候充电，能不能一起决定</h1>
+<p class="orig-title">基于彩虹深度 Q 网络的电动公交时刻表动态优化策略</p>
+<p class="orig-title">Dynamic optimization of electric bus timetables based on a rainbow deep Q-network</p>
+<p class="meta-line">孙煦，来雨豪，赵鹏飞，胡启洲</p>
+<p class="meta-line">Sun Xu，Lai Yuhao，Zhao Pengfei，Hu Qizhou</p>
+<p class="meta-line">重庆交通大学学报（自然科学版），2026，45(00)：1-8。网络首发时间：2026-11-18 13:25:51</p>
+<p class="meta-line">原文印刷的 DOI 为 <span>10.3969/j.issn.1674-0696.2026.</span>，末尾不完整，此处按原文照录，不补写未知编号。</p>
+<p class="meta-line"><a href="https://link.cnki.net/urlid/50.1190.U.20261118.1022.004">知网网络首发地址</a></p>
+<p class="license-note">原文为期刊论文网络首发稿，页面未标注开放获取许可。本页不提供全文 PDF，也不上传原文文件。图为依据原文逻辑和数据重绘的中文示意图，表格中的数字摘自原文对应表格或正文。</p>
+</div>
+</header>
+<section>
+<div class="wrap">
+<h2>一分钟看懂</h2>
+<div class="explain-grid">
+<article class="card">
+<h3>现实问题</h3>
+<p>传统静态时刻表按历史客流事先排好发车时间，客流一波动就难以及时加密或拉开发车。电动公交还要考虑电池剩多少电、回场后能不能接着跑。发车和充电如果分开安排，容易出现低电量车上线，或者平峰期空驶过多。</p>
+</article>
+<article class="card">
+<h3>为什么重要</h3>
+<p>发不发车，既改变乘客等待和车内拥挤，也改变车辆剩余电量、后续可用车辆和充电需求。只追求更短的候车时间，可能用更多班次和更高能耗去换局部的时间改善。</p>
+</article>
+<article class="card">
+<h3>方法新在哪里</h3>
+<p>研究把发车调度写成马尔可夫决策过程，每分钟只决定“发”或“不发”。场站设缓冲池和充电池：电量够再跑一个单程的车进入缓冲池待发，不够的先去充电。求解算法采用彩虹深度 Q 网络（Rainbow DQN），并与 PPO、DQN 比较。</p>
+</article>
+<article class="card">
+<h3>主要结论</h3>
+<p>在北京公交 690 路仿真中，该策略的平均乘客等待时间为 4.01 min。与基准算法相比，滞留乘客数最多降低 63.84%，高峰期满载率最高达 103.9%，总能耗最多降低 36.18%。策略表现为高峰加密、低峰延展。</p>
+</article>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心数据速览</h2>
+<div class="highlight-grid">
+<article class="highlight">
+<b>4.01 min</b>
+<span>Rainbow DQN 的平均乘客等待时间</span>
+<small>5 个随机种子的均值。数据来源：原文表 3、表 5</small>
+</article>
+<article class="highlight">
+<b>63.84%</b>
+<span>滞留乘客数相对 DQN 的降幅</span>
+<small>滞留乘客由 203 人降至 73 人。数据来源：原文表 5</small>
+</article>
+<article class="highlight">
+<b>36.18%</b>
+<span>系统总能耗相对 PPO 的降幅</span>
+<small>由 6886.21 kWh 降至 4395.01 kWh。数据来源：原文表 5</small>
+</article>
+<article class="highlight">
+<b>103.9%</b>
+<span>晚高峰最高满载率</span>
+<small>早高峰最高满载率 95.8%，平峰 73.3%。数据来源：原文图 7 的文字说明</small>
+</article>
+</div>
+<aside class="local-pdf" data-local-pdf-key="rainbow-dqn-ebus-timetable">
+<p><strong>本机原文。</strong>公开页面只展示本页内容，不提供 PDF。若已在自己电脑的浏览器中绑定本地论文目录，可由站点的本机阅读功能按此标识打开对应原文。文件不会上传到公开仓库。</p>
+</aside>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>研究背景与痛点</h2>
+<p>原文指出，已有公交调度已从离线静态时刻表扩展到动态调度和在线控制，但不少研究集中在驻站控制或常规公交发车，对电动公交的荷电状态、车辆周转和充电补能之间的联动考虑不足。充电计划也常常事先固定，缺少根据实时剩余电量进行反馈的机制。</p>
+<p>作者把现有不足归纳为三点：依据历史客流生成的离线时刻表，难以在运营中随实时客流调整发车间隔；充电安排多按预设规则，或独立于发车过程；已有深度强化学习研究尚未把客流状态、发车决策和充电过程放进同一个在线优化框架。为此提出基于深度强化学习的电动公交时刻表动态优化策略，文中称为 DRL-EBS。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心方法与模型框架</h2>
+<figure class="figure-card">
+<img alt="每分钟发车决策、Rainbow DQN，以及场站缓冲池和充电池的协同关系" src="../assets/papers/rainbow-dqn-ebus-timetable/framework.svg"/>
+<figcaption>基于原文图 1、图 2 及第 1–2 节逻辑重绘。</figcaption>
+</figure>
+<p>运营过程按 1 min 步长离散。每个决策时刻，智能体看到候车客流、短时预测需求、车辆运行状态和荷电状态，输出是否发车。状态向量包括时刻、在车人数、候车人数、预测客流、发车间隔、最大断面满载率、近期完结行程的车辆平均利用率，以及最后一次发出车辆的荷电状态。预测窗口长度取 15 min，平滑系数取 0.3。</p>
+<p>动作只有两个：不发车或发车。连续选择不发车，实际发车间隔就会逐渐拉长；一旦发车，这一段间隔结束。这样，单步虽然是二元选择，多步连起来仍能形成连续变化的发车间隔。发车时，从缓冲池中选择当前荷电状态最高的车辆。最小发车间隔为 5 min，最大发车间隔为 22 min。</p>
+<p>奖励函数同时考虑乘客等待时间、滞留乘客数、满载率和系统能耗。低谷期更倾向少发车以减少无效周转，高峰期更倾向发车以释放运力。发车会带来预期能耗惩罚；暂缓发车若节约能源，则给予节能奖励。敏感性分析后，原文最终取等待时间权重 θ1 = 1/4000，滞留权重 θ2 = 0.10，能耗相关权重 θ3 = θ4 = 0.15。</p>
+<p>车辆回到场站后，按当前荷电状态分流：若仍能至少完成一个单程，进入缓冲池待发；否则进入充电池，充到目标荷电状态后再回到缓冲池。荷电状态限制在下限 20% 与上限 80% 之间。同时充电的车辆数不能超过场站充电桩数量，瞬时充电总功率也不能超过场站可用供电能力。</p>
+<p>Rainbow DQN 在基础 DQN 上融合双重 Q 学习、多步回报、竞争网络和优先经验回放，用来缓解动作价值高估、样本利用率低和收敛不稳定的问题。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>实验设置与客流形态</h2>
+<p>仿真使用北京公交 690 路 2021 年 12 月某工作日的刷卡数据。线路全长 22 km，共 34 个站点，起终点场站均有充电设施，车队 25 辆电动公交车，运营时段为 06:30—23:00。上行、下行刷卡数据量分别为 6896 次和 6706 次。区间运行时间按分时段、分区间的交通运行数据动态更新。</p>
+<figure class="figure-card">
+<img alt="690路上行各时段到站乘客数量，早高峰和晚高峰明显" src="../assets/papers/rainbow-dqn-ebus-timetable/fig3-demand.svg"/>
+<figcaption>基于原文图 3 柱上标注数字重绘。原图部分相邻柱的数字互相重叠，重绘时按柱高与标注核对：08:30 与 09:00 为 253 和 255，10:00 与 10:30 为 143 和 136，13:30 与 14:00 为 114 和 123，15:30 与 16:00 为 171 和 179，16:30 与 17:00 为 204 和 201。</figcaption>
+</figure>
+<p>图 3 给出上行到站乘客数量。早高峰在 08:00 附近达到标注值 518 人，随后回落；晚高峰在 18:30 附近达到标注值 628 人，之后迅速下降。这种双峰形态，正是静态时刻表难以同时兼顾高峰疏散和平峰节能的原因。</p>
+<h3>车辆与仿真环境参数</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>参数</th><th>取值</th><th>参数</th><th>取值</th></tr>
+</thead>
+<tbody>
+<tr><td>最大发车间隔/min</td><td>22</td><td>核定满载人数/人</td><td>66</td></tr>
+<tr><td>场站充电设施功率/kW</td><td>240.00</td><td>最小发车间隔/min</td><td>5.00</td></tr>
+<tr><td>电池容量/kWh</td><td>243.43</td><td>基础单位里程能耗项/(kWh/km)</td><td>0.80</td></tr>
+<tr><td>SoC 上限/%</td><td>80</td><td>载荷敏感系数/(kWh/km)</td><td>0.22</td></tr>
+<tr><td>SoC 下限/%</td><td>20</td><td>驻停能耗/kW</td><td>10.00</td></tr>
+<tr><td>充电设施数量/个</td><td>4</td><td>充电电价/(元/kWh)</td><td>0.65</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">数据来源：原文表 1。</p>
+<p>Rainbow DQN 的主要超参数见原文表 2：学习率 1×10⁻⁴，批量大小 64，经验回放缓冲区容量 20000，折扣因子 0.99，N-step 学习步数 3，优先经验回放优先级系数 α 为 0.6，重要性采样系数 β 从 0.4 线性增至 1.0，探索率初始值 1.0，衰减系数 0.995，目标网络软更新系数 0.005。500 个训练回合的平均耗时为 159.83 min。在线单步平均推理延迟 1.20 ms，P95 为 1.44 ms，最大 17.3 ms，满足 1 min 决策周期。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>实验与核心发现</h2>
+<p>训练使用滑动窗口 10、共 500 个回合。原文图 5 的文字说明是：滑动平均奖励初期快速上升，经过第 50–360 回合的探索后趋于稳定，网络预测误差在第 360 回合后收敛并趋近于 0。为减少随机误差，作者用 5 个随机种子独立训练和测试。</p>
+<h3>不同随机种子下的稳定性</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>参数</th><th>均值</th><th>标准差</th><th>95% 置信区间</th></tr>
+</thead>
+<tbody>
+<tr><td>总奖励</td><td>911.95</td><td>8.06</td><td>901.96~921.96</td></tr>
+<tr><td>平均发车间隔/min</td><td>10.42</td><td>1.86</td><td>8.10~12.73</td></tr>
+<tr><td>平均等待时间/min</td><td>4.01</td><td>0.71</td><td>3.13~4.89</td></tr>
+<tr><td>发车次数/次</td><td>123</td><td>17</td><td>101~144</td></tr>
+<tr><td>滞留乘客数/人</td><td>73</td><td>34</td><td>31~115</td></tr>
+<tr><td>系统能耗/kWh</td><td>4395.01</td><td>186.14</td><td>4163.92~4626.17</td></tr>
+<tr><td>充电能耗/kWh</td><td>2115.27</td><td>176.52</td><td>1896.08~2334.46</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">数据来源：原文表 3。</p>
+<p>原文对图 6 的说明是：早高峰全线滞留乘客数激增至 80~100 人时，发车间隔缩短至下限约 5 min；中午平峰滞留回落至 20~40 人时，间隔延长至 13~15 min；极低需求时段达到 22 min 的最大节能边界。发车间隔与滞留人数呈负相关。</p>
+<h3>与 PPO、DQN 的比较</h3>
+<figure class="figure-card">
+<img alt="PPO、DQN 与 Rainbow DQN 在等待时间、发车次数、滞留乘客和系统能耗上的对比" src="../assets/papers/rainbow-dqn-ebus-timetable/table5-compare.svg"/>
+<figcaption>基于原文表 5 数据重绘。</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>平均等待时间/min</th>
+<th>发车次数/次</th>
+<th>滞留乘客数/人</th>
+<th>系统能耗/kWh</th>
+<th>充电能耗/kWh</th>
+<th>电费/元</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>PPO</td><td>2.08</td><td>199</td><td>89</td><td>6886.21</td><td>2484.03</td><td>1608.16</td></tr>
+<tr><td>DQN</td><td>3.96</td><td>134</td><td>203</td><td>4635.28</td><td>2288.01</td><td>1481.25</td></tr>
+<tr><td>Rainbow DQN</td><td>4.01</td><td>123</td><td>73</td><td>4395.01</td><td>2115.27</td><td>1369.42</td></tr>
+<tr><td>Rainbow DQN 对比 DQN 变化幅度</td><td>+1.26%</td><td>−8.21%</td><td>−63.84%</td><td>−5.18%</td><td>−7.55%</td><td>−7.55%</td></tr>
+<tr><td>Rainbow DQN 对比 PPO 变化幅度</td><td>+92.78%</td><td>−38.19%</td><td>−17.53%</td><td>−36.18%</td><td>−14.85%</td><td>−14.85%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">数据来源：原文表 5。</p>
+<p class="takeaway"><strong>阅读提示：</strong>PPO 的平均等待时间最短，为 2.08 min，但发车 199 次，系统能耗 6886.21 kWh。Rainbow DQN 的等待时间为 4.01 min，比 DQN 的 3.96 min 增加 1.26%，比 PPO 增加 92.78%。原文认为 4.01 min 仍能保障较好的候车服务，同时避免用高能耗换取局部时间优化。发车次数较 PPO 和 DQN 分别减少 38.19% 和 8.21%，滞留乘客数分别减少 17.53% 和 63.84%。日均电费较 PPO 节省 238.74 元。</p>
+<p>原文图 7 的文字说明：DQN 与 PPO 的运力投放总体偏冗余，平峰供给偏多，高峰局部时段又因车辆到达滞后造成滞留。Rainbow DQN 的供给与需求时序更契合，早、晚高峰最高满载率分别为 95.8% 和 103.9%，平峰为 73.3%。全天总能耗为 4395.01 kWh。晚高峰 17:00—19:00 的能耗增量为 483.76 kWh，较 PPO 与 DQN 分别降低 31.0% 与 45.2%。</p>
+<h3>发车间隔是否随客流伸缩</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>参数</th><th>平均发车间隔/min</th><th>发车间隔标准差</th><th>平峰期平均间隔/min</th></tr>
+</thead>
+<tbody>
+<tr><td>PPO</td><td>6.21</td><td>0.77</td><td>5.78</td></tr>
+<tr><td>DQN</td><td>6.60</td><td>2.35</td><td>8.26</td></tr>
+<tr><td>Rainbow DQN</td><td>10.42</td><td>5.57</td><td>13.96</td></tr>
+<tr><td>Rainbow DQN 对比 DQN 变化幅度</td><td>+57.87%</td><td>+137.43%</td><td>+69.01%</td></tr>
+<tr><td>Rainbow DQN 对比 PPO 变化幅度</td><td>+67.79%</td><td>+627.39%</td><td>+141.52%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">数据来源：原文表 4。</p>
+<p class="takeaway"><strong>阅读提示：</strong>标准差变大，在这里不是不稳定，而是间隔拉开了差距：低需求时主动延长，高峰时缩短。原文写明，Rainbow DQN 在低需求时段可延长至 22 min，早高峰则缩短至 5~6 min。平峰期平均发车间隔为 13.96 min。</p>
+<h3>发车与充电拆开以后会怎样</h3>
+<p>原文表 6 比较了发车-充电解耦与联合调度。解耦模型中，发车决策不再获得车辆动态荷电状态及充电状态反馈，充电按既定荷电状态阈值独立执行。解耦后，平均等待时间由 4.01 min 增至 4.41 min，滞留乘客数由 73 人增至 161 人，发车次数由 123 次增至 130 次，系统能耗由 4395.01 kWh 增至 4417.51 kWh。班次和能源都更多，服务水平反而下降。作者据此认为，分开决策容易让补能状态和运力投放时机错开。</p>
+<h3>Rainbow DQN 各组件的作用</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>最后 50 回合平均奖励</th>
+<th>奖励标准差</th>
+<th>平均等待时间/min</th>
+<th>发车次数/次</th>
+<th>滞留乘客数/人</th>
+<th>系统能耗/kWh</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Rainbow DQN</td><td>890.65</td><td>7.38</td><td>4.01</td><td>123</td><td>73</td><td>4395.01</td></tr>
+<tr><td>去除 Double Q</td><td>877.43</td><td>23.61</td><td>3.62</td><td>183</td><td>1114</td><td>6114.10</td></tr>
+<tr><td>去除 Dueling Network</td><td>877.58</td><td>5.26</td><td>4.27</td><td>139</td><td>80</td><td>4510.21</td></tr>
+<tr><td>去除 PER</td><td>858.27</td><td>5.87</td><td>2.13</td><td>197</td><td>33</td><td>7129.11</td></tr>
+<tr><td>去除 N-step</td><td>879.29</td><td>20.44</td><td>4.78</td><td>101</td><td>373</td><td>4213.96</td></tr>
+<tr><td>DQN</td><td>889.95</td><td>11.76</td><td>3.96</td><td>134</td><td>203</td><td>4635.28</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">数据来源：原文表 7。去除 Double Q 后的滞留乘客数为原文表中的 1114。</p>
+<p>完整 Rainbow DQN 在最后 50 回合的平均奖励为 890.65，是各消融方案中的最高值。去掉双重 Q 学习后，奖励标准差增至 23.61。去掉优先经验回放后，后期平均奖励降至 858.27，发车次数增至 197 次，系统能耗增至 7129.11 kWh。去掉多步回报后，能耗虽降至 4213.96 kWh，但平均等待时间升至 4.78 min，滞留乘客数增至 373 人。去掉优先经验回放后等待时间降至 2.13 min、滞留降至 33 人，但发车和能耗明显上升，属于用更多运力换局部服务指标。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>换一种客流，策略还能否跟上</h2>
+<figure class="figure-card">
+<img alt="原始工作日、周末型客流、晚高峰需求下降和高峰前移四种场景的等待时间、发车次数、滞留乘客和能耗" src="../assets/papers/rainbow-dqn-ebus-timetable/robustness.svg"/>
+<figcaption>基于原文第 3.4 节正文数据重绘，对应图 10 至图 12 的文字结果，不从曲线估读未写出的点值。</figcaption>
+</figure>
+<p>测试时不改变网络参数、奖励权重和仿真设置，只改变客流。周末型场景中，重构后客流总量为原始客流的 94%，早高峰整体后移 1 h，18:00—21:00 晚高峰客流降低 50%。平均等待时间由 4.01 min 增至 4.56 min，发车次数由 123 次降至 109 次，滞留乘客数由 73 人降至 39 人，系统能耗由 4395.01 kWh 降至 3890.81 kWh。</p>
+<p>短时需求下降场景把 18:00—21:00 的客流降至原有的 30%。平均等待时间增至 4.96 min，发车次数降至 105 次，滞留乘客数降至 19 人，系统能耗降至 3795.34 kWh。</p>
+<p>高峰前移场景对调 15:00—18:00 平峰与 18:00—21:00 晚高峰的客流。平均等待时间增至 4.12 min，发车次数降至 116 次，滞留乘客数增至 79 人，系统能耗降至 4291.32 kWh。原文认为，高峰偏移后各项指标没有显著恶化。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>工程与运营启示</h2>
+<p>原文结论有三点。第一，基于缓冲池的发车-充电协同机制，把荷电状态阈值判定和缓冲池、充电池切换规则放进状态转移，使发车与充电耦合起来。结论写明，全天运营中没有因电量不足而中断，电池荷电状态保持在 [0.2, 0.8]。</p>
+<p>第二，平均等待时间 4.01 min，早、晚高峰最高满载率分别为 95.8% 和 103.9%。与 PPO 和 DQN 相比，系统总能耗分别降低 36.18% 和 5.18%，发车次数分别减少 38.19% 和 8.21%。这说明可以在维持候车服务的同时，减少无效发车。</p>
+<p>第三，策略呈现“高峰加密、低峰延展”。平峰期平均发车间隔 13.96 min，高峰期缩短至 5~6 min。发车间隔标准差为 5.57。在高峰偏移和短时需求下降的场景中，运力供给仍能跟随需求变化。</p>
+<p>这些结果来自一条线路、一个工作日刷卡数据上的仿真，不能直接当成其他线路的运营定额。权重选择本身也体现服务与能耗的权衡：原文图 4 显示，加大等待或滞留惩罚可以改善相应服务指标，但系统能耗往往上升。</p>
+<div class="citation">
+<p>孙煦，来雨豪，赵鹏飞，等. 基于彩虹深度 Q 网络的电动公交时刻表动态优化策略[J]. 重庆交通大学学报（自然科学版），2026，45(00)：1-8.</p>
+<p>Sun Xu, Lai Yuhao, Zhao Pengfei, et al. Dynamic optimization of electric bus timetables based on a rainbow deep Q-network[J]. Journal of Chongqing Jiaotong University (Natural Science), 2026, 45(00): 1-8.</p>
+<p>原文印刷 DOI：10.3969/j.issn.1674-0696.2026.（原文此处未印出后续编号）</p>
+<p><a href="https://link.cnki.net/urlid/50.1190.U.20261118.1022.004">https://link.cnki.net/urlid/50.1190.U.20261118.1022.004</a></p>
+</div>
+<p><a href="../publications.html">返回科研成果目录</a></p>
+</div>
+</section>
+</article>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="../publications.html">科研成果目录</a></li>
+          <li><a href="../tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="../tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="../tools.html">科研工作台</a></li>
+          <li><a href="../library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

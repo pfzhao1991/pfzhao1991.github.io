@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公共充电桩为什么有的忙、有的闲 · 赵鹏飞科研科普</title>
+  <meta name="description" content="赵鹏飞等发表于 Journal of Transportation Engineering, Part A: Systems 的北京街道尺度公共充电站利用率空间异质性论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="paper-detail" data-root="../">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="../index.html">首页</a>
+      <a class="drawer-section-link" href="../publications.html">科研成果</a>
+      <a class="drawer-section-link" href="../tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="../tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="../models.html">模型与动画</a>
+      <a class="drawer-section-link" href="../tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="../library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="../library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="../index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="../library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="../tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html">科研成果</a>
+        <a href="../tracker-journals.html">期刊追踪</a>
+        <a href="../tracker-hotspots.html">热点追踪</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工作台</a>
+        <a href="../library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  <article class="paper-detail">
+<header class="paper-hero">
+<div class="wrap">
+<p class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="../publications.html">科研成果</a><span>/</span>论文详解</p>
+<p class="kicker">精选论文详解</p>
+<p class="tags"><span class="tag">交能融合</span><span class="tag">公共充电站利用率</span><span class="tag">空间异质性</span><span class="tag">2026</span></p>
+<h1>公共充电桩为什么有的忙、有的闲：从街道功能看利用率的空间差异</h1>
+<p class="orig-title">Spatial Heterogeneity and Scale-Dependent Determinants of Public EV Charging Station Utilization: An Integrated Semantic-Spatial Approach</p>
+<p class="meta-line">Pengfei Zhao，Xuyang Li，Jianxin Lin（通讯作者），Jie Liu</p>
+<p class="meta-line">Journal of Transportation Engineering, Part A: Systems，2026, 152(11): 04026117</p>
+<p class="meta-line"><a href="https://doi.org/10.1061/JTEPBS.TEENG-9862">DOI: 10.1061/JTEPBS.TEENG-9862</a></p>
+<p class="license-note">原文版权归美国土木工程师学会（ASCE）所有，页面标注 © 2026 American Society of Civil Engineers，页面侧边另有 “Copyright ASCE; all rights re…” 的版权标注（末尾在页边被截断）。本页不提供全文 PDF。图为依据原论文数据和逻辑重绘的中文示意图，表格中的数字摘自原文对应表格。</p>
+</div>
+</header>
+<section>
+<div class="wrap">
+<h2>一分钟看懂</h2>
+<div class="explain-grid">
+<article class="card">
+<h3>现实问题</h3>
+<p>公共充电设施建得越来越多，实际用起来的效率却不一定跟上。有的街道充电桩很多，利用率却很低；有的街道桩不多，反而很忙。只看全市平均数，看不出这种差别。</p>
+</article>
+<article class="card">
+<h3>为什么重要</h3>
+<p>供需错配会降低投资效率，也可能拖慢电动汽车普及。弄清“哪些地方、因为什么”利用率高或低，才能决定桩该建在哪里、快充和慢充怎么搭配。</p>
+</article>
+<article class="card">
+<h3>方法新在哪里</h3>
+<p>研究以北京中心城区的街道为单元，先用 Word2Vec 把兴趣点（POI）的语义信息变成街道功能区，再用最优参数地理探测器（OPGD）找出主导因素和交互作用，最后用多尺度地理加权回归（MGWR）看各因素在多大空间范围内起作用。</p>
+</article>
+<article class="card">
+<h3>主要结论</h3>
+<p>利用率由需求强度、城市功能背景和充电供给配置共同决定，而不只是设施数量。街道功能区是单因子解释力最强的因素。房价与慢充、企业密度与快充等组合会出现明显的非线性增强。MGWR 的拟合优于 GWR 和普通最小二乘回归。</p>
+</article>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心数据速览</h2>
+<div class="highlight-grid">
+<article class="highlight">
+<b>134</b>
+<span>北京中心城区街道</span>
+<small>东城、西城、海淀、朝阳、丰台、石景山 6 个区。数据来源：原论文研究区域</small>
+</article>
+<article class="highlight">
+<b>约 35.7 万</b>
+<span>一周充电订单</span>
+<small>来自 470 座充电站，2023 年一周。数据来源：原论文研究数据</small>
+</article>
+<article class="highlight">
+<b>0.49</b>
+<span>街道功能区的 Q 值</span>
+<small>单因子解释力最高。数据来源：原论文因子探测结果</small>
+</article>
+<article class="highlight">
+<b>0.661</b>
+<span>MGWR 的 R²</span>
+<small>GWR 为 0.556，OLS 为 0.459。数据来源：原论文 Table 6</small>
+</article>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>研究背景与痛点</h2>
+<p>电动汽车是道路交通脱碳的重要方向。国际能源署预计，到 2030 年电动汽车在新轻型车销售中的市场份额将达到 60%。公共充电设施被认为有助于缓解里程焦虑，但充电需求增长和利用率偏低之间的矛盾仍然突出，供需失衡会削弱投资效率，也可能制约电动汽车普及。</p>
+<p>已有研究大致有三类：用 GPS 轨迹、出租车数据和路径偏移模型优化设施布局；用调查和轨迹数据分析充电行为与选址偏好；从建成环境和区域需求角度评估充电站表现。原文指出，多数研究停留在单一维度或总体效应，缺少精细的空间刻画，也较少处理社会经济特征、充电需求和建成环境之间可能存在的非线性关系。</p>
+<p>因此，这篇论文在街道尺度上同时考察社会经济特征、设施供给和建成环境如何共同影响公共充电利用率，并试图解释其中的非线性驱动机制。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心方法与模型框架</h2>
+<figure class="figure-card">
+<img alt="多源数据、Word2Vec 功能区识别、最优参数地理探测器和多尺度地理加权回归组成的分析框架" src="../assets/papers/semantic-spatial-charging-utilization/framework.svg"/>
+<figcaption>基于原文 Fig. 2 的逻辑重绘。依据原论文方法框架。</figcaption>
+</figure>
+<p>分析分三步。第一步，把 POI 数据向量化，用 Word2Vec 语义嵌入识别街道功能区。第二步，用 OPGD 给因素的重要性排序，并刻画交互作用，相当于先筛选与空间分异最相关的关键因素。第三步，把筛选后的因素和交互项放入 MGWR，避免直接回归全部高维候选变量及其交互项时出现的局部多重共线性和估计不稳定。</p>
+<p>利用率采用基于时间的指标：一个街道内，全部充电占用时长除以全部可用充电时长，再汇总为周平均，以平滑一天之内的峰谷和周末差异，突出街道之间的空间差异。</p>
+<figure class="figure-card">
+<img alt="从 POI 数据集、CBOW 词窗口、Word2Vec 向量、K-means 聚类到街道功能分布图的流程" src="../assets/papers/semantic-spatial-charging-utilization/poi-function-flow.svg"/>
+<figcaption>基于原文 Fig. 3 的逻辑重绘。POI 功能识别流程。</figcaption>
+</figure>
+<p>功能识别的做法是：用最短路径算法构建街道 POI 语料，再用 Word2Vec 的 CBOW 模型把离散的 POI 类别映射为低维向量。街道向量取该街道内部 POI 向量的均值，并且使用归一化后的语义平均，而不是原始 POI 数量，这样功能识别反映的是相对功能构成。随后用余弦距离做 K-means 聚类；若聚类数尚未确定，则用改进的 AP 方法选择初始中心，并评估平均轮廓系数。</p>
+<p>轮廓系数显示，K = 2 或 3 的得分虽然较高，但分类过粗，难以刻画地理异质性；更大的 K 又会造成过度分割。因此原文选择 K = 5，在类内凝聚和类间分离之间取得较可解释的平衡。图例中这 5 类只标为 cluster 1 至 cluster 5，原文没有给它们另起功能名称。</p>
+<h3>数据来源</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>数据</th><th>来源</th><th>年份</th></tr>
+</thead>
+<tbody>
+<tr><td>北京电动汽车充电订单</td><td>Echargenet</td><td>2023</td></tr>
+<tr><td>北京 POI 数据</td><td>高德地图（Amap）</td><td>2023</td></tr>
+<tr><td>北京路网数据</td><td>OpenStreetMap</td><td>2023</td></tr>
+<tr><td>北京人口密度数据</td><td>WorldPop</td><td>2020</td></tr>
+<tr><td>北京房价数据</td><td>贝壳二手房（Beike Second-hand Housing）</td><td>2023</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">摘自原论文 Table 1。充电订单为 2023 年一周，约 357,000 条，来自 470 座充电站。</p>
+<h3>解释变量</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>类别</th><th>变量</th><th>含义</th><th class="num-cell">p</th></tr>
+</thead>
+<tbody>
+<tr><td>因变量</td><td>充电站利用率（y）</td><td>各街道充电站的平均时间利用率</td><td class="num-cell">—</td></tr>
+<tr><td>建成环境 · POI</td><td>餐饮美食（X1）</td><td>各街道 POI 数量</td><td class="num-cell">0.01</td></tr>
+<tr><td>建成环境 · POI</td><td>公司企业（X2）</td><td>各街道 POI 数量</td><td class="num-cell">&lt;0.01</td></tr>
+<tr><td>建成环境 · POI</td><td>购物消费（X3）</td><td>各街道 POI 数量</td><td class="num-cell">0.07</td></tr>
+<tr><td>建成环境 · POI</td><td>交通设施（X4）</td><td>各街道 POI 数量</td><td class="num-cell">0.04</td></tr>
+<tr><td>建成环境 · POI</td><td>汽车相关（X5）</td><td>各街道 POI 数量</td><td class="num-cell">&lt;0.01</td></tr>
+<tr><td>建成环境 · POI</td><td>商务住宅（X6）</td><td>各街道 POI 数量</td><td class="num-cell">0.03</td></tr>
+<tr><td>建成环境 · POI</td><td>生活服务（X7）</td><td>各街道 POI 数量</td><td class="num-cell">0.01</td></tr>
+<tr><td>建成环境 · POI</td><td>休闲娱乐（X8）</td><td>各街道 POI 数量</td><td class="num-cell">0.01</td></tr>
+<tr><td>建成环境 · POI</td><td>医疗保健（X9）</td><td>各街道 POI 数量</td><td class="num-cell">&lt;0.01</td></tr>
+<tr><td>建成环境 · POI</td><td>体育健身（X10）</td><td>各街道 POI 数量</td><td class="num-cell">0.01</td></tr>
+<tr><td>建成环境 · 城市形态</td><td>路网密度（X11）</td><td>各街道路网密度</td><td class="num-cell">0.01</td></tr>
+<tr><td>建成环境 · 城市形态</td><td>街道功能区（X12）</td><td>空间单元内 POI 类别的语义计算</td><td class="num-cell">&lt;0.01</td></tr>
+<tr><td>社会经济</td><td>房价（X13）</td><td>各街道二手房每平方米均价</td><td class="num-cell">&lt;0.01</td></tr>
+<tr><td>社会经济</td><td>人口密度（X14）</td><td>各街道人口密度</td><td class="num-cell">0.02</td></tr>
+<tr><td>设施配置</td><td>快充（X15）</td><td>街道内快充桩数量</td><td class="num-cell">&lt;0.01</td></tr>
+<tr><td>设施配置</td><td>慢充（X16）</td><td>街道内慢充桩数量</td><td class="num-cell">&lt;0.01</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">摘自原论文 Table 2。原文说明所选变量均通过 p &lt; 0.1 的显著性检验。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>实验与核心发现</h2>
+<h3>供给和利用率并不一一对应</h3>
+<p>街道层面的供给和利用率差异明显。高利用率街道集中在人口密集的中心城区，呈向心分布；外围街道利用率总体较低。有些充电站数量很多的街道，利用率低于 0.15；有些数量中等或偏低的街道，利用率却在 0.359–0.678。</p>
+<p>原文据此分成四类：高供给—高利用（匹配较好，多在中心区）、高供给—低利用（设施冗余）、低供给—高利用（设施负荷压力大）、低供给—低利用（外围，活动很少）。充电站数量和利用率之间没有简单的线性关系，错配是由复杂的空间和情境因素共同造成的。</p>
+<h3>谁更能解释利用率差异</h3>
+<p>OPGD 的参数优化会为不同因素选择不同的离散化方法和分类数，方法包括自然断点、标准差、几何间隔、等间隔和分位数。因子探测中，全部变量在 p &lt; 0.05 水平上显著。街道功能区（X12）是主导因素，Q 值最高，为 0.49。慢充（X16）、汽车相关（X5）、路网密度（X11）和快充（X15）也是主要驱动因素；交通设施（X4）、医疗保健（X9）、公司企业（X2）、生活服务（X7）、餐饮美食（X1）、商务住宅（X6）和休闲娱乐（X8）作用中等；体育健身（X10）、购物消费（X3）、房价（X13）和人口密度（X14）的 Q 值最低。</p>
+<p class="var-note">原文 Fig. 7 为雷达图，除正文给出的 X12 的 Q = 0.49 外，没有逐一标出其余变量的 Q 值，因此本页不从图上读取这些数值。</p>
+<h3>因素组合会放大解释力</h3>
+<p>交互探测发现若干因素对之间存在明显的非线性增强。最强的交互是房价 × 慢充（X13 × X16），解释力最高，Q = 0.67。休闲娱乐 × 慢充（X8 × X16）、快充 × 慢充（X15 × X16）也有较强增强。公司企业 × 快充（X2 × X15）相对于各自单因素的解释力也有明显提高。</p>
+<p>餐饮、生活服务、人口密度、公司企业、交通设施、体育健身和路网密度等变量，在与充电设施变量组合后解释力也会增强，说明利用率受到城市活动特征和基础设施配置的叠加影响。相比之下，街道功能区虽然单因子解释力最强，但与其他变量的交互增益有限。原文的解释是：它已经概括了相当一部分潜在的空间分异。</p>
+<p>进入 MGWR 的三个交互项是：X17（房价 × 慢充）、X18（休闲娱乐 × 慢充）和 X19（公司企业 × 快充）。为保证估计稳定，方差膨胀因子 VIF &gt; 10 的变量被排除：购物消费 X3（17.924）、汽车相关 X5（13.121）、体育健身 X10（18.203）、街道功能区 X12（26.376）和房价 X13（17.197）。</p>
+<h3>多尺度回归：有的因素全局稳定，有的因素局部变化</h3>
+<figure class="figure-card">
+<img alt="MGWR 各变量系数均值的双向条形图，以及各变量带宽" src="../assets/papers/semantic-spatial-charging-utilization/mgwr-coefficients.svg"/>
+<figcaption>基于原文 Table 5 数据重绘。左侧为系数均值，右侧为带宽。</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>变量</th><th class="num-cell">均值</th><th class="num-cell">标准差</th><th class="num-cell">最小值</th><th class="num-cell">中位数</th><th class="num-cell">最大值</th><th class="num-cell">带宽</th></tr>
+</thead>
+<tbody>
+<tr><td>截距</td><td class="num-cell">−0.036</td><td class="num-cell">0.184</td><td class="num-cell">−0.375</td><td class="num-cell">0.004</td><td class="num-cell">0.322</td><td class="num-cell">44</td></tr>
+<tr><td>X1 餐饮美食</td><td class="num-cell">0.376</td><td class="num-cell">0.017</td><td class="num-cell">0.336</td><td class="num-cell">0.378</td><td class="num-cell">0.407</td><td class="num-cell">103</td></tr>
+<tr><td>X2 公司企业</td><td class="num-cell">−0.451</td><td class="num-cell">0.012</td><td class="num-cell">−0.469</td><td class="num-cell">−0.453</td><td class="num-cell">−0.43</td><td class="num-cell">103</td></tr>
+<tr><td>X4 交通设施</td><td class="num-cell">0.003</td><td class="num-cell">0.02</td><td class="num-cell">−0.026</td><td class="num-cell">0</td><td class="num-cell">0.052</td><td class="num-cell">103</td></tr>
+<tr><td>X6 商务住宅</td><td class="num-cell">−0.265</td><td class="num-cell">0.013</td><td class="num-cell">−0.288</td><td class="num-cell">−0.266</td><td class="num-cell">−0.231</td><td class="num-cell">103</td></tr>
+<tr><td>X7 生活服务</td><td class="num-cell">0.012</td><td class="num-cell">0.02</td><td class="num-cell">−0.031</td><td class="num-cell">0.013</td><td class="num-cell">0.049</td><td class="num-cell">103</td></tr>
+<tr><td>X8 休闲娱乐</td><td class="num-cell">0.067</td><td class="num-cell">0.019</td><td class="num-cell">0.016</td><td class="num-cell">0.068</td><td class="num-cell">0.129</td><td class="num-cell">103</td></tr>
+<tr><td>X9 医疗保健</td><td class="num-cell">0.029</td><td class="num-cell">0.015</td><td class="num-cell">0</td><td class="num-cell">0.028</td><td class="num-cell">0.067</td><td class="num-cell">103</td></tr>
+<tr><td>X11 路网密度</td><td class="num-cell">0.032</td><td class="num-cell">0.007</td><td class="num-cell">0.014</td><td class="num-cell">0.033</td><td class="num-cell">0.041</td><td class="num-cell">103</td></tr>
+<tr><td>X14 人口密度</td><td class="num-cell">0.043</td><td class="num-cell">0.01</td><td class="num-cell">0.03</td><td class="num-cell">0.04</td><td class="num-cell">0.069</td><td class="num-cell">103</td></tr>
+<tr><td>X15 快充桩</td><td class="num-cell">−0.203</td><td class="num-cell">0.026</td><td class="num-cell">−0.269</td><td class="num-cell">−0.2</td><td class="num-cell">−0.165</td><td class="num-cell">103</td></tr>
+<tr><td>X16 慢充桩</td><td class="num-cell">0.448</td><td class="num-cell">0.151</td><td class="num-cell">0.241</td><td class="num-cell">0.435</td><td class="num-cell">0.843</td><td class="num-cell">66</td></tr>
+<tr><td>X17 房价 × 慢充</td><td class="num-cell">−0.099</td><td class="num-cell">0.13</td><td class="num-cell">−0.311</td><td class="num-cell">−0.122</td><td class="num-cell">0.216</td><td class="num-cell">44</td></tr>
+<tr><td>X18 休闲娱乐 × 慢充</td><td class="num-cell">0.094</td><td class="num-cell">0.015</td><td class="num-cell">0.065</td><td class="num-cell">0.095</td><td class="num-cell">0.137</td><td class="num-cell">103</td></tr>
+<tr><td>X19 公司企业 × 快充</td><td class="num-cell">0.806</td><td class="num-cell">0.166</td><td class="num-cell">0.551</td><td class="num-cell">0.845</td><td class="num-cell">1.024</td><td class="num-cell">79</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">摘自原论文 Table 5。数值按原文表格保留，未另行四舍五入。</p>
+<p>截距和 X17 的作用最局部，带宽均为 44；多数其他变量处于近全局尺度，带宽为 103。X16 的带宽为 66，X19 的带宽为 79。X19 的平均系数最大，为 0.806，其次是 X16 的 0.448；X2 和 X6 的系数始终为负。空间系数图与这些尺度差异一致：X17 的局部变化明显，X19 和 X16 呈现较平滑的空间梯度，大带宽变量在空间上相对稳定。</p>
+<p class="takeaway">需要分开理解两类结果：地理探测器的 Q 值衡量一个因素对空间分异的解释力；MGWR 系数表示在控制其他变量后的局部关联方向和大小。例如快充桩数量在因子探测中属于主要驱动因素，但在 MGWR 中平均系数为 −0.203。这与原文“充电站更多并不必然对应更高利用率”的判断一致，但不能把负系数直接读成“快充会降低需求”。</p>
+<h3>三种模型比较</h3>
+<figure class="figure-card">
+<img alt="OLS、GWR 和 MGWR 的 R 平方、调整 R 平方和 AICc 柱状图" src="../assets/papers/semantic-spatial-charging-utilization/model-comparison.svg"/>
+<figcaption>基于原文 Table 6 数据重绘。</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>指标</th><th class="num-cell">OLS</th><th class="num-cell">GWR</th><th class="num-cell">MGWR</th></tr>
+</thead>
+<tbody>
+<tr><td>R²</td><td class="num-cell">0.459</td><td class="num-cell">0.556</td><td class="num-cell">0.661</td></tr>
+<tr><td>调整 R²</td><td class="num-cell">0.374</td><td class="num-cell">0.430</td><td class="num-cell">0.533</td></tr>
+<tr><td>AICc</td><td class="num-cell">290.342</td><td class="num-cell">273.131</td><td class="num-cell">265.344</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">摘自原论文 Table 6。表头注明为包含因子交互项的比较。</p>
+<p>R² 从 OLS 的 0.459 提高到 GWR 的 0.556 和 MGWR 的 0.661，AICc 则从 290.342 依次降到 273.131 和 265.344。原文据此认为，MGWR 的提升是信息准则上的真实改善，而不只是模型更灵活。OLS 假定空间平稳，会掩盖局部异质性；GWR 放松了这一假定，但仍要求所有变量共用一个带宽；MGWR 允许各变量使用自己的带宽，更适合一部分因素近乎全局、另一部分因素在街道之间局部变化的情形。</p>
+<p>原文也提醒：利用率经过时间汇总，结果反映的是横截面上的空间异质性，而不是个人充电选择或短期动态。在街道边界附近，用户可能按距离而不是按行政归属选择充电站。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>工程与政策启示</h2>
+<p>讨论部分对交互结果给出了规划含义。最强交互“房价 × 慢充”被解释为：高房价地区往往人口密度较高、私人停车位有限，会形成稳定的公共慢充需求，并且停车时间较长，更适合目的地型慢充。休闲娱乐 × 慢充指向停车时长较灵活、有利于慢充使用的地区。公司企业 × 快充则对应时间敏感、强调周转的工作地充电逻辑。</p>
+<p>原文认为，公共充电的规模经济不只取决于网络扩张，还取决于充电供给是否在空间上与本地需求、活动模式、停车条件和用地功能相匹配。设施数量与使用之间的正向关系，可以看作规模经济在空间上的表现，但这种效应受地理条件制约，并不只由数量驱动。因此，设施投放应从以数量扩张为主，转向空间效率优化，重点放在精准选址、充电类型配置和动态供需匹配上。</p>
+<p>结论部分归纳了四点：第一，房价与慢充的强非线性放大说明，高房价地区产生的是稳定的公共慢充需求，而不是更好的私人充电条件。第二，街道功能区具有明显的信息整合作用，纳入功能区之后再增加微观变量，增量收益有限，有时还会递减。第三，MGWR 显示尺度差异明显：人口密度等结构性因素具有稳定的大尺度效应，交互效应则有较强的局部非平稳性，差异化的多尺度配置优于同质化分配。第四，MGWR 优于 OLS 和 GWR，说明多尺度回归适合空间非平稳过程。</p>
+<p>据此，原文提出四条政策方向：</p>
+<ol>
+<li><strong>按功能区部署。</strong>规划应以街道功能类型而不是行政边界作为空间分异依据，使基础设施与本地需求特征相匹配。</li>
+<li><strong>分层、响应尺度的管理。</strong>对具有稳定大尺度效应的因素，适合全市层面的协调规则；对局部变化的因素，需要街道层面的针对性干预。</li>
+<li><strong>动态的空间效率评估。</strong>定期监测利用率并开展多尺度分析，为新建和调整服务提供依据。</li>
+<li><strong>跨部门协同治理。</strong>建设在街道尺度整合多源数据的统一决策支持平台，配合跨部门协调和利益相关方参与，维持长期数据共享和多方协作。</li>
+</ol>
+<p>未来研究方面，原文提出可结合机器学习与空间计量以处理潜在内生性、空间协变量和机制识别；纳入高频纵向数据，以刻画被周平均平滑掉的时空动态；采用带缓冲区和轨迹数据的跨尺度模型，减轻街道层面的边界效应；检验多种语义表示或稳健聚类方法，以平衡 K-means 的局限并抑制高频噪声；并在不同城市比较这一框架，同时纳入价格弹性等社会经济因素。</p>
+<aside class="local-pdf local-pdf-panel" data-local-pdf-key="semantic-spatial-charging-utilization">
+<h2>本机原文</h2>
+<p>公开页面不提供 PDF，访客只能看到本页内容。在您自己的电脑上绑定本地论文文件夹后，可在此处打开对应的原始 PDF。绑定信息只保存在本机浏览器中，不会上传。</p>
+<div data-local-pdf-slot="semantic-spatial-charging-utilization"></div>
+</aside>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>引用信息</h2>
+<div class="citation">
+<p>Zhao, P., Li, X., Lin, J., &amp; Liu, J. (2026). Spatial Heterogeneity and Scale-Dependent Determinants of Public EV Charging Station Utilization: An Integrated Semantic-Spatial Approach. <em>Journal of Transportation Engineering, Part A: Systems, 152</em>(11), 04026117.</p>
+<p><a href="https://doi.org/10.1061/JTEPBS.TEENG-9862">https://doi.org/10.1061/JTEPBS.TEENG-9862</a></p>
+<p class="var-note">投稿 2026 年 2 月 11 日，录用 2026 年 6 月 3 日，在线发表 2026 年 9 月 8 日。ISSN 2473-2907。</p>
+</div>
+<p><a href="../publications.html">返回科研成果目录</a></p>
+</div>
+</section>
+</article>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="../publications.html">科研成果目录</a></li>
+          <li><a href="../tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="../tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="../tools.html">科研工作台</a></li>
+          <li><a href="../library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
