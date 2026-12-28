@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>服务区快充桩如何搭配 · 赵鹏飞科研科普</title>
+  <meta name="description" content="赵鹏飞等发表于 IET Intelligent Transport Systems 的高速公路服务区快充配置论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">赵鹏飞科研科普<span>交通工程 · 北京建筑大学</span></a>
+      <nav aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html" aria-current="page">科研成果</a>
+        <a href="../frontiers.html">前沿模型与方法</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工具台</a>
+      </nav>
+    </div>
+  </header>
+
+  <article class="paper-detail">
+    <header class="paper-hero">
+      <div class="wrap">
+        <p class="kicker">精选论文详解</p>
+        <p class="tags"><span class="tag">交能融合</span><span class="tag">高速公路服务区</span><span class="tag">2026</span></p>
+        <h1>服务区里的快充桩，直流快充和高功率充电该怎么配</h1>
+        <p class="orig-title">Behaviour-Driven Optimization of Multi-Type Fast-Charging Configuration in Highway Service Areas Under Bounded Rationality</p>
+        <p class="meta-line">Pengfei Zhao，Xintian Song，Xu Sun，Hongzhi Guan</p>
+        <p class="meta-line">IET Intelligent Transport Systems，2026; 20:e70253</p>
+        <p class="meta-line"><a href="https://doi.org/10.1049/itr2.70253">DOI: 10.1049/itr2.70253</a></p>
+        <p class="license-note">原文为开放获取，采用 Creative Commons Attribution License。© 2026 The Author(s)。本页不提供全文 PDF。图为依据原论文重绘的中文示意图，表格中的数字摘自原文对应表格。</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="wrap">
+        <h2>一分钟看懂</h2>
+        <div class="explain-grid">
+          <article class="card">
+            <h3>现实问题</h3>
+            <p>高速公路服务区要同时安排直流快充（DCFC）和高功率充电（HPC）。两类桩的价格、排队和建设成本不同，配多了或配少了，都会影响司机能否及时补能，也会影响运营方收益。</p>
+          </article>
+          <article class="card">
+            <h3>为什么重要</h3>
+            <p>长途电动汽车依赖服务区充电。如果只按完全理性的选择来估计需求，可能低估一部分用户对高功率充电的接受程度，进而影响桩型配置。</p>
+          </article>
+          <article class="card">
+            <h3>方法新在哪里</h3>
+            <p>研究先用陈述偏好调查估计用户对两种充电方式的偏好，再用阈值—贪婪规则表示有限理性。随后在电力容量和桩数约束下，建立计入排队和未满足需求惩罚的运营方利润最大化模型。</p>
+          </article>
+          <article class="card">
+            <h3>主要结论</h3>
+            <p>随着有限理性阈值提高，选择 HPC 的用户增加，最优配置也会从以 DCFC 为主转向增加 HPC。用户规模和总电力容量会改变最优配置和利润；等待惩罚主要降低系统利润，而不明显改变最优桩型比例。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>核心数据速览</h2>
+        <div class="highlight-grid">
+          <article class="highlight">
+            <b>348</b>
+            <span>陈述偏好调查的有效问卷</span>
+            <small>面对面与线上调查。数据来源：原论文摘要</small>
+          </article>
+          <article class="highlight">
+            <b>293</b>
+            <span>用于预测的样本数</span>
+            <small>从问卷第一部分筛选得到。数据来源：原论文模拟部分正文</small>
+          </article>
+          <article class="highlight">
+            <b>2 → 126</b>
+            <span>选择 HPC 的用户数</span>
+            <small>阈值 t 从 0.30 增至 0.50。数据来源：原论文 Table 4</small>
+          </article>
+          <article class="highlight">
+            <b>93 / 293</b>
+            <span>t = 0.46 时选择 HPC 的用户</span>
+            <small>超过样本的三分之一。数据来源：原论文 Table 4 及正文</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>模型与方法框架</h2>
+        <figure class="figure-card">
+          <img src="../assets/papers/hsa-fast-charging/method-flow.svg" alt="从陈述偏好调查、选择模型、有限理性规则到充电桩配置优化的流程">
+          <figcaption>依据原论文摘要与方法部分绘制。</figcaption>
+        </figure>
+        <p>研究先做三部分陈述偏好调查，收集最近一次高速出行中的行程目的、紧迫程度、荷电状态、所选充电方式、排队情况和费用等。随后用多项 Logit（MNL）和混合 Logit（MXL）估计用户偏好。后文模拟采用 MNL 模型。</p>
+        <p>阈值—贪婪规则用来表示有限理性：若两种方式的选择概率之差的绝对值超过阈值，就直接选择概率更高的一种；若差值低于阈值，则把两种方式的概率调整为相等，再用蒙特卡洛抽样决定最终选择。阈值 t 在模拟中从 0.30 变化到 0.50，用来观察需求如何在 DCFC 和 HPC 之间转移。</p>
+        <p>在预测需求的基础上，优化模型以运营方利润最大为目标，约束包括电力容量和充电桩数量，并计入排队惩罚和未满足需求惩罚。案例设定为北京某高速公路服务区的一座规划充电站，分析高峰时段 11:00–14:00。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/papers/hsa-fast-charging/figure1-decision.svg" alt="服务区电动汽车用户的充电方式决策流程">
+          <figcaption>依据原论文 Figure 1 绘制。</figcaption>
+        </figure>
+        <p>Figure 1 把决策分成几层。用户带着个人社会经济特征、充电属性和个人出行特征进入服务区充电区，决定充电方式。之后可以立即充电并在完成后离开，也可以排队后充电；排队后可以完成充电并离开，也可以放弃充电并离开。图中还有一条从“决定充电方式”直接连到“排队后放弃充电并离开”的路径。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>重要图表与结果解读</h2>
+
+        <h3>社会经济因素与充电方式选择</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>因素</th><th>χ²</th><th>Cramer’s V</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>GEN 性别</td><td>35.21**</td><td>0.13</td></tr>
+              <tr><td>AGE 年龄</td><td>42.56*</td><td>0.12</td></tr>
+              <tr><td>JOB 职业</td><td>38.74*</td><td>0.11</td></tr>
+              <tr><td>DY 驾驶经验</td><td>6.18</td><td>0.02</td></tr>
+              <tr><td>EDY 电动车驾驶经验</td><td>55.07**</td><td>0.15</td></tr>
+              <tr><td>AMI 月平均收入</td><td>8.32</td><td>0.03</td></tr>
+              <tr><td>EVT 电动车类型</td><td>7.45</td><td>0.03</td></tr>
+              <tr><td>ECP 百公里能耗</td><td>46.89*</td><td>0.14</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">数据来源：原论文 Table 2。注：* p &lt; 0.05，** p &lt; 0.01。</p>
+        <p class="takeaway"><strong>阅读提示：</strong>结论部分写明，电动车驾驶经验和能耗水平是与充电方式选择关联最强的社会经济变量；性别、年龄和职业的影响不可忽略，但相对较弱。Table 2 中，EDY 和 ECP 的 Cramer’s V 分别为 0.15 和 0.14。</p>
+
+        <h3>MNL 与 MXL 的估计结果</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>指标</th><th>MXL</th><th>MNL</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>迭代次数</td><td>4–5</td><td>3–4</td></tr>
+              <tr><td>对数似然值</td><td>−1895.8407</td><td>−1884.2493</td></tr>
+              <tr><td>联合显著性检验</td><td>Wald χ²(9) = 46.86***</td><td>LR χ²(11) = 306.27***</td></tr>
+              <tr><td>价格系数</td><td>−0.4655（S.E. 0.0934）***</td><td>−0.5945（S.E. 0.0653）***</td></tr>
+              <tr><td>等待系数</td><td>−1.0768（S.E. 0.1963）***</td><td>−0.7084（S.E. 0.0982）***</td></tr>
+              <tr><td>价格的标准差</td><td>0.444（95% CI: [0.043, 4.557]）</td><td>—</td></tr>
+              <tr><td>等待的标准差</td><td>1.631（95% CI: [0.806, 3.299]）</td><td>—</td></tr>
+              <tr><td>似然比检验</td><td>p = 0.109（ns）</td><td>—</td></tr>
+              <tr><td>Pseudo-R²</td><td>—</td><td>0.0752</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">数据来源：原论文 Table 3。*** 表示 p &lt; 0.001。</p>
+        <p class="takeaway"><strong>阅读提示：</strong>两个模型的价格系数和等待系数都为负，并且在 0.001 水平显著。原文说明，后续模拟采用 MNL，因为它给出更稳定的参数估计，也使阈值—贪婪机制更透明。</p>
+
+        <h3>阈值变化时的充电方式选择</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>阈值 t</th><th>重复次数 R</th><th>DCFC</th><th>HPC</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0.30</td><td>21</td><td>290</td><td>2</td></tr>
+              <tr><td>0.32</td><td>21</td><td>288</td><td>5</td></tr>
+              <tr><td>0.34</td><td>21</td><td>281</td><td>12</td></tr>
+              <tr><td>0.36</td><td>21</td><td>278</td><td>15</td></tr>
+              <tr><td>0.38</td><td>21</td><td>260</td><td>33</td></tr>
+              <tr><td>0.40</td><td>22</td><td>251</td><td>42</td></tr>
+              <tr><td>0.42</td><td>37</td><td>240</td><td>53</td></tr>
+              <tr><td>0.44</td><td>54</td><td>220</td><td>74</td></tr>
+              <tr><td>0.46</td><td>57</td><td>200</td><td>93</td></tr>
+              <tr><td>0.48</td><td>63</td><td>184</td><td>109</td></tr>
+              <tr><td>0.50</td><td>58</td><td>167</td><td>126</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">数据来源：原论文 Table 4。</p>
+        <figure class="figure-card">
+          <img src="../assets/papers/hsa-fast-charging/table4-choices.svg" alt="阈值从 0.30 到 0.50 时，选择 DCFC 和 HPC 的用户数变化">
+          <figcaption>数据来源：原论文 Table 4。</figcaption>
+        </figure>
+        <p class="takeaway"><strong>阅读提示：</strong>t = 0.30 时，选择 HPC 的用户只有 2 人；t = 0.50 时增加到 126 人。原文指出，t = 0.38 到 0.42 之间，HPC 用户从 33 人增加到 53 人；t = 0.46 时，HPC 用户达到 93 人，超过样本 293 人的三分之一。</p>
+
+        <h3>优化模型的初始参数</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>参数</th><th>含义</th><th>单位</th><th>取值</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>T</td><td>运营时间窗</td><td>小时</td><td>3</td></tr>
+              <tr><td>U</td><td>电动汽车用户总数</td><td>—</td><td>50</td></tr>
+              <tr><td>单个用户充电需求</td><td>Individual charging demand</td><td>kWh</td><td>70</td></tr>
+              <tr><td>充电服务费</td><td>Charging service fee</td><td>CNY/kWh</td><td>1.4（DCFC）；2.0（HPC）</td></tr>
+              <tr><td>建设成本</td><td>Construction cost</td><td>CNY</td><td>0.9（DCFC）；4.5（HPC）</td></tr>
+              <tr><td>维护成本</td><td>Maintenance cost</td><td>CNY</td><td>1.6（DCFC）；7.0（HPC）</td></tr>
+              <tr><td>单桩充电功率</td><td>Charging power per pile</td><td>kW</td><td>60（DCFC）；120（HPC）</td></tr>
+              <tr><td>总电力容量上限</td><td>Total power capacity limit</td><td>kW</td><td>1600</td></tr>
+              <tr><td>等待惩罚因子 χ</td><td>Waiting penalty factor</td><td>—</td><td>1.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">数据来源：原论文 Table 5。这里列出其中与案例设置直接相关的初始值，不是 Table 5 的全部行。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/papers/hsa-fast-charging/figure4-config.svg" alt="阈值 0.4、0.44 和 0.46 下的 DCFC 与 HPC 桩数">
+          <figcaption>依据原论文 Figure 4 及正文中的配置变化绘制。</figcaption>
+        </figure>
+        <p class="takeaway"><strong>阅读提示：</strong>原文写到，配置从 t = 0.40 时的 22 个 DCFC 加 2 个 HPC，转为 t = 0.46 时的 13 个 DCFC 加 5 个 HPC。Figure 4 还显示，等待惩罚因子增大时，最优桩型配置大体保持稳定，利润则下降。</p>
+
+        <h3>电力容量、用户规模和利润</h3>
+        <p>原文对 Figure 2 的解读是：在当前电力容量约束下，利润在每高峰时段 80–120 名电动汽车用户时达到峰值。用户继续增加后，排队和未满足需求带来的惩罚使利润下降。电力容量提高时，充电桩需求上升，其中 HPC 更明显。DCFC 桩数则相对稳定。</p>
+        <p class="source-note">依据原论文 Figure 2 及第 4.4.1 节文字。这里不从图中读取未在正文写出的坐标值。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>研究启示与引用</h2>
+        <p>原文从运营角度给出三点：服务区充电站的最优配置和利润，首先由电站电力容量和电动汽车用户规模共同决定；当需求处于较低到中等水平、每高峰时段约 50–80 名用户时，扩大可用电力容量带来的利润改善最大；等待惩罚主要降低系统利润，而不改变最优的 DCFC/HPC 比例。</p>
+        <p>结论还提出一种分阶段策略：以 DCFC 为主、HPC 作为补充；随着电力容量约束放松、高功率充电接受度提高，再动态调整两者比例。原文也说明，北京案例的结果不能不经本地参数调整就直接推广到其他高速服务区。</p>
+        <div class="citation">
+          <p>Zhao, P., Song, X., Sun, X., &amp; Guan, H. (2026). Behaviour-Driven Optimization of Multi-Type Fast-Charging Configuration in Highway Service Areas Under Bounded Rationality. <em>IET Intelligent Transport Systems, 20</em>, e70253.</p>
+          <p><a href="https://doi.org/10.1049/itr2.70253">https://doi.org/10.1049/itr2.70253</a></p>
+        </div>
+        <p><a href="../publications.html">返回科研成果目录</a></p>
+      </div>
+    </section>
+  </article>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+      <p>本站为科研科普页面。论文条目依据公开来源核对，不提供期刊全文。</p>
+    </div>
+  </footer>
+</body>
+</html>
