@@ -1,0 +1,102 @@
+name: Sync Curated Resource Library
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync-library:
+    if: github.event.issue.user.login == 'pfzhao1991' && startsWith(github.event.issue.title, '[Library Sync]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Merge issue payload into data/library.json
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - << 'PY'
+          import datetime, json, os, re
+          from pathlib import Path
+
+          body = os.environ.get("ISSUE_BODY", "")
+          match = re.search(r"```json\s*(\{.*?\}|\[.*?\])\s*```", body, re.S)
+          raw = match.group(1) if match else body.strip()
+          payload = json.loads(raw)
+          incoming = payload.get("items", []) if isinstance(payload, dict) else payload
+          if not isinstance(incoming, list):
+              raise SystemExit("Invalid payload: items must be a list")
+
+          lib_path = Path("data/library.json")
+          if lib_path.exists():
+              existing = json.loads(lib_path.read_text(encoding="utf-8"))
+          else:
+              existing = {"updated_at": "", "items": []}
+
+          by_id = {}
+          for it in existing.get("items", []):
+              key = it.get("doi") or it.get("id") or it.get("title")
+              if key:
+                  by_id[key] = it
+
+          added = 0
+          updated = 0
+          for it in incoming:
+              if not isinstance(it, dict) or not it.get("title"):
+                  continue
+              key = it.get("doi") or it.get("id") or it.get("title")
+              if key in by_id:
+                  by_id[key].update(it)
+                  updated += 1
+              else:
+                  by_id[key] = it
+                  added += 1
+
+          now_iso = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+          out = {
+              "updated_at": now_iso,
+              "items": sorted(by_id.values(), key=lambda x: x.get("saved_at") or x.get("date") or "", reverse=True),
+          }
+          lib_path.parent.mkdir(parents=True, exist_ok=True)
+          lib_path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Merged library: added={added}, updated={updated}, total={len(out['items'])}")
+          PY
+
+      - name: Commit updated library
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/library.json
+          if git diff --cached --quiet; then
+            echo "Library unchanged."
+          else
+            git commit -m "chore(library): sync curated papers from issue #${{ github.event.issue.number }}"
+            git push
+          fi
+
+      - name: Comment and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '已自动合并至 `data/library.json` 并推送到 `main` 分支。'
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });
