@@ -5,11 +5,17 @@
   const STORAGE_KEY = "pfzhao_calls_saved_v1";
   const IDB_NAME = "pfzhao_calls_hub_db";
   const IDB_STORE = "kv";
+  const DELETED_LS_KEY = "pfz_calls_deleted_v1";
+  const DELETED_IDB_KEY = "deleted_items";
 
   let rawData = null;
   let activeItems = [];
   let expiredHiddenCount = 0;
   let savedIds = new Set();
+  // 永久删除：records 为删除记录数组（按删除先后排序），每条含该条目的全部匹配键
+  let deletedRecords = [];
+  let deletedKeySet = new Set();
+  let deletedWriteChain = Promise.resolve();
 
   const state = {
     cat: "all",
@@ -234,7 +240,232 @@
 
   function updateSavedCounter() {
     var el = document.getElementById("calls-saved-count");
-    if (el) el.textContent = String(savedIds.size);
+    if (!el) return;
+    // 仅统计当前仍在有效期内且未被删除的已收藏条目
+    var n = activeItems.length
+      ? activeItems.filter(function (it) { return savedIds.has(it.id) && !isItemDeleted(it); }).length
+      : savedIds.size;
+    el.textContent = String(n);
+  }
+
+
+  /* ---------- 永久删除（localStorage + IndexedDB 双写） ---------- */
+  function normText(str) {
+    return String(str == null ? "" : str)
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[\s\u00a0]+/g, " ")
+      .replace(/[\u2010-\u2015\u2212]/g, "-")
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201c\u201d]/g, '"')
+      .trim();
+  }
+
+  function normUrl(url) {
+    var s = String(url == null ? "" : url).trim();
+    if (!s) return "";
+    try {
+      var u = new URL(s, location.href);
+      var host = u.hostname.toLowerCase().replace(/^www\./, "");
+      var path = u.pathname.replace(/\/+$/, "");
+      var params = Array.from(u.searchParams.entries())
+        .filter(function (kv) { return !/^(utm_|fbclid$|gclid$|ref$|spm$)/i.test(kv[0]); })
+        .sort(function (a, b) { return (a[0] + "=" + a[1]).localeCompare(b[0] + "=" + b[1]); })
+        .map(function (kv) { return kv[0] + "=" + kv[1]; })
+        .join("&");
+      return host + path + (params ? "?" + params : "");
+    } catch (_) {
+      return s.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, "");
+    }
+  }
+
+  // 条目匹配键：id + 归一化签名（标题+链接；标题+主办/来源），抓取重新生成 id 后仍能命中
+  function itemDeletionKeys(item) {
+    var keys = [];
+    if (item.id) keys.push("id:" + String(item.id));
+    var title = normText(item.title);
+    var url = normUrl(item.url);
+    if (title) keys.push("sig:" + title + "|" + url);
+    else if (url) keys.push("url:" + url);
+    var venue = normText(item.organizer || "") || normText(item.source_name || "");
+    if (title && venue) keys.push("tv:" + title + "|" + venue);
+    return keys;
+  }
+
+  function portalDeletionKeys(p) {
+    var keys = [];
+    var name = normText(p.name);
+    var url = normUrl(p.url);
+    keys.push("portal:" + name + "|" + url);
+    return keys;
+  }
+
+  function keysDeleted(keys) {
+    for (var i = 0; i < keys.length; i++) if (deletedKeySet.has(keys[i])) return true;
+    return false;
+  }
+
+  function isItemDeleted(item) { return keysDeleted(itemDeletionKeys(item)); }
+  function isPortalDeleted(p) { return keysDeleted(portalDeletionKeys(p)); }
+
+  function visibleActiveItems() {
+    return activeItems.filter(function (it) { return !isItemDeleted(it); });
+  }
+
+  function rebuildDeletedKeySet() {
+    deletedKeySet = new Set();
+    deletedRecords.forEach(function (r) {
+      (r.keys || []).forEach(function (k) { if (typeof k === "string") deletedKeySet.add(k); });
+    });
+  }
+
+  function normalizeDeletedPayload(raw) {
+    if (!raw) return [];
+    if (typeof raw === "string") {
+      try { raw = JSON.parse(raw); } catch (_) { return []; }
+    }
+    var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.records) ? raw.records : []);
+    var out = [];
+    list.forEach(function (r) {
+      if (typeof r === "string") out.push({ keys: [r], title: "", kind: "item", at: 0 });
+      else if (r && Array.isArray(r.keys)) {
+        out.push({
+          keys: r.keys.filter(function (k) { return typeof k === "string" && k; }),
+          title: typeof r.title === "string" ? r.title : "",
+          kind: r.kind === "portal" ? "portal" : "item",
+          at: Number(r.at) || 0,
+        });
+      }
+    });
+    return out.filter(function (r) { return r.keys.length; });
+  }
+
+  function recordSig(r) { return r.keys.slice().sort().join("\u0001"); }
+
+  function idbGetDeleted() {
+    return openIdb().then(function (db) {
+      return new Promise(function (res) {
+        try {
+          var tx = db.transaction(IDB_STORE, "readonly");
+          var req = tx.objectStore(IDB_STORE).get(DELETED_IDB_KEY);
+          req.onsuccess = function () { res(req.result == null ? null : req.result); };
+          req.onerror = function () { res(null); };
+        } catch (_) { res(null); }
+      });
+    }).catch(function () { return null; });
+  }
+
+  function idbPutDeleted(payload) {
+    return openIdb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(payload, DELETED_IDB_KEY);
+        tx.oncomplete = function () { res(true); };
+        tx.onerror = function () { rej(tx.error); };
+        tx.onabort = function () { rej(tx.error); };
+      });
+    });
+  }
+
+  async function loadDeleted() {
+    var ls = [];
+    try { ls = normalizeDeletedPayload(localStorage.getItem(DELETED_LS_KEY)); } catch (_) {}
+    var idb = normalizeDeletedPayload(await idbGetDeleted());
+    // 合并两处记录：任一处存在的删除都保留（防止其中一处被清理后条目“复活”）
+    var merged = [];
+    var seen = new Set();
+    ls.concat(idb).forEach(function (r) {
+      var sig = recordSig(r);
+      if (seen.has(sig)) return;
+      seen.add(sig);
+      merged.push(r);
+    });
+    merged.sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+    deletedRecords = merged;
+    rebuildDeletedKeySet();
+    if (merged.length !== ls.length || merged.length !== idb.length) saveDeleted();
+  }
+
+  function saveDeleted() {
+    var payload = { v: 1, updatedAt: Date.now(), records: deletedRecords.map(function (r) {
+      return { keys: r.keys.slice(), title: r.title || "", kind: r.kind || "item", at: r.at || 0 };
+    }) };
+    try { localStorage.setItem(DELETED_LS_KEY, JSON.stringify(payload)); } catch (_) {}
+    deletedWriteChain = deletedWriteChain.then(function () { return idbPutDeleted(payload); }).catch(function () {});
+    return deletedWriteChain;
+  }
+
+  function refreshAfterDeletionChange() {
+    updateTabCounts();
+    updateSavedCounter();
+    renderDeletedPill();
+    renderFeed();
+    renderPortals();
+  }
+
+  function deleteByKeys(keys, title, kind, cardEl) {
+    if (!keys.length || keysDeleted(keys)) return;
+    deletedRecords.push({ keys: keys, title: title || "", kind: kind || "item", at: Date.now() });
+    rebuildDeletedKeySet();
+    saveDeleted();
+    var finish = function () { refreshAfterDeletionChange(); focusAfterDelete(); };
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (cardEl && !reduce) {
+      cardEl.classList.add("is-removing");
+      cardEl.setAttribute("aria-hidden", "true");
+      setTimeout(finish, 160);
+    } else {
+      finish();
+    }
+  }
+
+  function focusAfterDelete() {
+    var undo = document.getElementById("calls-undo-delete");
+    if (undo && !undo.closest("[hidden]")) { try { undo.focus({ preventScroll: true }); } catch (_) { undo.focus(); } }
+  }
+
+  function undoLastDelete() {
+    if (!deletedRecords.length) return;
+    deletedRecords.pop();
+    rebuildDeletedKeySet();
+    saveDeleted();
+    refreshAfterDeletionChange();
+  }
+
+  function restoreAllDeleted() {
+    if (!deletedRecords.length) return;
+    deletedRecords = [];
+    rebuildDeletedKeySet();
+    saveDeleted();
+    refreshAfterDeletionChange();
+  }
+
+  function ensureDeletedPill() {
+    if (document.getElementById("calls-deleted-pill")) return;
+    var host = document.querySelector(".calls-toolbar__right");
+    if (!host) return;
+    var pill = document.createElement("span");
+    pill.id = "calls-deleted-pill";
+    pill.className = "calls-deleted-pill";
+    pill.hidden = true;
+    pill.setAttribute("role", "status");
+    pill.setAttribute("aria-live", "polite");
+    pill.innerHTML = '<span class="calls-deleted-pill__text">已删除 <strong id="calls-deleted-count">0</strong> 条</span>' +
+      '<button type="button" class="calls-deleted-pill__btn" id="calls-undo-delete" title="撤销最近一次删除">撤销上一条</button>' +
+      '<button type="button" class="calls-deleted-pill__btn" id="calls-restore-all" title="恢复所有已删除条目">恢复全部</button>';
+    host.appendChild(pill);
+    pill.querySelector("#calls-undo-delete").addEventListener("click", undoLastDelete);
+    pill.querySelector("#calls-restore-all").addEventListener("click", restoreAllDeleted);
+  }
+
+  function renderDeletedPill() {
+    ensureDeletedPill();
+    var pill = document.getElementById("calls-deleted-pill");
+    if (!pill) return;
+    var n = deletedRecords.length;
+    pill.hidden = n === 0;
+    var c = document.getElementById("calls-deleted-count");
+    if (c) c.textContent = String(n);
   }
 
   function renderQuickSearch() {
@@ -291,12 +522,13 @@
       '<p class="call-card__summary">' + esc(item.summary || "") + "</p>" +
       '<div class="call-card__foot"><span class="call-card__source">来源：' + esc(item.source_name || hostnameOf(item.url)) + "</span>" +
       '<div class="call-card__actions"><button type="button" class="call-star-btn' + (isSaved ? " is-saved" : "") + '" data-save-id="' + esc(item.id) + '" aria-pressed="' + (isSaved ? "true" : "false") + '">' + (isSaved ? "★ 已收藏" : "☆ 收藏") + "</button>" +
+      '<button type="button" class="call-delete-btn" data-delete-id="' + esc(item.id) + '" title="删除此条，之后不再显示" aria-label="删除：' + esc(item.title) + '">删除</button>' +
       '<a class="call-open-btn" href="' + esc(item.url) + '" target="_blank" rel="noopener">查看官方公告 ↗</a></div></div></article>';
   }
 
   function filteredFeedItems() {
     var q = state.query.trim().toLowerCase();
-    return activeItems.filter(function (it) {
+    return visibleActiveItems().filter(function (it) {
       if (state.cat !== "all" && state.cat !== "portals" && it.category !== state.cat) return false;
       if (state.domain !== "ALL" && (it.domains || []).indexOf(state.domain) === -1) return false;
       if (state.savedOnly && !savedIds.has(it.id)) return false;
@@ -335,7 +567,8 @@
     }
 
     if (!list.length) {
-      grid.innerHTML = '<div class="calls-empty">当前筛选条件下暂无有效条目。可切换方向/清空搜索词，或使用上方「快速直达实时检索」前往官网实时查询。</div>';
+      var delNote = deletedRecords.length ? "已删除的条目可通过筛选栏中的「撤销上一条」或「恢复全部」找回。" : "";
+      grid.innerHTML = '<div class="calls-empty">当前筛选条件下暂无有效条目。可切换方向/清空搜索词，或使用上方「快速直达实时检索」前往官网实时查询。' + delNote + "</div>";
       return;
     }
 
@@ -370,6 +603,7 @@
     var q = state.query.trim().toLowerCase();
     var html = PORTAL_GROUPS.map(function (grp) {
       var matched = grp.items.filter(function (p) {
+        if (isPortalDeleted(p)) return false;
         if (state.domain !== "ALL" && (p.domains || []).indexOf(state.domain) === -1) return false;
         if (q) {
           var hay = [p.name, p.desc, p.url, (p.domains || []).join(" ")].join(" ").toLowerCase();
@@ -383,29 +617,38 @@
         var tags = (p.domains || []).map(function (d) {
           return '<span class="portal-card__tag">' + esc(d) + "</span>";
         }).join("");
-        return '<a class="portal-card" href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
+        return '<div class="portal-card portal-card--deletable" data-portal-key="' + esc(portalDeletionKeys(p)[0]) + '">' +
+          '<a class="portal-card__link" href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
           portalIconHtml(p.name, p.url) +
           '<div class="portal-card__body"><div class="portal-card__name" title="' + esc(p.name) + '">' + esc(p.name) + "</div>" +
           '<div class="portal-card__desc">' + esc(p.desc) + "</div>" +
-          '<div class="portal-card__host"><span>' + esc(host) + '</span><span class="portal-card__tags">' + tags + "</span></div></div></a>";
+          '<div class="portal-card__host"><span>' + esc(host) + '</span><span class="portal-card__tags">' + tags + "</span></div></div></a>" +
+          '<button type="button" class="call-delete-btn portal-delete-btn" data-delete-portal="' + esc(portalDeletionKeys(p)[0]) + '" title="删除此入口，之后不再显示" aria-label="删除：' + esc(p.name) + '">删除</button></div>';
       }).join("");
       return '<div class="portal-group"><div class="portal-group__head"><h3 class="portal-group__title">' + esc(grp.title) + ' <span class="portal-group__count">' + matched.length + '</span></h3></div><div class="portal-grid">' + cards + "</div></div>";
     }).join("");
 
-    container.innerHTML = html || '<div class="calls-empty">没有匹配当前关键词或方向的官方入口。</div>';
+    container.innerHTML = html || '<div class="calls-empty">没有匹配当前关键词或方向的官方入口。' + (deletedRecords.length ? "已删除的入口可通过筛选栏中的「撤销上一条」或「恢复全部」找回。" : "") + "</div>";
     wireFaviconFallbacks(container);
 
     var pCount = document.querySelector('[data-cat-count="portals"]');
-    if (pCount) pCount.textContent = String(PORTAL_GROUPS.reduce(function (s, g) { return s + g.items.length; }, 0));
+    if (pCount) pCount.textContent = String(countVisiblePortals());
+  }
+
+  function countVisiblePortals() {
+    return PORTAL_GROUPS.reduce(function (s, g) {
+      return s + g.items.filter(function (p) { return !isPortalDeleted(p); }).length;
+    }, 0);
   }
 
   function updateTabCounts() {
+    var vis = visibleActiveItems();
     var counts = {
-      all: activeItems.length,
-      journal_si: activeItems.filter(function (x) { return x.category === "journal_si"; }).length,
-      conference: activeItems.filter(function (x) { return x.category === "conference"; }).length,
-      tender: activeItems.filter(function (x) { return x.category === "tender"; }).length,
-      portals: PORTAL_GROUPS.reduce(function (s, g) { return s + g.items.length; }, 0),
+      all: vis.length,
+      journal_si: vis.filter(function (x) { return x.category === "journal_si"; }).length,
+      conference: vis.filter(function (x) { return x.category === "conference"; }).length,
+      tender: vis.filter(function (x) { return x.category === "tender"; }).length,
+      portals: countVisiblePortals(),
     };
     Object.keys(counts).forEach(function (k) {
       var el = document.querySelector('[data-cat-count="' + k + '"]');
@@ -486,6 +729,14 @@
     var feedGrid = document.getElementById("calls-feed-grid");
     if (feedGrid) {
       feedGrid.addEventListener("click", function (e) {
+        var delBtn = e.target.closest("button[data-delete-id]");
+        if (delBtn) {
+          var did = delBtn.getAttribute("data-delete-id");
+          var target = activeItems.filter(function (it) { return String(it.id) === did; })[0];
+          if (!target) return;
+          deleteByKeys(itemDeletionKeys(target), target.title, "item", delBtn.closest(".call-card"));
+          return;
+        }
         var btn = e.target.closest("button[data-save-id]");
         if (!btn) return;
         var id = btn.getAttribute("data-save-id");
@@ -497,6 +748,30 @@
         renderFeed();
       });
     }
+
+    var portalsBox = document.getElementById("calls-portals-container");
+    if (portalsBox) {
+      portalsBox.addEventListener("click", function (e) {
+        var delBtn = e.target.closest("button[data-delete-portal]");
+        if (!delBtn) return;
+        e.preventDefault();
+        var key = delBtn.getAttribute("data-delete-portal");
+        var found = null;
+        PORTAL_GROUPS.forEach(function (g) {
+          g.items.forEach(function (p) { if (!found && portalDeletionKeys(p)[0] === key) found = p; });
+        });
+        if (!found) return;
+        deleteByKeys(portalDeletionKeys(found), found.name, "portal", delBtn.closest(".portal-card"));
+      });
+    }
+
+    // 其他标签页中删除/恢复时同步
+    window.addEventListener("storage", function (e) {
+      if (e.key !== DELETED_LS_KEY) return;
+      deletedRecords = normalizeDeletedPayload(e.newValue);
+      rebuildDeletedKeySet();
+      refreshAfterDeletionChange();
+    });
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -511,6 +786,8 @@
 
   async function init() {
     await loadBookmarks();
+    await loadDeleted();
+    renderDeletedPill();
     wireControls();
     renderQuickSearch();
     renderPortals();
@@ -522,6 +799,7 @@
       var all = Array.isArray(rawData.items) ? rawData.items : [];
       activeItems = all.filter(isItemActiveClient);
       expiredHiddenCount = all.length - activeItems.length;
+      updateSavedCounter();
 
       var updatedEl = document.getElementById("calls-stat-updated");
       if (updatedEl) updatedEl.textContent = rawData.updated_at || localTodayIso();
