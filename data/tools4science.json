@@ -1,0 +1,2715 @@
+{
+  "root": {
+    "id": "root",
+    "title": "Tools4Science",
+    "level": 1,
+    "children": [
+      {
+        "id": "n1",
+        "title": "资料理解",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n2",
+            "title": "OCR识别、翻译",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n3",
+                "title": "https://ocrfree.netlify.app/",
+                "level": 4,
+                "url": "https://ocrfree.netlify.app/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n4",
+                "title": "Datalab",
+                "level": 4,
+                "url": "https://www.datalab.to/app/playground/documents/new",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n5",
+                "title": "SmallPDF",
+                "level": 4,
+                "url": "https://smallpdf.com/cn/translate-pdf#r=translate",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n6",
+                "title": "dolphin",
+                "level": 4,
+                "url": "http://115.190.42.15:8888/dolphin/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n7",
+                "title": "PDFMathTranslate",
+                "level": 4,
+                "url": "https://github.com/PDFMathTranslate/PDFMathTranslate/releases/tag/v1.9.11",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n8",
+                "title": "olmocr",
+                "level": 4,
+                "url": "https://olmocr.allenai.org/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n9",
+                "title": "Doc2X",
+                "level": 4,
+                "url": "https://open.noedgeai.com/login",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n10",
+            "title": "PDF",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n11",
+                "title": "chatpdf",
+                "level": 4,
+                "url": "https://www.chatpdf.com/zh",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n12",
+            "title": "多模态资料",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n13",
+                "title": "humata",
+                "level": 4,
+                "url": "https://app.humata.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n14",
+            "title": "吴恩达推荐：LandingAI",
+            "level": 3,
+            "url": "https://va.landing.ai/my/home",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n15",
+            "title": "Agentic Document Extraction可视化上下文智能解读",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n16",
+        "title": "通用LLM",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n17",
+            "title": "国外",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n18",
+                "title": "Gemini",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n19",
+                "title": "ChatGPT",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n20",
+                "title": "Poe",
+                "level": 4,
+                "url": "https://poe.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n21",
+                "title": "Perplexity",
+                "level": 4,
+                "url": "https://www.perplexity.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n22",
+                "title": "Manus",
+                "level": 4,
+                "url": "https://manus.im/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n23",
+                "title": "Grok",
+                "level": 4,
+                "url": "https://grok.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n24",
+                "title": "Le Chat",
+                "level": 4,
+                "url": "https://chat.mistral.ai/chat",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n25",
+                "title": "Felo",
+                "level": 4,
+                "url": "https://felo.ai/zh-Hans/search",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n26",
+            "title": "国内",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n27",
+                "title": "Kimi",
+                "level": 4,
+                "url": "https://www.kimi.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n28",
+                "title": "豆包",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n29",
+                "title": "秘塔",
+                "level": 4,
+                "url": "https://metaso.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n30",
+                "title": "纳米AI",
+                "level": 4,
+                "url": "https://bot.n.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n31",
+                "title": "自动办公小浣熊",
+                "level": 4,
+                "url": "https://office.xiaohuanxiong.com/home",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n32",
+                "title": "DeepSeek",
+                "level": 4,
+                "url": "https://chat.deepseek.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n33",
+                "title": "天工",
+                "level": 4,
+                "url": "https://www.tiangong.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n34",
+            "title": "集合平台",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n35",
+                "title": "Abacus.ai",
+                "level": 4,
+                "url": "https://abacus.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n36",
+                "title": "openrouter",
+                "level": 4,
+                "url": "https://openrouter.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n37",
+                "title": "硅基流动",
+                "level": 4,
+                "url": "https://siliconflow.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n38",
+                "title": "CherryIN",
+                "level": 4,
+                "url": "https://open.cherryin.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n39",
+                "title": "O3 AI",
+                "level": 4,
+                "url": "https://o3.fan/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n40",
+                "title": "环球巴士",
+                "level": 4,
+                "url": "https://universalbus.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n41",
+                "title": "FamilyPro",
+                "level": 4,
+                "url": "https://familypro.io/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n42",
+                "title": "YutoGPT",
+                "level": 4,
+                "url": "https://hkyutong.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n43",
+                "title": "ZenMux",
+                "level": 4,
+                "url": "https://zenmux.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n44",
+        "title": "学术",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n45",
+            "title": "综合智能体",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n46",
+                "title": "国外",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n47",
+                    "title": "Acadwrite AI",
+                    "level": 5,
+                    "url": "https://acadwrite.cn/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n48",
+                    "title": "学术研究智能体",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n49",
+                    "title": "K-Dense",
+                    "level": 5,
+                    "url": "https://app.k-dense.ai/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n50",
+                    "title": "AI-powered scientific research",
+                    "level": 5,
+                    "url": "https://app.k-dense.ai/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n51",
+                "title": "国产",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n52",
+                    "title": "千笔AI",
+                    "level": 5,
+                    "url": "https://www.qianbixiezuo.com/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n53",
+                    "title": "EasyEssay",
+                    "level": 5,
+                    "url": "https://www.easyessay.ai/agent",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n54",
+                    "title": "paperfine",
+                    "level": 5,
+                    "url": "https://paperfine.cn/write/L",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n55",
+                    "title": "开题、文献综述、PPT、申报书等",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n56",
+            "title": "文献",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n57",
+                "title": "文献综述撰写",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n58",
+                    "title": "Knows",
+                    "level": 5,
+                    "url": "https://www.medknows.com/knows",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n59",
+                    "title": "Consensus（推荐）",
+                    "level": 5,
+                    "url": "https://consensus.app/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n60",
+                    "title": "Connected Papers in a visual graph",
+                    "level": 5,
+                    "url": "https://www.connectedpapers.com/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n61",
+                    "title": "玻尔学术",
+                    "level": 5,
+                    "url": "https://www.bohrium.com/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n62",
+                    "title": "Elicit",
+                    "level": 5,
+                    "url": "https://elicit.com/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n63",
+                    "title": "silvi",
+                    "level": 5,
+                    "url": "https://app.silvi.ai/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n64",
+                    "title": "findinai",
+                    "level": 5,
+                    "url": "https://findinai.cn/login?f=3",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n65",
+                    "title": "文献综述academic-literature-route",
+                    "level": 5,
+                    "url": "https://github.com/anon-research-tools/academic-literature-route",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n66",
+                    "title": "storm",
+                    "level": 5,
+                    "url": "https://storm.genie.stanford.edu/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n67",
+                    "title": "靠岸学术",
+                    "level": 5,
+                    "url": "https://www.scholaread.cn/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n68",
+                    "title": "Deep Research（深度研究）",
+                    "level": 5,
+                    "url": "https://github.com/wshuyi/deep-research",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n69",
+                    "title": "秘塔写作猫",
+                    "level": 5,
+                    "url": "https://xiezuocat.com/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n70",
+                    "title": "Scholarcy",
+                    "level": 5,
+                    "url": "https://library.scholarcy.com/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n71",
+                    "title": "Scite",
+                    "level": 5,
+                    "url": "https://scite.ai/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n72",
+                "title": "仅文献查询",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n73",
+                    "title": "👍SCISpace",
+                    "level": 5,
+                    "url": "https://scispace.com/?via=aa3474",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n74",
+                    "title": "ResearchRabbit",
+                    "level": 5,
+                    "url": "https://www.researchrabbit.ai/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n75",
+                    "title": "Google Scholar Labs",
+                    "level": 5,
+                    "url": "https://scholar.google.com/scholar_labs/search?hl=en",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n76",
+                    "title": "FindexPaper【国产】",
+                    "level": 5,
+                    "url": "https://findpaper.cn/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n77",
+                    "title": "home-for-researchers按主题搜索",
+                    "level": 5,
+                    "url": "https://www.home-for-researchers.com/direx#/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n78",
+                    "title": "计算机类Cool Papers",
+                    "level": 5,
+                    "url": "https://papers.cool/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n79",
+                    "title": "论文下载网",
+                    "level": 5,
+                    "url": "https://www.scidownload.com/zhongwenku/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n80",
+            "title": "审稿",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n81",
+                "title": "review-it",
+                "level": 4,
+                "url": "https://www.review-it.ai/review-document",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n82",
+                "title": "Stanford Agentic Reviewer",
+                "level": 4,
+                "url": "https://paperreview.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n83",
+        "title": "Skills",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n84",
+            "title": "课程及学习通",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n85",
+                "title": "清华开源OpenMAIC",
+                "level": 4,
+                "url": "https://github.com/thu-maic/openmaic",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n86",
+                "title": "深度拆书-WorkBuddy",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n87",
+                    "title": "标题",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n88",
+            "title": "skillhub",
+            "level": 3,
+            "url": "https://skillhub.cn/",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n89",
+                "title": "根据 安装 SkillHub 商店。",
+                "level": 4,
+                "url": "https://skillhub.cn/install/skillhub.md",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n90",
+            "title": "PPT",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n91",
+                "title": "ppt-master",
+                "level": 4,
+                "url": "https://github.com/hugohe3/ppt-master",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n92",
+                "title": "GoldenPPT",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n93",
+                    "title": "子主题",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n94",
+                "title": "归藏PPT",
+                "level": 4,
+                "url": "https://github.com/op7418/guizang-ppt-skill",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n95",
+                "title": "LaTex转PPT",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n96",
+            "title": "综合科研",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n97",
+                "title": "nature-skills",
+                "level": 4,
+                "url": "https://github.com/Yuan1z0825/nature-skills",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n98",
+                    "title": "符合nature论文学术表达和科研绘图的Skill",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n99",
+                "title": "文献速读助手-WorkBuddy 技能",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n100",
+                    "title": "标题",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n101",
+                "title": "SCI文献结构化精读-WorkBuddy 技能",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n102",
+                    "title": "标题",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n103",
+                "title": "论文AI助手-WorkBuddy 技能",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n104",
+                    "title": "标题",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n105",
+                "title": "论文翻译官·学术中英互译-WorkBuddy 技能",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n106",
+                    "title": "读英文文献卡壳、中文草稿不敢直接投？中英学术互译工具：中文草稿转英文学术表达（保 LaTeX 命令、数学公式、引用标签与专业术语一致性），英文章节转准确中文（便于快速读懂文献），并按学术语体逐段润色（统一时态、消除口语化、表达自然化）。支持整段粘贴或整篇分节处理，输出附修改说明便于核对。由 Paper论文智导（paper.ac.cn）出品——专业 AI 学术写作平台，在 WorkBuddy 提供多款论文写作技能与论文专家助手，覆盖翻译润色、选刊、文献格式与投稿全流程。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n107",
+                "title": "Auto-Empirical Research Skills (AERS)",
+                "level": 4,
+                "url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n108",
+                "title": "Hyperresearch",
+                "level": 4,
+                "url": "https://github.com/jordan-gibbs/hyperresearch",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n109",
+                    "title": "Claude Code 最近又发现了一个偏向研究用途的 Skill，名字叫 Hyperresearch。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n110",
+                    "title": "你只要把一个问题交给它，它就会自行把任务拆开、同时发起多路搜索、做交叉核验，最终产出一份附有引用出处的研究报告。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n111",
+                    "title": "比较有亮点的地方在于，它内置了 4 个 Critic 参与的多轮审阅流程，会专门针对报告里的毛病挑刺，并且限定只能做局部修补，不让整份稿子被推倒重写。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n112",
+                    "title": "它还能把研究过程中积累的材料存进一个可检索的知识库，并提供 Light、Full、Dissertation 三种档位，平时查资料、做深度调研、写论文这些场景都能用得上。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [
+                      {
+                        "id": "n113",
+                        "title": "子主题",
+                        "level": 6,
+                        "url": "",
+                        "extra_links": [],
+                        "children": [],
+                        "items": []
+                      }
+                    ],
+                    "items": []
+                  }
+                ],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n114",
+            "title": "简报",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n115",
+                "title": "last30days-skill",
+                "level": 4,
+                "url": "https://github.com/mvanhorn/last30days-skil/",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n116",
+                    "title": "生成某一领域过去30天内讨论最新话题的研究简报",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n117",
+            "title": "人物蒸馏",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n118",
+                "title": "女娲",
+                "level": 4,
+                "url": "https://github.com/alchaincyf/nuwa-skill",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n119",
+                    "title": "子主题",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n120",
+            "title": "写书",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n121",
+                "title": "textbook-writer-skills",
+                "level": 4,
+                "url": "https://boardmix.cn/app/share/CAE.CJ7v-wsgASoQ3xWUhpRbdKetn_NiwdZBMjAFQAE?otherNodeGuid=39:10",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n122",
+                    "title": "最适合中文大学教材。它按逆向教学设计推进：先定学生学完该掌握什么，再倒推章节树，然后逐章写正文、例题和习题，最后审核定稿。包含 \\`textbook\\`、\\`textbook-outline\\`、\\`textbook-chapter\\`、\\`textbook-exercises\\`、\\`textbook-init\\`。工程类题目会复算核对，核不了的会标「需作者确认」。中断后可以从断点续写。它不自动生成插图。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n123",
+                "title": "ibook-skills",
+                "level": 4,
+                "url": "https://github.com/dmccreary/ibook-skills",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n124",
+                    "title": "适合做成可交互的网页教材。它能生成概念先后依赖图、按依赖关系排章节、写术语表、FAQ、测验和各章参考文献，还能做地图、时间线和交互图。对《交通地理信息系统》这类带地图和空间概念的教材比较对口。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n125",
+                "title": "open-textbook-draft",
+                "level": 4,
+                "url": "https://github.com/kalendar/open-textbook-draft",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n126",
+                    "title": "适合从零起草开放教材。它按九个阶段推进，从写作目的和读者、体例、目录，一直到概念图审查、图表、前言和术语表，每阶段都要作者确认。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n127",
+                "title": "teaching-materials-skills",
+                "level": 4,
+                "url": "https://github.com/agustinohalim/teaching-materials-skills",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n128",
+                    "title": "适合把课程大纲、每次课的讲义、教材章节和课件对齐。它是按印尼成果导向教学设计的，流程可以借鉴，平台导入部分用不上。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n129",
+                "title": "craft-your-textbook",
+                "level": 4,
+                "url": "https://github.com/xx-hub/craft-your-textbook",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n130",
+                    "title": "适合把手头已有的教材、讲义或 PDF 改写成新教材。它会先读材料、定写法，先写一章样章，再铺开全书并做全书一致性检查。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n131",
+            "title": "模糊需求转提示词",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n132",
+            "title": "图片转可编辑PPT",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n133",
+                "title": "image-to-editable-ppt-skill",
+                "level": 4,
+                "url": "https://github.com/ningzimu/image-to-editable-ppt-skill",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n134",
+                    "title": "拿到一张好看的 PPT 截图、扫描 PDF 或 AI 生成的图片版 PPT，却改不了里面的字和版式？这个 skill 能把页面拆开，还原成真正能逐个对象修改的 .pptx：文字变回原生文本框，图形、曲线和普通表格建成原生对象，图标、插画和照片拆成带来源记录的独立图片素材。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [
+                      {
+                        "id": "n135",
+                        "title": "安装 image-to-editable-ppt 这个 skill，地址是",
+                        "level": 6,
+                        "url": "https://github.com/ningzimu/image-to-editable-ppt-skill",
+                        "extra_links": [],
+                        "children": [],
+                        "items": []
+                      },
+                      {
+                        "id": "n136",
+                        "title": "更新 image-to-editable-ppt 这个 skill，地址是",
+                        "level": 6,
+                        "url": "https://github.com/ningzimu/image-to-editable-ppt-skill",
+                        "extra_links": [],
+                        "children": [],
+                        "items": []
+                      }
+                    ],
+                    "items": []
+                  }
+                ],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n137",
+            "title": "联动",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n138",
+                "title": "MATLAB",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n139",
+                "title": "Origin",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n140",
+                "title": "Zotero",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n141",
+                "title": "MATSim",
+                "level": 4,
+                "url": "https://matsim.org/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n142",
+                "title": "NetLogo",
+                "level": 4,
+                "url": "https://www.netlogo.org/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n143",
+            "title": "专利",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n144",
+                "title": "patent-disclosure-skill",
+                "level": 4,
+                "url": "https://github.com/handsomestWei/patent-disclosure-skill",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n145",
+                    "title": "专利点挖掘、交底书（发明/实用/外观）与申请文件编写；保护型 1+N 专利布局；专利蒸馏；按图或权要等多条件检索；通俗解读专利和地图探索；审查政策解读；辅助审查答复。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n146",
+            "title": "宏观经济学工具包",
+            "level": 3,
+            "url": "https://github.com/FriedmanJP/MacroEconometricModels.jl",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n147",
+                "title": "MacroEconometricModels.jl 是 Wookyung Chung 开发的一款免费 Julia 包，将标准宏观经济模型与双重差分等因果推断方法整合在一起。",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n148",
+        "title": "VPN",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n149",
+            "title": "快柠檬",
+            "level": 3,
+            "url": "https://rushlmo.org/s/urhy01/nqijemv",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n150",
+            "title": "网际快车",
+            "level": 3,
+            "url": "https://快车.com?c=YYVYEK",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n151",
+            "title": "独角兽",
+            "level": 3,
+            "url": "https://91unicorn.cloud/#/register?code=eXttvPot",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n152",
+            "title": "SSRDOG",
+            "level": 3,
+            "url": "https://st2.hosbb.com/#/register?code=wWjGJrz6",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n153",
+            "title": "农夫山泉",
+            "level": 3,
+            "url": "https://qqq.nfsq.us/#/register?code=LRW1VBS8",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n154",
+            "title": "快雷GO",
+            "level": 3,
+            "url": "https://github.com/thu-maic/openmaic",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n155",
+        "title": "LaTex&写作",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n156",
+            "title": "Overleaf",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n157",
+                "title": "国内网址",
+                "level": 4,
+                "url": "https://cn.overleaf.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n158",
+                "title": "国外网址",
+                "level": 4,
+                "url": "https://overleaf.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n159",
+            "title": "keepresearch",
+            "level": 3,
+            "url": "https://www.keepresearch.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n160",
+            "title": "LoonTex",
+            "level": 3,
+            "url": "https://www.keepresearch.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n161",
+            "title": "比目鱼",
+            "level": 3,
+            "url": "https://www.bmysci.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n162",
+            "title": "Texsandbox",
+            "level": 3,
+            "url": "https://www.texsandbox.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n163",
+            "title": "reifyeditor",
+            "level": 3,
+            "url": "https://reifyeditor.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n164",
+            "title": "LaTex生成Poster",
+            "level": 3,
+            "url": "https://paper2poster.github.io/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n165",
+            "title": "TexHub",
+            "level": 3,
+            "url": "http://www.texhub.com/register?invite=QXPB1JLX",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n166",
+            "title": "LaTex",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n167",
+            "title": "沉浸式翻译",
+            "level": 3,
+            "url": "https://app.immersivetranslate.com/text/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n168",
+        "title": "语法&AI检查",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n169",
+            "title": "prowritingaid",
+            "level": 3,
+            "url": "https://app.prowritingaid.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n170",
+            "title": "Grammarly",
+            "level": 3,
+            "url": "https://www.grammarly.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n171",
+            "title": "Jenni【推荐】",
+            "level": 3,
+            "url": "https://app.jenni.ai/editor/2iWXO808CH8Pf9av5Eyt",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n172",
+            "title": "quillbot",
+            "level": 3,
+            "url": "https://quillbot.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n173",
+            "title": "语法",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n174",
+            "title": "AI detector:GPT zero",
+            "level": 3,
+            "url": "https://gptzero.me/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n175",
+            "title": "EssayBye",
+            "level": 3,
+            "url": "https://www.essaybye.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n176",
+            "title": "EasyEssay",
+            "level": 3,
+            "url": "https://www.easyessay.ai/agent",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n177",
+            "title": "查重、降AI率",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n178",
+        "title": "科研数据",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n179",
+            "title": "经管之家",
+            "level": 3,
+            "url": "https://bbs.pinggu.org/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n180",
+            "title": "数据银行",
+            "level": 3,
+            "url": "https://www.scidb.cn/en",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n181",
+            "title": "国家数据",
+            "level": 3,
+            "url": "https://data.stats.gov.cn/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n182",
+            "title": "世界银行公开数据",
+            "level": 3,
+            "url": "https://data.worldbank.org.cn/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n183",
+        "title": "数学",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n184",
+            "title": "求解器",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n185",
+                "title": "杉树求解器",
+                "level": 4,
+                "url": "https://www.shanshu.ai/solver",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n186",
+                "title": "AIMMS",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n187",
+                "title": "ALGLIB",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n188",
+                "title": "AMPL",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n189",
+                "title": "ANTIGONE",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n190",
+                "title": "APMonitor",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n191",
+                "title": "APOPT",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n192",
+                "title": "Artelys Knitro",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n193",
+                "title": "Cassowary",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n194",
+                "title": "COIN-OR",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n195",
+                "title": "CPLEX",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n196",
+                "title": "FICO Xpress",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n197",
+                "title": "FortMP",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n198",
+                "title": "GAMS",
+                "level": 4,
+                "url": "https://www.gams.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n199",
+                "title": "Gekko",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n200",
+                "title": "GeoGebra",
+                "level": 4,
+                "url": "https://www.geogebra.org/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n201",
+                "title": "GLPK/GLPSOL",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n202",
+                "title": "Gurobi",
+                "level": 4,
+                "url": "https://www.gurobi.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n203",
+                "title": "LINDO",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n204",
+                "title": "LIONsolver",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n205",
+                "title": "Math Kernel Library",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n206",
+                "title": "MathCad",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n207",
+                "title": "Mathematica",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n208",
+                "title": "MIDACO",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n209",
+                "title": "MINOS",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n210",
+                "title": "SegeMath",
+                "level": 4,
+                "url": "https://www.sagemath.org/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n211",
+                "title": "SciPy",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n212",
+                "title": "OptaPlanner",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n213",
+                "title": "YALMIP",
+                "level": 4,
+                "url": "https://yalmip.github.io/allsolvers/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n214",
+                "title": "wolframalpha",
+                "level": 4,
+                "url": "https://www.wolframalpha.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n215",
+            "title": "算法",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n216",
+                "title": "结构方程",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n217",
+                "title": "强化学习",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n218",
+                "title": "深度学习",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n219",
+                    "title": "邱锡鹏-神经网络与深度学习",
+                    "level": 5,
+                    "url": "https://github.com/nndl/nndl",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  },
+                  {
+                    "id": "n220",
+                    "title": "邱锡鹏个人主页",
+                    "level": 5,
+                    "url": "https://xpqiu.github.io/",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n221",
+                "title": "流强化学习",
+                "level": 4,
+                "url": "https://www.youtube.com/watch?v=QOfkOl9QrZY",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n222",
+                "title": "图网络Gephi",
+                "level": 4,
+                "url": "https://gephi.org/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n223",
+                "title": "大模型与智能体",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n224",
+                    "title": "大模型与智能体 · LLM-Beginner",
+                    "level": 5,
+                    "url": "https://github.com/nndl/llm-beginner",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n225",
+            "title": "计量经济学",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n226",
+                "title": "EconML",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n227",
+            "title": "Manim数学动画制作",
+            "level": 3,
+            "url": "https://docs.manim.community/en/stable/examples.html",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n228",
+        "title": "数据分析",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n229",
+            "title": "数据分析平台",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n230",
+                "title": "SPSSAU",
+                "level": 4,
+                "url": "https://spssau.com/index.html",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n231",
+                "title": "小浣熊",
+                "level": 4,
+                "url": "https://xiaohuanxiong.com/work/home",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n232",
+            "title": "统计",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n233",
+                "title": "SmartPLS 4",
+                "level": 4,
+                "url": "https://www.smartpls.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n234",
+                "title": "SPSSPRO",
+                "level": 4,
+                "url": "https://www.spsspro.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n235",
+            "title": "画图",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n236",
+                "title": "OriginLab",
+                "level": 4,
+                "url": "https://www.originlab.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n237",
+                "title": "CNSknowall",
+                "level": 4,
+                "url": "https://cnsknowall.com/index.html#/HomePage",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n238",
+                "title": "WebPlotDigitizer",
+                "level": 4,
+                "url": "https://automeris.io/wpd/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n239",
+                "title": "GeoGebra",
+                "level": 4,
+                "url": "https://www.geogebra.org/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n240",
+                "title": "Draw IO",
+                "level": 4,
+                "url": "https://app.diagrams.net/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n241",
+                "title": "西湖大学开源AutoFigure-Edit",
+                "level": 4,
+                "url": "https://github.com/ResearAI/AutoFigure-Edit",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n242",
+                "title": "Desmos",
+                "level": 4,
+                "url": "https://www.desmos.com/calculator?lang=zh-CN",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n243",
+                "title": "图网络Gephi",
+                "level": 4,
+                "url": "https://gephi.org/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n244",
+                "title": "FlowmapBlue",
+                "level": 4,
+                "url": "https://www.flowmap.blue/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n245",
+                "title": "HTML 在线运行",
+                "level": 4,
+                "url": "https://www.toolhelper.cn/Html/Preview",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n246",
+                "title": "papervizagent",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n247",
+                "title": "神经网络图-自动生成",
+                "level": 4,
+                "url": "https://alexlenail.me/NN-SVG/index.html",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n248",
+                "title": "TLdraw",
+                "level": 4,
+                "url": "https://www.tldraw.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n249",
+                "title": "Smart Excalidraw",
+                "level": 4,
+                "url": "https://smart-excalidraw.aizhi.site/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n250",
+                "title": "Excalidraw 绘图skills",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n251",
+                    "title": "比如：搜索外卖平台的典型系统架构，用 Excalidraw 画一张架构图，区分前端、后端、数据库和外部服务。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n252",
+                "title": "ExcalidDraw",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n253",
+                "title": "画图-Research-to-Diagram",
+                "level": 4,
+                "url": "https://github.com/wshuyi/research-to-diagram",
+                "extra_links": [],
+                "children": [
+                  {
+                    "id": "n254",
+                    "title": "比如：深度调研《红楼梦》人物关系，生成关系图谱，并附上参考来源。",
+                    "level": 5,
+                    "url": "",
+                    "extra_links": [],
+                    "children": [],
+                    "items": []
+                  }
+                ],
+                "items": []
+              },
+              {
+                "id": "n255",
+                "title": "Edraw.AI",
+                "level": 4,
+                "url": "https://www.edraw.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n256",
+                "title": "Mind the Graph",
+                "level": 4,
+                "url": "https://mindthegraph.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n257",
+                "title": "BioRender",
+                "level": 4,
+                "url": "https://www.biorender.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n258",
+                "title": "集成AI的画图",
+                "level": 4,
+                "url": "",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n259",
+        "title": "代码",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n260",
+            "title": "CSDN",
+            "level": 3,
+            "url": "https://blog.csdn.net/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n261",
+            "title": "GitHub",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n262",
+                "title": "EconML：一个用于基于机器学习的异质性处理效应估计的Python软件包",
+                "level": 4,
+                "url": "https://github.com/py-why/EconML",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n263",
+                "title": "AI Powered Knowledge Graph Generator",
+                "level": 4,
+                "url": "https://github.com/robert-mcdermott/ai-knowledge-graph",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n264",
+            "title": "面包多",
+            "level": 3,
+            "url": "https://mbd.pub/o/explore",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n265",
+            "title": "写代码软件",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n266",
+                "title": "Google Antigravity",
+                "level": 4,
+                "url": "https://antigravity.google/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n267",
+                "title": "Cursor",
+                "level": 4,
+                "url": "https://cursor.com/cn",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n268",
+                "title": "VS code",
+                "level": 4,
+                "url": "https://code.visualstudio.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n269",
+        "title": "提示词",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n270",
+            "title": "promptpilot",
+            "level": 3,
+            "url": "https://promptpilot.volcengine.com/home",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n271",
+            "title": "PromptCannon",
+            "level": 3,
+            "url": "https://promptcannon.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n272",
+            "title": "综述指令",
+            "level": 3,
+            "url": "https://mp.weixin.qq.com/s/Kx33xIAQk2C6Xia3cdJbWQ",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n273",
+        "title": "GIS",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n274",
+            "title": "geogpt",
+            "level": 3,
+            "url": "https://geogpt.zero2x.org/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n275",
+            "title": "QGIS",
+            "level": 3,
+            "url": "https://qgis.org/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n276",
+            "title": "TransCAD",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n277",
+            "title": "ArcGIS",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          }
+        ],
+        "items": []
+      },
+      {
+        "id": "n278",
+        "title": "其他工具",
+        "level": 2,
+        "url": "",
+        "extra_links": [],
+        "children": [
+          {
+            "id": "n279",
+            "title": "微信公众号转PDF",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n280",
+                "title": "https://www.wechat2pdf.com/",
+                "level": 4,
+                "url": "https://www.wechat2pdf.com/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n281",
+            "title": "知识管理与创意写作",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n282",
+                "title": "https://lattics.com/zh-CN",
+                "level": 4,
+                "url": "https://lattics.com/zh-CN",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n283",
+            "title": "数据爬取",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n284",
+                "title": "表答",
+                "level": 4,
+                "url": "https://biaoda.me/home",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n285",
+            "title": "PPT插件",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n286",
+                "title": "SlideSCI",
+                "level": 4,
+                "url": "https://github.com/Achuan-2/SlideSCI/releases",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              },
+              {
+                "id": "n287",
+                "title": "IguanaTex",
+                "level": 4,
+                "url": "https://github.com/Jonathan-LeRoux/IguanaTex/releases",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n288",
+            "title": "移除文章付费限制",
+            "level": 3,
+            "url": "https://www.removepaywall.com/",
+            "extra_links": [],
+            "children": [],
+            "items": []
+          },
+          {
+            "id": "n289",
+            "title": "Excel插件",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n290",
+                "title": "海阔天空-EXCEL必备工具箱",
+                "level": 4,
+                "url": "https://www.ahzll.top/",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          },
+          {
+            "id": "n291",
+            "title": "Windows系统和office激活",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "n292",
+                "title": "HEU KMS Activator",
+                "level": 4,
+                "url": "https://github.com/zbezj/HEU_KMS_Activator",
+                "extra_links": [],
+                "children": [],
+                "items": []
+              }
+            ],
+            "items": []
+          }
+        ],
+        "items": []
+      }
+    ],
+    "items": []
+  },
+  "skipped_count": 0
+}

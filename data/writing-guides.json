@@ -1,0 +1,1164 @@
+{
+  "version": "1.0",
+  "generatedNote": "依据个人论文库中 18 个期刊/集群（核验可读样本均 ≥ 10 篇）的写作与作图规范提炼而成，仅保留结构化规则、语域规范与量化指标，不含任何原文引句。",
+  "defaultJournal": "tra_part_a",
+  "journals": [
+    {
+      "id": "tra_part_a",
+      "name": "Transportation Research Part A: Policy and Practice",
+      "shortName": "TRA Part A",
+      "language": "en",
+      "sampleCount": 26,
+      "yearSpan": "2005–2026",
+      "figuresMedian": 6,
+      "tablesMedian": 5,
+      "multiPanelRate": 3.2,
+      "dominantType": "empirical",
+      "firstPersonPerPaper": 44.7,
+      "policyWordsPerPaper": 39.1,
+      "sectionsMedian": 7,
+      "abstractSentencesMedian": 9,
+      "skeleton": "IMRaD 变体：引言 → 文献综述/背景 → 方法 → 结果 → 结论（约半数设文献综述，近半数设独立讨论，约三成有显式政策启示标题）",
+      "pronounStyle": "适度使用 we/our（约 45 次/篇），与 this paper/study 并用",
+      "policyRegister": "政策词高频（约 39 次/篇），政策含义以条件句表达",
+      "positioning": "交通政策与实践旗舰刊；全文是一条政策问题链：先证明治理痛点与文献缺口，再用实证给出方向、量级与不确定性，最后翻译为可落地的政策条件。",
+      "writingRules": [
+        "开篇直接进入政策现场（停车定价、巡游、货运占用、共享停车、充电设施等），不要从纯算法起笔。",
+        "摘要按“政策背景 → however/despite 引出缺口 → 数据与方法 → 带方向和量级的结果 → 政策含义”推进。",
+        "文献综述按主题或政策谱系组织，不按年代罗列，结尾用桥接句过渡到方法。",
+        "方法部分先用自然语言说明比较对象与控制因素，再给出公式与估计结果。",
+        "结论用条件句说明政策在何种占用水平、哪类用户、何种配套下有效，并主动交代单城市或单试点的外推边界。"
+      ],
+      "pitfalls": [
+        "只有方法创新，没有把结果翻译为政策含义。",
+        "引言写成教材式综述，迟迟不提出研究问题。",
+        "结果段逐表逐系数地复述，缺少解释。",
+        "把单一试点的结果写成普适结论。"
+      ]
+    },
+    {
+      "id": "tra_part_b",
+      "name": "Transportation Research Part B: Methodological",
+      "shortName": "TRA Part B",
+      "language": "en",
+      "sampleCount": 37,
+      "yearSpan": "2004–2026",
+      "figuresMedian": 8,
+      "tablesMedian": 4,
+      "multiPanelRate": 15.3,
+      "dominantType": "optimization_algorithm",
+      "firstPersonPerPaper": 98.4,
+      "policyWordsPerPaper": 36,
+      "sectionsMedian": 6,
+      "abstractSentencesMedian": 8,
+      "skeleton": "引言 → 模型（假设 → 建模 → 性质/命题 → 求解算法）→ 数值算例 → 结论；常见“引言 → 模型 → 实验 → 结论”",
+      "pronounStyle": "高频使用 we/our 引导推导与证明（约 98 次/篇，全库最高）",
+      "policyRegister": "政策词较多（约 36 次/篇），多作为模型推论或算例洞察出现",
+      "positioning": "交通方法论与数理建模顶刊；核心价值是严谨建模、均衡/优化理论性质与高效求解算法。",
+      "writingRules": [
+        "开篇从核心交通系统机制切入，指出既有模型简化或忽略了哪条关键假设。",
+        "贡献用要点列表分别说明模型新在哪里、证明了什么理论性质、算法效率提升多少。",
+        "方法/模型章节是主体：符号表清晰，按假设 → 建模 → 性质/命题 → 求解算法递进。",
+        "数值算例分两层：先用小规模或合成网络验证机理与比较静态，再用真实或大规模网络验证可扩展性与敏感性。"
+      ],
+      "pitfalls": [
+        "用政策叙事代替数学论证，模型性质没有证明。",
+        "贡献表述笼统，没有区分模型、理论与算法三个层面。",
+        "只有大规模算例，缺少能展示机理的小规模验证。",
+        "符号前后不一致或缺少符号表。"
+      ]
+    },
+    {
+      "id": "tra_part_c",
+      "name": "Transportation Research Part C: Emerging Technologies",
+      "shortName": "TRA Part C",
+      "language": "en",
+      "sampleCount": 39,
+      "yearSpan": "2002–2026",
+      "figuresMedian": 8,
+      "tablesMedian": 4,
+      "multiPanelRate": 8.1,
+      "dominantType": "analytical_equilibrium",
+      "firstPersonPerPaper": 78,
+      "policyWordsPerPaper": 42.9,
+      "sectionsMedian": 7,
+      "abstractSentencesMedian": 9,
+      "skeleton": "引言 → 综述 → 问题与方法/框架 → 实验/案例 → 讨论与结论",
+      "pronounStyle": "较多使用 we/our（约 78 次/篇）",
+      "policyRegister": "政策词高频（约 43 次/篇），讨论侧重现实部署条件",
+      "positioning": "新兴交通技术旗舰刊；聚焦自动驾驶与网联控制、电动汽车充电与 V2G、共享出行、交通大数据与深度学习预测，强调技术建模与系统级交通影响评估。",
+      "writingRules": [
+        "开篇把技术演进与交通瓶颈绑定：先说明新技术带来的机会，再指出落地中的控制、预测或耦合难题。",
+        "重视方法架构图（Framework）与多基线对比实验。",
+        "结果同时报告技术指标（误差、收敛速度）与交通绩效（延误、巡游时间、吞吐量、能耗）。",
+        "讨论围绕现实部署条件展开，渗透率、通信延迟、数据缺失率等敏感性分析几乎是标配。"
+      ],
+      "pitfalls": [
+        "只报告算法精度，不评估对交通系统的影响。",
+        "缺少与基线方法的对比。",
+        "不讨论渗透率、延迟等部署条件的敏感性。",
+        "缺少方法框架图，读者难以把握整体流程。"
+      ]
+    },
+    {
+      "id": "tra_part_d",
+      "name": "Transportation Research Part D: Transport and Environment",
+      "shortName": "TRA Part D",
+      "language": "en",
+      "sampleCount": 17,
+      "yearSpan": "2018–2026",
+      "figuresMedian": 10,
+      "tablesMedian": 4,
+      "multiPanelRate": 24.5,
+      "dominantType": "empirical",
+      "firstPersonPerPaper": 37.5,
+      "policyWordsPerPaper": 28.5,
+      "sectionsMedian": 7,
+      "abstractSentencesMedian": 7,
+      "skeleton": "引言 → 文献综述 → 方法 → 结果 → 结论（IMRaD 变体，约七成采用）",
+      "pronounStyle": "适度使用 we/our（约 38 次/篇）",
+      "policyRegister": "政策词中等偏高（约 29 次/篇），结论落到环境与交通协同政策",
+      "positioning": "交通与环境、能源、脱碳政策核心刊；围绕电动化、碳排放、空气质量、气候韧性与可持续出行，强调环境绩效量化与时空异质性。",
+      "writingRules": [
+        "开篇锚定气候、减排或能源转型目标，把具体交通问题置于碳中和或环境健康语境。",
+        "充分交代多源时空数据、排放因子或生命周期评价（LCA）边界。",
+        "结果突出时空分布与情景对比，常用地图、时变曲线与减排情景组合的多面板图（多面板率全库最高，约 25%）。",
+        "结论说明不同城市密度、电网清洁度或补贴策略下减排效果的差异。"
+      ],
+      "pitfalls": [
+        "环境核算边界或排放因子来源交代不清。",
+        "只给总体均值，忽略时空异质性。",
+        "结论停留在环境指标，没有落到交通与环境协同政策。",
+        "情景设定缺少依据。"
+      ]
+    },
+    {
+      "id": "tra_part_e",
+      "name": "Transportation Research Part E: Logistics and Transportation Review",
+      "shortName": "TRA Part E",
+      "language": "en",
+      "sampleCount": 18,
+      "yearSpan": "2000–2026",
+      "figuresMedian": 9,
+      "tablesMedian": 3.5,
+      "multiPanelRate": 2.6,
+      "dominantType": "optimization_algorithm",
+      "firstPersonPerPaper": 85,
+      "policyWordsPerPaper": 20.1,
+      "sectionsMedian": 7,
+      "abstractSentencesMedian": 8,
+      "skeleton": "引言 → 文献综述 → 模型与求解 → 算例 → 管理启示 → 结论",
+      "pronounStyle": "较多使用 we/our（约 85 次/篇）",
+      "policyRegister": "政策词中等（约 20 次/篇），以管理启示（Managerial insights）形式呈现",
+      "positioning": "物流、供应链与货运运输核心刊；聚焦路径优化、选址-库存-调度、平台定价博弈与多式联运，兼顾运筹严谨性与管理启示。",
+      "writingRules": [
+        "开篇从物流或平台运营痛点切入，把配送时效、空驶成本、平台抽成等决策抽象为可求解的优化或博弈问题。",
+        "模型与求解并重：给出 MILP、随机规划或博弈均衡模型，配合精确或元启发式算法。",
+        "算例之后做敏感性分析，并用图展示关键参数的影响。",
+        "结果之后单设管理启示小节，把参数敏感性曲线翻译为企业或平台的运营建议。"
+      ],
+      "pitfalls": [
+        "缺少管理启示，结果停留在数值层面。",
+        "运营问题没有被清晰地抽象为模型。",
+        "算法性能缺少与基准方法的比较。",
+        "敏感性分析与管理建议脱节。"
+      ]
+    },
+    {
+      "id": "physica_a",
+      "name": "Physica A: Statistical Mechanics and its Applications",
+      "shortName": "Physica A",
+      "language": "en",
+      "sampleCount": 27,
+      "yearSpan": "2018–2026",
+      "figuresMedian": 10,
+      "tablesMedian": 4,
+      "multiPanelRate": 13.6,
+      "dominantType": "simulation",
+      "firstPersonPerPaper": 51.9,
+      "policyWordsPerPaper": 6.2,
+      "sectionsMedian": 6,
+      "abstractSentencesMedian": 9,
+      "skeleton": "引言 → 模型定义（跟驰/元胞自动机/网络规则）→ 稳定性分析（可选）→ 数值仿真 → 结论",
+      "pronounStyle": "中等使用 we/our（约 52 次/篇）",
+      "policyRegister": "政策词全库最低（约 6 次/篇），语言客观克制",
+      "positioning": "统计物理与复杂系统跨学科期刊；样本集中于交通流动力学、元胞自动机、跟驰/换道模型、复杂网络与相变/稳定性分析。",
+      "writingRules": [
+        "开篇直接进入交通流或复杂系统的物理现象（堵塞相变、基本图、时空演化、非线性稳定性），几乎不铺陈宏观政策背景。",
+        "结构紧凑：模型定义 → 稳定性分析（可选）→ 数值仿真 → 结论。",
+        "图多表少（中位 10 图），以时空图、相图、速度-密度曲线和参数相变图为主。",
+        "结论聚焦模型参数如何改变临界密度、滞回或流量稳定性。"
+      ],
+      "pitfalls": [
+        "加入大量政策背景或政策建议，偏离物理机理叙事。",
+        "模型规则或参数设定交代不完整，难以复现仿真。",
+        "用表格代替时空图、相图等核心可视化。",
+        "结论外推到模型未检验的政策场景。"
+      ]
+    },
+    {
+      "id": "ejor",
+      "name": "European Journal of Operational Research",
+      "shortName": "EJOR",
+      "language": "en",
+      "sampleCount": 17,
+      "yearSpan": "1993–2024",
+      "figuresMedian": 5,
+      "tablesMedian": 5,
+      "multiPanelRate": 3.4,
+      "dominantType": "optimization_algorithm",
+      "firstPersonPerPaper": 86.8,
+      "policyWordsPerPaper": 41.9,
+      "sectionsMedian": 7.5,
+      "abstractSentencesMedian": 7,
+      "skeleton": "引言 → 文献综述 → 问题与模型 → 求解方法 → 计算实验 → 结论",
+      "pronounStyle": "较多使用 we/our（约 87 次/篇）",
+      "policyRegister": "管理类词汇高频（约 42 次/篇），强调清晰的管理洞察",
+      "positioning": "运筹学与管理科学旗舰刊；强调通用问题抽象、严格的数学规划与分解算法、大规模标准算例基准测试与管理洞察。",
+      "writingRules": [
+        "开篇把应用问题抽象为经典运筹问题族，说明与既有文献在约束结构、不确定性刻画或求解复杂度上的差异，常配文献对比表。",
+        "算法设计与理论证明并重，说明有效不等式、分支定价、Benders 分解或启发式算子的构造逻辑。",
+        "计算实验规范：列出算例规模、求解器版本、时间上限、Gap 指标，并给出消融或对比表（表中位 5 张）。",
+        "结论提炼可迁移的管理洞察。"
+      ],
+      "pitfalls": [
+        "问题停留在具体应用描述，没有抽象为一般化的运筹模型。",
+        "计算实验缺少求解器、时间上限或 Gap 等设置说明。",
+        "缺少与现有精确算法或启发式的基准对比。",
+        "结论没有提炼管理洞察。"
+      ]
+    },
+    {
+      "id": "ieee_t_its",
+      "name": "IEEE Transactions on Intelligent Transportation Systems",
+      "shortName": "IEEE T-ITS",
+      "language": "en",
+      "sampleCount": 17,
+      "yearSpan": "2013–2026",
+      "figuresMedian": 9,
+      "tablesMedian": 3,
+      "multiPanelRate": 13.1,
+      "dominantType": "optimization_algorithm",
+      "firstPersonPerPaper": 68.5,
+      "policyWordsPerPaper": 10.1,
+      "sectionsMedian": 6,
+      "abstractSentencesMedian": null,
+      "skeleton": "IEEE 罗马数字分节：I. Introduction → II. Related Work → III. Methodology / Problem Formulation → IV. Experiments / Case Studies → V. Conclusion",
+      "pronounStyle": "较多使用 we/our（约 69 次/篇）",
+      "policyRegister": "政策词较低（约 10 次/篇），侧重工程性能与部署可行性",
+      "positioning": "智能交通系统工程顶刊；面向算法、感知、控制、预测与网联自动驾驶，强调基线对比与消融验证。",
+      "writingRules": [
+        "开篇紧扣 ITS 工程挑战（数据稀疏或噪声、实时性、非线性耦合、泛化瓶颈），并用要点列出 3–4 条贡献。",
+        "采用 IEEE 标准罗马数字分节，表格用 TABLE I、TABLE II 编号。",
+        "实验提供多数据集、多基线、消融实验与计算耗时对比等定量证据。",
+        "语言紧凑、工程化，突出性能提升幅度与实时性。"
+      ],
+      "pitfalls": [
+        "贡献没有用要点明确列出。",
+        "缺少消融实验或基线对比。",
+        "不报告计算耗时或实时性。",
+        "大段政策论述冲淡工程贡献。"
+      ]
+    },
+    {
+      "id": "sustainable_cities_and_society",
+      "name": "Sustainable Cities and Society",
+      "shortName": "SCS",
+      "language": "en",
+      "sampleCount": 17,
+      "yearSpan": "2017–2025",
+      "figuresMedian": 7,
+      "tablesMedian": 3,
+      "multiPanelRate": 20.4,
+      "dominantType": "empirical",
+      "firstPersonPerPaper": 39.4,
+      "policyWordsPerPaper": 11.5,
+      "sectionsMedian": 7,
+      "abstractSentencesMedian": 8.5,
+      "skeleton": "引言 → 文献综述 → 研究区与数据 → 方法 → 结果 → 讨论与结论（IMRaD 或 IMRaD 变体）",
+      "pronounStyle": "适度使用 we/our（约 39 次/篇）",
+      "policyRegister": "政策词较低（约 12 次/篇），讨论回到城市规划与治理抓手",
+      "positioning": "可持续城市与社会跨学科高影响刊；强调建成环境、出行行为、充电与能源设施以及公平性、韧性的空间实证与多尺度分析。",
+      "writingRules": [
+        "开篇对接城市可持续发展议题（城市化、双碳目标、韧性城市、建成环境），再收窄到具体出行或能源设施问题。",
+        "突出研究区与多源空间数据，几乎必配研究区区位/空间分布图与方法框架图。",
+        "结果重视空间异质性与非线性关系，常结合 GIS 可视化、机器学习可解释性（如 SHAP、PDP）或情景模拟。",
+        "讨论把空间发现翻译为分区规划、设施补短板与公平性干预建议。"
+      ],
+      "pitfalls": [
+        "缺少研究区或空间分布图。",
+        "忽略空间异质性，只报告全局平均效应。",
+        "可持续议题只在引言出现，讨论中不再回应。",
+        "规划建议空泛，没有对应具体空间发现。"
+      ]
+    },
+    {
+      "id": "nature_communications",
+      "name": "Nature Communications",
+      "shortName": "Nat. Commun.",
+      "language": "en",
+      "sampleCount": 16,
+      "yearSpan": "2020–2026",
+      "figuresMedian": 5,
+      "tablesMedian": 1,
+      "multiPanelRate": 6.8,
+      "dominantType": "other",
+      "firstPersonPerPaper": 83,
+      "policyWordsPerPaper": 15.6,
+      "sectionsMedian": 5,
+      "abstractSentencesMedian": 6,
+      "skeleton": "Results-before-Methods：引言 → 结果（3–5 个发现导向小节）→ 讨论 → 方法（文末）→ 数据与代码可用性声明",
+      "pronounStyle": "较多使用 we/our（约 83 次/篇），引言末段常用 Here, we ... 引出",
+      "policyRegister": "政策词中等（约 16 次/篇），讨论聚焦跨学科意义与边界",
+      "positioning": "Nature 系列综合旗舰开放获取刊；面向广谱科学读者，正文先讲发现，方法细节放文末，主文表格极少（中位 1 张）。",
+      "writingRules": [
+        "引言一段直击全球性科学或社会命题，前几句建立重要性，随后用 However 转出核心知识缺口，末段以 Here, we ... 概述方法与关键发现。",
+        "正文按发现叙事推进，结果小节标题本身就是核心发现或分析维度，而不是数据或模型流程名。",
+        "讨论解释机制、与已有研究对话、交代不确定性与政策启示，不重复罗列结果数字。",
+        "方法放在最后并保证可复现，文末附数据可用性与代码可用性声明；复杂表格移入补充材料。"
+      ],
+      "pitfalls": [
+        "套用传统 IMRaD，把方法放在结果之前。",
+        "主文堆放大量表格。",
+        "结果小节标题只写流程名，没有传达发现。",
+        "讨论重复罗列结果数字，没有讨论机制与边界。"
+      ]
+    },
+    {
+      "id": "npj_sustainable_mobility_and_transport",
+      "name": "npj Sustainable Mobility and Transport",
+      "shortName": "npj SMT",
+      "language": "en",
+      "sampleCount": 14,
+      "yearSpan": "2024–2026",
+      "figuresMedian": 4.5,
+      "tablesMedian": 3,
+      "multiPanelRate": 6.1,
+      "dominantType": "other",
+      "firstPersonPerPaper": 28.1,
+      "policyWordsPerPaper": 18.9,
+      "sectionsMedian": 5,
+      "abstractSentencesMedian": null,
+      "skeleton": "常见 Results-before-Methods（约半数）：引言 → 结果 → 讨论 → 方法（文末）",
+      "pronounStyle": "较少使用 we/our（约 28 次/篇）",
+      "policyRegister": "政策词中等（约 19 次/篇），讨论面向交通部门与气候政策制定者",
+      "positioning": "Nature 系列交通与可持续出行专业子刊（2024 年创刊）；兼具 Nature 系列叙事与交通领域实证、规划深度。",
+      "writingRules": [
+        "开篇聚焦可持续出行转型痛点，如电动化公平性、微出行、公共交通韧性、多式联运脱碳与出行行为转变。",
+        "延续 Nature 系列叙事，但对交通专业表格更友好（主文表中位 3 张），保留变量与回归的透明度。",
+        "讨论强调跨区域可迁移性与政策抓手，面向城市交通部门与气候政策制定者给出分层建议。",
+        "主文图精炼（中位 4.5 幅），突出空间分布与框架图。"
+      ],
+      "pitfalls": [
+        "只讲技术细节，没有回应可持续出行转型议题。",
+        "政策建议不分层，缺少可迁移性讨论。",
+        "图表过多，削弱叙事主线。",
+        "忽略公平性或韧性维度。"
+      ]
+    },
+    {
+      "id": "nature_portfolio",
+      "name": "Nature Portfolio (Nature 及其子刊集群)",
+      "shortName": "Nature 系列",
+      "language": "en",
+      "sampleCount": 49,
+      "yearSpan": "2020–2026",
+      "figuresMedian": 5,
+      "tablesMedian": 2,
+      "multiPanelRate": 10,
+      "dominantType": "other",
+      "firstPersonPerPaper": 50.5,
+      "policyWordsPerPaper": 12.8,
+      "sectionsMedian": 5,
+      "abstractSentencesMedian": 7,
+      "skeleton": "Results-before-Methods（约三分之二）：宏大问题开篇 → Here, we... 提前给出主发现 → 结果先行 → 讨论升华边界 → 方法殿后",
+      "pronounStyle": "中等使用 we/our（约 51 次/篇）",
+      "policyRegister": "政策词较低（约 13 次/篇），讨论强调广义意义",
+      "positioning": "Nature 及其子刊集群（覆盖 13 本期刊）；共享高影响力叙事范式与“少表、精图、多面板整合”的视觉规范。",
+      "writingRules": [
+        "标题短促、有结论感或机制感；摘要不分段，单段完成“背景 → 缺口 → Here we → 量化核心发现 → 广义意义”。",
+        "主体先用 3–5 个发现导向的结果小节讲完故事，再在讨论中谈机制、局限与政策，最后在方法中交代技术细节与数据、代码开源声明。",
+        "主文图少而精（中位 5 幅），表格克制（中位 2 张），复杂补充信息移入补充材料。",
+        "面向跨学科读者写作，减少只有领域内读者才能理解的术语堆叠。"
+      ],
+      "pitfalls": [
+        "采用传统 IMRaD 顺序，方法置于结果之前。",
+        "主文表格过多。",
+        "摘要写成方法清单，没有给出量化核心发现与广义意义。",
+        "术语过于专业化，跨学科读者难以进入。"
+      ]
+    },
+    {
+      "id": "trr",
+      "name": "Transportation Research Record",
+      "shortName": "TRR",
+      "language": "en",
+      "sampleCount": 15,
+      "yearSpan": "2010–2026",
+      "figuresMedian": 0,
+      "tablesMedian": 3,
+      "multiPanelRate": 8.5,
+      "dominantType": "other",
+      "firstPersonPerPaper": 22.5,
+      "policyWordsPerPaper": 13.2,
+      "sectionsMedian": null,
+      "abstractSentencesMedian": 8.5,
+      "metricsNote": "图数量中位数为 0，均值约 3.9 幅/篇，说明相当一部分样本以表格为主；一级章节数统计受版式识别影响，不作参考。",
+      "skeleton": "引言 → 文献综述 → 数据/方法 → 结果 → 结论（应用导向，篇幅紧凑）",
+      "pronounStyle": "较少使用 we/our（约 23 次/篇），偏客观汇报",
+      "policyRegister": "政策词较低（约 13 次/篇），强调工程适用性",
+      "positioning": "美国交通研究委员会（TRB）会刊；偏重应用导向、工程实务、交通调查与规划落地。",
+      "writingRules": [
+        "开篇务实简练，直接进入规划、安全、运营或调查中的具体实践问题，少做冗长理论铺垫。",
+        "结构标准清晰：引言 → 文献综述 → 数据/方法 → 结果 → 结论。",
+        "语言平实直白，客观汇报数据、模型与工程适用性。",
+        "方法描述清楚到足以复现，突出实用数据。"
+      ],
+      "pitfalls": [
+        "理论铺垫过长，迟迟不进入实践问题。",
+        "语言华丽或口号化，缺少平实的工程表述。",
+        "方法描述不足以复现。",
+        "结论没有说明工程或规划上的适用性。"
+      ]
+    },
+    {
+      "id": "eswa",
+      "name": "Expert Systems with Applications",
+      "shortName": "ESWA",
+      "language": "en",
+      "sampleCount": 14,
+      "yearSpan": "2018–2026",
+      "figuresMedian": 13,
+      "tablesMedian": 5.5,
+      "multiPanelRate": 12.5,
+      "dominantType": "optimization_algorithm",
+      "firstPersonPerPaper": 36.1,
+      "policyWordsPerPaper": 14,
+      "sectionsMedian": 7,
+      "abstractSentencesMedian": 9,
+      "skeleton": "引言 → 相关工作 → 方法/框架 → 实验 → 结论（约八成采用引言-综述-方法-结果-结论）",
+      "pronounStyle": "适度使用 we/our（约 36 次/篇）",
+      "policyRegister": "政策词较低（约 14 次/篇），强调可复现性与工程应用价值",
+      "positioning": "智能系统与机器学习应用核心刊；样本集中于优化算法、预测模型、深度学习与决策支持，以详尽框架图、多指标基准对比表与丰富可视化著称。",
+      "writingRules": [
+        "图表密度全库最高（中位 13 图、5.5 表）：几乎必有完整算法架构图、特征重要性或误差对比图、多模型指标对比表与统计显著性检验。",
+        "强调可复现性与工程价值，详细给出超参数设置、训练/测试划分与消融实验结果。",
+        "相关工作按方法类别梳理，并指出与本文方法的差异。",
+        "结论说明方法的应用场景与局限。"
+      ],
+      "pitfalls": [
+        "缺少算法框架图或对比可视化。",
+        "基准对比模型或评价指标单一。",
+        "超参数与数据划分交代不清。",
+        "没有消融实验支撑各模块的贡献。"
+      ]
+    },
+    {
+      "id": "transport_policy",
+      "name": "Transport Policy",
+      "shortName": "Transport Policy",
+      "language": "en",
+      "sampleCount": 14,
+      "yearSpan": "1995–2025",
+      "figuresMedian": 4,
+      "tablesMedian": 4,
+      "multiPanelRate": 3.7,
+      "dominantType": "other",
+      "firstPersonPerPaper": 18.1,
+      "policyWordsPerPaper": 38.4,
+      "sectionsMedian": 7,
+      "abstractSentencesMedian": 7,
+      "skeleton": "IMRaD 或引言 → 文献综述 → 方法 → 结果 → 讨论与政策启示 → 结论",
+      "pronounStyle": "英文刊中第一人称最少之一（约 18 次/篇），多用 this paper / results suggest",
+      "policyRegister": "政策词高频（约 38 次/篇），重制度、治理与公平性论证",
+      "positioning": "国际交通政策核心刊；与 TRA Part A 定位相近，但更偏制度、治理、公平性与规划实践，图表克制。",
+      "writingRules": [
+        "开篇直入制度与政策争论，关注收费、补贴、监管、可达性公平与公众接受度。",
+        "方法服务于政策判断，以实证统计、问卷或离散选择、案例比较与政策评估为主，公式篇幅克制。",
+        "语言客观稳健，多用论文自指与 results suggest 一类缓和表达。",
+        "图表克制（中位 4 图 4 表），把篇幅留给论证与政策剖析。"
+      ],
+      "pitfalls": [
+        "大量公式推导挤占政策论证篇幅。",
+        "第一人称过多，语气不够客观。",
+        "结论缺少对制度或治理层面的讨论。",
+        "忽略公平性与公众接受度视角。"
+      ]
+    },
+    {
+      "id": "j_transport_geography",
+      "name": "Journal of Transport Geography",
+      "shortName": "J. Transp. Geogr.",
+      "language": "en",
+      "sampleCount": 10,
+      "yearSpan": "2019–2026",
+      "figuresMedian": 9,
+      "tablesMedian": 3.5,
+      "multiPanelRate": 7.6,
+      "dominantType": "optimization_algorithm",
+      "firstPersonPerPaper": 36.9,
+      "policyWordsPerPaper": 15.2,
+      "sectionsMedian": 7,
+      "abstractSentencesMedian": 10,
+      "skeleton": "引言 → 文献综述 → 研究区与数据 → 方法 → 结果 → 讨论与结论",
+      "pronounStyle": "适度使用 we/our（约 37 次/篇）",
+      "policyRegister": "政策词中等（约 15 次/篇），讨论回到空间规划与区域差异",
+      "positioning": "交通地理学旗舰刊；核心视角是空间、尺度、区位、可达性与社会空间公平，空间地图与网络分析是标志性视觉语言。",
+      "writingRules": [
+        "开篇突出空间格局与地理异质性，把交通设施、出行需求或新兴出行方式放入城市空间结构、土地利用与社会分异框架。",
+        "空间可视化是核心证据（约 9 幅图/篇），以研究区地图、核密度或空间自相关图、流向与网络图为主。",
+        "说明分析的空间尺度与空间单元选择。",
+        "讨论回到空间规划与区域差异，说明中心城区与郊区、不同收入社区的差异化机制与规划启示。"
+      ],
+      "pitfalls": [
+        "缺少空间视角，写成一般的交通建模论文。",
+        "空间可视化不足。",
+        "不交代空间尺度或空间单元。",
+        "讨论没有回到区域差异与空间规划。"
+      ]
+    },
+    {
+      "id": "zh_jts_engineering_info",
+      "name": "交通运输系统工程与信息",
+      "shortName": "交通系统工程与信息",
+      "language": "zh",
+      "sampleCount": 19,
+      "yearSpan": "2010–2025",
+      "figuresMedian": 8,
+      "tablesMedian": 6,
+      "multiPanelRate": 0.5,
+      "dominantType": "other",
+      "firstPersonPerPaper": 0.3,
+      "policyWordsPerPaper": 17.2,
+      "sectionsMedian": 4,
+      "abstractSentencesMedian": null,
+      "skeleton": "中文编号骨架：1 引言 → 2 问题描述/模型构建 → 3 算法设计/求解 → 4 算例分析/实证验证 → 5 结论",
+      "pronounStyle": "几乎不用“我们”（约 0.3 次/篇），统一使用“本文提出 / 本文构建 / 结果表明”",
+      "policyRegister": "政策词中等（约 17 次/篇），结论可含政策或管理建议",
+      "positioning": "中文交通系统工程核心刊（EI 收录）；兼具交通建模、仿真优化与工程应用，摘要与引言紧凑，图多表多。",
+      "writingRules": [
+        "开篇高度凝练，1–2 段内完成“现实交通痛点 → 国内外既有方法局限 → 本文提出模型/算法”的三步收窄。",
+        "采用固定的中文编号分节骨架。",
+        "人称极度克制，不用“我们”，以“本文”作主语。",
+        "图题表题规范简洁，常见中英双语，偏好时变曲线、系统框架图与参数敏感性分析图。"
+      ],
+      "pitfalls": [
+        "使用“我们”作为主语。",
+        "引言铺陈过长，没有快速收窄到本文方法。",
+        "图题表题缺少英文对照或表述冗长。",
+        "结论重复摘要，没有提炼主要发现。"
+      ]
+    },
+    {
+      "id": "zh_systems_engineering_tp",
+      "name": "系统工程理论与实践",
+      "shortName": "系统工程理论与实践",
+      "language": "zh",
+      "sampleCount": 17,
+      "yearSpan": "2000–2025",
+      "figuresMedian": 0,
+      "tablesMedian": 0,
+      "multiPanelRate": 5.1,
+      "dominantType": "other",
+      "firstPersonPerPaper": 1.4,
+      "policyWordsPerPaper": 51.2,
+      "sectionsMedian": 5.5,
+      "abstractSentencesMedian": null,
+      "metricsNote": "部分早期 PDF 的中文正文与图表题抽取不完整，图表中位数偏低，图表预算宜参考近五年样本与同类期刊。",
+      "skeleton": "中文编号骨架：引言 → 模型假设 → 均衡/优化求解 → 命题/定理推论 → 数值仿真与敏感性分析 → 管理启示与结论",
+      "pronounStyle": "统一使用“本文 / 研究表明”，极少使用“我们”（约 1.4 次/篇）",
+      "policyRegister": "政策与管理词汇密度全库最高（约 51 次/篇）",
+      "positioning": "中文管理科学与系统工程顶刊；强调系统建模、博弈均衡、机制设计与管理决策启示。",
+      "writingRules": [
+        "开篇从宏观管理或系统决策问题切入，强调多主体互动、信息不对称、定价或补贴机制、复杂系统演化。",
+        "理论推导与管理启示并重：模型假设 → 均衡或优化求解 → 命题推论 → 数值仿真与敏感性分析 → 管理启示。",
+        "人称规范：使用“本文”“研究表明”，不用“我们”。",
+        "管理启示要对应命题或仿真结果，说明机制在何种条件下有效。"
+      ],
+      "pitfalls": [
+        "使用“我们”作为主语。",
+        "只有数值结果，没有命题或理论推论。",
+        "管理启示与模型结果脱节。",
+        "问题背景停留在技术层面，没有上升到系统决策或机制设计。"
+      ]
+    }
+  ],
+  "fourConstraints": [
+    {
+      "id": "no_fabrication",
+      "title": "零编造",
+      "rule": "不得编造文献、DOI、数据、系数、统计量或图注；输入中没有的数字一律保留为 [待补数据: …] 占位，不得估算填数。"
+    },
+    {
+      "id": "no_journal_drift",
+      "title": "不跨刊串味",
+      "rule": "目标期刊确定后，章节骨架、人称密度、政策语域与图表预算必须对标该刊；例如不要把 Nature 系列的 Results-before-Methods 套到 TRA Part A，也不要把 Physica A 的低政策词写法套到 Transport Policy。"
+    },
+    {
+      "id": "evidence_only",
+      "title": "只依据可核验内容",
+      "rule": "只基于用户提供的文本与已给出的结果写作；不假装读过未提供的文献或材料，不引用无法核实的“某期刊常见原句”。"
+    },
+    {
+      "id": "register_and_restraint",
+      "title": "语域得体、论断克制",
+      "rule": "去除 AI 套话与空泛口号，按目标刊人称习惯写作（中文刊用“本文”，英文刊按该刊 we/our 密度），结论用有条件、有边界的表述，避免过度外推。"
+    }
+  ],
+  "aiClicheList": [
+    {
+      "lang": "en",
+      "pattern": "delve into / delves into / delving into",
+      "suggestion": "examine / investigate / analyze"
+    },
+    {
+      "lang": "en",
+      "pattern": "it is worth noting that",
+      "suggestion": "直接陈述事实，或用 Notably,"
+    },
+    {
+      "lang": "en",
+      "pattern": "in today's rapidly evolving / in the era of",
+      "suggestion": "直接给出具体背景或数据"
+    },
+    {
+      "lang": "en",
+      "pattern": "plays a crucial / pivotal / vital role",
+      "suggestion": "is a key determinant of / strongly affects"
+    },
+    {
+      "lang": "en",
+      "pattern": "a testament to",
+      "suggestion": "indicates / reflects"
+    },
+    {
+      "lang": "en",
+      "pattern": "underscore the importance / underscores the importance / underscoring the importance",
+      "suggestion": "highlight(s) / show(s)"
+    },
+    {
+      "lang": "en",
+      "pattern": "landscape (figurative, e.g. the research landscape)",
+      "suggestion": "field / literature / context"
+    },
+    {
+      "lang": "en",
+      "pattern": "tapestry",
+      "suggestion": "combination / mix"
+    },
+    {
+      "lang": "en",
+      "pattern": "realm",
+      "suggestion": "field / domain"
+    },
+    {
+      "lang": "en",
+      "pattern": "leverage (as a vague verb)",
+      "suggestion": "use / exploit / draw on"
+    },
+    {
+      "lang": "en",
+      "pattern": "harness",
+      "suggestion": "use / employ"
+    },
+    {
+      "lang": "en",
+      "pattern": "seamless(ly)",
+      "suggestion": "continuous(ly) / without interruption"
+    },
+    {
+      "lang": "en",
+      "pattern": "robust (when no robustness test is reported)",
+      "suggestion": "stable / consistent（或补充稳健性检验）"
+    },
+    {
+      "lang": "en",
+      "pattern": "comprehensive (as filler)",
+      "suggestion": "说明覆盖范围，如 covering N cities"
+    },
+    {
+      "lang": "en",
+      "pattern": "multifaceted",
+      "suggestion": "列出具体方面"
+    },
+    {
+      "lang": "en",
+      "pattern": "game-changer / groundbreaking / revolutionary",
+      "suggestion": "novel / a substantive extension of"
+    },
+    {
+      "lang": "en",
+      "pattern": "pave the way for / paves the way for / paving the way for",
+      "suggestion": "enable / provide a basis for"
+    },
+    {
+      "lang": "en",
+      "pattern": "shed light on",
+      "suggestion": "clarify / explain"
+    },
+    {
+      "lang": "en",
+      "pattern": "navigate the complexities",
+      "suggestion": "address / handle"
+    },
+    {
+      "lang": "en",
+      "pattern": "foster",
+      "suggestion": "promote / encourage / support"
+    },
+    {
+      "lang": "en",
+      "pattern": "in conclusion / to sum up (mid-paragraph filler)",
+      "suggestion": "删除或改为具体结论句"
+    },
+    {
+      "lang": "en",
+      "pattern": "Furthermore / Moreover 连续堆叠",
+      "suggestion": "用逻辑关系词或直接衔接，减少连接词密度"
+    },
+    {
+      "lang": "zh",
+      "pattern": "值得注意的是",
+      "suggestion": "直接陈述，或用“需要指出的是”且仅在确有转折时使用"
+    },
+    {
+      "lang": "zh",
+      "pattern": "综上所述",
+      "suggestion": "“综上”或直接给出结论"
+    },
+    {
+      "lang": "zh",
+      "pattern": "随着……的快速发展 / 随着……的快速增长 / 在当今……时代",
+      "suggestion": "直接给出具体背景、数据或政策文件"
+    },
+    {
+      "lang": "zh",
+      "pattern": "发挥着至关重要的作用 / 起着举足轻重的作用",
+      "suggestion": "“是……的关键因素”或“显著影响……”"
+    },
+    {
+      "lang": "zh",
+      "pattern": "深入探讨 / 深入剖析",
+      "suggestion": "“分析”“考察”“研究”"
+    },
+    {
+      "lang": "zh",
+      "pattern": "赋能",
+      "suggestion": "“支持”“提升”“为……提供支撑”"
+    },
+    {
+      "lang": "zh",
+      "pattern": "助力",
+      "suggestion": "“促进”“有助于”"
+    },
+    {
+      "lang": "zh",
+      "pattern": "全方位 / 多维度（空泛修饰）",
+      "suggestion": "列出具体维度"
+    },
+    {
+      "lang": "zh",
+      "pattern": "具有重要的理论意义和现实意义",
+      "suggestion": "分别写明理论贡献与应用价值"
+    },
+    {
+      "lang": "zh",
+      "pattern": "不难发现 / 显而易见",
+      "suggestion": "给出依据后陈述结论"
+    },
+    {
+      "lang": "zh",
+      "pattern": "日益凸显 / 日益严峻",
+      "suggestion": "用数据或事实说明问题程度"
+    },
+    {
+      "lang": "zh",
+      "pattern": "极大地 / 显著地（无统计依据）",
+      "suggestion": "给出效应量或显著性，或改为“有所提高”"
+    },
+    {
+      "lang": "zh",
+      "pattern": "为……提供了新的思路 / 开辟了新的道路",
+      "suggestion": "说明具体的方法改进"
+    }
+  ],
+  "overclaimList": [
+    {
+      "lang": "en",
+      "pattern": "prove(s) / proven",
+      "suggestion": "show(s) / indicate(s) / provide(s) evidence that"
+    },
+    {
+      "lang": "en",
+      "pattern": "demonstrate(s) conclusively",
+      "suggestion": "suggest(s) / is consistent with"
+    },
+    {
+      "lang": "en",
+      "pattern": "always / never / invariably",
+      "suggestion": "in most cases / rarely / under the studied conditions"
+    },
+    {
+      "lang": "en",
+      "pattern": "the first study to / unprecedented",
+      "suggestion": "one of the few studies to / to our knowledge, among the first（需核实）"
+    },
+    {
+      "lang": "en",
+      "pattern": "completely / fully solve(s)",
+      "suggestion": "substantially mitigate(s) / reduce(s)"
+    },
+    {
+      "lang": "en",
+      "pattern": "guarantee(s)",
+      "suggestion": "is expected to / tends to（除非有理论保证）"
+    },
+    {
+      "lang": "en",
+      "pattern": "undoubtedly / obviously / clearly",
+      "suggestion": "删除，或用 the results indicate"
+    },
+    {
+      "lang": "en",
+      "pattern": "cause(s) / lead(s) to (for correlational results)",
+      "suggestion": "is associated with / is linked to"
+    },
+    {
+      "lang": "en",
+      "pattern": "universally applicable / can be generalized to all",
+      "suggestion": "may be transferable to cities with similar characteristics"
+    },
+    {
+      "lang": "en",
+      "pattern": "perfectly / exactly match(es)",
+      "suggestion": "closely match(es) / agree(s) well with"
+    },
+    {
+      "lang": "zh",
+      "pattern": "证明了",
+      "suggestion": "“表明”“说明”“验证了”（需有检验支撑）"
+    },
+    {
+      "lang": "zh",
+      "pattern": "首次提出 / 填补了空白",
+      "suggestion": "“较少有研究关注”“在已有研究基础上拓展了”（需核实）"
+    },
+    {
+      "lang": "zh",
+      "pattern": "完全解决 / 彻底解决",
+      "suggestion": "“有效缓解”“显著降低”（附数据）"
+    },
+    {
+      "lang": "zh",
+      "pattern": "必然 / 一定 / 绝对",
+      "suggestion": "“在……条件下可能”“往往”"
+    },
+    {
+      "lang": "zh",
+      "pattern": "毫无疑问 / 显然",
+      "suggestion": "删除，或改为“结果表明”"
+    },
+    {
+      "lang": "zh",
+      "pattern": "导致（用于相关性结果）",
+      "suggestion": "“与……相关”“与……存在关联”"
+    },
+    {
+      "lang": "zh",
+      "pattern": "具有普适性 / 适用于所有城市",
+      "suggestion": "“对特征相近的城市具有一定参考价值”"
+    },
+    {
+      "lang": "zh",
+      "pattern": "极大地提高 / 显著提升（无数据）",
+      "suggestion": "给出提升幅度，或改为“有所提高”"
+    }
+  ],
+  "domainTerms": [
+    {
+      "zh": "寻泊/巡游停车",
+      "en": "cruising for parking",
+      "field": "停车"
+    },
+    {
+      "zh": "巡游时间",
+      "en": "cruising time",
+      "field": "停车"
+    },
+    {
+      "zh": "路内停车",
+      "en": "on-street parking",
+      "field": "停车"
+    },
+    {
+      "zh": "路外停车",
+      "en": "off-street parking",
+      "field": "停车"
+    },
+    {
+      "zh": "共享停车",
+      "en": "shared parking",
+      "field": "停车"
+    },
+    {
+      "zh": "停车换乘",
+      "en": "park-and-ride (P&R)",
+      "field": "停车"
+    },
+    {
+      "zh": "违章停车",
+      "en": "illegal parking",
+      "field": "停车"
+    },
+    {
+      "zh": "停车收费",
+      "en": "parking pricing",
+      "field": "停车"
+    },
+    {
+      "zh": "占用率目标",
+      "en": "occupancy target",
+      "field": "停车"
+    },
+    {
+      "zh": "停车占用率",
+      "en": "parking occupancy",
+      "field": "停车"
+    },
+    {
+      "zh": "停车时长",
+      "en": "parking duration",
+      "field": "停车"
+    },
+    {
+      "zh": "停车泊位",
+      "en": "parking space / parking stall",
+      "field": "停车"
+    },
+    {
+      "zh": "电动汽车",
+      "en": "electric vehicle (EV)",
+      "field": "充电"
+    },
+    {
+      "zh": "充电站",
+      "en": "charging station",
+      "field": "充电"
+    },
+    {
+      "zh": "充电桩",
+      "en": "charging pile / charger",
+      "field": "充电"
+    },
+    {
+      "zh": "充电需求",
+      "en": "charging demand",
+      "field": "充电"
+    },
+    {
+      "zh": "充电站利用率",
+      "en": "charging station utilization",
+      "field": "充电"
+    },
+    {
+      "zh": "充电基础设施布局",
+      "en": "charging infrastructure deployment",
+      "field": "充电"
+    },
+    {
+      "zh": "车网互动",
+      "en": "vehicle-to-grid (V2G)",
+      "field": "充电"
+    },
+    {
+      "zh": "里程焦虑",
+      "en": "range anxiety",
+      "field": "充电"
+    },
+    {
+      "zh": "停站时间",
+      "en": "dwell time",
+      "field": "公交"
+    },
+    {
+      "zh": "发车间隔",
+      "en": "headway",
+      "field": "公交"
+    },
+    {
+      "zh": "满载率",
+      "en": "load factor",
+      "field": "公交"
+    },
+    {
+      "zh": "时刻表",
+      "en": "timetable / schedule",
+      "field": "公交"
+    },
+    {
+      "zh": "公交专用道",
+      "en": "bus lane",
+      "field": "公交"
+    },
+    {
+      "zh": "需求响应公交",
+      "en": "demand-responsive transit (DRT)",
+      "field": "公交"
+    },
+    {
+      "zh": "电动公交",
+      "en": "electric bus",
+      "field": "公交"
+    },
+    {
+      "zh": "串车现象",
+      "en": "bus bunching",
+      "field": "公交"
+    },
+    {
+      "zh": "有限理性",
+      "en": "bounded rationality",
+      "field": "行为"
+    },
+    {
+      "zh": "陈述偏好",
+      "en": "stated preference (SP)",
+      "field": "行为"
+    },
+    {
+      "zh": "显示偏好",
+      "en": "revealed preference (RP)",
+      "field": "行为"
+    },
+    {
+      "zh": "离散选择模型",
+      "en": "discrete choice model",
+      "field": "行为"
+    },
+    {
+      "zh": "支付意愿",
+      "en": "willingness to pay (WTP)",
+      "field": "行为"
+    },
+    {
+      "zh": "出行方式选择",
+      "en": "mode choice",
+      "field": "行为"
+    },
+    {
+      "zh": "演化博弈",
+      "en": "evolutionary game",
+      "field": "行为"
+    },
+    {
+      "zh": "低空经济",
+      "en": "low-altitude economy",
+      "field": "低空"
+    },
+    {
+      "zh": "垂直起降场",
+      "en": "vertiport",
+      "field": "低空"
+    },
+    {
+      "zh": "电动垂直起降飞行器",
+      "en": "electric vertical take-off and landing (eVTOL) aircraft",
+      "field": "低空"
+    },
+    {
+      "zh": "城市空中交通",
+      "en": "urban air mobility (UAM)",
+      "field": "低空"
+    },
+    {
+      "zh": "多尺度地理加权回归",
+      "en": "multiscale geographically weighted regression (MGWR)",
+      "field": "空间"
+    },
+    {
+      "zh": "地理加权回归",
+      "en": "geographically weighted regression (GWR)",
+      "field": "空间"
+    },
+    {
+      "zh": "空间异质性",
+      "en": "spatial heterogeneity",
+      "field": "空间"
+    },
+    {
+      "zh": "建成环境",
+      "en": "built environment",
+      "field": "空间"
+    },
+    {
+      "zh": "可达性",
+      "en": "accessibility",
+      "field": "空间"
+    },
+    {
+      "zh": "差分隐私",
+      "en": "differential privacy",
+      "field": "隐私"
+    },
+    {
+      "zh": "隐私预算",
+      "en": "privacy budget",
+      "field": "隐私"
+    },
+    {
+      "zh": "混合整数线性规划",
+      "en": "mixed-integer linear programming (MILP)",
+      "field": "优化"
+    },
+    {
+      "zh": "双层规划",
+      "en": "bilevel programming",
+      "field": "优化"
+    },
+    {
+      "zh": "用户均衡",
+      "en": "user equilibrium (UE)",
+      "field": "优化"
+    },
+    {
+      "zh": "敏感性分析",
+      "en": "sensitivity analysis",
+      "field": "优化"
+    },
+    {
+      "zh": "消融实验",
+      "en": "ablation study",
+      "field": "优化"
+    },
+    {
+      "zh": "深度强化学习",
+      "en": "deep reinforcement learning (DRL)",
+      "field": "优化"
+    },
+    {
+      "zh": "交通拥堵",
+      "en": "traffic congestion",
+      "field": "交通流"
+    },
+    {
+      "zh": "基本图",
+      "en": "fundamental diagram",
+      "field": "交通流"
+    },
+    {
+      "zh": "自动驾驶汽车",
+      "en": "autonomous vehicle (AV)",
+      "field": "交通流"
+    },
+    {
+      "zh": "网联自动驾驶汽车",
+      "en": "connected and automated vehicle (CAV)",
+      "field": "交通流"
+    },
+    {
+      "zh": "渗透率",
+      "en": "penetration rate / market penetration",
+      "field": "交通流"
+    }
+  ]
+}

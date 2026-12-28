@@ -3,129 +3,254 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>赵鹏飞科研科普</title>
-  <meta name="description" content="赵鹏飞的交通工程科研科普网站：交能融合、低空交通与城市停车。">
+  <title>赵鹏飞科研科普 · 交通工程科研科普与前沿动态</title>
+  <meta name="description" content="赵鹏飞（北京建筑大学）交通工程科研科普、期刊与热点追踪及科研工作台。">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">赵鹏飞科研科普<span>交通工程 · 北京建筑大学</span></a>
-      <nav aria-label="主导航">
-      <a href="index.html" aria-current="page">首页</a>
-      <a href="publications.html">科研成果</a>
-      <a href="frontiers.html">前沿模型与方法</a>
-      <a href="models.html">模型与动画</a>
-      <a href="tools.html">科研工具台</a>
-      </nav>
+<body data-page="home" data-root="">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
     </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="index.html" aria-current="page">首页</a>
+      <a class="drawer-section-link" href="publications.html">科研成果</a>
+      <a class="drawer-section-link" href="tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="models.html">模型与动画</a>
+      <a class="drawer-section-link" href="tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="publications.html">科研成果</a>
+        <a href="tracker-journals.html">期刊追踪</a>
+        <a href="tracker-hotspots.html">热点追踪</a>
+        <a href="models.html">模型与动画</a>
+        <a href="tools.html">科研工作台</a>
+        <a href="library.html">我的资源库</a>
+      </div>
+    </nav>
   </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">科研科普</p>
-      <h1>赵鹏飞</h1>
-      <p class="meta">北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
-      <p>研究方向包括交能融合、低空交通和城市停车。本站用科普的方式介绍已发表研究，并预留前沿方法、模型动画和科研工具的入口。</p>
-      <div class="stats">
-        <div class="stat"><b>40余篇</b>学术论文</div>
-        <div class="stat"><b>20余篇</b>SCI 检索</div>
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  <main class="container">
+    <div class="broadsheet-grid">
+      <div class="broadsheet-main">
+        <article class="lead-story">
+          <div>
+            <p class="kicker">精选论文详解 · 交能融合 · 2026</p>
+            <h1 class="lead-story__title"><a href="papers/hsa-fast-charging.html">服务区里的快充桩，直流快充和高功率充电该怎么配</a></h1>
+            <p class="lead-story__orig">Behaviour-Driven Optimization of Multi-Type Fast-Charging Configuration in Highway Service Areas Under Bounded Rationality</p>
+            <p class="lead-story__deck">结合 348 份陈述偏好调查、多项 Logit 与混合 Logit 选择模型、阈值—贪婪有限理性决策规则，以及电力容量与桩数约束下的利润最大化模型，为高速公路服务区直流快充（DCFC）与高功率充电（HPC）配置提供定量依据。</p>
+            <p class="meta-line"><span>Pengfei Zhao, Xintian Song, Xu Sun, Hongzhi Guan</span><span>· IET Intelligent Transport Systems, 2026</span></p>
+            <p style="margin-top:12px;">
+              <a class="btn primary" href="papers/hsa-fast-charging.html">阅读详细科普与图表 &rarr;</a>
+            </p>
+          </div>
+          <div class="lead-story__visual">
+            <a href="papers/hsa-fast-charging.html">
+              <img src="assets/papers/hsa-fast-charging/table4-choices.svg" alt="有限理性阈值变化下 DCFC 与 HPC 用户选择趋势">
+            </a>
+            <div class="lead-story__stats">
+              <div class="mini-stat"><b>348</b><span>有效问卷样本</span></div>
+              <div class="mini-stat"><b>2 &rarr; 126</b><span>HPC 用户增长</span></div>
+              <div class="mini-stat"><b>1600 kW</b><span>案例功率上限</span></div>
+            </div>
+          </div>
+        </article>
+
+        <section class="secondary-grid" style="padding-top:0;">
+          <article class="story-card">
+            <p class="kicker">精选论文详解 · 隐私保护 · 2025</p>
+            <h3><a href="papers/amdp-dual-mode-privacy.html">让数据分析和数据发布一起保护隐私</a></h3>
+            <p>提出双模式经验风险最小化模型与交替最小化差分隐私算法（AMDP），在满足差分隐私的同时兼顾分析准确度与合成数据发布。</p>
+            <p class="meta-line">Expert Systems With Applications · 2025 · 中科院1区</p>
+            <a class="detail-link" href="papers/amdp-dual-mode-privacy.html">查看详细科普与图表 &rarr;</a>
+          </article>
+          <article class="story-card">
+            <p class="kicker">精选论文详解 · 交能融合 · 2026</p>
+            <h3><a href="papers/semantic-spatial-charging-utilization.html">城市公共充电站为什么有的忙、有的空：语义功能与空间异质性</a></h3>
+            <p>融合 POI 文本语义识别（LDA）与多尺度地理加权回归（MGWR），揭示不同城市功能区与尺度效应如何共同塑造公共充电站利用率。</p>
+            <p class="meta-line">Journal of Transportation Engineering, Part A: Systems (ASCE) · 2026 · SCI</p>
+            <a class="detail-link" href="papers/semantic-spatial-charging-utilization.html">查看详细科普与图表 &rarr;</a>
+          </article>
+          <article class="story-card">
+            <p class="kicker">精选论文详解 · 电动公交 · 2026</p>
+            <h3><a href="papers/rainbow-dqn-ebus-timetable.html">电动公交什么时候发车、什么时候充电，能不能一起决定</a></h3>
+            <p>基于彩虹深度 Q 网络（Rainbow DQN）逐分钟联合优化电动公交发车与充电，在真实线路案例中同步降低候车时间、滞留客流与总能耗。</p>
+            <p class="meta-line">重庆交通大学学报（自然科学版） · 2026 网络首发</p>
+            <a class="detail-link" href="papers/rainbow-dqn-ebus-timetable.html">查看详细科普与图表 &rarr;</a>
+          </article>
+          <article class="story-card">
+            <p class="kicker">科研工作台 · Tools4Science</p>
+            <h3><a href="tools.html">平铺卡片与交互思维导图双视图科研工具箱</a></h3>
+            <p>收录 14 个一级分类、160 余个常用科研工具与网站，支持平铺视图、可缩放折叠的思维导图、大纲目录一键切换，以及随时增删改与 Markdown 导入导出。</p>
+            <p class="meta-line">资料理解 · 通用 LLM · 学术写作 · 数学与数据分析 · GIS</p>
+            <a class="detail-link" href="tools.html">进入科研工作台 &rarr;</a>
+          </article>
+        </section>
+
+        <section class="profile-band">
+          <div>
+            <h2>赵鹏飞 · 北京建筑大学土木与交通工程学院</h2>
+            <p>交通实验室主任 · 硕士研究生导师 · 发表学术论文 40 余篇（SCI 检索 20 余篇）</p>
+          </div>
+          <div class="profile-links">
+            <a class="btn sm primary" href="publications.html">浏览科研成果</a>
+            <a class="btn sm" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+            <a class="btn sm" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+          </div>
+        </section>
       </div>
-      <div class="actions">
-        <a class="btn primary" href="publications.html">查看科研成果</a>
-        <a class="btn" href="https://faculty.bucea.edu.cn/pub/zhaopengfei/">学者网主页</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en">Google Scholar</a>
-        <a class="btn" href="https://orcid.org/0000-0001-7443-5857">ORCID</a>
+
+      <aside class="broadsheet-rail" aria-label="期刊最新动态与研究热点速览">
+        <div class="rail-block">
+          <div class="rail-head">
+            <h2>期刊最新动态</h2>
+            <a class="rail-more" href="tracker-journals.html">全部 &rarr;</a>
+          </div>
+          <ul class="rail-list" id="rail-journals">
+            <li class="rail-item">正在加载最新期刊论文...</li>
+          </ul>
+        </div>
+
+        <div class="rail-block">
+          <div class="rail-head">
+            <h2>研究热点速览</h2>
+            <a class="rail-more" href="tracker-hotspots.html">全部 &rarr;</a>
+          </div>
+          <div class="theme-pills-rail" id="rail-hotspot-themes"></div>
+          <ul class="rail-list" id="rail-hotspots">
+            <li class="rail-item">正在加载最新热点论文...</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section style="padding-top:0;">
+      <div class="bands-head">
+        <h2>研究方向与专题板块</h2>
+        <a class="rail-more" href="publications.html">查看全部已核对成果 &rarr;</a>
       </div>
-    </div>
-  </section>
-
-
-  <section>
-    <div class="wrap">
-      <h2>精选论文详解</h2>
-      <p class="lead">以已发表论文为例，展开方法框架、实验设置和结果解读。</p>
-      <article class="featured">
-        <div>
-          <p class="num">Expert Systems With Applications · 2025</p>
-          <h3>让数据分析和数据发布一起保护隐私</h3>
-          <p>Alternating minimization differential privacy protection algorithm for the novel dual-mode learning tasks model</p>
-          <p>Pengfei Zhao，Kaili Zhang，Haibin Zhang，Haibin Chen</p>
-          <p><a class="detail-link" href="papers/amdp-dual-mode-privacy.html">查看详细科普与图表 →</a></p>
-        </div>
-        <div class="card">
-          <p>论文提出双模式经验风险最小化模型，并用交替最小化差分隐私算法同时处理数据分析与合成数据发布。</p>
-        </div>
-      </article>
-
-      <article class="featured">
-        <div>
-          <p class="num">IET Intelligent Transport Systems · 2026</p>
-          <h3>服务区里的快充桩，直流快充和高功率充电该怎么配</h3>
-          <p>Behaviour-Driven Optimization of Multi-Type Fast-Charging Configuration in Highway Service Areas Under Bounded Rationality</p>
-          <p>Pengfei Zhao，Xintian Song，Xu Sun，Hongzhi Guan</p>
-          <p><a class="detail-link" href="papers/hsa-fast-charging.html">查看详细科普与图表 →</a></p>
-        </div>
-        <div class="card">
-          <p>论文结合陈述偏好调查、有限理性决策规则和利润最大化模型，讨论高速公路服务区直流快充与高功率充电桩的配置。</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>三个研究方向</h2>
-      <p class="lead">以下方向来自北京建筑大学学者网个人主页。</p>
-      <div class="grid">
-        <article class="card">
-          <p class="num">01</p>
+      <div class="desks-grid">
+        <article class="desk-col">
+          <span class="desk-col__num">01 · DIRECTION</span>
           <h3>交能融合</h3>
-          <p>关注交通系统与能源系统如何协同，例如公路服务区和城市公共充电设施的配置与利用。</p>
+          <p>公路服务区快充配置、城市公共充电站利用率与交通能源协同优化。</p>
+          <a class="desk-more" href="publications.html?dir=energy">查看方向论文 &rarr;</a>
         </article>
-        <article class="card">
-          <p class="num">02</p>
+        <article class="desk-col">
+          <span class="desk-col__num">02 · DIRECTION</span>
           <h3>低空交通</h3>
-          <p>学者主页列出的研究方向之一。已核对的公开论文目录里，暂未收入可确认归属的低空交通论文，后续补全。</p>
+          <p>低空运行组织、城市空中交通与垂直起降场规划及低空网络设计。</p>
+          <a class="desk-more" href="tracker-hotspots.html?theme=%E4%BD%8E%E7%A9%BA%E4%BA%A4%E9%80%9A%E4%B8%8E%E5%9E%82%E7%9B%B4%E8%B5%B7%E9%99%8D%E5%9C%BA">查看热点追踪 &rarr;</a>
         </article>
-        <article class="card">
-          <p class="num">03</p>
+        <article class="desk-col">
+          <span class="desk-col__num">03 · DIRECTION</span>
           <h3>城市停车</h3>
-          <p>关注共享停车、车位分配和停车价格等问题，讨论如何让闲置车位被更有效地使用。</p>
+          <p>共享停车资源配置、演化博弈与随机需求下的供需平衡管理。</p>
+          <a class="desk-more" href="publications.html?dir=parking">查看方向论文 &rarr;</a>
+        </article>
+        <article class="desk-col">
+          <span class="desk-col__num">04 · TOPIC</span>
+          <h3>隐私与数据安全</h3>
+          <p>面向交通与多任务学习的差分隐私算法、交替最小化与合成数据发布。</p>
+          <a class="desk-more" href="papers/amdp-dual-mode-privacy.html">阅读代表作详解 &rarr;</a>
+        </article>
+        <article class="desk-col">
+          <span class="desk-col__num">05 · TOPIC</span>
+          <h3>出行行为与客流</h3>
+          <p>有限理性乘客决策、需求响应公交补偿机制与共享出行客流分析。</p>
+          <a class="desk-more" href="publications.html?dir=other">查看相关论文 &rarr;</a>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section>
-    <div class="wrap">
-      <h2>网站栏目</h2>
-      <p class="lead">第一版先完成首页和科研成果目录。其余栏目已放入导航，内容将在后续补充。</p>
-      <div class="grid">
-        <article class="card">
-          <h3><a href="publications.html">科研成果</a></h3>
-          <p>按研究方向整理已核对的论文，并用短文说明研究问题、方法和可以带走的认识。</p>
-        </article>
-        <article class="card">
-          <h3><a href="frontiers.html">前沿模型与方法</a></h3>
-          <p>将介绍交通工程中较新的模型、方法和理论。本栏目下一步补充。</p>
-        </article>
-        <article class="card">
-          <h3><a href="models.html">模型与动画</a></h3>
-          <p>将用可交互演示展示模型与算法。本栏目下一步补充。</p>
-        </article>
-        <article class="card">
-          <h3><a href="tools.html">科研工具台</a></h3>
-          <p>将提供学术英汉互译和科研 skill 的入口。目前尚未接入翻译或 skill 调用。</p>
-        </article>
-      </div>
-    </div>
-  </section>
   <footer class="site-footer">
-    <div class="wrap">
-      <p>赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
-      <p>本站为科研科普页面。论文条目依据公开来源核对，不提供期刊全文。目录将继续补全。</p>
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="publications.html">科研成果目录</a></li>
+          <li><a href="tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="tools.html">科研工作台</a></li>
+          <li><a href="library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
+  <script src="assets/app.js"></script>
 </body>
 </html>
