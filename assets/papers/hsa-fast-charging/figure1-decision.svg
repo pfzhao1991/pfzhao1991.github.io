@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" role="img" aria-labelledby="a b">
+  <title id="a">高速公路服务区充电决策示意</title>
+  <desc id="b">依据原论文 Figure 1 重绘。</desc>
+  <rect width="1100" height="640" fill="#fffdf9"/>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#16324f"/></marker>
+  </defs>
+  <rect x="36" y="24" width="470" height="230" rx="16" fill="#f7f4ee" stroke="#d9d1c4"/>
+  <text x="271" y="54" text-anchor="middle" fill="#16324f" font-size="18" font-family="Microsoft YaHei, sans-serif">个人社会经济特征</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#33404c">
+    <rect x="58" y="72" width="200" height="40" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="158" y="98" text-anchor="middle">性别</text>
+    <rect x="282" y="72" width="200" height="40" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="382" y="98" text-anchor="middle">年龄</text>
+    <rect x="58" y="122" width="200" height="40" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="158" y="148" text-anchor="middle">驾驶经验</text>
+    <rect x="282" y="122" width="200" height="40" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="382" y="148" text-anchor="middle">职业</text>
+    <rect x="58" y="172" width="200" height="40" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="158" y="198" text-anchor="middle">车辆类型</text>
+    <rect x="282" y="172" width="200" height="40" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="382" y="198" text-anchor="middle">电动车驾驶经验</text>
+    <rect x="58" y="216" width="200" height="28" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="158" y="236" text-anchor="middle">能耗</text>
+    <rect x="282" y="216" width="200" height="28" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="382" y="236" text-anchor="middle">平均收入</text>
+  </g>
+
+  <rect x="560" y="24" width="500" height="230" rx="16" fill="#f7f4ee" stroke="#d9d1c4"/>
+  <text x="810" y="52" text-anchor="middle" fill="#16324f" font-size="18" font-family="Microsoft YaHei, sans-serif">充电属性</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#33404c">
+    <rect x="590" y="64" width="440" height="32" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="810" y="86" text-anchor="middle">充电速率</text>
+    <rect x="590" y="102" width="440" height="32" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="810" y="124" text-anchor="middle">排队时长</text>
+    <rect x="590" y="140" width="440" height="32" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="810" y="162" text-anchor="middle">充电价格</text>
+  </g>
+  <text x="810" y="190" text-anchor="middle" fill="#16324f" font-size="16" font-family="Microsoft YaHei, sans-serif">个人出行特征</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#33404c">
+    <rect x="590" y="200" width="210" height="36" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="695" y="224" text-anchor="middle">紧急程度</text>
+    <rect x="820" y="200" width="210" height="36" rx="8" fill="#fff" stroke="#e4e0d8"/><text x="925" y="224" text-anchor="middle">充电需求</text>
+  </g>
+
+  <path d="M271 254 V278 H540" stroke="#16324f" stroke-width="2" fill="none"/>
+  <path d="M810 254 V278 H540" stroke="#16324f" stroke-width="2" fill="none"/>
+  <path d="M540 278 V300" stroke="#16324f" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="28" y="340" width="176" height="68" rx="12" fill="#16324f"/>
+  <text x="116" y="380" text-anchor="middle" fill="#fff" font-size="15" font-family="Microsoft YaHei, sans-serif">进入服务区充电区</text>
+  <path d="M204 374 H236" stroke="#16324f" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="236" y="328" width="168" height="92" rx="12" fill="#e7f2f1" stroke="#0f6e6b"/>
+  <text x="320" y="368" text-anchor="middle" fill="#16324f" font-size="16" font-family="Microsoft YaHei, sans-serif">决定充电方式</text>
+  <text x="320" y="392" text-anchor="middle" fill="#5c6b7a" font-size="13" font-family="Microsoft YaHei, sans-serif">DCFC 或 HPC</text>
+
+  <path d="M404 350 H448" stroke="#16324f" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M404 400 H448" stroke="#16324f" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="448" y="322" width="168" height="56" rx="12" fill="#fff6ea" stroke="#c46b2c"/>
+  <text x="532" y="356" text-anchor="middle" fill="#16324f" font-size="16" font-family="Microsoft YaHei, sans-serif">立即充电</text>
+  <rect x="448" y="386" width="168" height="56" rx="12" fill="#fff" stroke="#cfc6b8"/>
+  <text x="532" y="420" text-anchor="middle" fill="#16324f" font-size="16" font-family="Microsoft YaHei, sans-serif">排队后充电</text>
+
+  <path d="M616 350 H700" stroke="#16324f" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M616 414 H668 V368 H700" stroke="#16324f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <rect x="700" y="318" width="210" height="64" rx="12" fill="#e7f2f1" stroke="#0f6e6b"/>
+  <text x="805" y="356" text-anchor="middle" fill="#16324f" font-size="16" font-family="Microsoft YaHei, sans-serif">完成充电后离开</text>
+
+  <rect x="700" y="430" width="250" height="72" rx="12" fill="#fff" stroke="#cfc6b8"/>
+  <text x="825" y="460" text-anchor="middle" fill="#16324f" font-size="15" font-family="Microsoft YaHei, sans-serif">排队后放弃充电</text>
+  <text x="825" y="482" text-anchor="middle" fill="#5c6b7a" font-size="14" font-family="Microsoft YaHei, sans-serif">并离开</text>
+  <path d="M616 430 H700" stroke="#16324f" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M320 420 V540 H700" stroke="#16324f" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="470" y="532" text-anchor="middle" fill="#5c6b7a" font-size="13" font-family="Microsoft YaHei, sans-serif">决定充电方式后也可直接放弃</text>
+
+  <text x="36" y="610" fill="#5c6b7a" font-size="14" font-family="Microsoft YaHei, sans-serif">依据原论文 Figure 1 重绘</text>
+</svg>
