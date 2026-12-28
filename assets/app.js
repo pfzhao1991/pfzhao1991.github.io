@@ -578,11 +578,29 @@
       updatedEl.textContent = "最近自动更新：" + formatShortDate(data.updated_at) + "（数据源：" + (data.source || "OpenAlex") + poolInfo + runInfo + "）";
     }
 
+    // 研究方向筛选（期刊追踪）：交通 · 物流 · 低空 · 停车 · 电动汽车充电
+    const RESEARCH_DIRECTIONS = [
+      { key: "交通", label: "交通", re: /transport|traffic|mobility|vehicle|transit|railway|\brail\b|highway|\broad\b|road network|aviation|pedestrian|signal control|congestion|driving|driver|\bbus\b|metro|travel|commuter|ridesharing|ride-hailing|\bcav\b|autonomous|connected|交通|公交|轨道|公路|出行|驾驶|信号控制|自动驾驶|智能网联/i },
+      { key: "物流", label: "物流", re: /logistic|supply chain|freight|delivery|last[- ]mile|warehouse|maritime|shipping|intermodal|multimodal|\bcargo\b|parcel|vehicle routing|\bvrp\b|\bports?\b|container|truck|物流|供应链|货运|配送|多式联运|港口/i },
+      { key: "低空", label: "低空", re: /low[- ]altitude|\buavs?\b|\buam\b|evtol|\bdrones?\b|unmanned aerial|air mobility|vertiport|air taxi|airspace|低空|无人机|垂直起降/i },
+      { key: "停车", label: "停车", re: /parking|curbside|curb space|park[- ]and[- ]ride|停车|泊位|车位/i },
+      { key: "电动汽车充电", label: "电动汽车充电", re: /electric vehicle charg|\bevs? charg|charging station|charging infrastructure|charging facilit|charging demand|charging network|charging schedul|charging behaviou?r|charging point|charging pile|fast charg|ultra[- ]fast charg|wireless charg|battery swap|swapping station|vehicle[- ]to[- ]grid|\bv2g\b|\bv2x charg|smart charg|bidirectional charg|coordinated charg|charging price|charging pricing|charging load|public charg|chargers?\b|电动汽车充电|充电桩|充电站|充电设施|充电需求|充电调度|充换电|换电|车网互动/i },
+    ];
+    const dirPillsEl = mode === "journals" ? document.getElementById("tracker-dir-pills") : null;
+    function paperBlob(p) {
+      return [p.title || "", p.abstract || "", (p.keywords || []).join(" "), p.journal || ""].join(" ");
+    }
+    function paperInDirection(p, key) {
+      const d = RESEARCH_DIRECTIONS.find((x) => x.key === key);
+      return d ? d.re.test(paperBlob(p)) : true;
+    }
+
     const PAGE_SIZE = 24;
     const params = new URLSearchParams(window.location.search);
     let activeTier = "ALL";
     let activeJournal = "ALL";
     let activeTheme = "ALL";
+    let activeDirection = "ALL";
     let activeYear = "ALL";
     let activeSource = "ALL";
     let currentPage = 1;
@@ -598,7 +616,9 @@
         if (matchJ) activeJournal = matchJ.id;
       }
     } else {
-      const qTheme = params.get("theme");
+      let qTheme = params.get("theme");
+      // 旧链接兼容：「交能融合与快充」已更名为「电动汽车充电」
+      if (qTheme === "交能融合与快充") qTheme = "电动汽车充电";
       if (qTheme && themes.some((t) => t.key === qTheme)) activeTheme = qTheme;
     }
     if (searchEl && params.get("q")) searchEl.value = params.get("q");
@@ -666,7 +686,31 @@
       }
     }
 
+    function renderDirectionPills(visible) {
+      if (!dirPillsEl) return;
+      const base = visible.filter((p) => {
+        if (activeTier !== "ALL" && p.tier !== activeTier) return false;
+        if (activeJournal !== "ALL" && p.journal_id !== activeJournal) return false;
+        return true;
+      });
+      const allBtn = '<span class="tracker-dir-label">研究方向</span><button type="button" class="pill-btn ' + (activeDirection === "ALL" ? "is-active" : "") + '" data-dir-key="ALL">全部方向 <span class="cnt">' + base.length + '</span></button>';
+      const rest = RESEARCH_DIRECTIONS.map((d) =>
+        '<button type="button" class="pill-btn ' + (activeDirection === d.key ? "is-active" : "") + '" data-dir-key="' + esc(d.key) + '">' +
+          esc(d.label) + ' <span class="cnt">' + base.filter((p) => d.re.test(paperBlob(p))).length + '</span>' +
+        '</button>'
+      ).join("");
+      dirPillsEl.innerHTML = allBtn + rest;
+      dirPillsEl.querySelectorAll(".pill-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeDirection = b.dataset.dirKey;
+          currentPage = 1;
+          renderAll();
+        });
+      });
+    }
+
     function renderPills(visible) {
+      renderDirectionPills(visible);
       if (mode === "journals") {
         const tierCounts = new Map();
         visible.forEach((p) => tierCounts.set(p.tier || "tier0", (tierCounts.get(p.tier || "tier0") || 0) + 1));
@@ -779,6 +823,7 @@
           if (activeTier !== "ALL" && p.tier !== activeTier) return false;
           if (activeJournal !== "ALL" && p.journal_id !== activeJournal) return false;
           if (activeSource !== "ALL" && (p.source_mode || "latest") !== activeSource) return false;
+          if (activeDirection !== "ALL" && !paperInDirection(p, activeDirection)) return false;
         } else {
           if (activeTheme !== "ALL" && p.category !== activeTheme) return false;
         }

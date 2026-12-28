@@ -45,6 +45,8 @@
     return "id:" + String(p.id || "");
   }
 
+  const EV_CHARGING_RE = /electric vehicle charg|\bevs? charg|charging station|charging infrastructure|charging facilit|charging demand|charging network|charging schedul|charging behaviou?r|charging point|charging pile|fast charg|ultra[- ]fast charg|wireless charg|battery swap|swapping station|vehicle[- ]to[- ]grid|\bv2g\b|smart charg|bidirectional charg|coordinated charg|charging pric|charging load|public charg|chargers?\b|电动汽车充电|充电桩|充电站|充电设施|充电需求|充电调度|充换电|换电|车网互动/i;
+
   function extractTopics(paper) {
     const out = [];
     const seen = new Set();
@@ -55,6 +57,12 @@
       seen.add(k);
       out.push({ key: k, label: label });
     };
+
+    // 研究方向主题：命中电动汽车充电关键词时显式标注「电动汽车充电」，便于兴趣记忆与推荐
+    const evBlob = [paper.title || "", paper.abstract || "", Array.isArray(paper.keywords) ? paper.keywords.join(" ") : "", paper.category || ""].join(" ");
+    if (EV_CHARGING_RE.test(evBlob) || paper.category === "电动汽车充电") {
+      add("电动汽车充电");
+    }
 
     if (Array.isArray(paper.keywords)) {
       paper.keywords.forEach(add);
