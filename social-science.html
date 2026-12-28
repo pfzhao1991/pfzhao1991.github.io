@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>社科资讯 · 赵鹏飞科研科普</title>
+  <meta name="description" content="汇聚中央党报党刊、社科文献库与基金平台、国家及高校高端智库、交通物流新能源与城市治理 23 个权威信息源，提供实时资讯追踪与网页端社科摘录引用笔记工作台。">
+  <link rel="stylesheet" href="assets/style.css?v=20261228b">
+  <link rel="stylesheet" href="assets/social-science.css?v=20261228a">
+</head>
+<body data-page="social-science" data-root="">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="index.html">首页</a>
+      <a class="drawer-section-link" href="publications.html">科研成果</a>
+      <a class="drawer-section-link" href="tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="models.html">模型与动画</a>
+      <a class="drawer-section-link" href="tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="calls.html">征稿与招标</a>
+      <a class="drawer-section-link" href="social-science.html" aria-current="page">社科资讯</a>
+      <a class="drawer-section-link" href="library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a>
+      <a class="drawer-sub-link" href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="index.html">首页</a>
+        <a href="publications.html">科研成果</a>
+        <a href="tracker-journals.html">期刊追踪</a>
+        <a href="tracker-hotspots.html">热点追踪</a>
+        <a href="models.html">模型与动画</a>
+        <a href="tools.html">科研工作台</a>
+        <a href="calls.html">征稿与招标</a>
+        <a href="social-science.html" aria-current="page">社科资讯</a>
+        <a href="library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  <main class="container ss-page">
+    <div class="page-head ss-head">
+      <div class="ss-head__main">
+        <p class="kicker">社科资讯与政策摘录 · SOCIAL SCIENCE &amp; POLICY BRIEFING</p>
+        <h1>社科理论 · 智库政策与摘录工作台</h1>
+        <p class="lead">定向汇聚<strong>中央党报党刊、社科文献与基金平台、国家及高校高端智库、交通物流新能源与城市治理</strong> 4 大类 23 个权威网站；自动抓取研究相关政策与理论热点，并内置网页端<strong>社科摘录与规范引用笔记</strong>，支持金句摘录、GB/T 7714 一键引用与本地永久保存。</p>
+      </div>
+      <div class="ss-meta-box" aria-live="polite">
+        <div class="ss-meta-box__row">
+          <span class="ss-meta-box__label">实时资讯</span>
+          <strong class="ss-meta-box__val" id="ss-stat-articles">--</strong>
+        </div>
+        <div class="ss-meta-box__row">
+          <span class="ss-meta-box__label">已存笔记</span>
+          <strong class="ss-meta-box__val" id="ss-stat-notes">0</strong>
+        </div>
+        <div class="ss-meta-box__row">
+          <span class="ss-meta-box__label">权威信源</span>
+          <strong class="ss-meta-box__val" id="ss-stat-sources">23</strong>
+        </div>
+        <div class="ss-meta-box__row">
+          <span class="ss-meta-box__label">最近更新</span>
+          <span class="ss-meta-box__time" id="ss-stat-updated">加载中...</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="ss-toolbar" aria-label="社科资讯视图切换">
+      <div class="ss-toolbar__row">
+        <div class="ss-tabs" role="tablist" aria-label="页面模块">
+          <button type="button" class="ss-tab is-active" role="tab" aria-selected="true" data-view="feed">
+            最新资讯流 <span class="ss-tab__count" id="ss-tab-feed-count">0</span>
+          </button>
+          <button type="button" class="ss-tab" role="tab" aria-selected="false" data-view="notes">
+            摘录与笔记工作台 <span class="ss-tab__count" id="ss-tab-notes-count">0</span>
+          </button>
+          <button type="button" class="ss-tab" role="tab" aria-selected="false" data-view="sources">
+            23 个权威信息源 <span class="ss-tab__count" id="ss-tab-sources-count">23</span>
+          </button>
+        </div>
+        <div class="ss-toolbar__actions">
+          <button type="button" class="ss-btn ss-btn--accent" id="ss-quick-new-note">+ 新建摘录笔记</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: LIVE FEED -->
+    <section id="ss-view-feed" class="ss-section" aria-label="最新社科与政策资讯流">
+      <div class="ss-filter-bar">
+        <div class="ss-domain-pills" id="ss-domain-pills" role="group" aria-label="研究方向筛选">
+          <button type="button" class="ss-pill is-active" data-domain="all">全部方向</button>
+          <button type="button" class="ss-pill" data-domain="traffic">交通强国</button>
+          <button type="button" class="ss-pill" data-domain="logistics">现代物流</button>
+          <button type="button" class="ss-pill" data-domain="low_altitude">低空经济</button>
+          <button type="button" class="ss-pill" data-domain="energy_ev">新能源与V2G</button>
+          <button type="button" class="ss-pill" data-domain="parking_urban">城市停车与规划</button>
+          <button type="button" class="ss-pill" data-domain="governance_fund">国家治理与社科基金</button>
+        </div>
+        <div class="ss-filter-controls">
+          <select id="ss-filter-category" class="ss-select" aria-label="按来源大类筛选">
+            <option value="all">全部 4 类来源</option>
+          </select>
+          <select id="ss-filter-source" class="ss-select" aria-label="按具体网站筛选">
+            <option value="all">全部 23 个网站</option>
+          </select>
+          <input type="search" id="ss-feed-search" class="ss-input" placeholder="检索资讯标题、来源或关键词..." aria-label="检索资讯">
+          <button type="button" class="ss-deleted-pill" id="ss-deleted-pill" hidden>已删除 0 条 · 恢复</button>
+        </div>
+      </div>
+
+      <div class="ss-section__head">
+        <div>
+          <h2>实时政策与理论资讯</h2>
+          <p class="ss-section__sub" id="ss-feed-summary">正在加载最新社科资讯...</p>
+        </div>
+      </div>
+
+      <div id="ss-feed-grid" class="ss-feed-grid">
+        <p class="ss-loading">正在加载实时社科与政策资讯...</p>
+      </div>
+    </section>
+
+    <!-- VIEW 2: NOTES WORKBENCH -->
+    <section id="ss-view-notes" class="ss-section" aria-label="社科摘录与引用笔记工作台" hidden>
+      <div class="ss-notes-topbar">
+        <div class="ss-storage-badge">
+          <span class="ss-storage-dot"></span>
+          <span>本机双持久存储（localStorage + IndexedDB）· 刷新或更新数据不丢失</span>
+        </div>
+        <div class="ss-notes-io">
+          <button type="button" class="ss-btn" id="ss-export-md">导出 Markdown</button>
+          <button type="button" class="ss-btn" id="ss-export-json">导出 JSON 备份</button>
+          <label class="ss-btn ss-file-label">
+            导入 JSON
+            <input type="file" id="ss-import-json" accept="application/json,.json" hidden>
+          </label>
+        </div>
+      </div>
+
+      <div class="ss-note-form-card" id="ss-note-form-card">
+        <div class="ss-note-form-card__head">
+          <h2 id="ss-form-heading">新建社科摘录笔记</h2>
+          <div class="ss-note-form-card__head-actions">
+            <button type="button" class="ss-btn ss-btn--ghost" id="ss-form-reset">清空表单</button>
+          </div>
+        </div>
+        <form id="ss-note-form" class="ss-note-form">
+          <input type="hidden" id="note-edit-id" value="">
+          <div class="ss-form-grid">
+            <div class="ss-field ss-field--wide">
+              <label for="note-title">文章标题 <span class="req">*</span></label>
+              <input type="text" id="note-title" required placeholder="输入文章、政策文件或智库报告标题">
+            </div>
+            <div class="ss-field">
+              <label for="note-source">来源媒体 / 机构 <span class="req">*</span></label>
+              <input type="text" id="note-source" list="ss-sources-datalist" required placeholder="如：人民网理论频道、国家发展和改革委员会">
+              <datalist id="ss-sources-datalist"></datalist>
+            </div>
+            <div class="ss-field">
+              <label for="note-date">发表日期</label>
+              <input type="text" id="note-date" placeholder="YYYY-MM-DD（如 2026-12-28）">
+            </div>
+            <div class="ss-field ss-field--wide">
+              <label for="note-url">原文链接</label>
+              <input type="url" id="note-url" placeholder="https://...">
+            </div>
+            <div class="ss-field">
+              <label for="note-usage">用途分类</label>
+              <select id="note-usage">
+                <option value="国社科申报书">国社科申报书</option>
+                <option value="论文引言/政策背景">论文引言/政策背景</option>
+                <option value="文献综述">文献综述</option>
+                <option value="智库观点参考">智库观点参考</option>
+                <option value="教学案例">教学案例</option>
+              </select>
+            </div>
+            <div class="ss-field">
+              <label for="note-custom-topic">自定义标签（选填）</label>
+              <input type="text" id="note-custom-topic" placeholder="多个标签用逗号分隔，如：十五五,多式联运">
+            </div>
+          </div>
+
+          <div class="ss-field">
+            <span class="ss-field__label">研究方向标签（可多选）</span>
+            <div class="ss-topic-chips" id="ss-topic-chips">
+              <button type="button" class="ss-topic-chip" data-topic="交通强国">交通强国</button>
+              <button type="button" class="ss-topic-chip" data-topic="现代物流">现代物流</button>
+              <button type="button" class="ss-topic-chip" data-topic="低空经济">低空经济</button>
+              <button type="button" class="ss-topic-chip" data-topic="新能源与V2G">新能源与V2G</button>
+              <button type="button" class="ss-topic-chip" data-topic="城市停车">城市停车</button>
+              <button type="button" class="ss-topic-chip" data-topic="枢纽与规划">枢纽与规划</button>
+              <button type="button" class="ss-topic-chip" data-topic="国家治理">国家治理</button>
+              <button type="button" class="ss-topic-chip" data-topic="国社科基金">国社科基金</button>
+            </div>
+          </div>
+
+          <div class="ss-field">
+            <label for="note-quotes">重点摘录语句 <span class="req">*</span> <span class="ss-field__hint">（每行或每段一条金句，保存后将渲染为规范引文块）</span></label>
+            <textarea id="note-quotes" rows="4" required placeholder="粘贴原文中的核心论断、高层定调、关键统计数据或政策表述，每行一条..."></textarea>
+          </div>
+
+          <div class="ss-field">
+            <label for="note-commentary">个人批注与研究启发 <span class="ss-field__hint">（选填：记录拟用于哪篇论文/申报书的哪一节）</span></label>
+            <textarea id="note-commentary" rows="2" placeholder="例：可用于国社科申报书“选题依据”第一段，佐证降低全社会物流成本与综合交通枢纽协同的政策紧迫性。"></textarea>
+          </div>
+
+          <div class="ss-form-actions">
+            <button type="submit" class="ss-btn ss-btn--primary" id="ss-form-submit">保存摘录笔记</button>
+            <button type="button" class="ss-btn ss-btn--ghost" id="ss-form-cancel-edit" hidden>取消编辑</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="ss-notes-filter-bar">
+        <input type="search" id="ss-notes-search" class="ss-input ss-input--grow" placeholder="搜索已存笔记的标题、来源、摘录金句或个人批注..." aria-label="搜索笔记">
+        <select id="ss-notes-topic-filter" class="ss-select" aria-label="按研究方向筛选笔记">
+          <option value="all">全部方向标签</option>
+        </select>
+        <select id="ss-notes-usage-filter" class="ss-select" aria-label="按用途筛选笔记">
+          <option value="all">全部用途分类</option>
+          <option value="国社科申报书">国社科申报书</option>
+          <option value="论文引言/政策背景">论文引言/政策背景</option>
+          <option value="文献综述">文献综述</option>
+          <option value="智库观点参考">智库观点参考</option>
+          <option value="教学案例">教学案例</option>
+        </select>
+        <span class="ss-notes-count-label" id="ss-notes-match-count">共 0 条笔记</span>
+      </div>
+
+      <div id="ss-notes-list" class="ss-notes-list"></div>
+    </section>
+
+    <!-- VIEW 3: 23 AUTHORITATIVE SOURCES -->
+    <section id="ss-view-sources" class="ss-section" aria-label="23个权威社科与政策信息源" hidden>
+      <div class="ss-search-launcher">
+        <div class="ss-search-launcher__head">
+          <h2>一键站内定向检索</h2>
+          <p>输入或点选研究关键词后，点击下方任意网站的<strong>「站内检索」</strong>即可执行 <code>site:域名 关键词</code> 精准检索。</p>
+        </div>
+        <div class="ss-search-launcher__bar">
+          <input type="search" id="ss-site-keyword" class="ss-input ss-input--grow" value="交通强国" placeholder="输入检索关键词，如：降低全社会物流成本、低空经济、车网互动..." aria-label="站内检索关键词">
+          <select id="ss-search-engine" class="ss-select" aria-label="选择搜索引擎">
+            <option value="bing">Bing 站内检索</option>
+            <option value="google">Google 站内检索</option>
+            <option value="baidu">百度站内检索</option>
+          </select>
+        </div>
+        <div class="ss-preset-keywords" id="ss-preset-keywords" aria-label="快捷研究关键词">
+          <span class="ss-preset-label">常用主题：</span>
+          <button type="button" class="ss-preset-chip is-active" data-kw="交通强国">交通强国</button>
+          <button type="button" class="ss-preset-chip" data-kw="降低全社会物流成本">降低全社会物流成本</button>
+          <button type="button" class="ss-preset-chip" data-kw="低空经济">低空经济</button>
+          <button type="button" class="ss-preset-chip" data-kw="车网互动">车网互动</button>
+          <button type="button" class="ss-preset-chip" data-kw="充电基础设施">充电基础设施</button>
+          <button type="button" class="ss-preset-chip" data-kw="城市停车">城市停车</button>
+          <button type="button" class="ss-preset-chip" data-kw="综合客运枢纽">综合客运枢纽</button>
+          <button type="button" class="ss-preset-chip" data-kw="绿色低碳转型">绿色低碳转型</button>
+          <button type="button" class="ss-preset-chip" data-kw="现代物流体系">现代物流体系</button>
+        </div>
+      </div>
+
+      <div id="ss-sources-container" class="ss-sources-container">
+        <p class="ss-loading">正在加载 23 个权威社科与政策网站...</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="ss-toast" id="ss-toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="publications.html">科研成果目录</a></li>
+          <li><a href="tracker-journals.html">期刊自动追踪</a></li>
+          <li><a href="tracker-hotspots.html">热点专题追踪</a></li>
+          <li><a href="tools.html">科研工作台</a></li>
+          <li><a href="calls.html">征稿与招标</a></li>
+          <li><a href="social-science.html">社科资讯</a></li>
+          <li><a href="library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js?v=20261228"></script>
+  <script src="assets/social-science.js?v=20261228a"></script>
+</body>
+</html>
