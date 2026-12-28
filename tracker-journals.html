@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>期刊追踪 · 赵鹏飞科研科普</title>
-  <meta name="description" content="10 本交通、能源与智能系统核心期刊最新论文自动追踪。">
-  <link rel="stylesheet" href="assets/style.css?v=20261228">
+  <meta name="description" content="63 本交通与运筹管理核心期刊（含 UTD24、中科院一区、科协 T1/T2 与国内顶级中文期刊）滚动增量与历史回溯自动追踪。">
+  <link rel="stylesheet" href="assets/style.css?v=20261228c">
 </head>
 <body data-page="tracker-journals" data-root="">
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
@@ -34,41 +34,33 @@
       <a class="drawer-sub-link" href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a>
       <a class="drawer-sub-link" href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a>
       <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
-      <a class="drawer-sub-link" href="library.html#local-pdf">本机 PDF 关联（仅本机）</a>
     </div>
   </aside>
 
-  <header class="site-header" id="top">
-    <div class="top-bar">
-      <div class="top-bar__left">
-        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
-        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+  <header class="masthead" id="top">
+    <div class="masthead-bar">
+      <div class="masthead-bar__left">
+        <button type="button" class="icon-btn" id="drawer-toggle" aria-label="打开栏目导航与搜索" aria-expanded="false" aria-controls="nav-drawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="search-trigger" aria-label="站内搜索">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        </button>
       </div>
-      <div class="top-bar__center">
-        <a class="masthead-link" href="index.html">
-          <span class="masthead__title">赵鹏飞科研科普</span>
-          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
-        </a>
+      <div class="masthead-bar__center">
+        <a class="brand-title" href="index.html">赵鹏飞科研科普</a>
+        <div class="brand-subtitle">交通运输工程 · 交能融合 · 智能网联 · 共享出行</div>
       </div>
-      <div class="top-bar__right">
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
-        <a class="lib-pill" href="library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      <div class="masthead-bar__right">
+        <a class="btn sm" href="library.html">资源库 <span class="badge-num" data-lib-count>0</span></a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深色或浅色主题">深色</button>
       </div>
     </div>
-
-    <div class="dateline-strip">
-      <div class="dateline-strip__date">
-        <span id="dateline-date">2026年12月28日</span>
-        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
-      </div>
-      <a class="live-ticker" href="tracker-journals.html">
-        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
-        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
-        <span class="live-ticker__time" id="live-ticker-time"></span>
-      </a>
+    <div class="masthead-dateline">
+      <span id="dateline-date">北京建筑大学 · 交通实验室</span>
+      <span>63 本核心期刊 · 滚动更新与历史回溯</span>
     </div>
-
-    <nav class="section-nav" aria-label="主导航">
+    <nav class="section-nav" aria-label="主栏目导航">
       <div class="section-nav__inner">
         <a href="index.html">首页</a>
         <a href="publications.html">科研成果</a>
@@ -81,42 +73,85 @@
     </nav>
   </header>
 
-  <div class="header-search-bar" id="header-search-bar" hidden>
-    <form class="header-search-form" id="header-search-form" role="search">
-      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
-      <button type="submit" class="btn sm primary">搜索</button>
-    </form>
-  </div>
-
   <main class="container">
     <div class="page-head">
-      <p class="kicker">自动期刊追踪 · JOURNAL TRACKER</p>
-      <h1>10 本核心期刊最新论文追踪</h1>
-      <p class="lead">通过 GitHub Actions 每 2 天自动拉取 Transportation Research A–E、IEEE T-ITS、IET ITS、ESWA、Energy 与 Transport Policy 最新发表文章。</p>
+      <p class="kicker">自动期刊追踪 · ROLLING JOURNAL TRACKER</p>
+      <h1>63 本交通与运筹核心期刊滚动追踪</h1>
+      <p class="lead">覆盖原有 10 本核心期刊、UTD24 运筹顶刊（6 刊）、中科院一区国际核心（20 刊，含钻石 OA）、中国科协 T1/T2 国际权威（14 刊）及国内顶级中文期刊（13 刊）。每 2 天自动滚入最新论文，已收录完新文后自动按年向历史回溯。</p>
       <p class="meta-line" id="tracker-updated">正在读取更新时间...</p>
     </div>
 
-    <div class="filter-bar">
-      <div class="pill-bar" id="tracker-pills"></div>
-      <div class="filter-row">
-        <input type="search" id="tracker-search" data-page-search placeholder="搜索题名、作者、期刊或摘要关键词..." aria-label="搜索追踪论文">
-        <select id="tracker-sort" aria-label="排序方式">
-          <option value="date-desc">按发表日期最新优先</option>
-          <option value="date-asc">按发表日期最早优先</option>
-          <option value="cited-desc">按被引次数降序</option>
+    <div class="filter-bar tracker-filter-bar">
+      <div class="pill-bar" id="tracker-pills" aria-label="按期刊梯队筛选"></div>
+      <div class="filter-row tracker-filter-grid">
+        <select id="tracker-journal" aria-label="按具体期刊筛选">
+          <option value="ALL">全部期刊 (63)</option>
         </select>
+        <select id="tracker-year" aria-label="按发表年份筛选">
+          <option value="ALL">全部年份</option>
+        </select>
+        <select id="tracker-source" aria-label="按抓取来源筛选">
+          <option value="ALL">全部来源</option>
+          <option value="latest">最新滚动</option>
+          <option value="backfill">历史回溯</option>
+        </select>
+        <select id="tracker-sort" aria-label="排序方式">
+          <option value="smart" selected>智能推荐（浏览降频 + 兴趣记忆）</option>
+          <option value="date-desc">最新发表优先</option>
+          <option value="year-desc">按年份降序</option>
+          <option value="rating-desc">评分最高优先</option>
+          <option value="backfill-first">历史回溯优先</option>
+          <option value="cited-desc">被引次数降序</option>
+        </select>
+        <input type="search" id="tracker-search" data-page-search placeholder="搜索题名、作者、期刊、关键词或摘要..." aria-label="搜索追踪论文">
       </div>
     </div>
 
-    <div class="results-meta">
-      <span id="tracker-count">加载中...</span>
-      <a href="library.html">前往我的资源库 &rarr;</a>
+    <div class="tracker-toolbar">
+      <div class="tracker-toolbar__left">
+        <span id="tracker-count">加载中...</span>
+        <a class="tracker-hidden-pill" id="tracker-saved-pill" href="library.html">已收入资源库 <strong id="tracker-saved-hidden-cnt">0</strong> 篇（已自动隐藏） · 查看资源库 &rarr;</a>
+      </div>
+      <div class="tracker-toolbar__right">
+        <button type="button" class="btn sm" id="tracker-refresh-batch">换一批推荐</button>
+        <button type="button" class="btn sm" id="tracker-pref-toggle" aria-expanded="false" aria-controls="tracker-pref-drawer">推荐偏好与浏览记忆</button>
+      </div>
     </div>
+
+    <section class="pref-drawer" id="tracker-pref-drawer" hidden aria-label="推荐偏好与浏览记忆">
+      <div class="pref-drawer__head">
+        <div>
+          <h3>推荐偏好与浏览记忆</h3>
+          <p class="pref-drawer__sub">浏览过的论文推荐频率自动衰减；1–2 星大幅降频并降低相似主题权重，4–5 星自动记忆主题与期刊偏好。所有数据仅保存在本机浏览器（localStorage + IndexedDB 双备份）。</p>
+        </div>
+        <div class="pref-drawer__actions">
+          <button type="button" class="btn sm" id="pref-export-btn">导出偏好 JSON</button>
+          <button type="button" class="btn sm" id="pref-import-btn">导入偏好</button>
+          <input type="file" id="pref-import-file" accept=".json,application/json" hidden>
+          <button type="button" class="btn sm pref-danger-btn" id="pref-reset-btn">重置记忆</button>
+        </div>
+      </div>
+      <div class="pref-stats" id="pref-stats"></div>
+      <div class="pref-topics-grid">
+        <div class="pref-topic-col">
+          <h4>高兴趣主题记忆（4–5★ 学习）</h4>
+          <div class="pref-chip-list" id="pref-pos-topics"><span class="note">给感兴趣的论文打 4–5 星后自动学习。</span></div>
+        </div>
+        <div class="pref-topic-col">
+          <h4>低频降权主题（1–2★ 学习）</h4>
+          <div class="pref-chip-list" id="pref-neg-topics"><span class="note">给不关注的论文打 1–2 星后自动降频。</span></div>
+        </div>
+      </div>
+    </section>
 
     <div class="paper-list" id="tracker-list">
       <p class="note">正在加载期刊追踪数据...</p>
     </div>
+
+    <nav class="tracker-pagination" id="tracker-pagination" aria-label="论文列表分页"></nav>
   </main>
+
+  <div class="tracker-toast" id="tracker-toast" role="status" aria-live="polite" hidden></div>
 
   <footer class="site-footer">
     <div class="footer-top">
@@ -133,7 +168,7 @@
         <h4>站内栏目</h4>
         <ul>
           <li><a href="publications.html">科研成果目录</a></li>
-          <li><a href="tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="tracker-journals.html">63 本期刊滚动追踪</a></li>
           <li><a href="tracker-hotspots.html">8 大研究热点追踪</a></li>
           <li><a href="tools.html">科研工作台</a></li>
           <li><a href="library.html">我的资源库</a></li>
@@ -151,6 +186,7 @@
       </div>
     </div>
   </footer>
-  <script src="assets/app.js?v=20261228"></script>
+  <script src="assets/tracker-recommender.js?v=20261228c"></script>
+  <script src="assets/app.js?v=20261228c"></script>
 </body>
 </html>
