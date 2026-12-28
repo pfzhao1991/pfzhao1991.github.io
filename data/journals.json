@@ -1,0 +1,1797 @@
+{
+  "updated_at": "2026-12-28T05:07:01+00:00",
+  "source": "openalex",
+  "journals": [
+    {
+      "name": "Transportation Research Part A: Policy and Practice",
+      "short": "TR Part A",
+      "issn": "0965-8564",
+      "count": 10
+    },
+    {
+      "name": "Transportation Research Part B: Methodological",
+      "short": "TR Part B",
+      "issn": "0191-2615",
+      "count": 10
+    },
+    {
+      "name": "Transportation Research Part C: Emerging Technologies",
+      "short": "TR Part C",
+      "issn": "0968-090X",
+      "count": 10
+    },
+    {
+      "name": "Transportation Research Part D: Transport and Environment",
+      "short": "TR Part D",
+      "issn": "1361-9209",
+      "count": 10
+    },
+    {
+      "name": "Transportation Research Part E: Logistics and Transportation Review",
+      "short": "TR Part E",
+      "issn": "1366-5545",
+      "count": 10
+    },
+    {
+      "name": "IEEE Transactions on Intelligent Transportation Systems",
+      "short": "IEEE T-ITS",
+      "issn": "1524-9050",
+      "count": 10
+    },
+    {
+      "name": "IET Intelligent Transport Systems",
+      "short": "IET ITS",
+      "issn": "1751-956X",
+      "count": 10
+    },
+    {
+      "name": "Expert Systems with Applications",
+      "short": "ESWA",
+      "issn": "0957-4174",
+      "count": 10
+    },
+    {
+      "name": "Energy",
+      "short": "Energy",
+      "issn": "0360-5442",
+      "count": 10
+    },
+    {
+      "name": "Transport Policy",
+      "short": "Transport Policy",
+      "issn": "0967-070X",
+      "count": 10
+    }
+  ],
+  "items": [
+    {
+      "id": "10.1016-j.tra.2026.105429",
+      "title": "Understanding transport justice through GPS-derived travel behavior: a bottom-up capability approach",
+      "authors": [
+        "Zhengrong Li",
+        "Karel Martens"
+      ],
+      "journal": "Transportation Research Part A: Policy and Practice",
+      "date": "2026-12-26",
+      "abstract": "This study develops a quantitative framework to examine transport justice through the Capability Approach (CA). Using large-scale GPS-based travel diary data from approximately 63,000 individuals in Israel, we construct a composite mobility score from multiple dimensions of observed travel behavior, covering trip frequency, mode use, travel distance, and directness of travel. This score is interpreted as a composite indicator of observed mobility functionings. We then apply Extreme Gradient Boosting (XGBoost) to examine how resources, such as car ownership, road density, and bus stop density, together with conversion factors, such as gender, age, and license holding, explain differences in realized mobility outcomes. The results identify car ownership ratio and driving-license status as dominant predictors of the mobility score. The analysis also reveals nonlinear associations, including diminishing marginal associations with bus stop density in the main specification. Gender- and age-related differences persist across resource levels, highlighting how personal circumstances mediate the translation of resources into realized mobility outcomes. By extending the bottom-up logic of the Capability Approach to a large-scale behavioral dataset, this framework provides an empirical basis for diagnosing transport-related disadvantage and informing equity-oriented mobility policy.",
+      "doi": "10.1016/j.tra.2026.105429",
+      "url": "https://doi.org/10.1016/j.tra.2026.105429",
+      "category": "Transportation Research Part A: Policy and Practice",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trc.2026.106241",
+      "title": "Route recommendation design in congested transportation networks",
+      "authors": [
+        "Junfeng He",
+        "Zhandong Xu"
+      ],
+      "journal": "Transportation Research Part C: Emerging Technologies",
+      "date": "2026-12-26",
+      "abstract": "",
+      "doi": "10.1016/j.trc.2026.106241",
+      "url": "https://doi.org/10.1016/j.trc.2026.106241",
+      "category": "Transportation Research Part C: Emerging Technologies",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trc.2026.106238",
+      "title": "EAPF-Net: EEG-anchored physiological fusion with feature-wise modulation for driver-state recognition across manual and automated driving",
+      "authors": [
+        "Zhentao Dong",
+        "Geqi Qi",
+        "Shiteng Zheng",
+        "Rui Jiang",
+        "Wei Guan",
+        "Zhengbing He"
+      ],
+      "journal": "Transportation Research Part C: Emerging Technologies",
+      "date": "2026-12-26",
+      "abstract": "",
+      "doi": "10.1016/j.trc.2026.106238",
+      "url": "https://doi.org/10.1016/j.trc.2026.106238",
+      "category": "Transportation Research Part C: Emerging Technologies",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trc.2026.106240",
+      "title": "Cross-layer risk–uncertainty-aware speed planning and event-triggered cooperative control for CAV platoons in signalized mixed traffic",
+      "authors": [
+        "Haocong Wang",
+        "Yueyang Wang",
+        "Wenbo Wei",
+        "Jing Yang",
+        "Xiaomin Wang",
+        "Lei Jiang"
+      ],
+      "journal": "Transportation Research Part C: Emerging Technologies",
+      "date": "2026-12-26",
+      "abstract": "",
+      "doi": "10.1016/j.trc.2026.106240",
+      "url": "https://doi.org/10.1016/j.trc.2026.106240",
+      "category": "Transportation Research Part C: Emerging Technologies",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tre.2026.105437",
+      "title": "How do IT infrastructure flexibility and interorganizational coordination capabilities shape operational performance in logistics service platforms? A socio-technical configurational analysis",
+      "authors": [
+        "Weihua Liu",
+        "Hongxin Wang",
+        "Yujie Wang",
+        "Siyu Wang"
+      ],
+      "journal": "Transportation Research Part E: Logistics and Transportation Review",
+      "date": "2026-12-26",
+      "abstract": "",
+      "doi": "10.1016/j.tre.2026.105437",
+      "url": "https://doi.org/10.1016/j.tre.2026.105437",
+      "category": "Transportation Research Part E: Logistics and Transportation Review",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.eswa.2026.135583",
+      "title": "Multi-equipment collaborative scheduling optimization in automated container terminals under IGV failures: a hyper-heuristic with dual intelligent recommendation",
+      "authors": [
+        "Zihao Du",
+        "Yu Zhang",
+        "Kexin Tang",
+        "Huaye Huang",
+        "Lijun He",
+        "Xuan Lu",
+        "Jin Li"
+      ],
+      "journal": "Expert Systems with Applications",
+      "date": "2026-12-26",
+      "abstract": "",
+      "doi": "10.1016/j.eswa.2026.135583",
+      "url": "https://doi.org/10.1016/j.eswa.2026.135583",
+      "category": "Expert Systems with Applications",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.eswa.2026.135581",
+      "title": "Inverse-free stochastic configuration network with orthogonal construction for lightweight industrial data modeling",
+      "authors": [
+        "Xinyu Zhou",
+        "Zhenxing Xia",
+        "Jiaxin Chen",
+        "Wei Dai",
+        "Xuesong Wang"
+      ],
+      "journal": "Expert Systems with Applications",
+      "date": "2026-12-26",
+      "abstract": "",
+      "doi": "10.1016/j.eswa.2026.135581",
+      "url": "https://doi.org/10.1016/j.eswa.2026.135581",
+      "category": "Expert Systems with Applications",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.energy.2026.143718",
+      "title": "Event-Triggered Closed-Loop State-of-Charge Estimation for LiFePO4 Batteries via Multi-Scale Pulsed Voltage Relaxation Signatures",
+      "authors": [
+        "Yuan Liu",
+        "Xin Lai",
+        "Yuejiu Zheng",
+        "岳朝敏"
+      ],
+      "journal": "Energy",
+      "date": "2026-12-26",
+      "abstract": "",
+      "doi": "10.1016/j.energy.2026.143718",
+      "url": "https://doi.org/10.1016/j.energy.2026.143718",
+      "category": "Energy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trc.2026.106237",
+      "title": "Real-time trajectory optimization of train platoons in urban rail networks",
+      "authors": [
+        "Runhan Yu",
+        "Jiateng Yin",
+        "Wei Zheng",
+        "Nikola Bešinović"
+      ],
+      "journal": "Transportation Research Part C: Emerging Technologies",
+      "date": "2026-12-25",
+      "abstract": "",
+      "doi": "10.1016/j.trc.2026.106237",
+      "url": "https://doi.org/10.1016/j.trc.2026.106237",
+      "category": "Transportation Research Part C: Emerging Technologies",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tre.2026.105465",
+      "title": "Dynamic speed optimization for liner shipping under uncertain sailing disturbances",
+      "authors": [
+        "Shihao Li",
+        "Tingsong Wang",
+        "Puyi Li",
+        "Yuhan Guo"
+      ],
+      "journal": "Transportation Research Part E: Logistics and Transportation Review",
+      "date": "2026-12-25",
+      "abstract": "",
+      "doi": "10.1016/j.tre.2026.105465",
+      "url": "https://doi.org/10.1016/j.tre.2026.105465",
+      "category": "Transportation Research Part E: Logistics and Transportation Review",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tra.2026.105418",
+      "title": "Repurposing city streets: assessing congestion and VMT impacts with a system dynamics scenario analysis",
+      "authors": [
+        "Jeremy Chan",
+        "Mahavadi Dhanshyam",
+        "Kaitlyn Ng",
+        "Ram M. Pendyala",
+        "Prateek Bansal",
+        "Cynthia Chen"
+      ],
+      "journal": "Transportation Research Part A: Policy and Practice",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.tra.2026.105418",
+      "url": "https://doi.org/10.1016/j.tra.2026.105418",
+      "category": "Transportation Research Part A: Policy and Practice",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trc.2026.106234",
+      "title": "Characterizing travel time variability for tow movements on US inland waterways: mean-standard deviation relationships and system heterogeneity",
+      "authors": [
+        "Chenxi Bao",
+        "Paul J. Johnson",
+        "Craig E. Philip",
+        "Hani S. Mahmassani"
+      ],
+      "journal": "Transportation Research Part C: Emerging Technologies",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.trc.2026.106234",
+      "url": "https://doi.org/10.1016/j.trc.2026.106234",
+      "category": "Transportation Research Part C: Emerging Technologies",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trc.2026.106210",
+      "title": "Adaptive airspace stratification for urban drone delivery: morphology informed layer design and building aware routing",
+      "authors": [
+        "Bing Han",
+        "ZHENG Mingtao",
+        "Jie Zhang"
+      ],
+      "journal": "Transportation Research Part C: Emerging Technologies",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.trc.2026.106210",
+      "url": "https://doi.org/10.1016/j.trc.2026.106210",
+      "category": "Transportation Research Part C: Emerging Technologies",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trc.2026.106239",
+      "title": "Physics-constrained generation of adversarial observations for trajectory predictor robustness testing",
+      "authors": [
+        "Zhennian Wang",
+        "Jie Wang",
+        "Rujie Wang",
+        "Dongfang Ma"
+      ],
+      "journal": "Transportation Research Part C: Emerging Technologies",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.trc.2026.106239",
+      "url": "https://doi.org/10.1016/j.trc.2026.106239",
+      "category": "Transportation Research Part C: Emerging Technologies",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trd.2026.105810",
+      "title": "LLM-enabled function-aware vehicle-size adjustment for electric bus fleets",
+      "authors": [
+        "Riyong Bao",
+        "Binglin Li",
+        "Pu Wang",
+        "Dazhi Zhao",
+        "Shengnan Li",
+        "Qinyu Xie"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.trd.2026.105810",
+      "url": "https://doi.org/10.1016/j.trd.2026.105810",
+      "category": "Transportation Research Part D: Transport and Environment",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tre.2026.105450",
+      "title": "Blood collection and distribution optimization using bloodmobiles and drones: A hybrid robust-chance constrained approach",
+      "authors": [
+        "Chandra Ade Irawan",
+        "Bhakti Stephan Onggo",
+        "Paulina Kus Ariningsih",
+        "Antony Paulraj"
+      ],
+      "journal": "Transportation Research Part E: Logistics and Transportation Review",
+      "date": "2026-12-24",
+      "abstract": "Blood supply is critical for healthcare services, necessitating well-planned blood donation campaigns, often conducted using bloodmobiles. In major cities, where multiple campaigns occur daily, efficient scheduling and allocation of bloodmobiles are essential to optimize blood collection and distribution. This study develops an integrated optimization model for a multi-period blood collection and distribution problem involving blood processing centers, mobile donation sites, heterogeneous bloodmobiles, demand points, emergency drone deliveries, and blood-bag recycling. The model jointly determines collection-site selection, resource allocation, blood flows, and drone deployment while accounting for uncertainty in blood demand and donor supply. Robust optimization is used to address demand uncertainty, while chance-constrained optimization is used to represent supply uncertainty. To solve the resulting MILP efficiently, we develop a matheuristic incorporating a fractional-flow reformulation of the fixed-allocation subproblem. A case study in Jakarta, Indonesia, demonstrates the computational effectiveness of the proposed approach and shows how uncertainty and risk tolerance affect resource-capacity requirements and operating costs. The results also demonstrate how drones can complement bloodmobiles in meeting additional blood demand in congested urban environments. The framework therefore provides decision support for balancing operational cost, resource deployment, and reliability under uncertainty.",
+      "doi": "10.1016/j.tre.2026.105450",
+      "url": "https://doi.org/10.1016/j.tre.2026.105450",
+      "category": "Transportation Research Part E: Logistics and Transportation Review",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.eswa.2026.135589",
+      "title": "Construction and application of a knowledge graph for underground metal mine accidents",
+      "authors": [
+        "Zhizhen Zhai",
+        "Zhong-yuan GU",
+        "Xin Xiong",
+        "Shuai Gao",
+        "Chengnian Wang",
+        "Huiyu Ren"
+      ],
+      "journal": "Expert Systems with Applications",
+      "date": "2026-12-24",
+      "abstract": "We constructed a knowledge graph for investigating underground metal mine accidents. The graph contains 1,551 nodes and 3,168 relations, with 399 accident records assigned to 337 event groups. We developed CIPHER, an exploratory framework that retrieves similar accidents and ranks candidate facts for missing relations. We tested whether associations learned across relation types improve these rankings compared with retrieval alone. In the original closed-set development evaluation, which retained 111 support groups in training, mean reciprocal rank increased from 0.6844 with EventGroup-MultiView to 0.7022 with CIPHER. On 184 early accidents, CIPHER exceeded E5 retrieval using the same evidence by 0.00278, with a 95% confidence interval from − 0.00402 to 0.00953. When adjustment strength was selected within the training folds, the mean gain across four retrievers was 0.00078, with a 95% interval from − 0.00231 to 0.00388. On the US holdout, the adjustment reduced mean reciprocal rank by 0.0554 relative to matched E5 retrieval. Across three independent accidents, the training vocabulary covered five of 126 eligible targets, including two of 106 targets absent from the early notices. None of the 106 reached the top three. A roof-control suggestion matched the investigation report, whereas a suggestion to strengthen contractor management conflicted with the instruction to end outsourced work. The matched comparisons provide limited evidence of a consistent ranking benefit, and the independent cases show how vocabulary coverage restricts completion of new accident records",
+      "doi": "10.1016/j.eswa.2026.135589",
+      "url": "https://doi.org/10.1016/j.eswa.2026.135589",
+      "category": "Expert Systems with Applications",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.eswa.2026.135563",
+      "title": "Learning when to predict: ordered patch-driven cross-scale forecastability in financial time series",
+      "authors": [
+        "Yurun Lyu"
+      ],
+      "journal": "Expert Systems with Applications",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.eswa.2026.135563",
+      "url": "https://doi.org/10.1016/j.eswa.2026.135563",
+      "category": "Expert Systems with Applications",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.eswa.2026.135615",
+      "title": "EviDyn: Energy-efficient multi-timescale spiking evidence dynamics for streaming network intrusion detection",
+      "authors": [
+        "Congyuan Xu",
+        "Fan Zhang",
+        "Xianchao Zhang"
+      ],
+      "journal": "Expert Systems with Applications",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.eswa.2026.135615",
+      "url": "https://doi.org/10.1016/j.eswa.2026.135615",
+      "category": "Expert Systems with Applications",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.energy.2026.143680",
+      "title": "Flexibility Assessment of Molten Salt Thermal Energy Storage Integrated Coal-Fired Power Units for Wide-Load and High-Efficiency Regulation",
+      "authors": [
+        "Ze Dong",
+        "Jun Li",
+        "Xinxin Zhao",
+        "Hang Yu Yang",
+        "Yue Zhang",
+        "Jie Wang"
+      ],
+      "journal": "Energy",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.energy.2026.143680",
+      "url": "https://doi.org/10.1016/j.energy.2026.143680",
+      "category": "Energy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.energy.2026.143632",
+      "title": "Cooling Plant Start-Up Demand Under Extreme Heat: Thermodynamic Drivers and Information Requirements for Cross-Building Forecasting",
+      "authors": [
+        "Yanxue Li",
+        "于德福",
+        "Zhenshang Wang",
+        "Yutong Li",
+        "Yuming Zhao",
+        "Geng Yang"
+      ],
+      "journal": "Energy",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.energy.2026.143632",
+      "url": "https://doi.org/10.1016/j.energy.2026.143632",
+      "category": "Energy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.energy.2026.143574",
+      "title": "Dynamic operating envelopes for equitable multi-aggregator electric vehicle charging on urban distribution networks",
+      "authors": [
+        "MohammadAmin Mahjoubnia",
+        "Taher Niknam",
+        "Sattar Shojaeiyan",
+        "Ali Taghavi"
+      ],
+      "journal": "Energy",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.energy.2026.143574",
+      "url": "https://doi.org/10.1016/j.energy.2026.143574",
+      "category": "Energy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.energy.2026.143635",
+      "title": "Tariff-Responsive Hourly Cooling Setpoint Optimization in Shopping Malls: Balancing Energy, Thermal Comfort, and Cost",
+      "authors": [
+        "Jin Zhi Zhou",
+        "Wei Gao",
+        "Zhihang Zheng",
+        "Feng Xu",
+        "Yuquan Xie"
+      ],
+      "journal": "Energy",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.energy.2026.143635",
+      "url": "https://doi.org/10.1016/j.energy.2026.143635",
+      "category": "Energy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.energy.2026.143699",
+      "title": "Coupled Effects of Tube Length, Inlet Area Ratio, Pressure Ratio and Cold Mass Fraction on the Energy Separation Performance of a Ranque–Hilsch Vortex Tube",
+      "authors": [
+        "Fengyi Tang",
+        "Xiangji Guo",
+        "Chengxi Zhu",
+        "Jie Ke",
+        "Ningsheng Wang",
+        "Bo Zhang"
+      ],
+      "journal": "Energy",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.energy.2026.143699",
+      "url": "https://doi.org/10.1016/j.energy.2026.143699",
+      "category": "Energy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.energy.2026.143684",
+      "title": "Advanced Exergy-Guided Assessment of NG-H2 Precooling Potential for LNG Cold Energy-Assisted Hydrogen Liquefaction",
+      "authors": [
+        "Changshun Wang",
+        "Miao Yang",
+        "Cong Chen"
+      ],
+      "journal": "Energy",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.energy.2026.143684",
+      "url": "https://doi.org/10.1016/j.energy.2026.143684",
+      "category": "Energy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.energy.2026.143607",
+      "title": "Integrated Working-Fluid Screening, PINN-Assisted Multi-Objective Optimization, and Molecular Analysis of a Geothermal-Driven CCHP System Using Zeotropic Mixtures",
+      "authors": [
+        "Yi Wang",
+        "Xiaomeng Jiang",
+        "Xiangyi Yu",
+        "Xingrui Lan",
+        "Li Xia",
+        "Xiaoyan Sun",
+        "Shuguang Xiang",
+        "Lili Wang"
+      ],
+      "journal": "Energy",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.energy.2026.143607",
+      "url": "https://doi.org/10.1016/j.energy.2026.143607",
+      "category": "Energy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tranpol.2026.104636",
+      "title": "Airspace governance and innovation: Causal evidence from China's low-altitude airspace management reform",
+      "authors": [
+        "Xuemei Li",
+        "Tianyi Luo",
+        "Xiaolei Zhao"
+      ],
+      "journal": "Transport Policy",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.tranpol.2026.104636",
+      "url": "https://doi.org/10.1016/j.tranpol.2026.104636",
+      "category": "Transport Policy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tranpol.2026.104645",
+      "title": "Valuing perceived-security improvements on-board and at bus stops: a willingness-to-pay comparison across spaces and gender in Santiago, Chile",
+      "authors": [
+        "Felipe González",
+        "Carolina Busco",
+        "Louis de Grange",
+        "Luigi dell’Olio",
+        "Andrés Rodríguez",
+        "Alonso Contreras",
+        "Manuel Pino"
+      ],
+      "journal": "Transport Policy",
+      "date": "2026-12-24",
+      "abstract": "",
+      "doi": "10.1016/j.tranpol.2026.104645",
+      "url": "https://doi.org/10.1016/j.tranpol.2026.104645",
+      "category": "Transport Policy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trb.2026.103662",
+      "title": "The breakdown of linear string stability: nonlinear analysis of ACCs and car-following models, and implications on traffic safety",
+      "authors": [
+        "Vincenzo Punzo",
+        "Gaetano Zaccaria",
+        "Marcello Montanino"
+      ],
+      "journal": "Transportation Research Part B: Methodological",
+      "date": "2026-12-23",
+      "abstract": "String stability is usually assessed through linear analysis around equilibrium, although safety-critical traffic disturbances are finite, nonlinear, and often severe. This paper investigates the breakdown of linear string stability in nonlinear adaptive cruise control and car-following models, focusing on metastability, full-range nonlinear stability, and rear-end collision risk. We show that nonlinear platoon dynamics may depart substantially from their linearised counterpart: stability depends on platoon length, disturbance propagation can be non-monotonic, and instability does not necessarily arise in both speed and spacing simultaneously. This produces inconsistent stability patterns that can be interpreted as behaviours of overconfident and overreacting drivers. To detect these dynamics, we propose a trajectory-based criterion for nonlinear string instability, based on the propagation along the platoon of the maximum spacing deviation from equilibrium. We then introduce full-range nonlinear stability as a design requirement: a controller should remain stable over its operational speed range and under finite disturbances, not only around a single equilibrium or under infinitesimal perturbations. The analysis shows that full-range linear stability is necessary but not sufficient for this property. The proposed framework is applied to the IDM, Gipps’ model and the FVDM under different disturbance families, deceleration constraints and perception delays. Results show that metastability is not a binary safety property, but depends on triggering threshold, amplification magnitude and propagation pattern. Gipps’ model is the most resilient among those tested, whereas the FVDM exhibits the most critical behaviour. Rear-end collisions emerge only when physical and perceptual limitations are introduced, confirming that metastability and collision occurrence are related but distinct phenomena.",
+      "doi": "10.1016/j.trb.2026.103662",
+      "url": "https://doi.org/10.1016/j.trb.2026.103662",
+      "category": "Transportation Research Part B: Methodological",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trd.2026.105807",
+      "title": "Assessing road-traffic noise annoyance based on background-to-event noise characteristics",
+      "authors": [
+        "Geon-Hee Kim",
+        "Subi Kim",
+        "Jaeyun Jeon",
+        "Taeho Park",
+        "Minghe Bi",
+        "Joo Young Hong"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.trd.2026.105807",
+      "url": "https://doi.org/10.1016/j.trd.2026.105807",
+      "category": "Transportation Research Part D: Transport and Environment",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trd.2026.105795",
+      "title": "When safety meets sequestration: A cost-benefit analysis of preventive tree clearance and tree-strike risk on Czech railways",
+      "authors": [
+        "Petr Procházka",
+        "Giri Prasad Kandel",
+        "Dražan Kozak"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-12-23",
+      "abstract": "Preventive lineside tree clearance reduces the risk of trains striking fallen trees but destroys carbon storage and habitat within railway corridors. This study evaluates whether the statutory falling-distance clearance standard in force on the Czech railway network since 2020 is economically justified, relative to a demonstrated-risk regime, once carbon and ecosystem-service losses are valued alongside avoided tree-strike accidents. We combined a societal benefit-transfer model with Monte Carlo simulation (200,000 iterations) over a 30-year horizon. Avoided accident costs were compared with felling and maintenance costs net of timber revenue, the value of released carbon and foregone sequestration at a rising social cost of carbon, and forest ecosystem-service losses adjusted for scope. The appraisal is confined to tree-strike risk, so the benefit-cost ratio is a lower bound over a subset of benefits. Results indicate a negative outcome for blanket clearance of the falling-distance strip, with a median net present value of − 55,000 EUR per kilometre and a benefit-cost ratio of about 0.05. Break-even would require the avoided-accident value to be 8 to 48 times larger than observed, equivalent to about 15 fatalities or 114 serious injuries annually, compared with no recorded fatalities and about two injuries per year. Structural sensitivity analysis of the accident counterfactual, omitted benefit categories, storm frequency, clearance footprint, carbon accounting and discounting conventions does not reverse the sign unless several pessimistic assumptions are combined. Clearance width, the social cost of carbon and forested track frontage were the main drivers. Targeted removal guided by hazard mapping or inspection imposes far smaller losses and offers a more proportionate basis for railway vegetation management.",
+      "doi": "10.1016/j.trd.2026.105795",
+      "url": "https://doi.org/10.1016/j.trd.2026.105795",
+      "category": "Transportation Research Part D: Transport and Environment",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trd.2026.105801",
+      "title": "Dynamic life-cycle carbon assessment of urban road operations",
+      "authors": [
+        "Tong Yao",
+        "Bingquan Ren",
+        "Zhiquan Yang",
+        "Chen Yang"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.trd.2026.105801",
+      "url": "https://doi.org/10.1016/j.trd.2026.105801",
+      "category": "Transportation Research Part D: Transport and Environment",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tre.2026.105464",
+      "title": "Strategy-routed mixture-of-experts with conditional weather modulation for interpretable gridded airspace flow prediction",
+      "authors": [
+        "Yang Zeng",
+        "Minghua Hu",
+        "Ligang Yuan",
+        "Changcheng Li",
+        "Haiyan Chen",
+        "Jun Guang Andy Lam",
+        "Sameer Alam",
+        "Dabin Xue"
+      ],
+      "journal": "Transportation Research Part E: Logistics and Transportation Review",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.tre.2026.105464",
+      "url": "https://doi.org/10.1016/j.tre.2026.105464",
+      "category": "Transportation Research Part E: Logistics and Transportation Review",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tre.2026.105454",
+      "title": "Truck–unmanned ground vehicle collaborative multi-trip replenishment routing with handover synchronization",
+      "authors": [
+        "Minfang Huang",
+        "Yangyang Zhan",
+        "Yuankai Zhang",
+        "Xinghao Zhang"
+      ],
+      "journal": "Transportation Research Part E: Logistics and Transportation Review",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.tre.2026.105454",
+      "url": "https://doi.org/10.1016/j.tre.2026.105454",
+      "category": "Transportation Research Part E: Logistics and Transportation Review",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.eswa.2026.135550",
+      "title": "IPSAG: Identity prototype supervision via attribute guidance for text-to-image person re-identification",
+      "authors": [
+        "Jinhua Wang",
+        "Guyan Chen",
+        "Zilong Yang",
+        "Xin Ding"
+      ],
+      "journal": "Expert Systems with Applications",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.eswa.2026.135550",
+      "url": "https://doi.org/10.1016/j.eswa.2026.135550",
+      "category": "Expert Systems with Applications",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.eswa.2026.135588",
+      "title": "LiteDAFlow: Lightweight dual-attention normalizing flow with cross-scale fusion for industrial anomaly detection",
+      "authors": [
+        "Hehe Zhu",
+        "Jun Ren",
+        "Geming Chen",
+        "Yuyang Lu",
+        "Dongya Li",
+        "Yang Zhang",
+        "Jin Jiang",
+        "Yu Liu"
+      ],
+      "journal": "Expert Systems with Applications",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.eswa.2026.135588",
+      "url": "https://doi.org/10.1016/j.eswa.2026.135588",
+      "category": "Expert Systems with Applications",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.eswa.2026.135595",
+      "title": "Boundary-aware learning for semi-supervised medical image segmentation",
+      "authors": [
+        "Shiwei Zhou",
+        "Haifeng Zhao",
+        "Bin Luo",
+        "Dengdi Sun"
+      ],
+      "journal": "Expert Systems with Applications",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.eswa.2026.135595",
+      "url": "https://doi.org/10.1016/j.eswa.2026.135595",
+      "category": "Expert Systems with Applications",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.eswa.2026.135586",
+      "title": "A graph reinforcement learning search framework for predicting fault chains in various scale power systems",
+      "authors": [
+        "Kehao Yang",
+        "Fei Xue",
+        "Tao Huang",
+        "Shaofeng Lu",
+        "Lin Jiang",
+        "Jieming Ma",
+        "Xiaoliang Wang"
+      ],
+      "journal": "Expert Systems with Applications",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.eswa.2026.135586",
+      "url": "https://doi.org/10.1016/j.eswa.2026.135586",
+      "category": "Expert Systems with Applications",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.energy.2026.143679",
+      "title": "Injection Rate Shaping with Switchable Needle Lift in a Marine Diesel Injector: Enabling Flexible Fuel Delivery",
+      "authors": [
+        "Jing Xu",
+        "Liyun Fan",
+        "Yingdi Dai",
+        "Gangao Lu",
+        "Bo Li",
+        "Yunpeng Wei"
+      ],
+      "journal": "Energy",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.energy.2026.143679",
+      "url": "https://doi.org/10.1016/j.energy.2026.143679",
+      "category": "Energy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.energy.2026.143513",
+      "title": "Technology diversification or charging redundancy: Resilient zero-emission bus system design under charging-site outages",
+      "authors": [
+        "Vahed Barzegari",
+        "Yasaman Dehqanpour",
+        "Georgy Taubkin"
+      ],
+      "journal": "Energy",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.energy.2026.143513",
+      "url": "https://doi.org/10.1016/j.energy.2026.143513",
+      "category": "Energy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tranpol.2026.104622",
+      "title": "The IMO Net-Zero Framework and consumer prices in Japan: Evidence from the container-freight channel",
+      "authors": [
+        "Takuma Matsuda",
+        "Seijiro Morimoto"
+      ],
+      "journal": "Transport Policy",
+      "date": "2026-12-23",
+      "abstract": "Is maritime decarbonization inflationary? The IMO Net-Zero Framework would, if agreed, introduce the first global carbon pricing on international shipping. However, there are concerns that it would raise consumer prices in import-dependent economies. We examine the validity of such concerns by analyzing the impacts of the framework on consumer prices in Japan through the container-freight channel. Using quarterly data from 1997 to 2025, we estimate a two-stage autoregressive distributed lag (ARDL) model that links container freight rates, the exchange rate, and producer prices to import prices, and import prices to core and headline consumer prices. We then convert the framework’s contribution costs into a freight-rate increase using container freight-rate elasticities based on the literature. Under the conservative high-cost calibration, the core CPI level would rise by 0.085% (8.5 basis points) under our benchmark level specification, consistent with a permanent cost shift, and by 0.030% under the conservative first-difference alternative, with point estimates of 0.016%–0.16% across specifications, roughly an order of magnitude below the estimated imported inflation associated with the yen’s 2022–2024 depreciation. The estimates are imprecise, with confidence intervals spanning zero: exchange-rate movements, not container freight rates, dominate Japan’s imported inflation.",
+      "doi": "10.1016/j.tranpol.2026.104622",
+      "url": "https://doi.org/10.1016/j.tranpol.2026.104622",
+      "category": "Transport Policy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tranpol.2026.104648",
+      "title": "Generative AI for maritime supply chain resilience under geopolitical uncertainty: A scenario-adaptive fuzzy cognitive map approach",
+      "authors": [
+        "Bingmei Gu",
+        "Yaqing Shu",
+        "Liqian Yang"
+      ],
+      "journal": "Transport Policy",
+      "date": "2026-12-23",
+      "abstract": "",
+      "doi": "10.1016/j.tranpol.2026.104648",
+      "url": "https://doi.org/10.1016/j.tranpol.2026.104648",
+      "category": "Transport Policy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tra.2026.105420",
+      "title": "The same answer. The persistence of speed in transport planning",
+      "authors": [
+        "Guenter Emberger",
+        "Michał Suchanek"
+      ],
+      "journal": "Transportation Research Part A: Policy and Practice",
+      "date": "2026-12-22",
+      "abstract": "",
+      "doi": "10.1016/j.tra.2026.105420",
+      "url": "https://doi.org/10.1016/j.tra.2026.105420",
+      "category": "Transportation Research Part A: Policy and Practice",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trb.2026.103665",
+      "title": "Integrated train scheduling and dynamic pricing with endogenous demand under uncertainty: A machine learning-enhanced Benders decomposition approach",
+      "authors": [
+        "Yahan Lu",
+        "Dongyang Xia",
+        "Shadi Sharif Azadeh"
+      ],
+      "journal": "Transportation Research Part B: Methodological",
+      "date": "2026-12-22",
+      "abstract": "Dynamic pricing has become an important instrument for managing congestion in urban rail transit systems. Fare incentives can fundamentally reshape the time-varying demand profile by influencing passengers’ arrival time choices at their origin stations. This creates a strong interaction between pricing decisions and supply-side operational decisions, such as train scheduling, particularly under demand uncertainty. However, integrated optimization models that explicitly capture such endogenous demand patterns remain limited, because they substantially increase computational complexity and make the resulting stochastic programs difficult to solve efficiently by conventional exact algorithms. In this paper, we study an integrated train scheduling and dynamic pricing problem with endogenous demand under uncertainty, in which passengers can shift their arrival times at their origin stations in response to dynamic pricing. To explicitly capture passenger behavior, we incorporate an arrival time choice model with fare-dependent choice probabilities and exploit its structural properties to derive tractable constraints on feasible demand shifts. We formulate a stochastic optimization model with the objective of minimizing the expected passengers’ waiting time. To improve computational efficiency, we develop a novel machine learning-enhanced Benders decomposition (ML-enhanced BD) algorithm embedded in a branch-and-cut framework to solve the problem. The proposed approach builds on an improved BD framework that strategically incorporates the information of independent subproblems into the master problem and introduces a family of valid inequalities. To address the computational challenge arising from the large set of stochastic scenarios, we further incorporate two ML models into the generation process of Benders cuts at incumbent nodes. Extensive experiments show that the proposed integrated optimization approach can effectively reduce passengers’ waiting time relative to benchmark approaches with static pricing. The ML-enhanced BD algorithm generally outperforms both GUROBI and the improved BD without the ML component, achieving faster convergence.",
+      "doi": "10.1016/j.trb.2026.103665",
+      "url": "https://doi.org/10.1016/j.trb.2026.103665",
+      "category": "Transportation Research Part B: Methodological",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trc.2026.106236",
+      "title": "RiskMatrix-3D: Dual-risk controllable closed-loop testing for end-to-end autonomous driving based on 3D Gaussian splatting",
+      "authors": [
+        "An Min Xie",
+        "Haotian Shi",
+        "Jie Sun",
+        "Jian Sun"
+      ],
+      "journal": "Transportation Research Part C: Emerging Technologies",
+      "date": "2026-12-22",
+      "abstract": "",
+      "doi": "10.1016/j.trc.2026.106236",
+      "url": "https://doi.org/10.1016/j.trc.2026.106236",
+      "category": "Transportation Research Part C: Emerging Technologies",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trc.2026.106232",
+      "title": "SGTDM: A structured game-theoretic decision model for interactive lane-change decision-making in mixed traffic environments",
+      "authors": [
+        "Xinyue Liu",
+        "Fanlin Meng",
+        "Xiao‐Jun Zeng"
+      ],
+      "journal": "Transportation Research Part C: Emerging Technologies",
+      "date": "2026-12-22",
+      "abstract": "Lane-change decision-making in mixed traffic is a key challenge for autonomous driving (AD) due to the complex interactions involved. Game-theoretic approaches offer a principled way to model such interactions, but much existing work relies on fixed utility weights and deterministic equilibria, which limit their adaptability and behavioural realism under changing traffic conditions. To address this limitation, we propose SGTDM, a Structured Game-Theoretic Decision Model for interactive lane-change decision-making in mixed traffic. SGTDM combines an interpretable payoff decomposition with data-driven context adaptation and differentiable game-theoretic reasoning. Specifically, the payoff is decomposed into safety, efficiency, comfort, and risk-related terms with clear physical meaning. A lightweight gating encoder switches the weight of each term according to the local traffic context, and a Quantal Response Equilibrium (QRE) solver produces smooth bounded-rational mixed strategies that are fully differentiable for end-to-end optimisation. We evaluate SGTDM on the highD and Next Generation Simulation (NGSIM) highway trajectory datasets by jointly modelling ego lane-change decisions and target-lane rear vehicle (hereafter, the rear vehicle) responses. The context gate is the decisive component, and the learned weights are physically interpretable. A supervised network with identical inputs is more accurate in-domain, but SGTDM is markedly more robust when transferred from NGSIM to highD and in closed-loop deployment. We further deploy the learned policies in closed-loop simulations in Simulation of Urban MObility (SUMO) calibrated from highD-like and NGSIM-like freeway scenarios. SGTDM drives collision-free with safety, efficiency, and comfort comparable to SUMO’s default lane-change model, whereas the supervised policy fails to change lanes in the NGSIM-like scenarios. These results suggest that structured and context-adaptive game-theoretic reasoning provides an interpretable and robust framework for autonomous lane-change decision-making in mixed highway traffic.",
+      "doi": "10.1016/j.trc.2026.106232",
+      "url": "https://doi.org/10.1016/j.trc.2026.106232",
+      "category": "Transportation Research Part C: Emerging Technologies",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trc.2026.106233",
+      "title": "GASP: A graph attention-based semi-Markov policy for closed-loop adversarial scenario generation in autonomous vehicle safety testing",
+      "authors": [
+        "Meng Zhang",
+        "Dandan Shen",
+        "Ying Gao",
+        "Jiatong Xu",
+        "Ruini Zhang",
+        "Zhigang Xu"
+      ],
+      "journal": "Transportation Research Part C: Emerging Technologies",
+      "date": "2026-12-22",
+      "abstract": "",
+      "doi": "10.1016/j.trc.2026.106233",
+      "url": "https://doi.org/10.1016/j.trc.2026.106233",
+      "category": "Transportation Research Part C: Emerging Technologies",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trd.2026.105790",
+      "title": "Willingness to pay for fast charging attributes on long-distance electric vehicle trips",
+      "authors": [
+        "Lu Dong",
+        "Scott Hardman",
+        "David S. Bunch",
+        "Stefan Lindhard Mabit",
+        "Debapriya Chakraborty"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-12-22",
+      "abstract": "",
+      "doi": "10.1016/j.trd.2026.105790",
+      "url": "https://doi.org/10.1016/j.trd.2026.105790",
+      "category": "Transportation Research Part D: Transport and Environment",
+      "cited_by_count": 2
+    },
+    {
+      "id": "10.1016-j.trd.2026.105805",
+      "title": "Equity-aware, freight-integrated multi-agent simulation to evaluate truck traffic exposure across population segments",
+      "authors": [
+        "Farnoosh Namdarpour",
+        "Xiyuan Ren",
+        "Haggai Davis",
+        "Yang Hai",
+        "Brian Yueshuai He",
+        "Joseph Y.J. Chow",
+        "Kaan M. A. Özbay"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-12-22",
+      "abstract": "",
+      "doi": "10.1016/j.trd.2026.105805",
+      "url": "https://doi.org/10.1016/j.trd.2026.105805",
+      "category": "Transportation Research Part D: Transport and Environment",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trd.2026.105797",
+      "title": "Resilience-based recovery of port service routes after disruptions in global container shipping",
+      "authors": [
+        "Yuhao Cao",
+        "Xuri Xin",
+        "Yuanjun Feng",
+        "Xuan Lu",
+        "Xinjian Wang",
+        "Jin Wang",
+        "Ran Yan",
+        "Xiuju Fu",
+        "Robyn Pyne",
+        "Zaili Yang"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-12-22",
+      "abstract": "Disruptions at ports can impair service connectivity and network-wide performance across the Global Container Shipping Network (GCSN). To support resilience-based port-centric recovery planning, this study introduces the Port Service Route Recovery Problem (PSRRP), which optimises the timing and sequence of disrupted port-to-port service reconnections to maximise cumulative functional resilience. To solve the PSRRP at scale, this study develops a hybrid solution framework integrating heuristic initialisation with Benders decomposition, separating binary reconnection scheduling from period-specific flow evaluation. Experiments on a data-driven GCSN and three historically motivated disruption cases show that the solution framework outperforms seven recovery benchmark strategies. Results further reveal distinct recovery dynamics: demand satisfaction can be restored by reconnecting a small set of critical services, whereas overall throughput requires broader route coverage. This study offers a theoretically new and practically insightful decision-support perspective to facilitate service reconnections, operational recovery, and resilience restoration against systemic disruptions in the GCSN.",
+      "doi": "10.1016/j.trd.2026.105797",
+      "url": "https://doi.org/10.1016/j.trd.2026.105797",
+      "category": "Transportation Research Part D: Transport and Environment",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trd.2026.105800",
+      "title": "Charging allocation for battery-electric heavy-duty vehicles: A carrier-provider equilibrium model",
+      "authors": [
+        "Wanrong Hu",
+        "Denissa Sari Darmawi Purba",
+        "Constantinos Antoniou",
+        "Yusak Octavius Susilo"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-12-22",
+      "abstract": "Road freight decarbonization can be advanced through battery-electric trucks (BETs) that preserve freight-system operating efficiency. However, charging remains a strategic bottleneck where technical feasibility, investment, stakeholder coordination, corridor demand, and infrastructure conditions cannot be separated. We develop a corridor-level carrier-provider equilibrium model for BET charging-facility allocation, integrating plug-in charging, battery swapping, and electric road systems (ERS). The model jointly represents carrier cost, provider pricing and capacity decisions, queueing dynamics, and hours-of-service (HoS) regulation. We apply the model to the Bavaria-Austria region. The analysis based on the 2026 freight demand case resulted in a mixed charging system, with plug-in charging serving 78% of electric freight trips and swapping serving 22%. Allocation performance is corridor-specific: plug-in charging performs better on many corridors, while swapping becomes valuable for high-utilization or fast-turnaround operations. The findings highlight that policy design should support corridor-specific charging portfolios that align charging technologies with freight operations.",
+      "doi": "10.1016/j.trd.2026.105800",
+      "url": "https://doi.org/10.1016/j.trd.2026.105800",
+      "category": "Transportation Research Part D: Transport and Environment",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tre.2026.105441",
+      "title": "Logistics-oriented servitization and diversification: boundary conditions of the competitive environment",
+      "authors": [
+        "Weihua Liu",
+        "Chaolun Yuan",
+        "Zhaohui Wu",
+        "Shangsong Long",
+        "Hing Kai Chan"
+      ],
+      "journal": "Transportation Research Part E: Logistics and Transportation Review",
+      "date": "2026-12-22",
+      "abstract": "",
+      "doi": "10.1016/j.tre.2026.105441",
+      "url": "https://doi.org/10.1016/j.tre.2026.105441",
+      "category": "Transportation Research Part E: Logistics and Transportation Review",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tre.2026.105460",
+      "title": "Geopolitical stress testing of dual maritime chokepoint shocks in container shipping networks",
+      "authors": [
+        "Enna Hirata",
+        "Kevin X. Li"
+      ],
+      "journal": "Transportation Research Part E: Logistics and Transportation Review",
+      "date": "2026-12-22",
+      "abstract": "This paper develops an applied logistics stress‑testing framework to quantify the exposure of global container shipping networks to simultaneous maritime chokepoint disruptions, motivated by the early-2026 crisis that closed the Strait of Hormuz while destabilizing the Red Sea–Suez corridor. The framework combines a static linear-programming (LP) assignment model with impact‑focused resilience indicators: demand served, unserved TEU volumes, market-specific generalized cost per TEU, and corridor‑level flow concentration measured by the Herfindahl-Hirschman index (HHI). These indicators are calibrated from public carrier advisories and trade data. Three findings emerge. First, a Red Sea disruption alone raises total generalized costs by 17% while Asia–Europe demand remains fully served via the Cape, but it saturates Cape–Gulf capacity. Second, a Hormuz closure is a capacity shock: Gulf service is capped by gateway capacity outside the Strait, and only about 40% of modeled demand can be served under either the Hormuz-only or the dual-chokepoint scenario. Third, the dual shock adds no further loss of volume, but it is super-additive in the unit cost of the Gulf cargo still served when a Red Sea-side gateway such as Jeddah is available, because that fallback then survives only through a long Cape–Suez detour. Pre-committed corridor diversification improves dual-shock service in proportion to the capacity it reserves (from 40% to 49% at a 15% commitment), at a baseline cost premium that varies roughly eightfold with the chosen path. The results identify gateway capacity outside the Strait, rather than rerouting cost, as the binding determinant of dual-chokepoint severity.",
+      "doi": "10.1016/j.tre.2026.105460",
+      "url": "https://doi.org/10.1016/j.tre.2026.105460",
+      "category": "Transportation Research Part E: Logistics and Transportation Review",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.eswa.2026.135570",
+      "title": "GAD–MixerCSeg: A gradient–aware and siamese multi–scale fusion network for precise pavement crack segmentation",
+      "authors": [
+        "Haiyan Zhang",
+        "Pengyu Zhu",
+        "Zhilong Ge",
+        "Zining Zhao",
+        "Chao Tian",
+        "Yuanyuan Wang",
+        "Guxue Gao"
+      ],
+      "journal": "Expert Systems with Applications",
+      "date": "2026-12-22",
+      "abstract": "",
+      "doi": "10.1016/j.eswa.2026.135570",
+      "url": "https://doi.org/10.1016/j.eswa.2026.135570",
+      "category": "Expert Systems with Applications",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tranpol.2026.104644",
+      "title": "Reflagging and the geography of ship recycling: Evidence from global dismantling records",
+      "authors": [
+        "Jihong Chen",
+        "Mengtong Chen",
+        "Jiaxin Zhou",
+        "Aoyu Li",
+        "Siyang She",
+        "Yue Zhong",
+        "Jiawei Qu",
+        "Jianghao Xu"
+      ],
+      "journal": "Transport Policy",
+      "date": "2026-12-22",
+      "abstract": "",
+      "doi": "10.1016/j.tranpol.2026.104644",
+      "url": "https://doi.org/10.1016/j.tranpol.2026.104644",
+      "category": "Transport Policy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tra.2026.105426",
+      "title": "Transforming global trade through Infrastructure: Evidence from the China-Laos railway and its impact on Cross-Border e-commerce",
+      "authors": [
+        "Yang Liu",
+        "Shixuan Tong",
+        "Wei Liu"
+      ],
+      "journal": "Transportation Research Part A: Policy and Practice",
+      "date": "2026-12-21",
+      "abstract": "This study investigates the transformative role of modern cross-border transportation infrastructure in reshaping trade dynamics, with a focus on digital trade. Using the China-Laos Railway’s opening as a quasi-natural experiment, we examine how improved logistics efficiency and market accessibility foster the growth of cross-border e-commerce. Leveraging province-level monthly data from 2018 to 2023 and employing a multi-period difference-in-differences (DID) framework, supplemented by CSDID and PSM-DID methods, our analysis reveals that the railway’s launch, particularly through the “Lancang-Mekong Express + Cross-Border E-Commerce” multimodal transport model, has significantly accelerated e-commerce growth. The findings remain robust even after conducting extensive sensitivity analyses. Mechanism analyses indicate that the railway promotes CBEC by enhancing logistics efficiency and is positively moderated by market accessibility, effectively lowering the productivity threshold for internationalization. This study extends heterogeneous firm trade theory by demonstrating the critical complementarity between “hard” transport infrastructure and “soft” digital platforms. The findings suggest that integrating rail networks with digital trade ecosystems is essential for fostering inclusive regional economic integration.",
+      "doi": "10.1016/j.tra.2026.105426",
+      "url": "https://doi.org/10.1016/j.tra.2026.105426",
+      "category": "Transportation Research Part A: Policy and Practice",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tra.2026.105425",
+      "title": "The economics of altitude: congestion, safety, and route choice in urban air mobility networks",
+      "authors": [
+        "Changmin Jiang"
+      ],
+      "journal": "Transportation Research Part A: Policy and Practice",
+      "date": "2026-12-21",
+      "abstract": "",
+      "doi": "10.1016/j.tra.2026.105425",
+      "url": "https://doi.org/10.1016/j.tra.2026.105425",
+      "category": "Transportation Research Part A: Policy and Practice",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tra.2026.105427",
+      "title": "Free transit and cleaner air: evidence from two rounds of short-term fare-free public transport policies",
+      "authors": [
+        "Yuchen Hu",
+        "Jian Chen"
+      ],
+      "journal": "Transportation Research Part A: Policy and Practice",
+      "date": "2026-12-21",
+      "abstract": "",
+      "doi": "10.1016/j.tra.2026.105427",
+      "url": "https://doi.org/10.1016/j.tra.2026.105427",
+      "category": "Transportation Research Part A: Policy and Practice",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tra.2026.105421",
+      "title": "Beyond the rain penalty: Compound weather effects on bus ridership in a Chinese prefecture-level city",
+      "authors": [
+        "Jian Bo Zhao",
+        "Hiroe Ando",
+        "Toshiyuki Yamamoto"
+      ],
+      "journal": "Transportation Research Part A: Policy and Practice",
+      "date": "2026-12-21",
+      "abstract": "Adverse weather is a well-documented deterrent to public transport use, yet most studies model weather dimensions as additive and independent, rarely combine hourly and route-level analyses, and draw primarily from cities with rail alternatives. This study analyzes 561 days of smart card data, covering 29.1 million boardings across 101 routes in Dezhou, a Chinese prefecture-level city with no rail transit, combined with a 14-point gridded weather network. Negative binomial models estimated at the system, hourly, and route levels incorporate a multi-dimensional weather specification. A systematic screening of ten pairwise weather interactions under multiple-testing correction identifies rainfall and cloud cover as the sole significant compound pair. Once this interaction is included, rainfall alone no longer predicts ridership, while the compound rain-cloud interaction is strongly significant ( p < 0.001). Under heavy cloud cover, each millimeter of rain reduces ridership by 0.74%, but the same rain under clear skies has no measurable effect. Temperature nonlinearity and humidity contribute further independent dimensions. The compound effect is temporally structured, with early-morning hours responding to rainfall directly and the interaction peaking in the afternoon. Among multi-hour rain events, post-rain ridership remains at 88% of the fair-weather baseline with no compensating rebound. Spatially, the compound interaction exhibits a strong gradient ( r = −0.46, p < 0.001), while rainfall alone shows none. These findings reframe the conventional rain penalty as a “gray rainy day penalty” that is temporally concentrated in afternoon off-peak hours and spatially concentrated on peripheral routes where outdoor exposure is likely greatest.",
+      "doi": "10.1016/j.tra.2026.105421",
+      "url": "https://doi.org/10.1016/j.tra.2026.105421",
+      "category": "Transportation Research Part A: Policy and Practice",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trd.2026.105808",
+      "title": "How commute dissonance and perceived alternatives shape commute satisfaction",
+      "authors": [
+        "Suhail Asghar",
+        "Xiang “Jacob” Yan",
+        "Sofia M. Vidalis"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-12-21",
+      "abstract": "",
+      "doi": "10.1016/j.trd.2026.105808",
+      "url": "https://doi.org/10.1016/j.trd.2026.105808",
+      "category": "Transportation Research Part D: Transport and Environment",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trd.2026.105793",
+      "title": "E-biking in Switzerland: Mode substitution and carbon emission reductions",
+      "authors": [
+        "Thomas Götschi",
+        "Beat Hintermann",
+        "Jakob Roth",
+        "Laura Schwab",
+        "Adrian Meister",
+        "Lucas Meyer de Freitas",
+        "Kay Werner Axhausen"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-12-21",
+      "abstract": "In the E-Biking in Switzerland (EBIS) study we estimate the CO 2 emission reductions associated with E-biking. We combine GPS-tracked trip and survey data with mode-specific emission factors and the 2021 Swiss Mobility and Transport Microcensus (MTMC). We derive net emission reduction factors per E-bike kilometer by comparing observed E-bike trips with their substituted past modes, and reweight the EBIS sample to match the MTMC distribution of bicycle trips by E-bike type, sex, age group, and trip distance. We find that E-bikes substitute for conventional cycling, driving, and public transport in roughly equal shares by trip count. On average, E-bike trips have emissions that are 42 g CO 2 /km lower than the reported alternatives. Applied to current Swiss travel behavior, this implies annual savings of about 23,112 tonnes of CO 2 , equivalent to a reduction of 0.28% of land-transport emissions from trips shorter than 50 km. Scenario calculations illustrate substantially larger reductions under various higher E-bike uptake scenarios.",
+      "doi": "10.1016/j.trd.2026.105793",
+      "url": "https://doi.org/10.1016/j.trd.2026.105793",
+      "category": "Transportation Research Part D: Transport and Environment",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tre.2026.105456",
+      "title": "A structured reinforcement learning approach for dynamic surplus-deficit matching problem",
+      "authors": [
+        "Wenxiang Peng",
+        "Xiangsheng Chen",
+        "Zhaojie Xue",
+        "Xintong Dai",
+        "Rui Chen"
+      ],
+      "journal": "Transportation Research Part E: Logistics and Transportation Review",
+      "date": "2026-12-21",
+      "abstract": "",
+      "doi": "10.1016/j.tre.2026.105456",
+      "url": "https://doi.org/10.1016/j.tre.2026.105456",
+      "category": "Transportation Research Part E: Logistics and Transportation Review",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tranpol.2026.104627",
+      "title": "Coordinating new energy vehicle battery-swapping infrastructure deployment: Strategy diffusion, policy incentives, and transport energy-service governance",
+      "authors": [
+        "Xiaoping Wu",
+        "Wenxin Ma",
+        "Yiyan Liang",
+        "Xin Guo",
+        "Xiaoning Zhu",
+        "叶展"
+      ],
+      "journal": "Transport Policy",
+      "date": "2026-12-21",
+      "abstract": "",
+      "doi": "10.1016/j.tranpol.2026.104627",
+      "url": "https://doi.org/10.1016/j.tranpol.2026.104627",
+      "category": "Transport Policy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tra.2026.105428",
+      "title": "Travel satisfaction is a constraint for perceived accessibility: evidence from demand-responsive transport using necessary condition analysis",
+      "authors": [
+        "Alexandre Borisovich Sukhov",
+        "Lars E. Olsson",
+        "Margareta Friman"
+      ],
+      "journal": "Transportation Research Part A: Policy and Practice",
+      "date": "2026-12-20",
+      "abstract": "This study examines the relationship between perceived accessibility (PAC) and travel satisfaction (STS) in demand-responsive transport (DRT) by using survey data from 1,206 users in Sweden. While previous research has documented positive associations between perceived accessibility and travel satisfaction in conventional public transport, it remains unclear whether and how these constructs are causally linked in flexible transport contexts. Specifically, we examine whether STS and PAC exhibit necessary relationships. By applying Necessary Condition Analysis (NCA), we demonstrate that the relationship between PAC and STS is asymmetric. Higher perceived accessibility is positively associated with higher travel satisfaction, but travel satisfaction emerges as a constraint for high perceived accessibility. In other words, users who perceive DRT as enabling their desired lifestyle tend to report higher satisfaction, yet without a baseline level of satisfactory travel experiences, high perceived accessibility cannot occur. STS, capturing both cognitive evaluations of service quality and affective responses during travel, is therefore necessary condition for perceived accessibility. These results advance theoretical understanding of PAC by identifying its experiential constraints and provide practitioners with a necessity-based framework for detecting user experience bottlenecks that must be addressed to improve demand-responsive transport.",
+      "doi": "10.1016/j.tra.2026.105428",
+      "url": "https://doi.org/10.1016/j.tra.2026.105428",
+      "category": "Transportation Research Part A: Policy and Practice",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tra.2026.105411",
+      "title": "Spatially competing with or complementary to conventional public transport? Exploring the spatial distribution of customized bus services in Shenzhen, China",
+      "authors": [
+        "Rong Zheng",
+        "Donggen Wang"
+      ],
+      "journal": "Transportation Research Part A: Policy and Practice",
+      "date": "2026-12-19",
+      "abstract": "Customized bus, a form of demand-responsive transport, has gained increasing popularity in recent years for its advantages in flexibility over conventional buses. Previous studies have examined the factors associated with the usage and survival of customized bus services. Surprisingly, there is not much understanding about the distribution patterns of customized bus services and how customized buses are spatially competing with or complementary to conventional public transport. To address this knowledge gap, we collected data on the built environment and socioeconomic features of the surrounding area of stops and routes of customized bus services in Shenzhen. We employed two-part hurdle models with eigenvector-based spatial filtering and fractional regression models to examine multiple dimensions of customized bus distribution, including route availability and intensity, spatial complementarity with conventional public transit, and the share of pickup points that have access to conventional bus facilities. Our results show that customized bus services are primarily distributed in areas where conventional bus or metro services are already available. However, they are also mainly spatially complementary to conventional bus and metro services, suggesting that they have the potential to fill market niches left by conventional public transit. In urban areas, company concentration is positively associated with both the presence and number of customized bus routes, whereas housing prices are positively associated with the number of routes in areas where customized bus services are already present. In suburban regions, areas with more schools and lower housing prices are associated with the distribution of customized bus services. Moreover, the negative association between housing prices and the distribution of customized bus services is stronger in places with lower population density and weaker conventional public transit provision in suburban areas. These findings highlight urban-suburban differences in the distribution of customized bus services and suggest that such services may play a spatially complementary role in suburban areas characterized by relatively lower housing prices and more limited conventional public transport provision. These results not only provide insights into the spatial patterns of customized bus services, particularly their spatial relationships with other public transit services, but also indicate possible concerns for spatial equity in public transportation.",
+      "doi": "10.1016/j.tra.2026.105411",
+      "url": "https://doi.org/10.1016/j.tra.2026.105411",
+      "category": "Transportation Research Part A: Policy and Practice",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tra.2026.105415",
+      "title": "Pathways to transportation decarbonization planning in U.S. metropolitan areas: Evidence from state- and regional-level climate action plans",
+      "authors": [
+        "Yufei Wang",
+        "Shengxiao (Alex) Li",
+        "Lauren Ames Fischer"
+      ],
+      "journal": "Transportation Research Part A: Policy and Practice",
+      "date": "2026-12-19",
+      "abstract": "",
+      "doi": "10.1016/j.tra.2026.105415",
+      "url": "https://doi.org/10.1016/j.tra.2026.105415",
+      "category": "Transportation Research Part A: Policy and Practice",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tre.2026.105458",
+      "title": "Optimizing value-weighted continuous utility in electric vehicle routing: balancing cost and customer heterogeneity with multiple time windows",
+      "authors": [
+        "Huai Tian",
+        "Wenzhu Liao"
+      ],
+      "journal": "Transportation Research Part E: Logistics and Transportation Review",
+      "date": "2026-12-19",
+      "abstract": "",
+      "doi": "10.1016/j.tre.2026.105458",
+      "url": "https://doi.org/10.1016/j.tre.2026.105458",
+      "category": "Transportation Research Part E: Logistics and Transportation Review",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tranpol.2026.104641",
+      "title": "Modelling shared electric mobility adoption: Insights from hybrid latent-class and latent-variable approach",
+      "authors": [
+        "Janak Parmar",
+        "Paolo Delle Site",
+        "Dilum Abeyakone Dissanayake"
+      ],
+      "journal": "Transport Policy",
+      "date": "2026-12-19",
+      "abstract": "Shared electric mobility services (SEMS), such as shared e-cars, e-bikes and e-scooters, can help reduce car commuting, but their contribution depends on which modes they replace. The present study examines which commuters would use SEMS and which modes they would replace. Stated-preference data from 726 licensed car and public-transport commuters in six English city regions were analysed with a hybrid latent-class and latent-variable model, estimated jointly on three experiments covering short commutes, long commutes and access to public transport. Mode-use habit, measured as the automaticity of the usual commute mode, explains class membership, while six attitudinal constructs entered choice utility of SEMS modes. The model identifies two classes: Class 1 makes more balanced choices between car and public transport, whereas Class 2 makes more car-dominant choices. Stronger habit is associated with Class 2 membership among car drivers. Car-dependent scepticism and perceived risk reduce the attractiveness of shared modes in both classes, while positive attitudes are more relevant to Class 1. Substitution analysis predicts that car-oriented group chooses SEMS more often, mostly as shared e-cars, whereas a larger share of the SEMS demand of Class 1 comes from public transport. Shared micromobility used for access/egress trips replaces walking significantly. The findings highlight policy priorities that includes targeting shift from car-use, improving vehicle access and ensuring reliable public-transport connections.",
+      "doi": "10.1016/j.tranpol.2026.104641",
+      "url": "https://doi.org/10.1016/j.tranpol.2026.104641",
+      "category": "Transport Policy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tranpol.2026.104635",
+      "title": "Competitive international shipments, delivery reliability and export growth: Testing country-level moderation across seven LPI waves",
+      "authors": [
+        "Mahmoud Ramadan Barakat",
+        "Jilan A. Keshta"
+      ],
+      "journal": "Transport Policy",
+      "date": "2026-12-18",
+      "abstract": "",
+      "doi": "10.1016/j.tranpol.2026.104635",
+      "url": "https://doi.org/10.1016/j.tranpol.2026.104635",
+      "category": "Transport Policy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tranpol.2026.104637",
+      "title": "What predicts urban traffic congestion? An interpretable machine learning analysis of structural and behavioral correlates across four major U.S. cities",
+      "authors": [
+        "Omid Mansourihanis",
+        "Xuantong Wang"
+      ],
+      "journal": "Transport Policy",
+      "date": "2026-12-18",
+      "abstract": "",
+      "doi": "10.1016/j.tranpol.2026.104637",
+      "url": "https://doi.org/10.1016/j.tranpol.2026.104637",
+      "category": "Transport Policy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tranpol.2026.104640",
+      "title": "Fine-grained coupling of micromobility demand and infrastructure supply: a framework built on publicly accessible data for data-scarce cities",
+      "authors": [
+        "Mudit Verma",
+        "Agnivesh Pani"
+      ],
+      "journal": "Transport Policy",
+      "date": "2026-12-18",
+      "abstract": "",
+      "doi": "10.1016/j.tranpol.2026.104640",
+      "url": "https://doi.org/10.1016/j.tranpol.2026.104640",
+      "category": "Transport Policy",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trb.2026.103659",
+      "title": "Spatial ordered probit model with heteroscedastic skewed errors and exogenous spillovers",
+      "authors": [
+        "Hyunjun Hwang",
+        "Chandra R. Bhat"
+      ],
+      "journal": "Transportation Research Part B: Methodological",
+      "date": "2026-12-17",
+      "abstract": "",
+      "doi": "10.1016/j.trb.2026.103659",
+      "url": "https://doi.org/10.1016/j.trb.2026.103659",
+      "category": "Transportation Research Part B: Methodological",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.tre.2026.105451",
+      "title": "Planning truck platooning with system stability and multiple-time platooning possibilities: Models and solution algorithms",
+      "authors": [
+        "Danesh Hosseinpanahi",
+        "Bo Zou"
+      ],
+      "journal": "Transportation Research Part E: Logistics and Transportation Review",
+      "date": "2026-12-17",
+      "abstract": "Truck platooning uses connected vehicle technologies to reduce aerodynamic drag and improve fuel efficiency. While previous studies focus on centralized platooning planning, simultaneous consideration of system stability arising from individual truck preferences and trucks platooning multiple times during their trips has not been examined despite their practical relevance. In this study, we fill this gap by investigating the problem of optimal truck platooning planning that maximizes social welfare subject to maximum system stability characterized by the minimum number of blocking pairs. We develop multiple mixed-integer linear programs (MILPs) to mathematically express this problem, along with multiple tailored solution methods including those based on Lagrangian relaxation and alternating direction method of multipliers (ADMM). The MILPs and the solution methods are implemented in small hypothetical and larger regional networks. Attempts are also made to relax some of the assumptions, to investigate how the modeling process will adapt and the results will change. A number of computational and operational insights are obtained, which lend support for simultaneous implementation of maximizing system stability and allowing multiple-time truck platooning in practice.",
+      "doi": "10.1016/j.tre.2026.105451",
+      "url": "https://doi.org/10.1016/j.tre.2026.105451",
+      "category": "Transportation Research Part E: Logistics and Transportation Review",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trb.2026.103661",
+      "title": "Robust charging station location and routing-scheduling for electric modular autonomous units",
+      "authors": [
+        "Dongyang Xia",
+        "Lixing Yang",
+        "Yahan Lu",
+        "Shadi Sharif Azadeh"
+      ],
+      "journal": "Transportation Research Part B: Methodological",
+      "date": "2026-12-16",
+      "abstract": "",
+      "doi": "10.1016/j.trb.2026.103661",
+      "url": "https://doi.org/10.1016/j.trb.2026.103661",
+      "category": "Transportation Research Part B: Methodological",
+      "cited_by_count": 5
+    },
+    {
+      "id": "10.1016-j.trb.2026.103660",
+      "title": "A flexible multinomial YJ-based model with non-normal random coefficients and non-normal Kernel error terms",
+      "authors": [
+        "Chandra R. Bhat",
+        "Dale Robbennolt"
+      ],
+      "journal": "Transportation Research Part B: Methodological",
+      "date": "2026-12-14",
+      "abstract": "",
+      "doi": "10.1016/j.trb.2026.103660",
+      "url": "https://doi.org/10.1016/j.trb.2026.103660",
+      "category": "Transportation Research Part B: Methodological",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trb.2026.103657",
+      "title": "Exact methods and an iterative heuristic for the carrier-vehicle traveling salesman problem with moving targets",
+      "authors": [
+        "Shanshan Zhou",
+        "Yantong Li",
+        "Zheng Wang",
+        "Jiuh‐Biing Sheu"
+      ],
+      "journal": "Transportation Research Part B: Methodological",
+      "date": "2026-12-11",
+      "abstract": "",
+      "doi": "10.1016/j.trb.2026.103657",
+      "url": "https://doi.org/10.1016/j.trb.2026.103657",
+      "category": "Transportation Research Part B: Methodological",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trb.2026.103658",
+      "title": "Scheduled service network design under demand uncertainty: A distributionally robust optimization approach based on Wasserstein distance",
+      "authors": [
+        "Zhiqing Ding",
+        "Haoyue Liu",
+        "Daniel Zhuoyu Long",
+        "Yongsen Zang",
+        "Mingyao Qi"
+      ],
+      "journal": "Transportation Research Part B: Methodological",
+      "date": "2026-12-10",
+      "abstract": "",
+      "doi": "10.1016/j.trb.2026.103658",
+      "url": "https://doi.org/10.1016/j.trb.2026.103658",
+      "category": "Transportation Research Part B: Methodological",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trb.2026.103655",
+      "title": "Path-based incentives for multimodal networks under multiclass traffic assignment",
+      "authors": [
+        "Jason Lu",
+        "Xingpeng Xia",
+        "Sina Bahrami",
+        "Neda Masoud"
+      ],
+      "journal": "Transportation Research Part B: Methodological",
+      "date": "2026-12-10",
+      "abstract": "",
+      "doi": "10.1016/j.trb.2026.103655",
+      "url": "https://doi.org/10.1016/j.trb.2026.103655",
+      "category": "Transportation Research Part B: Methodological",
+      "cited_by_count": 1
+    },
+    {
+      "id": "10.1016-j.trb.2026.103654",
+      "title": "Fleet sizing and pricing for a mixed AV-HV ride-hailing platform under fulfillment requirements",
+      "authors": [
+        "Xiaonan Li",
+        "Xiaoning Zhang",
+        "H.M. Zhang"
+      ],
+      "journal": "Transportation Research Part B: Methodological",
+      "date": "2026-12-09",
+      "abstract": "",
+      "doi": "10.1016/j.trb.2026.103654",
+      "url": "https://doi.org/10.1016/j.trb.2026.103654",
+      "category": "Transportation Research Part B: Methodological",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1016-j.trb.2026.103656",
+      "title": "Load balancing in offline and online truck routing under user heterogeneity",
+      "authors": [
+        "Tanvir Ibna Kaisar",
+        "Maged M. Dessouky",
+        "Nelson A. Uhan"
+      ],
+      "journal": "Transportation Research Part B: Methodological",
+      "date": "2026-12-07",
+      "abstract": "",
+      "doi": "10.1016/j.trb.2026.103656",
+      "url": "https://doi.org/10.1016/j.trb.2026.103656",
+      "category": "Transportation Research Part B: Methodological",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1109-tits.2026.3754616",
+      "title": "Scanning the Issue",
+      "authors": [
+        "Simona Sacone"
+      ],
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "date": "2026-12-01",
+      "abstract": "Summary form only: Abstracts of articles presented in this issue of the publication.",
+      "doi": "10.1109/tits.2026.3754616",
+      "url": "https://doi.org/10.1109/tits.2026.3754616",
+      "category": "IEEE Transactions on Intelligent Transportation Systems",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1109-tits.2026.3724947",
+      "title": "Adaptive Differential Privacy-Enabled Federated Learning in Intelligent Transportation System",
+      "authors": [
+        "Zounkaraneni Ngoupayou Limbepe",
+        "Keke Gai",
+        "Jing Hu Yu",
+        "Shuo Wang",
+        "Liehuang Zhu",
+        "Weizhi Meng"
+      ],
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "date": "2026-11-27",
+      "abstract": "Federated Learning (FL) has shown significant potential for enabling privacy-preserving traffic optimization in Intelligent Transportation Systems (ITSs) by facilitating decentralized machine Learning model training without sharing the raw data. However, FL is vulnerable to privacy breaches and consequently needs further reinforcement to optimize both privacy protection and model performance in ITSs. Standard Differential Privacy-enabled FL (DP-FL) methods often apply static noise, leading to less-than-ideal privacy-utility trade-offs. This work introduces Fed-ADP, a FL approach with Adaptive Differential Privacy (ADP) that enables real-time traffic signal optimization while ensuring strong privacy guarantees and enhanced model utility, by applying adaptive DP to train models on local traffic data from roadside units. Fed-ADP includes three main mechanisms, Real-time Sensitivity Assessment, Dynamic Noise Adjustment, and Privacy Budget Management, to dynamically adjust privacy guarantees based on real-time assessments of the sensitivity and model accuracy requirements in ITSs. Our experimental validation on MNIST, Fashion-MNIST, and CIFAR-10 datasets under both IID and non-IID demonstrated that Fed-ADP outperformed state-of-the-art DP-FL methods in terms of accuracy, privacy protection, and scalability. It achieved 98.30% accuracy on MNIST, improving upon baselines by 0.35–5.97%, and outperformed the best baseline by 8.29% on CIFAR-10. We further validated its applicability to real-world ITss by evaluating ITSs operational metrics through simulations with the SUMO (Simulation of Urban Mobility) platform.",
+      "doi": "10.1109/tits.2026.3724947",
+      "url": "https://doi.org/10.1109/tits.2026.3724947",
+      "category": "IEEE Transactions on Intelligent Transportation Systems",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1109-tits.2026.3739121",
+      "title": "Adaptive Event-Triggered Formation Control of Autonomous Vehicles",
+      "authors": [
+        "Ziming Wang",
+        "Yihuai Zhang",
+        "Chenguang Zhao",
+        "Huan Yu"
+      ],
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "date": "2026-11-18",
+      "abstract": "This paper presents adaptive event-triggered formation control strategies for autonomous vehicles (AVs) subject to longitudinal and lateral motion uncertainties. The proposed framework explores various vehicular formations to enable safe and efficient navigation in complex traffic scenarios, such as narrow passages, collaborative obstacle avoidance, and adaptation to cut-in maneuvers. In contrast to conventional platoon control strategies that rely on predefined communication topologies and continuous state transmission, our approach employs a sampling-based observer to reconstruct vehicle dynamics. Building upon an adaptive backstepping continuous-time controller, we design three distinct event-triggered mechanisms, each offering a different trade-off between formation tracking performance and control efficiency by reducing the frequency of control signal updates. The Lyapunov-based stability analysis and string stability are conducted to guarantee bounded tracking errors and to avoid Zeno behavior. Finally, the proposed event-triggered controllers are validated through simulations of vehicular formation in three scenarios, highlighting their impact on traffic safety and mobility.",
+      "doi": "10.1109/tits.2026.3739121",
+      "url": "https://doi.org/10.1109/tits.2026.3739121",
+      "category": "IEEE Transactions on Intelligent Transportation Systems",
+      "cited_by_count": 17
+    },
+    {
+      "id": "10.1109-tits.2026.3731632",
+      "title": "Efficient Puncturable Certificateless Encryption With Adaptive Security for Internet of Vehicles",
+      "authors": [
+        "Hu Xiong",
+        "Baichuan Shao",
+        "Jinhao Chen",
+        "Saru Kumari"
+      ],
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "date": "2026-11-18",
+      "abstract": "Most existing public key encryption schemes for ensuring the confidentiality of communication message in Internet of Vehicles (IoV) environment raise several vital challenges, such as easing the burden of key management, performing fine-grained key update and achieving the adaptive security under standard assumptions. Motivated by these challenges, we propose a puncturable certificateless encryption (P-CLE) scheme to effectively guarantee the fine-grained forward security for real-time communication in the IoV. The presented approach enables that each message recipient updates it own private key to revoke its decryption capacity of the selected messages. More importantly, the certificateless-based mechanism not only circumvents the problems of certificateless management but also achieves the key escrow resistance. Moreover, the proposed P-CLE construction is proven to achieve adaptive security under the conventional decisional bilinear Diffie-Hellman (DBDH) and computational Diffie-Hellman (CDH) assumptions in random oracle model (ROM). In the end, both theoretical analyses as well as experimental evaluation reveal that our proposed scheme possesses excellent efficiency, effectiveness and practicality.",
+      "doi": "10.1109/tits.2026.3731632",
+      "url": "https://doi.org/10.1109/tits.2026.3731632",
+      "category": "IEEE Transactions on Intelligent Transportation Systems",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1109-tits.2026.3733680",
+      "title": "Pedestrian Path Planning in Dynamic Environments: An Optimized Dueling DQN With Coupled Pedestrian Preferences",
+      "authors": [
+        "Xue Yang",
+        "Chengen Wu",
+        "Yunbo Ran",
+        "Zhou Wenhao",
+        "Fayong Zhang",
+        "Luliang Tang"
+      ],
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "date": "2026-11-17",
+      "abstract": "Dynamic environments and preferences are the critical factors of pedestrian navigation field. However, most models for pedestrian path recommendation cannot do both very well. In this paper, we present an optimized Dueling DQN model with coupled pedestrian preferences (denoted as PP-DQN) to obtain the optimal path for different travelling demands in the real road network environment with dynamic and irregular obstacles. First, the reward function of the PP-DQN is reshaped by coupling pedestrian preferences (e.g., roads convenience, roads walk score, and roads pollution exposure) under the real road network environment. Secondly, the training process of the PP-DQN is enhanced by introducing trajectory teaching experience and a self-adaptive training mechanism. We validate our method to cities of Wuhan, Shenzhen and Beijing by comparing with the existing typical model, i.e., DQN, Double DQN, Dueling DQN, PPO, and Dynamic A ${}^{\\ast }$ . The analyses under different dynamic obstacles in different road network environments demonstrate the performance in exploring path planning problems.",
+      "doi": "10.1109/tits.2026.3733680",
+      "url": "https://doi.org/10.1109/tits.2026.3733680",
+      "category": "IEEE Transactions on Intelligent Transportation Systems",
+      "cited_by_count": 1
+    },
+    {
+      "id": "10.1109-tits.2026.3744202",
+      "title": "Fairness-Promoting Strategies for CAVs in Lane-Free Traffic",
+      "authors": [
+        "Kimia Chavoshi",
+        "Antonella Ferrara",
+        "Anastasios Kouvelas"
+      ],
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "date": "2026-11-16",
+      "abstract": "This paper proposes a novel control framework for Connected and Automated Vehicles (CAVs) that promotes fair collaboration for collision-free movement in lane-free traffic. To manage the problem’s dimensionality, traffic is dynamically divided into Threatening Vehicle Clusters (TVCs) based on collision risk. A threat detection algorithm identifies CAVs at risk of collision, while a bi-level control strategy governs their movement within each TVC. At the lower level, a modified Karma game assigns priority values to CAVs based on their interaction history to promote fairness. At the upper level, Model Predictive Control (MPC) coordinates CAVs to enforce overall fairness and avoid collisions. The approach is validated through simulations of a group overpass scenario, with results demonstrating promising performance in terms of efficiency, safety, fairness, and computational cost.",
+      "doi": "10.1109/tits.2026.3744202",
+      "url": "https://doi.org/10.1109/tits.2026.3744202",
+      "category": "IEEE Transactions on Intelligent Transportation Systems",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1109-tits.2026.3728479",
+      "title": "Images Assist You More: Cross-Modal Self-Supervised Learning for Autonomous Driving LiDAR Point Clouds",
+      "authors": [
+        "Yao Wu",
+        "Jianxiang Xie",
+        "Zhengyu Li",
+        "Yachao Zhang",
+        "Yanyun Qu"
+      ],
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "date": "2026-11-16",
+      "abstract": "Self-supervised pre-training is a viable technique to unleash the scalability and generalization of the network. Compared to point clouds, RGB images have better strength in providing fine-grained semantic and long-distance information. Nevertheless, the representations learned by existing cross-modal self-supervised methods are still insufficient for 2D-3D interaction owing to the loss of plentiful contextual information. In this paper, we propose a framework of Cross-Modal Self-Supervised Learning for large-scale LiDAR point clouds, dubbed xMSSL, focusing on exploring the knowledge of images to facilitate 3D pre-training. Specifically, two self-supervised learning methods are proposed: Voxel-driven Cross-modal Contrastive Learning and Color-driven Intra-modal Contrastive Learning. The former establishes an alterable 2D-3D correspondence based on the variable density of the point cloud from near to far, transferring knowledge from the 2D pre-trained network to the 3D network. The latter enhances the semantic consistency between the point cloud and its fusion representation by exploiting pixel color to help the 3D branch improve the perception of local texture. In this way, modality-specific information can be effectively learned, and reasonable 2D-3D interactions enable sufficient knowledge transfer across modalities. We conducted extensive experiments on various autonomous driving benchmarks for both 3D semantic segmentation and 3D object detection. The results showcase the effectiveness of xMSSL in learning useful representations without any annotation, compared to existing approaches.",
+      "doi": "10.1109/tits.2026.3728479",
+      "url": "https://doi.org/10.1109/tits.2026.3728479",
+      "category": "IEEE Transactions on Intelligent Transportation Systems",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1109-tits.2026.3745265",
+      "title": "Blockchain-Based Regulatory Computing Framework for Privacy-Preserving Data Sharing Among Intelligent Vehicles",
+      "authors": [
+        "Ming Li",
+        "Haolun Huang",
+        "Yuhui Su"
+      ],
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "date": "2026-11-16",
+      "abstract": "In the field of intelligent vehicles, collecting data to optimize the user experience often raises regulation and privacy issues, hindering effective data utilization. This paper presents a blockchain-based regulatory computing framework for privacy-preserving data sharing among intelligent vehicles. First, a federated learning environment is established on the basis of blockchain. This environment effectively addresses regulation issues and provides an infrastructure for the responsible use of intelligent vehicle data. A secure aggregation method is then introduced on the basis of grouped Shamir secret sharing. This method addresses the critical issue of privacy data leakage, ensuring that user data are well protected during sharing. Moreover, we explore incentive mechanisms and weight distribution strategies. The incentive mechanism aims to encourage active collaboration among participants, and the weight distribution strategy ensures optimal results during the training process and supports sustainable development. Finally, to verify the effectiveness of the proposed system, we conduct a series of experiments using different datasets. The results show that our mechanism performs exceptionally well in terms of key performance indicators such as performance, latency, and training effectiveness while also providing sufficient data protection. This study offers a reliable method of regulation and privacy protection for intelligent vehicle data.",
+      "doi": "10.1109/tits.2026.3745265",
+      "url": "https://doi.org/10.1109/tits.2026.3745265",
+      "category": "IEEE Transactions on Intelligent Transportation Systems",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1109-tits.2026.3741076",
+      "title": "A Network Flow Approach to Battery Electric Bus Charge Scheduling and Battery Health Conscious Optimization",
+      "authors": [
+        "Matthew J. Hansen",
+        "Greg N. Droge",
+        "Jacob H. Gunther"
+      ],
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "date": "2026-11-13",
+      "abstract": "A battery-health-conscious (BHC) approach is introduced to determine a least-cost charging solution for a fleet of battery electric buses (BEB). The optimal solution is defined as that which minimizes total daily cost, comprised of both energy cost and a monetary value of battery degradation. The approach models flow through a circular graph to assign chargers to buses throughout the day. A formulation to translate a given bus schedule to a graph is presented; the graph search can be realized as a mixed-integer nonlinear program (MILP). Relevant real-world constraints are expressed as constraints in the MILP. The framework is demonstrated with 14 buses and two different optimization strategies, the battery health conscious approach and a baseline approach. The key contributions to this approach are first, the introduction of a BHC approach into fleet charging optimization; second, the development of a circular graph to accurately capture a planning horizon; and third, an approach to reduce the search space of the MILP by using the kernel of a matrix used in the MILP.",
+      "doi": "10.1109/tits.2026.3741076",
+      "url": "https://doi.org/10.1109/tits.2026.3741076",
+      "category": "IEEE Transactions on Intelligent Transportation Systems",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1109-tits.2026.3740283",
+      "title": "Security of Deep Reinforcement Learning for Autonomous Driving: A Survey",
+      "authors": [
+        "Ambra Demontis",
+        "Srishti Gupta",
+        "Maura Pintor",
+        "Luca Demetrio",
+        "Kathrin Grosse",
+        "Hsiao-Ying Lin",
+        "Chengfang Fang",
+        "Battista Biggio",
+        "Fabio Roli"
+      ],
+      "journal": "IEEE Transactions on Intelligent Transportation Systems",
+      "date": "2026-11-09",
+      "abstract": "Reinforcement learning (RL) enables agents to learn optimal behaviors through interactions with their environment and has been increasingly deployed in safety-critical applications, including autonomous driving. Despite its promise, RL is susceptible to attacks designed either to compromise policy learning or to induce erroneous decisions by trained agents. Although the literature on RL security has grown rapidly and several surveys exist, these categorizations often fall short in guiding the selection of appropriate defenses for specific systems. In this work, we present a comprehensive survey of 86 recent studies on RL security, addressing these limitations by systematically categorizing attacks and defenses according to defined threat models for single- versus multi-agent settings. Furthermore, we examine the relevance and applicability of state-of-the-art attacks and defense mechanisms within the context of autonomous driving, providing insights that inform the design of robust RL systems.",
+      "doi": "10.1109/tits.2026.3740283",
+      "url": "https://doi.org/10.1109/tits.2026.3740283",
+      "category": "IEEE Transactions on Intelligent Transportation Systems",
+      "cited_by_count": 6
+    },
+    {
+      "id": "10.1049-itr2.70162",
+      "title": "Joint Optimisation of the Gate and Taxi Route During Peak Hours: A Fusion Algorithm of Adaptive Genetic and Artificial Bee Colony",
+      "authors": [
+        "Fujun Wang",
+        "Dongqing Liu",
+        "Xiangyi Li",
+        "Wei Zhang",
+        "Hongfei Liu",
+        "Jun Bi"
+      ],
+      "journal": "IET Intelligent Transport Systems",
+      "date": "2026-01-31",
+      "abstract": "The joint optimisation of parking gates and taxiing time is critical in improving airport operation efficiency. However, there is a lack of effective solutions to this problem, especially during peak hours. This paper constructs a joint optimisation model for parking gate and taxiing route assignment based on column generation (CG). An artificial bee colony–adaptive genetic algorithm fusion is designed to solve the joint model considering CG characteristics and can operate in parallel. Then this paper uses the actual data from Beijing Capital International Airport (PEK) and Kunming Changshui International Airport (KMG) to verify the proposed method. It is proved that this study can effectively improve parking gate and taxiway utilisation compared with the actual allocation results and baseline algorithms. Meanwhile, in peak hours, this method can still give stable results at an acceptable time.",
+      "doi": "10.1049/itr2.70162",
+      "url": "https://doi.org/10.1049/itr2.70162",
+      "category": "IET Intelligent Transport Systems",
+      "cited_by_count": 1
+    },
+    {
+      "id": "10.1049-itr2.70164",
+      "title": "TrinityNet: A Novel Cross‐Modality Generative Reasoning Framework for Zero‐Label Railway Fastener Tightness Evaluation",
+      "authors": [
+        "Wenjuan Wang",
+        "Syed Muhammad Ahmed Hassan Shah",
+        "Tariq Ur Rahman",
+        "Syed Faizan Hussain Shah",
+        "Haleema Ehsan",
+        "Jin Wang",
+        "Wei Wei",
+        "Shi Qiu",
+        "Qasim Zaheer"
+      ],
+      "journal": "IET Intelligent Transport Systems",
+      "date": "2026-01-29",
+      "abstract": "The structural integrity of railway fasteners is a critical determinant of track safety, load transfer stability, and long‐term infrastructure reliability. In practice, fastener loosening often develops gradually and manifests through subtle geometric, depth, and mechanical changes that are difficult to capture using single‐modality or label‐dependent inspection methods. Existing deep learning approaches largely rely on manually annotated datasets, isolated visual cues, or single‐sensor inputs, which limit their robustness under real‐world variability, noise, and data scarcity. To address these challenges, this paper proposes TrinityNet, a cross‐modality generative reasoning framework for zero‐label fastener tightness evaluation. TrinityNet jointly exploits RGB imagery, monocular depth estimation, and 3D mesh representations to capture complementary structural and geometric information without requiring manual annotations. A self‐supervised dual‐evaluator architecture independently validates each modality through adversarial and contrastive learning, improving training stability and cross‐modal consistency. Experimental results demonstrate a 99.64% reduction in discriminator loss, an 80.55% decrease in contrastive error, and a 409.67% improvement in generative consistency. Fastener tightness is quantitatively assessed using a multi‐metric diagnostic scheme incorporating fatigue life, principal component analysis–based degradation indices, cyclic load response, and energy strain measures. The framework reliably distinguishes tight fasteners from loose, enabling interpretable and actionable maintenance decisions. Owing to its label‐free learning, multimodal robustness, and real‐time applicability, TrinityNet provides a practical and scalable solution for autonomous railway fastener integrity monitoring.",
+      "doi": "10.1049/itr2.70164",
+      "url": "https://doi.org/10.1049/itr2.70164",
+      "category": "IET Intelligent Transport Systems",
+      "cited_by_count": 4
+    },
+    {
+      "id": "10.1049-itr2.70153",
+      "title": "Heavy‐Haul Railway Alignment Design Considering the Heavy‐to‐Light Ratio and Regenerative Braking Energy",
+      "authors": [
+        "Shengda Zhuo",
+        "Shuangting Xu",
+        "Yan Gao",
+        "Tianlong Zhang",
+        "Qing He"
+      ],
+      "journal": "IET Intelligent Transport Systems",
+      "date": "2026-01-28",
+      "abstract": "Vertical alignment design for heavy‐haul railways not only profoundly affects construction investment but also directly influences train energy consumption. Under complex and interdependent constraints, designers must reconcile the conflict between these two objectives; however, most existing methods require the number of vertical points of intersection (VPIs) to be predetermined and suffer severe efficiency losses as constraints become more intricate. To address these challenges, this study, for the first time, employs an NSGA‐II framework enhanced with struct‐based encoding to achieve bi‐objective optimization of construction cost and energy consumption. The model requires no preset VPIs and naturally satisfies most constraints. Under the given constraints, it can produce schemes that outperform manually designed routes in both construction cost and train energy consumption, achieving reductions of 4.09%–6.41% and 2.37%–5.92%, respectively, under different heavy‐to‐light ratio conditions. while also offering guidance for selecting technically optimal ratios in future heavy‐haul railway design.",
+      "doi": "10.1049/itr2.70153",
+      "url": "https://doi.org/10.1049/itr2.70153",
+      "category": "IET Intelligent Transport Systems",
+      "cited_by_count": 0
+    },
+    {
+      "id": "10.1049-itr2.70150",
+      "title": "Multi‐Objective Multi‐Step Adaptive Traffic Control (MOMSATC): Prioritising Pedestrians for a Safe and Sustainable Transport Development",
+      "authors": [
+        "Lok Sang Chan",
+        "Xiaocai Zhang",
+        "Neema Nassir",
+        "Majid Sarvi"
+      ],
+      "journal": "IET Intelligent Transport Systems",
+      "date": "2026-01-28",
+      "abstract": "This paper introduces MOMSATC, an innovative multi‐objective, multi‐step adaptive traffic signal control framework grounded in the principles of model predictive control. MOMSATC is specifically designed to address complex, high‐dimensional optimisation challenges, including the mitigation of pedestrian and vehicle safety risks alongside delay management. The framework first establishes a hybrid safety evaluation model to comprehensively assess conflicts involving vulnerable road users, providing input to a multi‐task learning model that predicts safety and delay outcomes. Safety risks are translated into a quantifiable monetary cost equivalent using a willingness‐to‐pay approach that considers long‐term health and socio‐economic impacts. The overarching aim of MOMSATC is to support an interpretable decision process that can represent objective priorities in a transparent manner. By integrating predictive modelling with a structured optimisation procedure, the framework allows pedestrian safety to be prioritised while maintaining a balance between vehicle safety and overall operational efficiency. A case study demonstrates the efficacy of MOMSATC, achieving significant reductions in safety risks for both pedestrians and vehicles, with moderate trade‐offs in delay, underscoring its potential to achieve a safety‐orientated urban transport system.",
+      "doi": "10.1049/itr2.70150",
+      "url": "https://doi.org/10.1049/itr2.70150",
+      "category": "IET Intelligent Transport Systems",
+      "cited_by_count": 3
+    },
+    {
+      "id": "10.1049-itr2.70152",
+      "title": "Precise Real‐Time Path and Endpoint Prediction of Pedestrian Trajectories Using Deep CoordConv Autoencoder Network",
+      "authors": [
+        "Jim‐Wei Wu",
+        "Ying‐Ching Chen"
+      ],
+      "journal": "IET Intelligent Transport Systems",
+      "date": "2026-01-27",
+      "abstract": "Pedestrian trajectory prediction based on computer vision technology is crucial for automatic driving systems and robot vision. This study proposes the use of deep CoordConv with autoencoders for the high‐precision prediction of pedestrian trajectories and endpoints in real‐time. First, an autoencoder‐based model combines with CoordConv using a past trajectory encoder, endpoint decoder and future trajectory decoder to enhance the coordinate features. Second, the proposed model predicts the possible endpoints and generates the trajectory from the start predicted position to each endpoint to overcome the multi‐modality problem. Finally, in extensive experiments, the proposed model for short‐term, long‐term and endpoint predictions outperformed conventional RNN‐based models.",
+      "doi": "10.1049/itr2.70152",
+      "url": "https://doi.org/10.1049/itr2.70152",
+      "category": "IET Intelligent Transport Systems",
+      "cited_by_count": 2
+    },
+    {
+      "id": "10.1049-itr2.70154",
+      "title": "PC‐LLMRec: Large Language Model for Personalized Interaction Recommendations in Intelligent Cockpit",
+      "authors": [
+        "Haomin Dong",
+        "Wenbin Wang",
+        "Dali Jiang",
+        "Yunting He",
+        "Xiaojun Ge",
+        "Chengzhe Li",
+        "Yi Chen",
+        "Xiaohan Li",
+        "Fei Gao",
+        "Jixin Wang"
+      ],
+      "journal": "IET Intelligent Transport Systems",
+      "date": "2026-01-27",
+      "abstract": "With the rapid development of intelligent cockpits, personalized recommendations have become crucial for achieving high‐level cognitive intelligence in cockpit systems. The core goal is to mine the behavioural history of drivers and passengers to provide tailored, proactive interactions based on environmental conditions and user preferences. Current systems mainly rely on rules or limited offline data, focusing on specific functions or scenarios, which lack global capabilities and struggle with multi‐task collaboration, leading to inaccuracies and limited flexibility in personalized recommendations. Large language models (LLMs), with their powerful general‐purpose understanding capabilities, have demonstrated significant advantages in reasoning about complex user intentions and enhancing interaction recommendation performance. However, LLMs have not been applied to cockpit personalized interaction recommendations. To bridge this gap and effectively balance the complexity of cockpit systems under highly diverse multi‐task and personalized requirements, this paper proposes an innovative two‐stage recommendation framework, PC‐LLMRec, specifically designed for customized recommendations in intelligent cockpits. The framework employs full‐parameter baseline model optimization and personalized adapter construction to achieve general recommendations in the cloud and personalized adjustments on the vehicle end. This allows precise capture and interpretation of both common behavioural patterns and individualized user needs, enabling cross‐scenario, multi‐task proactive recommendation. To enhance the adaptability of PC‐LLMRec, this paper also constructs an instruction‐following dataset tailored to proactive cockpit interaction recommendations. This dataset includes extensive user interaction context and real recommendation labels, ensuring effective fine‐tuning between global recommendations and personalized services. Extensive experimental results demonstrate that PC‐LLMRec excels in accuracy and adaptability across various recommendation scenarios, outperforming existing context‐learning‐based methods, retrieval‐augmented prompt strategies, and other state‐of‐the‐art models.",
+      "doi": "10.1049/itr2.70154",
+      "url": "https://doi.org/10.1049/itr2.70154",
+      "category": "IET Intelligent Transport Systems",
+      "cited_by_count": 3
+    },
+    {
+      "id": "10.1049-itr2.70155",
+      "title": "MA‐LCPPA: A Multi‐Aggregator Lattice‐Based Conditional Privacy‐Preserving Authentication Scheme for Scalable and Quantum‐Secure VANETs",
+      "authors": [
+        "Adi El‐Dalahmeh",
+        "Jie Li"
+      ],
+      "journal": "IET Intelligent Transport Systems",
+      "date": "2026-01-27",
+      "abstract": "Vehicular ad hoc networks (VANETs) are fundamental to intelligent transportation systems (ITS), enabling secure and low‐latency vehicle‐to‐vehicle (V2V) and vehicle‐to‐infrastructure (V2I) communication. Conditional privacy‐preserving authentication (CPPA) is essential for safeguarding message integrity and anonymity, yet traditional ECC‐ and pairing‐based CPPA schemes are both computationally intensive and vulnerable to quantum attacks. Although lattice‐based CPPA (L‐CPPA) schemes offer post‐quantum resistance and batch verification, their reliance on a single roadside unit (RSU) introduces verification bottlenecks and a single point of failure in dense traffic scenarios. To overcome these limitations, we propose a multi‐aggregator lattice‐based CPPA (MA‐LCPPA) framework that distributes verification tasks across cooperating RSUs and integrates a (k, n)‐threshold traceability mechanism. This design significantly reduces verification delay, improves scalability and enhances fault tolerance while maintaining conditional privacy and post‐quantum security. Formal analysis demonstrates unforgeability, traceability and resilience against replay, impersonation, and collusion attacks under the hardness of the ISIS problem. Simulation results confirm that MA‐LCPPA reduces verification delay by over 50% and lowers RSU computation costs, with minimal communication overhead, making it a scalable and quantum‐secure solution for next‐generation vehicular networks.",
+      "doi": "10.1049/itr2.70155",
+      "url": "https://doi.org/10.1049/itr2.70155",
+      "category": "IET Intelligent Transport Systems",
+      "cited_by_count": 3
+    },
+    {
+      "id": "10.1049-itr2.70144",
+      "title": "A Novel Attention‐Weighted VMD‐LSSVM Model for High‐Accuracy Short‐Term Traffic Prediction",
+      "authors": [
+        "Jixiao Jiang",
+        "Anastasia Alexandrovna Feofilova",
+        "Ivan Vladimirovich Topilin",
+        "Chunguang Liu"
+      ],
+      "journal": "IET Intelligent Transport Systems",
+      "date": "2026-01-26",
+      "abstract": "To improve the management and operational efficiency of Intelligent Transportation Systems (ITS), address the nonlinear complexity of short‐term traffic flow, mitigate the issue of significant noise in traffic flow datasets, and tackle the challenges in determining parameters for Support Vector Machines (SVM) and Long Short‐Term Memory (LSTM) networks, this paper proposes a short‐term traffic flow prediction model based on Variational Mode Decomposition (VMD) and Least Squares Support Vector Machine (LSSVM) integrated with an attention mechanism. Multiple intrinsic mode functions (IMFs) decomposed by VMD are input into the LSSVM model, and the parameters and weights of the model are automatically adjusted using the attention mechanism. Experimental results on the Italian highway traffic flow dataset show that the prediction accuracy of the VMD‐LSSVM‐Attention model is improved by an average of about 38.6% compared with the traditional VMD‐SVM, VMD‐LSTM‐Attention, VMD‐LSSVM and LSSVM‐Attention models, and the model is more stable. Furthermore, in generalisation validation experiments on the Rotterdam and Madrid datasets, the model improved prediction accuracy by 5.17% to 20.97% compared to the best‐performing advanced models. This model provides a prediction method for the traffic flow prediction module in the intelligent transportation system (ITS) architecture.",
+      "doi": "10.1049/itr2.70144",
+      "url": "https://doi.org/10.1049/itr2.70144",
+      "category": "IET Intelligent Transport Systems",
+      "cited_by_count": 1
+    },
+    {
+      "id": "10.1049-itr2.70149",
+      "title": "Integrated‐Hybrid Framework for Connected Vehicles Micro‐ and Macroscopic Highway Merging Control Using Combined Data‐and‐Model‐Driven Approaches",
+      "authors": [
+        "Masoud Pourghavam",
+        "Moosa Ayati"
+      ],
+      "journal": "IET Intelligent Transport Systems",
+      "date": "2026-01-21",
+      "abstract": "This paper presents an integrated hybrid reinforcement learning–model predictive control (RLMPC) framework for autonomous highway systems, unifying macroscopic traffic flow regulation and microscopic on‐ramp merging control. At the macroscopic level, a ramp metering (RM) controller based on a data‐driven model predictive control (MPC) formulation using second‐order Q‐learning is implemented in the METANET environment on a benchmark three‐segment freeway without the need for explicit traffic models. The RLMPC RM learns optimal flow regulation directly from closed‐loop data, achieving enhanced system performance, constraint satisfaction and smooth control compared to common RM algorithms such as ALINEA, MPC and deep RL. At the microscopic level, an RLMPC merging controller manages autonomous on‐ramp manoeuvres in which an ego vehicle enters the mainline approximately 160 m before the merge point and completes the manoeuvre 50 m downstream while interacting with surrounding vehicles. In this phase, when a collision risk arises, the MPC takes control; otherwise, the reinforcement learning (RL) policy operates, combining model‐based safety with learning‐based efficiency and yielding superior overall performance. Evaluations under varied traffic conditions show that implementing RM at the macroscopic level significantly improves microscopic on‐ramp merging performance. Relative to the no‐RM baseline, the framework achieves a 34.5% reduction in merge time under slow traffic conditions, eliminates collision events and moderately enhances overall efficiency and driving comfort.",
+      "doi": "10.1049/itr2.70149",
+      "url": "https://doi.org/10.1049/itr2.70149",
+      "category": "IET Intelligent Transport Systems",
+      "cited_by_count": 2
+    },
+    {
+      "id": "10.1049-itr2.70141",
+      "title": "A Highway Litter Detection Method Based on Multi‐scale Feature Fusion and Dynamic Feature Enhancement",
+      "authors": [
+        "Changlu Guo",
+        "Yecai Guo",
+        "Songbin Li"
+      ],
+      "journal": "IET Intelligent Transport Systems",
+      "date": "2026-01-21",
+      "abstract": "To address the issues of missed detections, false positives and feature degradation in road debris detection caused by small and irregular targets, this study proposes a novel framework integrating multi‐scale feature fusion and dynamic feature enhancement mechanisms. It also constructs a dedicated road debris dataset to fill the gap in public benchmark datasets in this field. Firstly, a cross‐layer connection‐optimized feature fusion network is designed in the neck network, addressing the limitation of insufficient fusion of shallow and deep features in existing methods, realizing efficient linkage between shallow texture features and deep semantic information, and significantly improving the detection capability for small targets. Secondly, a context‐aware anchor attention module integrating reparameterized convolution and adaptive weight allocation is embedded into the backbone network. Compared with traditional fixed receptive field convolution, it can dynamically enhance target features and suppress background interference, effectively solving the problem of feature degradation in complex environments. Thirdly, an improved spatial pyramid fast pooling module based on global pooling and Ghost convolution is proposed, overcoming the defect of prone detail loss in traditional max‐pooling and preserving key information of small‐sized road debris to the greatest extent. Finally, a weighted fusion loss function integrating corner distance loss, focal loss, cross‐scale correlation loss and CIoU loss is designed, breaking the limitation of insufficient attention to irregular targets in a single loss function and enhancing the model's adaptability to complex scenes. Experimental results show that the framework outperforms existing mainstream methods in road debris detection scenarios, achieving a precision of 91.5%, a recall of 82.0% and an mAP50 of 88.7%.",
+      "doi": "10.1049/itr2.70141",
+      "url": "https://doi.org/10.1049/itr2.70141",
+      "category": "IET Intelligent Transport Systems",
+      "cited_by_count": 1
+    }
+  ]
+}
