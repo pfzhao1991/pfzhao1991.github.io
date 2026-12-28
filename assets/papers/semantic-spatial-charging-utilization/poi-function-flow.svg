@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" role="img" aria-labelledby="t d">
+  <title id="t">基于 POI 语义的街道功能识别流程</title>
+  <desc id="d">依据原论文 Fig. 3 重绘的 POI 功能识别流程图。</desc>
+  <rect width="1100" height="640" fill="#fffdf9"/>
+  <defs>
+    <marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16324f"/></marker>
+  </defs>
+  <g font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif">
+    <text x="40" y="46" font-size="26" font-weight="700" fill="#16324f">街道功能区是怎样从 POI 中“读”出来的</text>
+    <text x="40" y="74" font-size="15" fill="#5c6b7a">基于原文 Fig. 3 的逻辑重绘 · POI 功能识别流程</text>
+
+    <g font-size="16" fill="#16324f" text-anchor="middle">
+      <rect x="50" y="110" width="230" height="72" rx="12" fill="#fde8ea" stroke="#c2556a"/>
+      <text x="165" y="153">输入：POI 数据集</text>
+      <path d="M165 182 V214" stroke="#16324f" stroke-width="2" marker-end="url(#b)"/>
+      <rect x="50" y="218" width="230" height="72" rx="12" fill="#e6eef8" stroke="#3d6ea8"/>
+      <text x="165" y="250">构建 CBOW</text>
+      <text x="165" y="274">词窗口</text>
+      <path d="M165 290 V322" stroke="#16324f" stroke-width="2" marker-end="url(#b)"/>
+      <rect x="50" y="326" width="230" height="72" rx="12" fill="#e6eef8" stroke="#3d6ea8"/>
+      <text x="165" y="358">Word2Vec 训练</text>
+      <text x="165" y="382">POI 向量</text>
+      <path d="M165 398 V430" stroke="#16324f" stroke-width="2" marker-end="url(#b)"/>
+      <rect x="50" y="434" width="230" height="72" rx="12" fill="#e3f1e6" stroke="#3f8a55"/>
+      <text x="165" y="466">输出：POI</text>
+      <text x="165" y="490">向量矩阵</text>
+    </g>
+
+    <path d="M280 470 H330 V200 H372" stroke="#16324f" stroke-width="2" fill="none" marker-end="url(#b)"/>
+    <g font-size="16" fill="#16324f" text-anchor="middle">
+      <rect x="376" y="150" width="230" height="72" rx="12" fill="#fff6d9" stroke="#c9a227"/>
+      <text x="491" y="181">计算余弦</text>
+      <text x="491" y="205">相似度矩阵</text>
+      <path d="M491 222 V262" stroke="#16324f" stroke-width="2" marker-end="url(#b)"/>
+      <rect x="376" y="266" width="230" height="72" rx="12" fill="#fff6d9" stroke="#c9a227"/>
+      <text x="491" y="309">K-means 聚类</text>
+    </g>
+
+    <path d="M491 338 V372" stroke="#16324f" stroke-width="2" marker-end="url(#b)"/>
+    <polygon points="491,376 611,446 491,516 371,446" fill="#fbe3c8" stroke="#c46b2c" stroke-width="1.5"/>
+    <text x="491" y="440" text-anchor="middle" font-size="16" fill="#16324f" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif">聚类数 K</text>
+    <text x="491" y="464" text-anchor="middle" font-size="16" fill="#16324f" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif">是否确定？</text>
+
+    <path d="M611 446 H690" stroke="#16324f" stroke-width="2" marker-end="url(#b)"/>
+    <text x="648" y="436" text-anchor="middle" font-size="15" fill="#a33b3b" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif">否</text>
+    <g font-size="16" fill="#16324f" text-anchor="middle">
+      <rect x="694" y="372" width="250" height="64" rx="12" fill="#fde8ea" stroke="#c2556a"/>
+      <text x="819" y="411">用改进的 AP 方法选择初始中心</text>
+      <path d="M819 436 V466" stroke="#16324f" stroke-width="2" marker-end="url(#b)"/>
+      <rect x="694" y="470" width="250" height="64" rx="12" fill="#fde8ea" stroke="#c2556a"/>
+      <text x="819" y="509">评估平均轮廓系数</text>
+    </g>
+    <path d="M944 502 H990 V300 H620 V302" stroke="#16324f" stroke-width="2" fill="none" marker-end="url(#b)"/>
+    <text x="1000" y="404" font-size="13" fill="#5c6b7a" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif" transform="rotate(90 1000 404)">返回重新聚类</text>
+
+    <path d="M491 516 V556" stroke="#16324f" stroke-width="2" marker-end="url(#b)"/>
+    <text x="506" y="542" font-size="15" fill="#2f6b3a" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif">是</text>
+    <g font-size="16" text-anchor="middle">
+      <rect x="376" y="560" width="0" height="0"/>
+    </g>
+    <g font-size="15" fill="#16324f" text-anchor="middle">
+      <rect x="330" y="560" width="150" height="56" rx="12" fill="#dff1f0" stroke="#0f6e6b"/>
+      <text x="405" y="594">输出聚类结果</text>
+      <path d="M480 588 H520" stroke="#16324f" stroke-width="2" marker-end="url(#b)"/>
+      <rect x="524" y="560" width="170" height="56" rx="12" fill="#dff1f0" stroke="#0f6e6b"/>
+      <text x="609" y="594">生成街道功能分布图</text>
+      <path d="M694 588 H734" stroke="#16324f" stroke-width="2" marker-end="url(#b)"/>
+      <rect x="738" y="560" width="230" height="56" rx="12" fill="#0f6e6b"/>
+      <text x="853" y="584" fill="#fff">空间格局分析：</text>
+      <text x="853" y="606" fill="#fff">微观土地利用识别</text>
+    </g>
+  </g>
+</svg>
