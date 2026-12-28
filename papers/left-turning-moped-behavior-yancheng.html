@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>信号交叉口左转电动车交通行为分析 · 赵鹏飞科研科普</title>
+  <meta name="description" content="Wei Lingxiang、赵鹏飞、Li Yuxuan、Chen Yinjia、Liao Mingjun 发表于 Promet – Traffic&amp;Transportation 2021 年第 33 卷第 4 期的左转电动车行为论文科普详解。">
+  <link rel="stylesheet" href="../assets/style.css?v=20261228">
+</head>
+<body data-page="paper-detail" data-root="../">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="../index.html">首页</a>
+      <a class="drawer-section-link" href="../publications.html">科研成果</a>
+      <a class="drawer-section-link" href="../tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="../tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="../models.html">模型与动画</a>
+      <a class="drawer-section-link" href="../tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="../calls.html">征稿与招标</a>
+      <a class="drawer-section-link" href="../library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a>
+      <a class="drawer-sub-link" href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="../library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="../index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="../library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="../tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="../index.html">首页</a>
+        <a href="../publications.html">科研成果</a>
+        <a href="../tracker-journals.html">期刊追踪</a>
+        <a href="../tracker-hotspots.html">热点追踪</a>
+        <a href="../models.html">模型与动画</a>
+        <a href="../tools.html">科研工作台</a>
+        <a href="../calls.html">征稿与招标</a>
+        <a href="../library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  
+  <article class="paper-detail">
+<header class="paper-hero">
+<div class="wrap">
+<p class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="../publications.html">科研成果</a><span>/</span>论文详解</p>
+<p class="kicker">精选论文详解</p>
+<p class="tags"><span class="tag">交通安全</span><span class="tag">电动车</span><span class="tag">信号交叉口</span><span class="tag">视频轨迹</span><span class="tag">2021</span></p>
+<h1>左转电动车会不会越过机动车道？盐城五个信号交叉口的轨迹观察</h1>
+<p class="orig-title">Behaviour Analysis of Left-Turning Mopeds at Signal Controlled Intersections – A Case Study in Yancheng City</p>
+<p class="meta-line">Lingxiang Wei，Pengfei Zhao*（通讯作者），Yuxuan Li，Yinjia Chen，Mingjun Liao</p>
+<p class="meta-line">Promet – Traffic&amp;amp;Transportation, 2021, 33(4): 609–620</p>
+<p class="meta-line"><a href="https://doi.org/10.7307/ptt.v33i4.3740">DOI: 10.7307/ptt.v33i4.3740</a></p>
+<p class="license-note">原文标注 Creative Commons Attribution 4.0 许可。本页不提供全文 PDF。图为依据原论文数据和逻辑重绘的中文示意图，表格中的数字摘自原文 Table 1、Table 2。</p>
+</div>
+</header>
+<section>
+<div class="wrap">
+<h2>一分钟看懂</h2>
+<div class="explain-grid">
+<article class="card"><h3>现实问题</h3><p>电动自行车和轻型摩托车在中国是常见的个人交通工具，但信号控制交叉口左转电动车的行为特征研究相对缺乏。</p></article>
+<article class="card"><h3>为什么重要</h3><p>左转电动车与机动车之间的交叉和避让行为关系到交叉口的安全运行与管理。</p></article>
+<article class="card"><h3>方法新在哪里</h3><p>提出电动车运动数据采集的视频转换方法，通过现场实验比较实测坐标与视频转换坐标来验证精度；定义不同进口道左转电动车的理想通行空间；提出横向距离、发生交叉行为的左转电动车比例、对向左转电动车避让行为平均次数三个指标。</p></article>
+<article class="card"><h3>主要结论</h3><p>视频转换方法获得的电动车运动数据误差在 0.1 米以内；左转机动车饱和度越高，发生交叉行为的电动车比例越低；避让行为平均次数与电动车流量之间存在线性关系。</p></article>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>研究背景与痛点</h2>
+<p>原文指出，电动车（包括电动自行车和轻型摩托车）具有轻便、成本低、速度较高等特点，以电为动力，污染较少、能耗较低。</p><p>研究从获取信号控制交叉口左转电动车行为数据和分三种行为进行分析两方面展开，基于五个信号控制交叉口收集的视频数据验证所提方法的合理性。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>核心方法与模型框架</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 544" role="img" aria-label="左转电动车行为数据采集与分析" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="544" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">左转电动车行为数据采集与分析</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文方法重绘</text><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16324f"/></marker></defs><rect x="36.0" y="104" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#1f6f8b" stroke-width="2"/><rect x="36.0" y="104" width="486.0" height="48" rx="14" fill="#1f6f8b"/><rect x="36.0" y="134" width="486.0" height="18" fill="#1f6f8b"/><text x="279.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">视频转换</text><text x="279.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">高处拍摄视频</text><text x="279.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">坐标转换</text><text x="279.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">读取精度 0.1 米</text><line x1="530.0" y1="185.0" x2="570.0" y2="185.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="104" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#d9822b" stroke-width="2"/><rect x="578.0" y="104" width="486.0" height="48" rx="14" fill="#d9822b"/><rect x="578.0" y="134" width="486.0" height="18" fill="#d9822b"/><text x="821.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">精度验证</text><text x="821.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">地面标记点实测坐标</text><text x="821.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">与视频转换坐标比较</text><text x="821.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">误差 0.1 米</text><line x1="821.0" y1="272" x2="821.0" y2="306" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="578.0" y="316" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#3a8a5b" stroke-width="2"/><rect x="578.0" y="316" width="486.0" height="48" rx="14" fill="#3a8a5b"/><rect x="578.0" y="346" width="486.0" height="18" fill="#3a8a5b"/><text x="821.0" y="348" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">理想通行空间</text><text x="821.0" y="398" text-anchor="middle" font-size="15.5" fill="#1c2834">定义不同进口道</text><text x="821.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">左转电动车的理想通行空间</text><line x1="570.0" y1="397.0" x2="530.0" y2="397.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="36.0" y="316" width="486.0" height="162" rx="14" fill="#ffffff" stroke="#9b4d7a" stroke-width="2"/><rect x="36.0" y="316" width="486.0" height="48" rx="14" fill="#9b4d7a"/><rect x="36.0" y="346" width="486.0" height="18" fill="#9b4d7a"/><text x="279.0" y="348" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">三类行为指标</text><text x="279.0" y="398" text-anchor="middle" font-size="15.5" fill="#1c2834">横向距离：非对称特征</text><text x="279.0" y="424" text-anchor="middle" font-size="15.5" fill="#1c2834">交叉行为比例</text><text x="279.0" y="450" text-anchor="middle" font-size="15.5" fill="#1c2834">避让行为平均次数</text><text x="36" y="514" font-size="15" fill="#5c6b7a">依据原论文摘要与结论重绘。</text></svg><figcaption>依据原论文的研究框架重绘。</figcaption></figure>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>数据与实验设计</h2>
+<div class="table-wrap"><table><thead><tr><th>标记点</th><th>坐标</th><th>实测 [m]</th><th>视频转换 [m]</th><th>误差 [m]</th></tr></thead><tbody><tr><td>A</td><td>x</td><td>1.0</td><td>1.1</td><td>-0.1</td></tr><tr><td>A</td><td>y</td><td>22.4</td><td>22.4</td><td>0</td></tr><tr><td>B</td><td>x</td><td>10.7</td><td>10.7</td><td>0</td></tr><tr><td>B</td><td>y</td><td>25.9</td><td>26.0</td><td>-0.1</td></tr><tr><td>C</td><td>x</td><td>7.9</td><td>7.9</td><td>0</td></tr></tbody></table></div><p class="source-note">摘自原论文 Table 1「Results of the field experiment and the video conversion method」（表中可见部分）。</p><div class="table-wrap"><table><thead><tr><th>编号</th><th>交叉口</th><th>方向</th><th>实际通行能力 (pcu/signal cycle)</th><th>V/C (0, 0.3]</th><th>V/C (0.3, 0.6]</th><th>V/C &gt; 0.6</th></tr></thead><tbody><tr><td>1</td><td>Kaifang Rd-Jianjun Rd</td><td>东/西进口</td><td>22</td><td>(0, 7]</td><td>[8, 14]</td><td>≥15</td></tr><tr><td>1</td><td>Kaifang Rd-Jianjun Rd</td><td>北/南进口</td><td>18</td><td>(0, 6]</td><td>[7, 11]</td><td>≥12</td></tr><tr><td>2</td><td>Jianjun Rd-Wengang Rd</td><td>东/西进口</td><td>20</td><td>(0, 6]</td><td>[7, 12]</td><td>≥13</td></tr><tr><td>2</td><td>Jianjun Rd-Wengang Rd</td><td>北/南进口</td><td>20</td><td>(0, 6]</td><td>[7, 12]</td><td>≥13</td></tr><tr><td>3</td><td>Jianjun Rd-Renmin Rd</td><td>东/西进口</td><td>22</td><td>(0, 7]</td><td>[8, 14]</td><td>≥15</td></tr><tr><td>3</td><td>Jianjun Rd-Renmin Rd</td><td>北/南进口</td><td>20</td><td>(0, 6]</td><td>[7, 12]</td><td>≥13</td></tr><tr><td>4</td><td>Jianjun Rd-Jiefang Rd</td><td>东/西进口</td><td>20</td><td>(0, 6]</td><td>[7, 12]</td><td>≥13</td></tr><tr><td>4</td><td>Jianjun Rd-Jiefang Rd</td><td>北/南进口</td><td>18</td><td>(0, 6]</td><td>[7, 11]</td><td>≥12</td></tr><tr><td>5</td><td>Daqing Rd-Wengang Rd</td><td>东/西进口</td><td>22</td><td>(0, 7]</td><td>[8, 14]</td><td>≥15</td></tr><tr><td>5</td><td>Daqing Rd-Wengang Rd</td><td>北/南进口</td><td>18</td><td>(0, 6]</td><td>[7, 11]</td><td>≥12</td></tr></tbody></table></div><p class="source-note">摘自原论文 Table 2「Summary of scenario parameters at surveyed intersections」。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>关键实证发现</h2>
+<figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="五个调查交叉口各方向的实际通行能力" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="560" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">五个调查交叉口各方向的实际通行能力</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文 Table 2 重绘</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="455.0" text-anchor="end" font-size="14" fill="#5c6b7a">0</text><line x1="110" y1="384.0" x2="1060" y2="384.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="389.0" text-anchor="end" font-size="14" fill="#5c6b7a">6</text><line x1="110" y1="318.0" x2="1060" y2="318.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="323.0" text-anchor="end" font-size="14" fill="#5c6b7a">11</text><line x1="110" y1="252.0" x2="1060" y2="252.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="257.0" text-anchor="end" font-size="14" fill="#5c6b7a">17</text><line x1="110" y1="186.0" x2="1060" y2="186.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="191.0" text-anchor="end" font-size="14" fill="#5c6b7a">22</text><line x1="110" y1="120.0" x2="1060" y2="120.0" stroke="#dde3ea" stroke-width="1"/><text x="98" y="125.0" text-anchor="end" font-size="14" fill="#5c6b7a">28</text><line x1="110" y1="450.0" x2="1060" y2="450.0" stroke="#16324f" stroke-width="1.5"/><text transform="translate(34,285.0) rotate(-90)" text-anchor="middle" font-size="16" fill="#1c2834">通行能力 / (pcu/signal cycle)</text><rect x="143.0" y="190.7" width="60.0" height="259.3" fill="#1f6f8b" rx="3"/><text x="173.0" y="183.7" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">22</text><rect x="207.0" y="237.9" width="60.0" height="212.1" fill="#d9822b" rx="3"/><text x="237.0" y="230.9" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">18</text><text x="205.0" y="480" text-anchor="middle" font-size="15" fill="#1c2834">开放大道-建军路</text><rect x="333.0" y="214.3" width="60.0" height="235.7" fill="#1f6f8b" rx="3"/><text x="363.0" y="207.3" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">20</text><rect x="397.0" y="214.3" width="60.0" height="235.7" fill="#d9822b" rx="3"/><text x="427.0" y="207.3" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">20</text><text x="395.0" y="480" text-anchor="middle" font-size="15" fill="#1c2834">建军路-文港路</text><rect x="523.0" y="190.7" width="60.0" height="259.3" fill="#1f6f8b" rx="3"/><text x="553.0" y="183.7" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">22</text><rect x="587.0" y="214.3" width="60.0" height="235.7" fill="#d9822b" rx="3"/><text x="617.0" y="207.3" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">20</text><text x="585.0" y="480" text-anchor="middle" font-size="15" fill="#1c2834">建军路-人民路</text><rect x="713.0" y="214.3" width="60.0" height="235.7" fill="#1f6f8b" rx="3"/><text x="743.0" y="207.3" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">20</text><rect x="777.0" y="237.9" width="60.0" height="212.1" fill="#d9822b" rx="3"/><text x="807.0" y="230.9" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">18</text><text x="775.0" y="480" text-anchor="middle" font-size="15" fill="#1c2834">建军路-解放路</text><rect x="903.0" y="190.7" width="60.0" height="259.3" fill="#1f6f8b" rx="3"/><text x="933.0" y="183.7" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">22</text><rect x="967.0" y="237.9" width="60.0" height="212.1" fill="#d9822b" rx="3"/><text x="997.0" y="230.9" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c2834">18</text><text x="965.0" y="480" text-anchor="middle" font-size="15" fill="#1c2834">大庆路-文港路</text><rect x="110" y="513" width="18" height="18" rx="3" fill="#1f6f8b"/><text x="136" y="528" font-size="15" fill="#1c2834">东/西进口</text><rect x="227.5" y="513" width="18" height="18" rx="3" fill="#d9822b"/><text x="253.5" y="528" font-size="15" fill="#1c2834">北/南进口</text></svg><figcaption>交叉口名称按原文英文名称译出：1 Kaifang Rd-Jianjun Rd，2 Jianjun Rd-Wengang Rd，3 Jianjun Rd-Renmin Rd，4 Jianjun Rd-Jiefang Rd，5 Daqing Rd-Wengang Rd。</figcaption></figure><figure class="figure-card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 332" role="img" aria-label="三项主要发现" style="width:100%;height:auto;display:block;background:#fffdf9;border-radius:10px" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei',sans-serif"><rect width="1100" height="332" fill="#fffdf9"/><text x="36" y="46" font-size="26" font-weight="700" fill="#16324f">三项主要发现</text><text x="36" y="74" font-size="15" fill="#5c6b7a">依据原论文结论部分重绘</text><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16324f"/></marker></defs><rect x="36.0" y="104" width="305.3" height="162" rx="14" fill="#ffffff" stroke="#1f6f8b" stroke-width="2"/><rect x="36.0" y="104" width="305.3" height="48" rx="14" fill="#1f6f8b"/><rect x="36.0" y="134" width="305.3" height="18" fill="#1f6f8b"/><text x="188.7" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">非对称特征</text><text x="188.7" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">电动车倾向于从理想</text><text x="188.7" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">通行空间的左侧区域</text><text x="188.7" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">向右侧区域偏移</text><line x1="349.3" y1="185.0" x2="389.3" y2="185.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="397.3" y="104" width="305.3" height="162" rx="14" fill="#ffffff" stroke="#d9822b" stroke-width="2"/><rect x="397.3" y="104" width="305.3" height="48" rx="14" fill="#d9822b"/><rect x="397.3" y="134" width="305.3" height="18" fill="#d9822b"/><text x="550.0" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">交叉行为</text><text x="550.0" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">左转机动车 V/C 越高</text><text x="550.0" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">发生交叉行为的</text><text x="550.0" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">电动车比例越低</text><line x1="710.7" y1="185.0" x2="750.7" y2="185.0" stroke="#16324f" stroke-width="2.5" marker-end="url(#ar)"/><rect x="758.7" y="104" width="305.3" height="162" rx="14" fill="#ffffff" stroke="#3a8a5b" stroke-width="2"/><rect x="758.7" y="104" width="305.3" height="48" rx="14" fill="#3a8a5b"/><rect x="758.7" y="134" width="305.3" height="18" fill="#3a8a5b"/><text x="911.3" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">避让行为</text><text x="911.3" y="186" text-anchor="middle" font-size="15.5" fill="#1c2834">避让行为平均次数与</text><text x="911.3" y="212" text-anchor="middle" font-size="15.5" fill="#1c2834">电动车流量之间</text><text x="911.3" y="238" text-anchor="middle" font-size="15.5" fill="#1c2834">存在线性关系</text><text x="36" y="302" font-size="15" fill="#5c6b7a">依据原论文第 5 节结论。</text></svg><figcaption>依据原论文结论重绘。</figcaption></figure><p>原文结论：视频转换方法获得的电动车运动数据误差在 0.1 米以内，满足电动车骑行者运动行为分析的需要。</p><p>局限：只考虑了电动车交通量和与电动车轨迹相交的相邻车辆交通量的影响，没有分析与信号灯相关的不同行驶状态下的电动车集群。</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>工程与政策启示</h2>
+<p>原文认为，研究既提供了获取电动车位置数据的有效方法，又为提高城市信号控制交叉口左转电动车行驶安全性提供了可靠的理论依据。</p><p>原文提到，设置专用车道可以限制避让行为，有效保障电动车安全通过信号控制交叉口。</p>
+<aside class="local-pdf local-pdf-panel" data-local-pdf-key="left-turning-moped-behavior-yancheng">
+<h2>本机原文</h2>
+<p>公开页面不提供 PDF，访客只能看到本页内容。在您自己的电脑上绑定本地论文文件夹后，可在此处打开对应的原始 PDF。绑定信息只保存在本机浏览器中，不会上传。</p>
+<div data-local-pdf-slot="left-turning-moped-behavior-yancheng"></div>
+</aside>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>引用信息</h2>
+<div class="citation">
+<p>Wei, L., Zhao, P., Li, Y., Chen, Y., &amp; Liao, M. (2021). Behaviour Analysis of Left-Turning Mopeds at Signal Controlled Intersections – A Case Study in Yancheng City. <em>Promet – Traffic&amp;Transportation, 33</em>(4), 609–620.</p>
+<p><a href="https://doi.org/10.7307/ptt.v33i4.3740">https://doi.org/10.7307/ptt.v33i4.3740</a></p>
+<p class="var-note">Submitted: 2 Nov. 2020，Accepted: 1 Mar. 2021。</p>
+</div>
+<h3>BibTeX</h3>
+<pre id="bibtex-left-turning-moped-behavior-yancheng" style="white-space:pre-wrap;word-break:break-word;background:var(--surface-2, rgba(127,127,127,.08));padding:12px 14px;border-radius:8px;font-size:13.5px;">@article{wei2021moped,
+  title   = {Behaviour Analysis of Left-Turning Mopeds at Signal Controlled Intersections -- A Case Study in Yancheng City},
+  author  = {Wei, Lingxiang and Zhao, Pengfei and Li, Yuxuan and Chen, Yinjia and Liao, Mingjun},
+  journal = {Promet - Traffic\&amp;Transportation},
+  year    = {2021},
+  volume  = {33},
+  number  = {4},
+  pages   = {609--620},
+  doi     = {10.7307/ptt.v33i4.3740}
+}</pre>
+<p><button type="button" class="btn sm" data-copy-bib="bibtex-left-turning-moped-behavior-yancheng">复制 BibTeX</button> <span data-copy-status style="font-size:13px;color:var(--muted);"></span></p>
+<p><a href="../publications.html">返回科研成果目录</a></p>
+<h3>其他论文详解</h3>
+<ul class="showcase-links">
+<li><a href="hsa-fast-charging.html">服务区多类型快充配置优化</a></li>
+<li><a href="amdp-dual-mode-privacy.html">双模式差分隐私数据发布</a></li>
+<li><a href="semantic-spatial-charging-utilization.html">公共充电站利用率的语义-空间分析</a></li>
+<li><a href="rainbow-dqn-ebus-timetable.html">基于彩虹深度 Q 网络的电动公交时刻表优化</a></li>
+<li><a href="parking-permit-dynamic-supply.html">停车许可证的动态最优供给策略</a></li>
+<li><a href="shared-parking-allocation-pricing-revenue.html">共享停车泊位的分配-定价-收益分配机制</a></li>
+<li><a href="group-walking-patterns-evacuation.html">结伴行走模式对行人疏散的影响</a></li>
+<li><a href="dyads-counter-flow-experiment.html">对向行人流中二人组的实验研究</a></li>
+<li><a href="subway-corridor-social-group-walking.html">地铁通道中行人社会群体的行走行为</a></li>
+<li><a href="rail-crossing-pedestrian-flow-control.html">轨道交通十字客流管控方法</a></li>
+<li><a href="driver-sleepiness-rvm-detection.html">基于相关向量机的驾驶员困倦检测</a></li>
+<li><a href="robust-shared-parking-allocation-uncertainty.html">考虑到达离开不确定性的共享泊位鲁棒分配</a></li>
+<li><a href="suburban-tourist-accessibility-beijing.html">郊区旅游景点的多模式交通可达性</a></li>
+<li><a href="resident-activity-travel-competing-risk.html">居民日常活动-出行行为：模式、持续时间与竞争</a></li>
+<li><a href="reservation-shared-parking-environmental-benefits.html">预约式共享停车的环境效益评估</a></li>
+<li><a href="night-supplemental-light-young-drivers.html">道路监控补光灯对青年驾驶员夜间行车安全的影响</a></li>
+<li><a href="drt-cancellation-bounded-rationality.html">考虑有限理性乘客取消行为的需求响应公交两阶段模型</a></li>
+</ul>
+</div>
+</section>
+</article>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="../publications.html">科研成果目录</a></li>
+          <li><a href="../tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="../tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="../tools.html">科研工作台</a></li>
+          <li><a href="../calls.html">征稿与招标</a></li>
+          <li><a href="../library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js?v=20261228"></script>
+<script>
+document.querySelectorAll("[data-copy-bib]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var el = document.getElementById(btn.getAttribute("data-copy-bib"));
+    var st = btn.parentNode.querySelector("[data-copy-status]");
+    var txt = el ? el.textContent : "";
+    function ok(){ if(st) st.textContent = "已复制"; }
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); ok();}catch(e){ if(st) st.textContent="请手动复制"; } document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fallback); } else { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
