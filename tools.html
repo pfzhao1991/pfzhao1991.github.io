@@ -3,37 +3,319 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>科研工具台 · 赵鹏飞科研科普</title>
-  <meta name="description" content="科研工具台">
+  <title>科研工作台 · 赵鹏飞科研科普</title>
+  <meta name="description" content="科研工作台：学术中英文翻译与写作窗口，以及 Tools4Science 平铺视图、交互思维导图与大纲目录三视图科研网站导航。">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">赵鹏飞科研科普<span>交通工程 · 北京建筑大学</span></a>
-      <nav aria-label="主导航">
-      <a href="index.html">首页</a>
-      <a href="publications.html">科研成果</a>
-      <a href="frontiers.html">前沿模型与方法</a>
-      <a href="models.html">模型与动画</a>
-      <a href="tools.html" aria-current="page">科研工具台</a>
-      </nav>
+<body data-page="tools" data-root="">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
     </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="index.html">首页</a>
+      <a class="drawer-section-link" href="publications.html">科研成果</a>
+      <a class="drawer-section-link" href="tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="models.html">模型与动画</a>
+      <a class="drawer-section-link" href="tools.html" aria-current="page">科研工作台</a>
+      <a class="drawer-section-link" href="library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="index.html">首页</a>
+        <a href="publications.html">科研成果</a>
+        <a href="tracker-journals.html">期刊追踪</a>
+        <a href="tracker-hotspots.html">热点追踪</a>
+        <a href="models.html">模型与动画</a>
+        <a href="tools.html" aria-current="page">科研工作台</a>
+        <a href="library.html">我的资源库</a>
+      </div>
+    </nav>
   </header>
 
-  <section class="soon">
-    <div class="wrap">
-      <p class="kicker">下一步补充</p>
-      <h2>科研工具台</h2>
-      <p class="lead">这一栏目将提供学术英汉互译，以及科研 skill 的查阅入口。目前翻译和 skill 调用都还没有接入，页面不会执行这些功能。将在下一步补充。</p>
-      <p><a class="btn light" href="index.html">返回首页</a>　<a href="publications.html">先看科研成果</a></p>
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  <main class="container">
+    <div class="page-head">
+      <p class="kicker">科研工作台 · RESEARCH WORKBENCH</p>
+      <h1>科研工作台</h1>
+      <p class="lead">集成<strong>学术中英文翻译与写作窗口</strong>与 <strong>Tools4Science 科研网站导航</strong>：前者依据个人论文库提炼的 18 个期刊/集群写作规范，提供学术翻译、润色、起草与本地“去 AI 味”体检；后者支持<strong>平铺视图</strong>、<strong>交互思维导图视图</strong>与<strong>大纲目录视图</strong>一键切换，并可随时增删改网站/分类或导入导出 Markdown（修改保存在本机浏览器）。</p>
     </div>
-  </section>
+
+    <div class="ws-switch" role="tablist" aria-label="切换工作区">
+      <button type="button" class="ws-tab is-active" role="tab" data-ws-view="writing" aria-selected="true" aria-controls="ws-writing">
+        <span class="ws-tab__title">学术翻译与写作窗口</span>
+        <span class="ws-tab__sub">Academic Translation &amp; Writing Studio</span>
+      </button>
+      <button type="button" class="ws-tab" role="tab" data-ws-view="tools" aria-selected="false" aria-controls="ws-tools">
+        <span class="ws-tab__title">科研网站导航（Tools4Science）</span>
+        <span class="ws-tab__sub">平铺 · 思维导图 · 大纲</span>
+      </button>
+      <button type="button" class="ws-tab ws-tab--both" role="tab" data-ws-view="both" aria-selected="false">
+        <span class="ws-tab__title">同时显示</span>
+        <span class="ws-tab__sub">上下排列两个工作区</span>
+      </button>
+    </div>
+
+    <section class="ws-panel" id="ws-writing" aria-label="学术中英文翻译与写作窗口">
+      <div id="aw-studio" class="aw-studio">
+        <div class="aw-head">
+          <div>
+            <p class="kicker">学术写作 · WRITING STUDIO</p>
+            <h2 class="aw-title">学术中英文翻译与写作窗口</h2>
+            <p class="aw-sub">按目标期刊的结构骨架、人称风格与政策语域进行学术翻译、润色与起草；本地体检与专家提示词无需 API Key 即可使用。</p>
+          </div>
+          <span class="aw-privacy">API Key 仅保存在本机浏览器</span>
+        </div>
+
+        <div class="aw-controls">
+          <div class="aw-field aw-field--modes">
+            <span class="aw-label">任务模式</span>
+            <div class="aw-modes" role="group" aria-label="任务模式">
+              <button type="button" class="aw-mode is-active" data-aw-mode="zh2en" aria-pressed="true">中译英（学术重构）</button>
+              <button type="button" class="aw-mode" data-aw-mode="en2zh" aria-pressed="false">英译中（专业术语）</button>
+              <button type="button" class="aw-mode" data-aw-mode="polish" aria-pressed="false">英文润色（去 AI 味）</button>
+              <button type="button" class="aw-mode" data-aw-mode="draft" aria-pressed="false">按目标刊起草段落</button>
+            </div>
+          </div>
+          <label class="aw-field">
+            <span class="aw-label">目标期刊</span>
+            <select id="aw-journal"><option value="tra_part_a">Transportation Research Part A: Policy and Practice</option></select>
+          </label>
+          <label class="aw-field">
+            <span class="aw-label">稿件章节</span>
+            <select id="aw-section"><option value="abstract">摘要 Abstract</option></select>
+          </label>
+          <label class="aw-toggle">
+            <input type="checkbox" id="aw-show-table" checked>
+            <span>输出逐句修改对照说明表</span>
+          </label>
+        </div>
+
+        <div class="aw-benchmark" id="aw-benchmark"><p class="note">正在加载期刊写作规范...</p></div>
+
+        <details class="aw-terms" id="aw-terms" open>
+          <summary><span>领域术语速查与插入</span> <span class="aw-term-count" id="aw-term-count"></span></summary>
+          <div class="aw-terms__bar">
+            <input type="search" id="aw-term-search" placeholder="搜索中文 / English / 领域（如 停车、充电、低空）..." aria-label="搜索术语">
+            <span class="aw-hint">点击中文或英文即可插入到输入框光标处</span>
+          </div>
+          <div class="aw-term-list" id="aw-term-list"></div>
+          <form class="aw-term-add" id="aw-term-add">
+            <input type="text" id="aw-term-zh" placeholder="自定义中文术语" aria-label="自定义中文术语">
+            <input type="text" id="aw-term-en" placeholder="Custom English term" aria-label="自定义英文术语">
+            <button type="submit" class="btn sm">+ 添加术语</button>
+          </form>
+        </details>
+
+        <div class="aw-editor">
+          <div class="aw-pane">
+            <div class="aw-pane__head">
+              <strong>原文 / 素材输入</strong>
+              <button type="button" class="btn sm" id="aw-sample">填入示例中文段落</button>
+            </div>
+            <textarea id="aw-input" rows="14" placeholder="在此粘贴需要翻译、润色或起草的文本…" spellcheck="false"></textarea>
+            <div class="aw-pane__foot"><span id="aw-input-count"></span></div>
+          </div>
+          <div class="aw-pane">
+            <div class="aw-pane__head">
+              <strong>输出结果</strong>
+              <span class="aw-output-status" id="aw-output-status"></span>
+            </div>
+            <textarea id="aw-output" rows="14" placeholder="运行模型后，翻译 / 润色 / 起草结果会显示在这里；也可以把其他工具生成的结果粘贴到这里进行体检。" spellcheck="false"></textarea>
+            <div class="aw-pane__foot"><span id="aw-output-count"></span></div>
+          </div>
+        </div>
+
+        <div class="aw-actions">
+          <button type="button" class="btn primary" id="aw-run">运行学术翻译 / 写作</button>
+          <button type="button" class="btn" id="aw-copy-prompt">复制期刊对标专家提示词</button>
+          <button type="button" class="btn" id="aw-audit-btn">体检当前文本（去 AI 味）</button>
+          <button type="button" class="btn" id="aw-copy-output">复制输出结果</button>
+          <button type="button" class="btn danger" id="aw-clear">清空</button>
+        </div>
+
+        <details class="aw-api" id="aw-api-panel">
+          <summary>API 设置（可选，自带 Key）<span class="aw-api-status" id="aw-api-status"></span></summary>
+          <p class="aw-api__privacy">仅保存在您本机浏览器 localStorage，绝不上传至 GitHub。请求由浏览器直接发送到您填写的接口地址。</p>
+          <div class="aw-nokey" id="aw-nokey" hidden>
+            <span>尚未配置 API Key。您可以填写下方设置后直接运行，或一键复制专家提示词，粘贴到任意大模型中使用。</span>
+            <button type="button" class="btn sm primary" id="aw-nokey-copy">一键复制专家提示词</button>
+          </div>
+          <div class="aw-api__presets">
+            <span class="aw-label">接口预设</span>
+            <button type="button" class="btn sm" data-aw-preset="deepseek">DeepSeek</button>
+            <button type="button" class="btn sm" data-aw-preset="openai">OpenAI</button>
+            <button type="button" class="btn sm" data-aw-preset="custom">自定义兼容接口</button>
+          </div>
+          <div class="aw-api__grid">
+            <label class="aw-field"><span class="aw-label">Base URL</span><input type="url" id="aw-api-base" placeholder="https://api.deepseek.com/v1" autocomplete="off"></label>
+            <label class="aw-field"><span class="aw-label">模型 Model</span><input type="text" id="aw-api-model" placeholder="deepseek-chat" autocomplete="off"></label>
+            <label class="aw-field"><span class="aw-label">API Key</span><input type="password" id="aw-api-key" placeholder="sk-..." autocomplete="off"></label>
+          </div>
+          <div class="aw-api__btns">
+            <button type="button" class="btn sm primary" id="aw-api-save">保存设置</button>
+            <button type="button" class="btn sm danger" id="aw-api-clear">清除设置</button>
+          </div>
+        </details>
+
+        <div class="aw-lower">
+          <div class="aw-audit" id="aw-audit"></div>
+          <div class="aw-side">
+            <details class="aw-prompt" id="aw-prompt-details">
+              <summary>专家提示词预览</summary>
+              <pre id="aw-prompt-preview" class="aw-prompt__pre"></pre>
+            </details>
+            <div class="aw-constraints-box">
+              <h4>四项写作质量约束</h4>
+              <ol class="aw-constraints" id="aw-constraints"></ol>
+            </div>
+          </div>
+        </div>
+        <div class="aw-toast" id="aw-toast" role="status" hidden></div>
+      </div>
+    </section>
+
+    <section class="ws-panel" id="ws-tools" aria-label="科研网站导航 Tools4Science" hidden>
+    <div class="ws-panel__head">
+      <p class="kicker">科研网站导航 · TOOLS4SCIENCE</p>
+      <h2 class="aw-title">Tools4Science 工具知识树</h2>
+    </div>
+    <div class="wb-controls">
+      <div class="wb-views" role="tablist" aria-label="切换视图">
+        <button type="button" class="wb-view-btn is-active" data-wb-view="tile">平铺视图</button>
+        <button type="button" class="wb-view-btn" data-wb-view="mindmap">思维导图视图</button>
+        <button type="button" class="wb-view-btn" data-wb-view="outline">大纲目录视图</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <input type="search" id="wb-search" data-page-search placeholder="搜索工具名称或网址..." style="border:1px solid var(--border);background:var(--bg);padding:6px 10px;font-size:13px;border-radius:3px;min-width:200px;">
+        <button type="button" class="btn sm primary" id="wb-toggle-add">+ 添加网站/分类</button>
+        <button type="button" class="btn sm" id="wb-toggle-import">导入 Markdown</button>
+        <button type="button" class="btn sm" id="wb-exp-md">导出 .md</button>
+        <button type="button" class="btn sm" id="wb-exp-json">导出 .json</button>
+        <button type="button" class="btn sm danger" id="wb-reset-default">恢复默认</button>
+      </div>
+    </div>
+
+    <div class="wb-form-panel" id="wb-add-panel" hidden>
+      <h3 style="margin:0 0 6px;font-family:var(--font-serif);">添加新网站或子分类</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);">留空网址即为新建分类或纯文字备注；填写网址即为可点击网站节点，会同步显示在平铺视图和思维导图中。</p>
+      <form id="wb-add-form">
+        <div class="wb-form-grid">
+          <select id="wb-add-parent" aria-label="选择父节点"></select>
+          <input type="text" id="wb-add-title" required placeholder="名称（如：OpenAlex 或 新分类名）">
+          <input type="url" id="wb-add-url" placeholder="网址（可选，如 https://...）">
+        </div>
+        <button type="submit" class="btn sm primary">保存并添加</button>
+      </form>
+    </div>
+
+    <div class="wb-form-panel" id="wb-import-panel" hidden>
+      <h3 style="margin:0 0 6px;font-family:var(--font-serif);">导入 Markdown 工具树 (.md)</h3>
+      <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">可上传或粘贴任意 <code>#</code>–<code>#####</code> 层级的 Markdown 文件，立即更新平铺视图与思维导图。</p>
+      <input type="file" id="wb-import-file" accept=".md,.txt" style="margin-bottom:8px;">
+      <textarea id="wb-import-text" rows="6" placeholder="# Tools4Science&#10;&#10;## 新分类&#10;&#10;### [示例网站](https://example.com)"></textarea>
+      <div style="margin-top:8px;">
+        <button type="button" class="btn sm primary" id="wb-import-apply">解析并应用</button>
+      </div>
+    </div>
+
+    <div class="pill-bar" id="wb-cat-pills" style="margin-bottom:14px;"></div>
+    <div class="results-meta">
+      <span id="wb-stats">正在加载工具树...</span>
+      <span>支持点击条目右侧 ✎ 编辑、× 删除</span>
+    </div>
+
+    <div id="wb-mount">
+      <p class="note">正在加载 Tools4Science 数据...</p>
+    </div>
+    </section>
+  </main>
+
   <footer class="site-footer">
-    <div class="wrap">
-      <p>赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
-      <p>本站为科研科普页面。论文条目依据公开来源核对，不提供期刊全文。目录将继续补全。</p>
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="publications.html">科研成果目录</a></li>
+          <li><a href="tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="tools.html">科研工作台</a></li>
+          <li><a href="library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
+  <script src="assets/app.js"></script>
+  <script src="assets/tools-workbench.js"></script>
+  <script src="assets/academic-writer.js"></script>
 </body>
 </html>

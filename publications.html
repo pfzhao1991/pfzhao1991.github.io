@@ -4,256 +4,428 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>科研成果 · 赵鹏飞科研科普</title>
-  <meta name="description" content="赵鹏飞已发表论文的科普目录">
+  <meta name="description" content="赵鹏飞已发表论文科普目录，支持按年份、SCI、中科院分区与研究方向筛选。">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">赵鹏飞科研科普<span>交通工程 · 北京建筑大学</span></a>
-      <nav aria-label="主导航">
-      <a href="index.html">首页</a>
-      <a href="publications.html" aria-current="page">科研成果</a>
-      <a href="frontiers.html">前沿模型与方法</a>
-      <a href="models.html">模型与动画</a>
-      <a href="tools.html">科研工具台</a>
-      </nav>
+<body data-page="publications" data-root="">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
     </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="index.html">首页</a>
+      <a class="drawer-section-link" href="publications.html" aria-current="page">科研成果</a>
+      <a class="drawer-section-link" href="tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="models.html">模型与动画</a>
+      <a class="drawer-section-link" href="tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="index.html">首页</a>
+        <a href="publications.html" aria-current="page">科研成果</a>
+        <a href="tracker-journals.html">期刊追踪</a>
+        <a href="tracker-hotspots.html">热点追踪</a>
+        <a href="models.html">模型与动画</a>
+        <a href="tools.html">科研工作台</a>
+        <a href="library.html">我的资源库</a>
+      </div>
+    </nav>
   </header>
 
-  <section>
-    <div class="wrap">
-      <p class="kicker">科研成果</p>
-      <h2>已发表研究的科普目录</h2>
-      <p class="lead">下列论文均核对其作者为北京建筑大学相关的赵鹏飞（Pengfei Zhao），依据 ORCID、Crossref 作者单位或期刊页面。学者主页写明发表学术论文 40 余篇，这里只列出已经核对的部分，目录将继续补全。</p>
-      <p class="note">条目只根据已核对的题名、摘要或出版页面撰写，不附全文。没有摘要的会议论文，只按题名说明研究主题。</p>
-      <p><a href="#energy">交能融合</a> · <a href="#lowalt">低空交通</a> · <a href="#parking">城市停车</a> · <a href="#other">其他研究</a></p>
-      
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  <main class="container">
+    <div class="page-head">
+      <p class="kicker">科研成果 · PUBLICATIONS</p>
+      <h1>已发表研究的科普目录</h1>
+      <p class="lead">下列论文均核对其作者为北京建筑大学相关的赵鹏飞（Pengfei Zhao），依据 ORCID、Crossref 作者单位或期刊页面。学者主页写明发表学术论文 40 余篇，这里列出已核对的 33 篇并持续补全。</p>
+      <p class="note">SCI 收录与中科院分区标签依据公开期刊分区目录核对（未核对或会议/中文核心期刊标为“暂未标注”，不作猜测，可随时更新）。页面不附期刊全文 PDF。</p>
+    </div>
+
+    <div class="filter-bar" aria-label="论文筛选与排序">
+      <div class="pill-bar" id="pub-dir-pills">
+        <button type="button" class="pill-btn is-active" data-dir="ALL">全部方向</button>
+        <button type="button" class="pill-btn" data-dir="energy">交能融合</button>
+        <button type="button" class="pill-btn" data-dir="lowalt">低空交通</button>
+        <button type="button" class="pill-btn" data-dir="parking">城市停车</button>
+        <button type="button" class="pill-btn" data-dir="other">其他研究</button>
+      </div>
+      <div class="filter-row">
+        <input type="search" id="pub-search" data-page-search placeholder="搜索题名、作者、期刊或关键词..." aria-label="搜索论文">
+        <select id="pub-year" aria-label="按年份筛选"><option value="ALL">全部年份</option></select>
+        <select id="pub-sci" aria-label="按是否为 SCI 筛选">
+          <option value="ALL">全部检索类型</option>
+          <option value="SCI">SCI</option>
+          <option value="NON_SCI">非SCI或待核对</option>
+        </select>
+        <select id="pub-cas" aria-label="按中科院分区筛选">
+          <option value="ALL">全部中科院分区</option>
+          <option value="中科院1区">中科院1区</option>
+          <option value="中科院2区">中科院2区</option>
+          <option value="中科院3区">中科院3区</option>
+          <option value="中科院4区">中科院4区</option>
+          <option value="暂未标注">暂未标注</option>
+        </select>
+        <select id="pub-sort" aria-label="排序方式">
+          <option value="year-desc">按年份最新优先</option>
+          <option value="year-asc">按年份最早优先</option>
+          <option value="cas-asc">按中科院分区优先</option>
+        </select>
+        <button type="button" class="btn sm" id="pub-reset">重置</button>
+      </div>
+    </div>
+
+    <div class="results-meta">
+      <span id="pub-count">正在统计论文...</span>
+      <span>支持一键勾选收录至「我的资源库」</span>
+    </div>
+
+    <div id="pub-groups-root">
       <section class="group" id="energy">
         <h2>交能融合</h2>
-        <p class="lead">与电动汽车充电设施配置和利用相关的已核对论文。</p>
+        <p class="lead">与电动汽车充电设施配置、利用及电动公交调度相关的已核对论文。</p>
+        <article class="paper" data-year="2026" data-sci="中文核心" data-cas="暂未标注" data-venue="重庆交通大学学报（自然科学版）" data-authors="孙煦, 来雨豪, 赵鹏飞, 胡启洲" data-doi="" data-dir-label="交能融合">
+          <div class="paper-badges"><span class="tag year">2026</span><span class="tag unverified">中文核心</span><span class="tag unverified">暂未标注</span></div>
+          <h3><a href="papers/rainbow-dqn-ebus-timetable.html">基于彩虹深度 Q 网络的电动公交时刻表动态优化策略</a></h3>
+          <p class="meta-line"><span>孙煦，来雨豪，赵鹏飞（通信作者），胡启洲</span><span>· 重庆交通大学学报（自然科学版），2026，45(00)：1-8（网络首发）</span><span>· <a href="https://link.cnki.net/urlid/50.1190.U.20261118.1022.004" target="_blank" rel="noopener">CNKI 网络首发</a></span></p>
+          <p>问题：电动公交受客流波动、电池续航和充电时间多重约束，发车与充电往往分开决策。方法：构建联合发车与充电决策的 DRL-EBS 仿真环境（含首站发车缓冲池与充电池），采用彩虹深度 Q 网络（Rainbow DQN）逐分钟动态优化时刻表。认识：在重庆 690 路案例中，平均候车时间降至 4.01 min，滞留乘客最多降低 63.84%，系统总能耗最多降低 36.18%，并在未见客流波动场景下保持较强鲁棒性。</p>
+          <div class="paper-actions"><a class="btn sm primary" href="papers/rainbow-dqn-ebus-timetable.html">阅读详细科普与图表 &rarr;</a></div>
+        </article>
         
-        <article class="card paper">
+        <article class="paper" data-year="2026" data-sci="SCI" data-cas="中科院3区" data-venue="IET Intelligent Transport Systems" data-authors="Pengfei Zhao, Xintian Song, Xu Sun, Hongzhi Guan" data-doi="10.1049/itr2.70253" data-dir-label="交能融合">
+          <div class="paper-badges"><span class="tag year">2026</span><span class="tag sci">SCI</span><span class="tag cas3">中科院3区</span></div>
           <h3><a href="https://doi.org/10.1049/itr2.70253">Behaviour-Driven Optimization of Multi-Type Fast-Charging Configuration in Highway Service Areas Under Bounded Rationality</a></h3>
-          <p class="meta-line"><span class="tag">2026</span>Pengfei Zhao, Xintian Song, Xu Sun, Hongzhi Guan · IET Intelligent Transport Systems · <a href="https://doi.org/10.1049/itr2.70253">DOI: 10.1049/itr2.70253</a></p>
-          <p>问题：高速公路服务区里，直流快充和高功率充电桩该如何搭配。方法：用陈述偏好调查了解电动汽车用户对不同充电方式的偏好，并用多项 Logit 和混合 Logit 模型刻画这种差异；再用阈值—贪婪规则表示有限理性，并在电力容量和桩数约束下，建立考虑排队和未满足需求惩罚的运营方利润最大化模型。认识：最优的两类快充比例和运营收益会随用户规模、总电力容量、等待惩罚和有限理性阈值变化，可为服务区充电设施配置提供定量依据。</p>
-          <p><a class="detail-link" href="papers/hsa-fast-charging.html">查看详细科普与图表 →</a></p>
+          <p class="meta-line"><span>Pengfei Zhao, Xintian Song, Xu Sun, Hongzhi Guan</span><span>· IET Intelligent Transport Systems</span><span>· <a href="https://doi.org/10.1049/itr2.70253" target="_blank" rel="noopener">DOI: 10.1049/itr2.70253</a></span></p>
+                    <p>问题：高速公路服务区里，直流快充和高功率充电桩该如何搭配。方法：用陈述偏好调查了解电动汽车用户对不同充电方式的偏好，并用多项 Logit 和混合 Logit 模型刻画这种差异；再用阈值—贪婪规则表示有限理性，并在电力容量和桩数约束下，建立考虑排队和未满足需求惩罚的运营方利润最大化模型。认识：最优的两类快充比例和运营收益会随用户规模、总电力容量、等待惩罚和有限理性阈值变化，可为服务区充电设施配置提供定量依据。</p>
+          <div class="paper-actions"><a class="btn sm primary" href="papers/hsa-fast-charging.html">阅读详细科普与图表 &rarr;</a></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2026" data-sci="SCI" data-cas="中科院4区" data-venue="Journal of Transportation Engineering, Part A: Systems" data-authors="Pengfei Zhao, Xuyang Li, Jianxin Lin, Jie Liu" data-doi="10.1061/jtepbs.teeng-9862" data-dir-label="交能融合">
+          <div class="paper-badges"><span class="tag year">2026</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.1061/jtepbs.teeng-9862">Spatial Heterogeneity and Scale-Dependent Determinants of Public EV Charging Station Utilization: An Integrated Semantic-Spatial Approach</a></h3>
-          <p class="meta-line"><span class="tag">2026</span>Pengfei Zhao, Xuyang Li, Jianxin Lin, Jie Liu · Journal of Transportation Engineering, Part A: Systems · <a href="https://doi.org/10.1061/jtepbs.teeng-9862">DOI: 10.1061/jtepbs.teeng-9862</a></p>
-          <p>问题：公共电动汽车充电设施扩张很快，实际利用效率却不一定跟上，而且这种差异在空间上并不均匀。方法：以北京多源数据为例，在街道尺度上用基于 Word2Vec 的语义分类识别城市功能区，再结合最优参数地理探测器和多尺度地理加权回归，分析利用水平的主导因素、交互作用和随尺度变化的空间关系。认识：充电站利用水平同时受到需求强度、城市功能背景和充电供给配置的影响，而不只是设施供给本身。</p>
+          <p class="meta-line"><span>Pengfei Zhao, Xuyang Li, Jianxin Lin, Jie Liu</span><span>· Journal of Transportation Engineering, Part A: Systems</span><span>· <a href="https://doi.org/10.1061/jtepbs.teeng-9862" target="_blank" rel="noopener">DOI: 10.1061/jtepbs.teeng-9862</a></span></p>
+                    <p>问题：公共电动汽车充电设施扩张很快，实际利用效率却不一定跟上，而且这种差异在空间上并不均匀。方法：以北京多源数据为例，在街道尺度上用基于 Word2Vec 的语义分类识别城市功能区，再结合最优参数地理探测器和多尺度地理加权回归，分析利用水平的主导因素、交互作用和随尺度变化的空间关系。认识：充电站利用水平同时受到需求强度、城市功能背景和充电供给配置的影响，而不只是设施供给本身。</p>
+          <div class="paper-actions"><a class="btn sm primary" href="papers/semantic-spatial-charging-utilization.html">阅读详细科普与图表 &rarr;</a></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2026" data-sci="会议/论文集" data-cas="暂未标注" data-venue="CICTP 2026" data-authors="Pengfei Zhao, Xintian Song, Jianxin Lin, Xingqian Wu, Fei Xu" data-doi="10.1061/9780784486948.281" data-dir-label="交能融合">
+          <div class="paper-badges"><span class="tag year">2026</span><span class="tag unverified">会议/论文集</span></div>
           <h3><a href="https://doi.org/10.1061/9780784486948.281">User Behavior-Driven Simulation and Optimization of Highway Service Area EV Charging Facilities</a></h3>
-          <p class="meta-line"><span class="tag">2026</span>Pengfei Zhao, Xintian Song, Jianxin Lin, Xingqian Wu, Fei Xu · CICTP 2026 · <a href="https://doi.org/10.1061/9780784486948.281">DOI: 10.1061/9780784486948.281</a></p>
-          <p>从题名看，这篇会议论文讨论高速公路服务区电动汽车充电设施：以用户行为为驱动，进行仿真和优化。公开记录未提供摘要，因此这里不补充具体模型细节或结论。</p>
+          <p class="meta-line"><span>Pengfei Zhao, Xintian Song, Jianxin Lin, Xingqian Wu, Fei Xu</span><span>· CICTP 2026</span><span>· <a href="https://doi.org/10.1061/9780784486948.281" target="_blank" rel="noopener">DOI: 10.1061/9780784486948.281</a></span></p>
+                    <p>从题名看，这篇会议论文讨论高速公路服务区电动汽车充电设施：以用户行为为驱动，进行仿真和优化。公开记录未提供摘要，因此这里不补充具体模型细节或结论。</p>
+          <div class="paper-actions"></div>
         </article>
       </section>
       <section class="group" id="lowalt">
         <h2>低空交通</h2>
         <p class="lead">低空交通是学者主页列出的研究方向。本次在 ORCID 作品记录和可核对的出版记录中，没有找到能够确认属于本人的低空交通论文，因此本栏暂不列入条目。目录将继续补全。</p>
+        
+
       </section>
-      
       <section class="group" id="parking">
         <h2>城市停车</h2>
         <p class="lead">与共享停车、停车利用率预测和停车价格相关的已核对论文。</p>
         
-        <article class="card paper">
+        <article class="paper" data-year="2020" data-sci="SCI" data-cas="中科院4区" data-venue="IEEE Access" data-authors="Pengfei Zhao, Hongzhi Guan, Pengfei Wang" data-doi="10.1109/access.2020.2969987" data-dir-label="城市停车">
+          <div class="paper-badges"><span class="tag year">2020</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.1109/access.2020.2969987">Data-Driven Robust Optimal Allocation of Shared Parking Spaces Strategy Considering Uncertainty of Public Users’ and Owners’ Arrival and Departure: An Agent-Based Approach</a></h3>
-          <p class="meta-line"><span class="tag">2020</span>Pengfei Zhao, Hongzhi Guan, Pengfei Wang · IEEE Access · <a href="https://doi.org/10.1109/access.2020.2969987">DOI: 10.1109/access.2020.2969987</a></p>
-          <p>问题：把私人车位共享给公众使用时，既要服务外来停车需求，也要保证车位主人回来时仍有地方停车，而双方到达和离开的时间并不确定。方法：从时间和空间两个维度提出共享停车管理框架，在时间上划分准备、开放、释放和重构等阶段，在空间上区分预存车位和共享车位；再据此开发智能停车管理系统，用智能体仿真描述这种不确定性，并以北京停车场案例做敏感性分析。认识：摘要指出，该系统旨在让共享过程中仍能为车位主人保留可用车位。</p>
+          <p class="meta-line"><span>Pengfei Zhao, Hongzhi Guan, Pengfei Wang</span><span>· IEEE Access</span><span>· <a href="https://doi.org/10.1109/access.2020.2969987" target="_blank" rel="noopener">DOI: 10.1109/access.2020.2969987</a></span></p>
+                    <p>问题：把私人车位共享给公众使用时，既要服务外来停车需求，也要保证车位主人回来时仍有地方停车，而双方到达和离开的时间并不确定。方法：从时间和空间两个维度提出共享停车管理框架，在时间上划分准备、开放、释放和重构等阶段，在空间上区分预存车位和共享车位；再据此开发智能停车管理系统，用智能体仿真描述这种不确定性，并以北京停车场案例做敏感性分析。认识：摘要指出，该系统旨在让共享过程中仍能为车位主人保留可用车位。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2021" data-sci="SCI" data-cas="中科院4区" data-venue="IEEE Access" data-authors="Pengfei Zhao, Hongzhi Guan, Pengfei Wang, Hai Yan" data-doi="10.1109/access.2020.3039437" data-dir-label="城市停车">
+          <div class="paper-badges"><span class="tag year">2021</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.1109/access.2020.3039437">Evaluation of Environmental Benefits Caused by Reservation-Based Shared Parking: A Case Study of Beijing, China</a></h3>
-          <p class="meta-line"><span class="tag">2021</span>Pengfei Zhao, Hongzhi Guan, Pengfei Wang, Hai Yan · IEEE Access · <a href="https://doi.org/10.1109/access.2020.3039437">DOI: 10.1109/access.2020.3039437</a></p>
-          <p>问题：在停车导航帮助下，把空闲私人车位共享给公众，可能减少巡游找车位的车辆，但减排效果有多大并不清楚。方法：先建立以服务更多公共车辆、避免巡游为目标的纯整数线性规划分配模型，再扩展为排放减少效果的估计模型，并用分支切割算法求解；随后用北京电子停车收费和问卷调查数据做敏感性分析。认识：结果表明，共享停车能够减少巡游时间和巡游车辆，并对减排有正向作用。</p>
+          <p class="meta-line"><span>Pengfei Zhao, Hongzhi Guan, Pengfei Wang, Hai Yan</span><span>· IEEE Access</span><span>· <a href="https://doi.org/10.1109/access.2020.3039437" target="_blank" rel="noopener">DOI: 10.1109/access.2020.3039437</a></span></p>
+                    <p>问题：在停车导航帮助下，把空闲私人车位共享给公众，可能减少巡游找车位的车辆，但减排效果有多大并不清楚。方法：先建立以服务更多公共车辆、避免巡游为目标的纯整数线性规划分配模型，再扩展为排放减少效果的估计模型，并用分支切割算法求解；随后用北京电子停车收费和问卷调查数据做敏感性分析。认识：结果表明，共享停车能够减少巡游时间和巡游车辆，并对减排有正向作用。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2021" data-sci="ESCI" data-cas="中科院3区" data-venue="Transportation Research Interdisciplinary Perspectives" data-authors="Pengfei Zhao, Hongzhi Guan, Heng Wei, Shixu Liu" data-doi="10.1016/j.trip.2021.100317" data-dir-label="城市停车">
+          <div class="paper-badges"><span class="tag year">2021</span><span class="tag unverified">ESCI</span><span class="tag cas3">中科院3区</span></div>
           <h3><a href="https://doi.org/10.1016/j.trip.2021.100317">Mathematical modeling and heuristic approaches to optimize shared parking resources: A case study of Beijing, China</a></h3>
-          <p class="meta-line"><span class="tag">2021</span>Pengfei Zhao, Hongzhi Guan, Heng Wei, Shixu Liu · Transportation Research Interdisciplinary Perspectives · <a href="https://doi.org/10.1016/j.trip.2021.100317">DOI: 10.1016/j.trip.2021.100317</a></p>
-          <p>问题：闲置私人车位可以共享给公共出行者，难点是在时间窗约束下提高利用，同时避免公共需求与车位主人自身需求在时间上冲突。方法：先提出共享停车框架，再建立混合整数非线性规划模型及求解算法，以最大化时空利用；并用实际停车数据检验。认识：在比较的启发式算法中，需求时长不增且供给时长不降的 NI-ND 启发式表现最好，解也接近最优目标；文中还根据北京私人车位数量和停车行为数据估计了共享停车的潜力。</p>
+          <p class="meta-line"><span>Pengfei Zhao, Hongzhi Guan, Heng Wei, Shixu Liu</span><span>· Transportation Research Interdisciplinary Perspectives</span><span>· <a href="https://doi.org/10.1016/j.trip.2021.100317" target="_blank" rel="noopener">DOI: 10.1016/j.trip.2021.100317</a></span></p>
+                    <p>问题：闲置私人车位可以共享给公共出行者，难点是在时间窗约束下提高利用，同时避免公共需求与车位主人自身需求在时间上冲突。方法：先提出共享停车框架，再建立混合整数非线性规划模型及求解算法，以最大化时空利用；并用实际停车数据检验。认识：在比较的启发式算法中，需求时长不增且供给时长不降的 NI-ND 启发式表现最好，解也接近最优目标；文中还根据北京私人车位数量和停车行为数据估计了共享停车的潜力。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2022" data-sci="SCI" data-cas="中科院4区" data-venue="Journal of Advanced Transportation" data-authors="Pengfei Zhao, Lingxiang Wei, Dong Pan, Shuai Dong" data-doi="10.1155/2022/8369362" data-dir-label="城市停车">
+          <div class="paper-badges"><span class="tag year">2022</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.1155/2022/8369362">Multicriteria Model for Shared Parking and Parking Route Recommender Systems</a></h3>
-          <p class="meta-line"><span class="tag">2022</span>Pengfei Zhao, Lingxiang Wei, Dong Pan, Shuai Dong · Journal of Advanced Transportation · <a href="https://doi.org/10.1155/2022/8369362">DOI: 10.1155/2022/8369362</a></p>
-          <p>问题：分配共享车位和推荐停车路径时，公共出行者往往同时考虑多个决策标准。方法：从行驶过程、共享停车场之间、停车场内部，以及车位与目的地之间四个角度提出九项标准，并给出相应量化模型；再用层次分析、熵权、TOPSIS 与灰色关联相结合的方法分配车位，用改进蚁群算法推荐路径。认识：模型用江苏淮安的停车数据和道路交通数据做了有效性检验。</p>
+          <p class="meta-line"><span>Pengfei Zhao, Lingxiang Wei, Dong Pan, Shuai Dong</span><span>· Journal of Advanced Transportation</span><span>· <a href="https://doi.org/10.1155/2022/8369362" target="_blank" rel="noopener">DOI: 10.1155/2022/8369362</a></span></p>
+                    <p>问题：分配共享车位和推荐停车路径时，公共出行者往往同时考虑多个决策标准。方法：从行驶过程、共享停车场之间、停车场内部，以及车位与目的地之间四个角度提出九项标准，并给出相应量化模型；再用层次分析、熵权、TOPSIS 与灰色关联相结合的方法分配车位，用改进蚁群算法推荐路径。认识：模型用江苏淮安的停车数据和道路交通数据做了有效性检验。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2024" data-sci="会议/论文集" data-cas="暂未标注" data-venue="CICTP 2024" data-authors="Pengfei Zhao, Pengpeng Jiao, Jianshi Li, Tiezheng Song, Yuanyuan Wang" data-doi="10.1061/9780784485484.167" data-dir-label="城市停车">
+          <div class="paper-badges"><span class="tag year">2024</span><span class="tag unverified">会议/论文集</span></div>
           <h3><a href="https://doi.org/10.1061/9780784485484.167">How to Determine Optimal Parking Prices under Uncertain Parking Demand</a></h3>
-          <p class="meta-line"><span class="tag">2024</span>Pengfei Zhao, Pengpeng Jiao, Jianshi Li, Tiezheng Song, Yuanyuan Wang · CICTP 2024 · <a href="https://doi.org/10.1061/9780784485484.167">DOI: 10.1061/9780784485484.167</a></p>
-          <p>从题名看，这篇会议论文讨论停车需求不确定时，如何确定最优停车价格。公开记录未提供摘要，因此这里不补充具体定价规则或数值结论。</p>
+          <p class="meta-line"><span>Pengfei Zhao, Pengpeng Jiao, Jianshi Li, Tiezheng Song, Yuanyuan Wang</span><span>· CICTP 2024</span><span>· <a href="https://doi.org/10.1061/9780784485484.167" target="_blank" rel="noopener">DOI: 10.1061/9780784485484.167</a></span></p>
+                    <p>从题名看，这篇会议论文讨论停车需求不确定时，如何确定最优停车价格。公开记录未提供摘要，因此这里不补充具体定价规则或数值结论。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2019" data-sci="会议/论文集" data-cas="暂未标注" data-venue="CICTP 2019" data-authors="Peng-Fei Zhao, Hong-Zhi Guan, Ke Zhang" data-doi="10.1061/9780784482292.383" data-dir-label="城市停车">
+          <div class="paper-badges"><span class="tag year">2019</span><span class="tag unverified">会议/论文集</span></div>
           <h3><a href="https://doi.org/10.1061/9780784482292.383">A Parking Utilization Prediction Approach Based on NARNN Model</a></h3>
-          <p class="meta-line"><span class="tag">2019</span>Peng-Fei Zhao, Hong-Zhi Guan, Ke Zhang · CICTP 2019 · <a href="https://doi.org/10.1061/9780784482292.383">DOI: 10.1061/9780784482292.383</a></p>
-          <p>从题名看，这篇会议论文提出一种基于 NARNN 模型的停车利用率预测方法。公开记录未提供摘要，因此这里不补充预测精度或案例结论。作者单位记录为北京工业大学，属于其博士阶段成果，并列入本人 ORCID 作品记录。</p>
+          <p class="meta-line"><span>Peng-Fei Zhao, Hong-Zhi Guan, Ke Zhang</span><span>· CICTP 2019</span><span>· <a href="https://doi.org/10.1061/9780784482292.383" target="_blank" rel="noopener">DOI: 10.1061/9780784482292.383</a></span></p>
+                    <p>从题名看，这篇会议论文提出一种基于 NARNN 模型的停车利用率预测方法。公开记录未提供摘要，因此这里不补充预测精度或案例结论。作者单位记录为北京工业大学，属于其博士阶段成果，并列入本人 ORCID 作品记录。</p>
+          <div class="paper-actions"></div>
         </article>
       </section>
-      
       <section class="group" id="other">
         <h2>其他研究</h2>
         <p class="lead">主题不便直接归入上述三个方向的已核对论文，包括隐私保护、低碳出行、需求响应公交、驾驶行为、行人与换乘，以及若干优化方法。</p>
         
-        <article class="card paper">
+        <article class="paper" data-year="2025" data-sci="SCI" data-cas="中科院1区" data-venue="Expert Systems with Applications" data-authors="Pengfei Zhao, Kaili Zhang, Haibin Zhang, Haibin Chen" data-doi="10.1016/j.eswa.2024.125279" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2025</span><span class="tag sci">SCI</span><span class="tag cas1">中科院1区</span></div>
           <h3><a href="https://doi.org/10.1016/j.eswa.2024.125279">Alternating minimization differential privacy protection algorithm for the novel dual-mode learning tasks model</a></h3>
-          <p class="meta-line"><span class="tag">2025</span>Pengfei Zhao, Kaili Zhang, Haibin Zhang, Haibin Chen · Expert Systems with Applications · <a href="https://doi.org/10.1016/j.eswa.2024.125279">DOI: 10.1016/j.eswa.2024.125279</a></p>
-          <p>问题：隐私保护算法既可用于数据发布，也可用于数据分析，但缺少把这两类操作协同起来的统一框架和高效算法。方法：提出面向综合学习任务的双模式经验风险最小化模型，并设计交替最小化差分隐私保护算法来实现该模型。认识：理论分析确认了算法的差分隐私性和准确性；基于真实数据集的数值实验表明，它能够在隐私保护与学习效率之间取得平衡。</p>
-          <p><a class="detail-link" href="papers/amdp-dual-mode-privacy.html">查看详细科普与图表 →</a></p>
+          <p class="meta-line"><span>Pengfei Zhao, Kaili Zhang, Haibin Zhang, Haibin Chen</span><span>· Expert Systems with Applications</span><span>· <a href="https://doi.org/10.1016/j.eswa.2024.125279" target="_blank" rel="noopener">DOI: 10.1016/j.eswa.2024.125279</a></span></p>
+                    <p>问题：隐私保护算法既可用于数据发布，也可用于数据分析，但缺少把这两类操作协同起来的统一框架和高效算法。方法：提出面向综合学习任务的双模式经验风险最小化模型，并设计交替最小化差分隐私保护算法来实现该模型。认识：理论分析确认了算法的差分隐私性和准确性；基于真实数据集的数值实验表明，它能够在隐私保护与学习效率之间取得平衡。</p>
+          <div class="paper-actions"><a class="btn sm primary" href="papers/amdp-dual-mode-privacy.html">阅读详细科普与图表 &rarr;</a></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2021" data-sci="SCI" data-cas="中科院4区" data-venue="Asia-Pacific Journal of Operational Research" data-authors="Kaili Zhang, Haibin Zhang, Pengfei Zhao, Haibin Chen" data-doi="10.1142/s021759592140011x" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2021</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.1142/s021759592140011x">A Novel Adaptive Differential Privacy Algorithm for Empirical Risk Minimization</a></h3>
-          <p class="meta-line"><span class="tag">2021</span>Kaili Zhang, Haibin Zhang, Pengfei Zhao, Haibin Chen · Asia-Pacific Journal of Operational Research · <a href="https://doi.org/10.1142/s021759592140011x">DOI: 10.1142/s021759592140011x</a></p>
-          <p>问题：在经验风险最小化中加入差分隐私时，步长搜索会消耗较多隐私预算，使最终模型参数不够精确。方法：提出一种不必为确定步长额外花费隐私预算的自适应差分隐私算法，并从理论上分析其隐私性和精度。认识：摘要指出，该算法满足差分隐私，并讨论了解在迭代步数增加时的精度。</p>
+          <p class="meta-line"><span>Kaili Zhang, Haibin Zhang, Pengfei Zhao, Haibin Chen</span><span>· Asia-Pacific Journal of Operational Research</span><span>· <a href="https://doi.org/10.1142/s021759592140011x" target="_blank" rel="noopener">DOI: 10.1142/s021759592140011x</a></span></p>
+                    <p>问题：在经验风险最小化中加入差分隐私时，步长搜索会消耗较多隐私预算，使最终模型参数不够精确。方法：提出一种不必为确定步长额外花费隐私预算的自适应差分隐私算法，并从理论上分析其隐私性和精度。认识：摘要指出，该算法满足差分隐私，并讨论了解在迭代步数增加时的精度。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2023" data-sci="SCI" data-cas="中科院3区" data-venue="Sustainability" data-authors="Pengfei Zhao, Lingxiang Wei, Dong Pan, Jincheng Yang, Yuchuan Ji" data-doi="10.3390/su15065375" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2023</span><span class="tag sci">SCI</span><span class="tag cas3">中科院3区</span></div>
           <h3><a href="https://doi.org/10.3390/su15065375">Analysis of Key Factors Affecting Low-Carbon Travel Behaviors of Urban Residents in Developing Countries: A Case Study in Zhenjiang, China</a></h3>
-          <p class="meta-line"><span class="tag">2023</span>Pengfei Zhao, Lingxiang Wei, Dong Pan, Jincheng Yang, Yuchuan Ji · Sustainability · <a href="https://doi.org/10.3390/su15065375">DOI: 10.3390/su15065375</a></p>
-          <p>问题：步行、骑行和公共交通等低碳出行有助于减少交通排放，但哪些因素、如何影响居民的低碳出行行为仍不清楚。方法：以镇江城市居民低碳出行调查为案例，从 26 个潜在相关指标中归纳影响因素。认识：研究得到五个关键因素，包括出行者个人属性、出行过程满意度、低碳出行态度与环境意识、公共交通系统发展水平，以及家庭总体属性。</p>
+          <p class="meta-line"><span>Pengfei Zhao, Lingxiang Wei, Dong Pan, Jincheng Yang, Yuchuan Ji</span><span>· Sustainability</span><span>· <a href="https://doi.org/10.3390/su15065375" target="_blank" rel="noopener">DOI: 10.3390/su15065375</a></span></p>
+                    <p>问题：步行、骑行和公共交通等低碳出行有助于减少交通排放，但哪些因素、如何影响居民的低碳出行行为仍不清楚。方法：以镇江城市居民低碳出行调查为案例，从 26 个潜在相关指标中归纳影响因素。认识：研究得到五个关键因素，包括出行者个人属性、出行过程满意度、低碳出行态度与环境意识、公共交通系统发展水平，以及家庭总体属性。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2022" data-sci="SCI" data-cas="中科院3区" data-venue="Sustainability" data-authors="Wei Luo, Yi Wang, Pengpeng Jiao, Zehao Wang, Pengfei Zhao" data-doi="10.3390/su14010540" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2022</span><span class="tag sci">SCI</span><span class="tag cas3">中科院3区</span></div>
           <h3><a href="https://doi.org/10.3390/su14010540">What Kind of Travellers Are Using Carsharing in Beijing? A Study Based on Selective Ensemble Learning</a></h3>
-          <p class="meta-line"><span class="tag">2022</span>Wei Luo, Yi Wang, Pengpeng Jiao, Zehao Wang, Pengfei Zhao · Sustainability · <a href="https://doi.org/10.3390/su14010540">DOI: 10.3390/su14010540</a></p>
-          <p>问题：共享汽车与私家车、公交等出行方式不同，需要弄清使用者的个人属性、出行环境和出行行为。方法：整合订单、定位和站点信息，再用选择性集成学习区分不同类型的共享汽车出行特征。认识：研究将共享汽车出行分为若干类型，其中包括以休闲娱乐为目的的长距离出行，以及以商务和通勤为目的的中短距离出行。</p>
+          <p class="meta-line"><span>Wei Luo, Yi Wang, Pengpeng Jiao, Zehao Wang, Pengfei Zhao</span><span>· Sustainability</span><span>· <a href="https://doi.org/10.3390/su14010540" target="_blank" rel="noopener">DOI: 10.3390/su14010540</a></span></p>
+                    <p>问题：共享汽车与私家车、公交等出行方式不同，需要弄清使用者的个人属性、出行环境和出行行为。方法：整合订单、定位和站点信息，再用选择性集成学习区分不同类型的共享汽车出行特征。认识：研究将共享汽车出行分为若干类型，其中包括以休闲娱乐为目的的长距离出行，以及以商务和通勤为目的的中短距离出行。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2023" data-sci="SCI" data-cas="中科院3区" data-venue="IET Intelligent Transport Systems" data-authors="Hongfei Wang, Hongzhi Guan, Huanmei Qin, Pengfei Zhao" data-doi="10.1049/itr2.12347" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2023</span><span class="tag sci">SCI</span><span class="tag cas3">中科院3区</span></div>
           <h3><a href="https://doi.org/10.1049/itr2.12347">Towards a more flexible demand responsive transit service with compensation mechanism considering boundedly rational passengers</a></h3>
-          <p class="meta-line"><span class="tag">2023</span>Hongfei Wang, Hongzhi Guan, Huanmei Qin, Pengfei Zhao · IET Intelligent Transport Systems · <a href="https://doi.org/10.1049/itr2.12347">DOI: 10.1049/itr2.12347</a></p>
-          <p>问题：需求响应式公交依赖预约平台，但如何吸引并留住乘客，需要考虑乘客的决策心理。方法：提出带软时间窗和补偿机制的更灵活服务，用两阶段模型分别处理预约需求和实时需求，并用时空聚类与 NSGA-II 结合的混合启发式算法求 Pareto 解。认识：北京案例表明，带补偿机制的动态需求响应服务可以改善系统表现，同时保持服务质量。</p>
+          <p class="meta-line"><span>Hongfei Wang, Hongzhi Guan, Huanmei Qin, Pengfei Zhao</span><span>· IET Intelligent Transport Systems</span><span>· <a href="https://doi.org/10.1049/itr2.12347" target="_blank" rel="noopener">DOI: 10.1049/itr2.12347</a></span></p>
+                    <p>问题：需求响应式公交依赖预约平台，但如何吸引并留住乘客，需要考虑乘客的决策心理。方法：提出带软时间窗和补偿机制的更灵活服务，用两阶段模型分别处理预约需求和实时需求，并用时空聚类与 NSGA-II 结合的混合启发式算法求 Pareto 解。认识：北京案例表明，带补偿机制的动态需求响应服务可以改善系统表现，同时保持服务质量。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2023" data-sci="SCI" data-cas="中科院4区" data-venue="Journal of Transportation Engineering, Part A: Systems" data-authors="Hongfei Wang, Hongzhi Guan, Huanmei Qin, Wanying Li, Pengfei Zhao" data-doi="10.1061/jtepbs.teeng-7690" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2023</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.1061/jtepbs.teeng-7690">Two-Phase Model for Demand-Responsive Transit Considering the Cancellation Behavior of Boundedly Rational Passengers</a></h3>
-          <p class="meta-line"><span class="tag">2023</span>Hongfei Wang, Hongzhi Guan, Huanmei Qin, Wanying Li, Pengfei Zhao · Journal of Transportation Engineering, Part A: Systems · <a href="https://doi.org/10.1061/jtepbs.teeng-7690">DOI: 10.1061/jtepbs.teeng-7690</a></p>
-          <p>从题名看，这篇论文针对有限理性乘客的取消行为，建立需求响应式公交的两阶段模型。公开记录未提供摘要，因此这里不补充模型细节或结论。</p>
+          <p class="meta-line"><span>Hongfei Wang, Hongzhi Guan, Huanmei Qin, Wanying Li, Pengfei Zhao</span><span>· Journal of Transportation Engineering, Part A: Systems</span><span>· <a href="https://doi.org/10.1061/jtepbs.teeng-7690" target="_blank" rel="noopener">DOI: 10.1061/jtepbs.teeng-7690</a></span></p>
+                    <p>从题名看，这篇论文针对有限理性乘客的取消行为，建立需求响应式公交的两阶段模型。公开记录未提供摘要，因此这里不补充模型细节或结论。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2025" data-sci="SCI" data-cas="中科院3区" data-venue="Transportation Letters" data-authors="Hongfei Wang, Hongzhi Guan, Huanmei Qin, Pengfei Zhao, Weiwei Liang" data-doi="10.1080/19427867.2025.2532274" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2025</span><span class="tag sci">SCI</span><span class="tag cas3">中科院3区</span></div>
           <h3><a href="https://doi.org/10.1080/19427867.2025.2532274">Assessing the impact of penalty strategies for cancellation behavior on the sustainability of demand-responsive transit service</a></h3>
-          <p class="meta-line"><span class="tag">2025</span>Hongfei Wang, Hongzhi Guan, Huanmei Qin, Pengfei Zhao, Weiwei Liang · Transportation Letters · <a href="https://doi.org/10.1080/19427867.2025.2532274">DOI: 10.1080/19427867.2025.2532274</a></p>
-          <p>问题：乘客取消订单会影响需求响应式公交的可靠性和可持续性。方法：建立两阶段优化框架，区分基于时间的惩罚和固定惩罚，并构造结合变邻域搜索与滚动时域的混合启发式算法，以应对动态需求。认识：摘要说明研究用于评估取消行为及相应惩罚策略的影响。</p>
+          <p class="meta-line"><span>Hongfei Wang, Hongzhi Guan, Huanmei Qin, Pengfei Zhao, Weiwei Liang</span><span>· Transportation Letters</span><span>· <a href="https://doi.org/10.1080/19427867.2025.2532274" target="_blank" rel="noopener">DOI: 10.1080/19427867.2025.2532274</a></span></p>
+                    <p>问题：乘客取消订单会影响需求响应式公交的可靠性和可持续性。方法：建立两阶段优化框架，区分基于时间的惩罚和固定惩罚，并构造结合变邻域搜索与滚动时域的混合启发式算法，以应对动态需求。认识：摘要说明研究用于评估取消行为及相应惩罚策略的影响。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2023" data-sci="会议/论文集" data-cas="暂未标注" data-venue="CICTP 2023" data-authors="Jin-Rui Zang, Peng-Peng Jiao, Guo-Hua Song, Peng-Fei Zhao, Ting-Yi Peng" data-doi="10.1061/9780784484869.218" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2023</span><span class="tag unverified">会议/论文集</span></div>
           <h3><a href="https://doi.org/10.1061/9780784484869.218">Research on Traffic Congestion Patterns Based on the Traffic Performance Index: The Case of Beijing</a></h3>
-          <p class="meta-line"><span class="tag">2023</span>Jin-Rui Zang, Peng-Peng Jiao, Guo-Hua Song, Peng-Fei Zhao, Ting-Yi Peng · CICTP 2023 · <a href="https://doi.org/10.1061/9780784484869.218">DOI: 10.1061/9780784484869.218</a></p>
-          <p>从题名看，这篇会议论文以北京为案例，基于交通运行指数研究交通拥堵模式。公开记录未提供摘要，因此这里不补充具体模式划分或结论。</p>
+          <p class="meta-line"><span>Jin-Rui Zang, Peng-Peng Jiao, Guo-Hua Song, Peng-Fei Zhao, Ting-Yi Peng</span><span>· CICTP 2023</span><span>· <a href="https://doi.org/10.1061/9780784484869.218" target="_blank" rel="noopener">DOI: 10.1061/9780784484869.218</a></span></p>
+                    <p>从题名看，这篇会议论文以北京为案例，基于交通运行指数研究交通拥堵模式。公开记录未提供摘要，因此这里不补充具体模式划分或结论。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2023" data-sci="SCI" data-cas="中科院4区" data-venue="The Baltic Journal of Road and Bridge Engineering" data-authors="Tianliu Feng, Lingxiang Wei, Wenjuan E, Pengfei Zhao, Zhe Li, Yuchuan Ji" data-doi="10.7250/bjrbe.2023-18.598" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2023</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.7250/bjrbe.2023-18.598">A Distracted Driving Discrimination Method Based on the Facial Feature Triangle and Bayesian Network</a></h3>
-          <p class="meta-line"><span class="tag">2023</span>Tianliu Feng, Lingxiang Wei, Wenjuan E, Pengfei Zhao, Zhe Li, Yuchuan Ji · The Baltic Journal of Road and Bridge Engineering · <a href="https://doi.org/10.7250/bjrbe.2023-18.598">DOI: 10.7250/bjrbe.2023-18.598</a></p>
-          <p>问题：分心驾驶是道路交通事故的主要原因之一，需要准确区分分心行为及其类别。方法：以头部姿态为相关变量，提出基于面部特征三角的判别算法，并用贝叶斯网络判断驾驶行为类别；用 20 名志愿者的数据做实验。认识：实验结果显示该算法对分心驾驶行为的判别准确率达到 90%，说明所用头部姿态参数与分心驾驶状态关系密切。</p>
+          <p class="meta-line"><span>Tianliu Feng, Lingxiang Wei, Wenjuan E, Pengfei Zhao, Zhe Li, Yuchuan Ji</span><span>· The Baltic Journal of Road and Bridge Engineering</span><span>· <a href="https://doi.org/10.7250/bjrbe.2023-18.598" target="_blank" rel="noopener">DOI: 10.7250/bjrbe.2023-18.598</a></span></p>
+                    <p>问题：分心驾驶是道路交通事故的主要原因之一，需要准确区分分心行为及其类别。方法：以头部姿态为相关变量，提出基于面部特征三角的判别算法，并用贝叶斯网络判断驾驶行为类别；用 20 名志愿者的数据做实验。认识：实验结果显示该算法对分心驾驶行为的判别准确率达到 90%，说明所用头部姿态参数与分心驾驶状态关系密切。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2021" data-sci="SCI" data-cas="中科院4区" data-venue="The Baltic Journal of Road and Bridge Engineering" data-authors="Lingxiang Wei, Tianliu Feng, Pengfei Zhao, Mingjun Liao" data-doi="10.7250/bjrbe.2021-16.518" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2021</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.7250/bjrbe.2021-16.518">Driver Sleepiness Detection Algorithm Based on Relevance Vector Machine</a></h3>
-          <p class="meta-line"><span class="tag">2021</span>Lingxiang Wei, Tianliu Feng, Pengfei Zhao, Mingjun Liao · The Baltic Journal of Road and Bridge Engineering · <a href="https://doi.org/10.7250/bjrbe.2021-16.518">DOI: 10.7250/bjrbe.2021-16.518</a></p>
-          <p>问题：驾驶员困倦是交通事故的重要原因，需要稳定地区分疲劳与非疲劳状态。方法：以嘴部张开程度和眼睛状态为多源变量，建立疲劳状态分类，并提出基于相关向量机的自动检测模型；数据来自 20 名男性受试者，共 1000 组驾驶状态样本。认识：研究比较了不同相关向量机分类器的识别结果，用于评价疲劳状态识别效果。</p>
+          <p class="meta-line"><span>Lingxiang Wei, Tianliu Feng, Pengfei Zhao, Mingjun Liao</span><span>· The Baltic Journal of Road and Bridge Engineering</span><span>· <a href="https://doi.org/10.7250/bjrbe.2021-16.518" target="_blank" rel="noopener">DOI: 10.7250/bjrbe.2021-16.518</a></span></p>
+                    <p>问题：驾驶员困倦是交通事故的重要原因，需要稳定地区分疲劳与非疲劳状态。方法：以嘴部张开程度和眼睛状态为多源变量，建立疲劳状态分类，并提出基于相关向量机的自动检测模型；数据来自 20 名男性受试者，共 1000 组驾驶状态样本。认识：研究比较了不同相关向量机分类器的识别结果，用于评价疲劳状态识别效果。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2021" data-sci="SCI" data-cas="中科院4区" data-venue="Promet - Traffic & Transportation" data-authors="Lingxiang Wei, Pengfei Zhao, Yuxuan Li, Yinjia Chen, Mingjun Liao" data-doi="10.7307/ptt.v33i4.3740" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2021</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.7307/ptt.v33i4.3740">Behaviour Analysis of Left-Turning Mopeds at Signal Controlled Intersections – A Case Study in Yancheng City</a></h3>
-          <p class="meta-line"><span class="tag">2021</span>Lingxiang Wei, Pengfei Zhao, Yuxuan Li, Yinjia Chen, Mingjun Liao · Promet - Traffic &amp; Transportation · <a href="https://doi.org/10.7307/ptt.v33i4.3740">DOI: 10.7307/ptt.v33i4.3740</a></p>
-          <p>问题：电动自行车和轻便摩托车在信号交叉口左转时的行为特征，已有认识相对有限。方法：提出用视频转换获取车辆运动数据的方法，并用现场实验核对精度；再定义左转车辆的理想交通空间，用横向距离、穿越行为比例和平均避让次数等指标分析行为。认识：方法在盐城五个信号交叉口的实证数据上得到应用。</p>
+          <p class="meta-line"><span>Lingxiang Wei, Pengfei Zhao, Yuxuan Li, Yinjia Chen, Mingjun Liao</span><span>· Promet - Traffic & Transportation</span><span>· <a href="https://doi.org/10.7307/ptt.v33i4.3740" target="_blank" rel="noopener">DOI: 10.7307/ptt.v33i4.3740</a></span></p>
+                    <p>问题：电动自行车和轻便摩托车在信号交叉口左转时的行为特征，已有认识相对有限。方法：提出用视频转换获取车辆运动数据的方法，并用现场实验核对精度；再定义左转车辆的理想交通空间，用横向距离、穿越行为比例和平均避让次数等指标分析行为。认识：方法在盐城五个信号交叉口的实证数据上得到应用。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2024" data-sci="SCI" data-cas="中科院3区" data-venue="Transportmetrica A: Transport Science" data-authors="Zhenya Zhang, Jibiao Zhou, Pengfei Zhao, Sheng Dong, Hongliang Ding" data-doi="10.1080/23249935.2024.2350645" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2024</span><span class="tag sci">SCI</span><span class="tag cas3">中科院3区</span></div>
           <h3><a href="https://doi.org/10.1080/23249935.2024.2350645">Roles of physical collision forces and walking characteristics on pedestrian traffic flow status</a></h3>
-          <p class="meta-line"><span class="tag">2024</span>Zhenya Zhang, Jibiao Zhou, Pengfei Zhao, Sheng Dong, Hongliang Ding · Transportmetrica A: Transport Science · <a href="https://doi.org/10.1080/23249935.2024.2350645">DOI: 10.1080/23249935.2024.2350645</a></p>
-          <p>问题：行人之间的物理碰撞力会影响行走状态，但这种关系并不清楚。方法：设计行人控制实验，用佩戴的压力传感器记录碰撞力，并用无人机航拍视频提取速度和密度等行走特征，再分析二者关系。认识：摘要说明研究关注碰撞力与行人行走特征之间的关系。</p>
+          <p class="meta-line"><span>Zhenya Zhang, Jibiao Zhou, Pengfei Zhao, Sheng Dong, Hongliang Ding</span><span>· Transportmetrica A: Transport Science</span><span>· <a href="https://doi.org/10.1080/23249935.2024.2350645" target="_blank" rel="noopener">DOI: 10.1080/23249935.2024.2350645</a></span></p>
+                    <p>问题：行人之间的物理碰撞力会影响行走状态，但这种关系并不清楚。方法：设计行人控制实验，用佩戴的压力传感器记录碰撞力，并用无人机航拍视频提取速度和密度等行走特征，再分析二者关系。认识：摘要说明研究关注碰撞力与行人行走特征之间的关系。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2021" data-sci="SCI" data-cas="中科院4区" data-venue="KSCE Journal of Civil Engineering" data-authors="Wanying Li, Hongzhi Guan, Yan Han, Haiyan Zhu, Pengfei Zhao" data-doi="10.1007/s12205-021-2013-6" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2021</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.1007/s12205-021-2013-6">Exploring Resident’s Daily Activity-Travel Behavior: Activity Pattern, Duration and Competition</a></h3>
-          <p class="meta-line"><span class="tag">2021</span>Wanying Li, Hongzhi Guan, Yan Han, Haiyan Zhu, Pengfei Zhao · KSCE Journal of Civil Engineering · <a href="https://doi.org/10.1007/s12205-021-2013-6">DOI: 10.1007/s12205-021-2013-6</a></p>
-          <p>问题：理解居民日常活动—出行行为的规律，有助于预测出行需求和评估交通政策。方法：使用美国时间利用数据，基于竞争风险模型讨论活动模式、持续时间和活动之间的竞争。认识：摘要指出，人们在多数活动中感到愉快和有意义；年轻人和老年人一天中的活动总数没有显著差异。</p>
+          <p class="meta-line"><span>Wanying Li, Hongzhi Guan, Yan Han, Haiyan Zhu, Pengfei Zhao</span><span>· KSCE Journal of Civil Engineering</span><span>· <a href="https://doi.org/10.1007/s12205-021-2013-6" target="_blank" rel="noopener">DOI: 10.1007/s12205-021-2013-6</a></span></p>
+                    <p>问题：理解居民日常活动—出行行为的规律，有助于预测出行需求和评估交通政策。方法：使用美国时间利用数据，基于竞争风险模型讨论活动模式、持续时间和活动之间的竞争。认识：摘要指出，人们在多数活动中感到愉快和有意义；年轻人和老年人一天中的活动总数没有显著差异。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2017" data-sci="SCI" data-cas="中科院4区" data-venue="Transportation Research Record" data-authors="Pengfei Zhao, Lishan Sun, Liya Yao, Li Cui, Kaili Zhang" data-doi="10.3141/2604-09" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2017</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.3141/2604-09">Analysis of Impact of Group Walking Patterns on Pedestrian Evacuation</a></h3>
-          <p class="meta-line"><span class="tag">2017</span>Pengfei Zhao, Lishan Sun, Liya Yao, Li Cui, Kaili Zhang · Transportation Research Record · <a href="https://doi.org/10.3141/2604-09">DOI: 10.3141/2604-09</a></p>
-          <p>问题：疏散中结伴行走的人群会相互约束，以保持群体聚合，这种模式会影响疏散。方法：基于行为理论提出多智能体人群仿真模型，考察并排、链式和混合等结伴行走模式，并在不同密度、群体规模比例和速度条件下评估影响。认识：仿真结果表明，结伴行走模式对行人疏散动态有显著影响。作者单位记录为北京工业大学交通相关机构，并列入本人 ORCID 作品记录。</p>
+          <p class="meta-line"><span>Pengfei Zhao, Lishan Sun, Liya Yao, Li Cui, Kaili Zhang</span><span>· Transportation Research Record</span><span>· <a href="https://doi.org/10.3141/2604-09" target="_blank" rel="noopener">DOI: 10.3141/2604-09</a></span></p>
+                    <p>问题：疏散中结伴行走的人群会相互约束，以保持群体聚合，这种模式会影响疏散。方法：基于行为理论提出多智能体人群仿真模型，考察并排、链式和混合等结伴行走模式，并在不同密度、群体规模比例和速度条件下评估影响。认识：仿真结果表明，结伴行走模式对行人疏散动态有显著影响。作者单位记录为北京工业大学交通相关机构，并列入本人 ORCID 作品记录。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2019" data-sci="会议/论文集" data-cas="暂未标注" data-venue="Lecture Notes in Electrical Engineering" data-authors="Ji-biao Zhou, Sheng Dong, Peng-fei Zhao, Yong-rui Chen" data-doi="10.1007/978-981-13-0302-9_11" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2019</span><span class="tag unverified">会议/论文集</span></div>
           <h3><a href="https://doi.org/10.1007/978-981-13-0302-9_11">A Pedestrian Crowd Classification Method Based on the AFC Data in the Urban Rail Transit</a></h3>
-          <p class="meta-line"><span class="tag">2019</span>Ji-biao Zhou, Sheng Dong, Peng-fei Zhao, Yong-rui Chen · Lecture Notes in Electrical Engineering · <a href="https://doi.org/10.1007/978-981-13-0302-9_11">DOI: 10.1007/978-981-13-0302-9_11</a></p>
-          <p>从题名看，这篇论文基于城市轨道交通自动售检票数据，提出行人群体分类方法。公开记录未提供摘要，因此这里不补充分类结果。该文列入本人 ORCID 作品记录。</p>
+          <p class="meta-line"><span>Ji-biao Zhou, Sheng Dong, Peng-fei Zhao, Yong-rui Chen</span><span>· Lecture Notes in Electrical Engineering</span><span>· <a href="https://doi.org/10.1007/978-981-13-0302-9_11" target="_blank" rel="noopener">DOI: 10.1007/978-981-13-0302-9_11</a></span></p>
+                    <p>从题名看，这篇论文基于城市轨道交通自动售检票数据，提出行人群体分类方法。公开记录未提供摘要，因此这里不补充分类结果。该文列入本人 ORCID 作品记录。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2018" data-sci="会议/论文集" data-cas="暂未标注" data-venue="CICTP 2017" data-authors="Shunchao Wang, Lishan Sun, Wei Luo, Pengfei Zhao, Kun Wang" data-doi="10.1061/9780784480915.476" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2018</span><span class="tag unverified">会议/论文集</span></div>
           <h3><a href="https://doi.org/10.1061/9780784480915.476">Pedestrian Conflict Investigations along Rail Transit Corridors: A Physiological Approach</a></h3>
-          <p class="meta-line"><span class="tag">2018</span>Shunchao Wang, Lishan Sun, Wei Luo, Pengfei Zhao, Kun Wang · CICTP 2017 · <a href="https://doi.org/10.1061/9780784480915.476">DOI: 10.1061/9780784480915.476</a></p>
-          <p>从题名看，这篇会议论文从生理反应角度调查轨道交通走廊上的行人冲突。公开记录未提供摘要，因此这里不补充实验结论。该文列入本人 ORCID 作品记录。</p>
+          <p class="meta-line"><span>Shunchao Wang, Lishan Sun, Wei Luo, Pengfei Zhao, Kun Wang</span><span>· CICTP 2017</span><span>· <a href="https://doi.org/10.1061/9780784480915.476" target="_blank" rel="noopener">DOI: 10.1061/9780784480915.476</a></span></p>
+                    <p>从题名看，这篇会议论文从生理反应角度调查轨道交通走廊上的行人冲突。公开记录未提供摘要，因此这里不补充实验结论。该文列入本人 ORCID 作品记录。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2016" data-sci="会议/论文集" data-cas="暂未标注" data-venue="Procedia Engineering" data-authors="Lishan Sun, Siyuan Hao, Jing Qiao, Pengfei Zhao" data-doi="10.1016/j.proeng.2016.01.285" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2016</span><span class="tag unverified">会议/论文集</span></div>
           <h3><a href="https://doi.org/10.1016/j.proeng.2016.01.285">Analysis of Public Transit Transfer Influence Factors Based on Mobile Terminal</a></h3>
-          <p class="meta-line"><span class="tag">2016</span>Lishan Sun, Siyuan Hao, Jing Qiao, Pengfei Zhao · Procedia Engineering · <a href="https://doi.org/10.1016/j.proeng.2016.01.285">DOI: 10.1016/j.proeng.2016.01.285</a></p>
-          <p>问题：换乘影响因素是公共交通换乘系统规划与管理的基础。方法：开发移动终端采集换乘数据，并以北京为案例，把代表性换乘方式的影响因素分为规划设计、运营管理和乘客感知。认识：公交与公交之间的影响因素包括换乘次数、延误时间和换乘组织；公交与地铁之间则包括换乘距离、换乘拥挤程度和满载率。</p>
+          <p class="meta-line"><span>Lishan Sun, Siyuan Hao, Jing Qiao, Pengfei Zhao</span><span>· Procedia Engineering</span><span>· <a href="https://doi.org/10.1016/j.proeng.2016.01.285" target="_blank" rel="noopener">DOI: 10.1016/j.proeng.2016.01.285</a></span></p>
+                    <p>问题：换乘影响因素是公共交通换乘系统规划与管理的基础。方法：开发移动终端采集换乘数据，并以北京为案例，把代表性换乘方式的影响因素分为规划设计、运营管理和乘客感知。认识：公交与公交之间的影响因素包括换乘次数、延误时间和换乘组织；公交与地铁之间则包括换乘距离、换乘拥挤程度和满载率。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2016" data-sci="会议/论文集" data-cas="暂未标注" data-venue="CICTP 2016" data-authors="Li-Shan Sun, Li Cui, Jian Rong, Peng-Fei Zhao, Wei Luo" data-doi="10.1061/9780784479896.088" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2016</span><span class="tag unverified">会议/论文集</span></div>
           <h3><a href="https://doi.org/10.1061/9780784479896.088">Subway Corridor Curve Effects on Pedestrian Characteristics Based on the Legion Studio-Enabled Simulation</a></h3>
-          <p class="meta-line"><span class="tag">2016</span>Li-Shan Sun, Li Cui, Jian Rong, Peng-Fei Zhao, Wei Luo · CICTP 2016 · <a href="https://doi.org/10.1061/9780784479896.088">DOI: 10.1061/9780784479896.088</a></p>
-          <p>从题名看，这篇会议论文基于 Legion Studio 仿真，研究地铁通道曲线对行人特征的影响。公开记录未提供摘要，因此这里不补充仿真结论。该文列入本人 ORCID 作品记录。</p>
+          <p class="meta-line"><span>Li-Shan Sun, Li Cui, Jian Rong, Peng-Fei Zhao, Wei Luo</span><span>· CICTP 2016</span><span>· <a href="https://doi.org/10.1061/9780784479896.088" target="_blank" rel="noopener">DOI: 10.1061/9780784479896.088</a></span></p>
+                    <p>从题名看，这篇会议论文基于 Legion Studio 仿真，研究地铁通道曲线对行人特征的影响。公开记录未提供摘要，因此这里不补充仿真结论。该文列入本人 ORCID 作品记录。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2016" data-sci="中文核心" data-cas="暂未标注" data-venue="北京工业大学学报" data-authors="Lishan Sun, Siyuan Hao, Jing Qiao, Pengfei Zhao, Li Cui" data-doi="10.11936/bjutxb2015120014" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2016</span><span class="tag unverified">中文核心</span></div>
           <h3><a href="https://doi.org/10.11936/bjutxb2015120014">Control measurements of crossing pedestrian flows in rail transit</a></h3>
-          <p class="meta-line"><span class="tag">2016</span>Lishan Sun, Siyuan Hao, Jing Qiao, Pengfei Zhao, Li Cui · 北京工业大学学报 · <a href="https://doi.org/10.11936/bjutxb2015120014">DOI: 10.11936/bjutxb2015120014</a></p>
-          <p>问题：轨道交通十字交叉客流需要管控。方法：调查北京轨道站点客流组织现状，分析十字客流冲突的形成过程和基本特征，提出基于可接受间隙理论和环流现象的管控优化方法，并用行人实验验证两类措施。认识：间隙控制可有效避免主次客流冲突，环岛设置可有效避免主主客流冲突。中文题名为《轨道交通十字客流管控方法》。</p>
+          <p class="meta-line"><span>Lishan Sun, Siyuan Hao, Jing Qiao, Pengfei Zhao, Li Cui</span><span>· 北京工业大学学报</span><span>· <a href="https://doi.org/10.11936/bjutxb2015120014" target="_blank" rel="noopener">DOI: 10.11936/bjutxb2015120014</a></span></p>
+                    <p>问题：轨道交通十字交叉客流需要管控。方法：调查北京轨道站点客流组织现状，分析十字客流冲突的形成过程和基本特征，提出基于可接受间隙理论和环流现象的管控优化方法，并用行人实验验证两类措施。认识：间隙控制可有效避免主次客流冲突，环岛设置可有效避免主主客流冲突。中文题名为《轨道交通十字客流管控方法》。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2019" data-sci="中文核心" data-cas="暂未标注" data-venue="华南理工大学学报（自然科学版）" data-authors="赵磊, 关宏志, 张新洁, 赵鹏飞, 王鹏飞" data-doi="10.12141/j.issn.1000-565X.180466" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2019</span><span class="tag unverified">中文核心</span></div>
           <h3><a href="https://doi.org/10.12141/j.issn.1000-565X.180466">考虑路径走行时间边界的行程时间可靠性研究</a></h3>
-          <p class="meta-line"><span class="tag">2019</span>赵磊, 关宏志, 张新洁, 赵鹏飞, 王鹏飞 · 华南理工大学学报（自然科学版） · <a href="https://doi.org/10.12141/j.issn.1000-565X.180466">DOI: 10.12141/j.issn.1000-565X.180466</a></p>
-          <p>问题：路径走行时间存在下边界，若仍按一般正态分布估计出行时间预算，可能不符合这一约束。方法：以路径自由流时间作为走行时间下边界，提出截断正态分布下的出行时间预算模型，并建立考虑准时到达概率异质性的多类用户随机用户均衡模型。认识：截断正态分布下出行者的预算时间更大；对准时到达要求较高的人更倾向选择可靠性较大的路径，要求不高的人更倾向选择平均走行时间较小的路径。</p>
+          <p class="meta-line"><span>赵磊, 关宏志, 张新洁, 赵鹏飞, 王鹏飞</span><span>· 华南理工大学学报（自然科学版）</span><span>· <a href="https://doi.org/10.12141/j.issn.1000-565X.180466" target="_blank" rel="noopener">DOI: 10.12141/j.issn.1000-565X.180466</a></span></p>
+                    <p>问题：路径走行时间存在下边界，若仍按一般正态分布估计出行时间预算，可能不符合这一约束。方法：以路径自由流时间作为走行时间下边界，提出截断正态分布下的出行时间预算模型，并建立考虑准时到达概率异质性的多类用户随机用户均衡模型。认识：截断正态分布下出行者的预算时间更大；对准时到达要求较高的人更倾向选择可靠性较大的路径，要求不高的人更倾向选择平均走行时间较小的路径。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2018" data-sci="中文核心" data-cas="暂未标注" data-venue="交通运输系统工程与信息" data-authors="赵磊, 关宏志, 张新洁, 赵鹏飞" data-doi="10.16097/j.cnki.1009-6744.2018.04.018" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2018</span><span class="tag unverified">中文核心</span></div>
           <h3><a href="https://doi.org/10.16097/j.cnki.1009-6744.2018.04.018">考虑出行者损失厌恶的后悔随机用户均衡模型</a></h3>
-          <p class="meta-line"><span class="tag">2018</span>赵磊, 关宏志, 张新洁, 赵鹏飞 · 交通运输系统工程与信息 · <a href="https://doi.org/10.16097/j.cnki.1009-6744.2018.04.018">DOI: 10.16097/j.cnki.1009-6744.2018.04.018</a></p>
-          <p>问题：经典随机后悔最小化模型没有充分反映人们对获得和损失的不对称偏好。方法：引入损失厌恶，建立属性水平后悔函数及 Logit 形式的随机用户均衡模型，给出等价变分不等式，并用相继平均法求解。认识：算例表明，损失厌恶对路径选择影响较大；损失厌恶程度增大时，出行者更倾向选择最短路径。</p>
+          <p class="meta-line"><span>赵磊, 关宏志, 张新洁, 赵鹏飞</span><span>· 交通运输系统工程与信息</span><span>· <a href="https://doi.org/10.16097/j.cnki.1009-6744.2018.04.018" target="_blank" rel="noopener">DOI: 10.16097/j.cnki.1009-6744.2018.04.018</a></span></p>
+                    <p>问题：经典随机后悔最小化模型没有充分反映人们对获得和损失的不对称偏好。方法：引入损失厌恶，建立属性水平后悔函数及 Logit 形式的随机用户均衡模型，给出等价变分不等式，并用相继平均法求解。认识：算例表明，损失厌恶对路径选择影响较大；损失厌恶程度增大时，出行者更倾向选择最短路径。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2019" data-sci="SCI" data-cas="中科院4区" data-venue="International Journal of Computer Mathematics" data-authors="Kaili Zhang, Haibin Zhang, Pengfei Zhao, Xueyong Wang" data-doi="10.1080/00207160.2019.1567915" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2019</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.1080/00207160.2019.1567915">An iterative scheme for testing the positive definiteness of multivariate homogeneous forms</a></h3>
-          <p class="meta-line"><span class="tag">2019</span>Kaili Zhang, Haibin Zhang, Pengfei Zhao, Xueyong Wang · International Journal of Computer Mathematics · <a href="https://doi.org/10.1080/00207160.2019.1567915">DOI: 10.1080/00207160.2019.1567915</a></p>
-          <p>问题：正定齐次多元形式在医学成像和自动控制中有用，其正定性可由特殊结构张量识别。方法：说明正定多元形式与相应张量的等价关系，以及正定张量与强 H-张量的联系，并基于弱可约性给出识别准则，进而建立迭代判别格式。认识：文中证明该迭代格式在理论上有效。该文列入本人 ORCID 作品记录，主题属于数学优化，故放在其他研究。</p>
+          <p class="meta-line"><span>Kaili Zhang, Haibin Zhang, Pengfei Zhao, Xueyong Wang</span><span>· International Journal of Computer Mathematics</span><span>· <a href="https://doi.org/10.1080/00207160.2019.1567915" target="_blank" rel="noopener">DOI: 10.1080/00207160.2019.1567915</a></span></p>
+                    <p>问题：正定齐次多元形式在医学成像和自动控制中有用，其正定性可由特殊结构张量识别。方法：说明正定多元形式与相应张量的等价关系，以及正定张量与强 H-张量的联系，并基于弱可约性给出识别准则，进而建立迭代判别格式。认识：文中证明该迭代格式在理论上有效。该文列入本人 ORCID 作品记录，主题属于数学优化，故放在其他研究。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2019" data-sci="SCI" data-cas="中科院4区" data-venue="Journal of Industrial and Management Optimization" data-authors="Kaili Zhang, Haibin Chen, Pengfei Zhao" data-doi="10.3934/jimo.2018049" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2019</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.3934/jimo.2018049">A potential reduction method for tensor complementarity problems</a></h3>
-          <p class="meta-line"><span class="tag">2019</span>Kaili Zhang, Haibin Chen, Pengfei Zhao · Journal of Industrial and Management Optimization · <a href="https://doi.org/10.3934/jimo.2018049">DOI: 10.3934/jimo.2018049</a></p>
-          <p>问题：张量互补问题可用于多人非合作博弈，但有效算法仍然不足。方法：借鉴线性互补问题的势下降法，结合阻尼牛顿法和内点法，提出新的求解算法。认识：该算法用于求解底层张量可对角化等情形下的张量互补问题。该文列入本人 ORCID 作品记录，主题属于数学优化，故放在其他研究。</p>
+          <p class="meta-line"><span>Kaili Zhang, Haibin Chen, Pengfei Zhao</span><span>· Journal of Industrial and Management Optimization</span><span>· <a href="https://doi.org/10.3934/jimo.2018049" target="_blank" rel="noopener">DOI: 10.3934/jimo.2018049</a></span></p>
+                    <p>问题：张量互补问题可用于多人非合作博弈，但有效算法仍然不足。方法：借鉴线性互补问题的势下降法，结合阻尼牛顿法和内点法，提出新的求解算法。认识：该算法用于求解底层张量可对角化等情形下的张量互补问题。该文列入本人 ORCID 作品记录，主题属于数学优化，故放在其他研究。</p>
+          <div class="paper-actions"></div>
         </article>
-
-        <article class="card paper">
+        <article class="paper" data-year="2021" data-sci="SCI" data-cas="中科院4区" data-venue="Concurrency and Computation: Practice and Experience" data-authors="Junkai Feng, Haibin Zhang, Kaili Zhang, Pengfei Zhao" data-doi="10.1002/cpe.6343" data-dir-label="其他研究">
+          <div class="paper-badges"><span class="tag year">2021</span><span class="tag sci">SCI</span><span class="tag cas4">中科院4区</span></div>
           <h3><a href="https://doi.org/10.1002/cpe.6343">An inertial Douglas–Rachford splitting algorithm for nonconvex and nonsmooth problems</a></h3>
-          <p class="meta-line"><span class="tag">2021</span>Junkai Feng, Haibin Zhang, Kaili Zhang, Pengfei Zhao · Concurrency and Computation: Practice and Experience · <a href="https://doi.org/10.1002/cpe.6343">DOI: 10.1002/cpe.6343</a></p>
-          <p>问题：无线通信和数据处理中常见非凸非光滑优化，难点之一是提高求解速度。方法：把惯性技术引入 Douglas–Rachford 分裂算法，并借助 Kurdyka–Łojasiewicz 性质说明迭代序列收敛到驻点。认识：信号恢复数值实验表明，所提算法优于文中对照的另一种算法。作者单位记录为北京建筑大学土木与交通工程学院。</p>
+          <p class="meta-line"><span>Junkai Feng, Haibin Zhang, Kaili Zhang, Pengfei Zhao</span><span>· Concurrency and Computation: Practice and Experience</span><span>· <a href="https://doi.org/10.1002/cpe.6343" target="_blank" rel="noopener">DOI: 10.1002/cpe.6343</a></span></p>
+                    <p>问题：无线通信和数据处理中常见非凸非光滑优化，难点之一是提高求解速度。方法：把惯性技术引入 Douglas–Rachford 分裂算法，并借助 Kurdyka–Łojasiewicz 性质说明迭代序列收敛到驻点。认识：信号恢复数值实验表明，所提算法优于文中对照的另一种算法。作者单位记录为北京建筑大学土木与交通工程学院。</p>
+          <div class="paper-actions"></div>
         </article>
       </section>
     </div>
-  </section>
+  </main>
+
   <footer class="site-footer">
-    <div class="wrap">
-      <p>赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
-      <p>本站为科研科普页面。论文条目依据公开来源核对，不提供期刊全文。目录将继续补全。</p>
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="publications.html">科研成果目录</a></li>
+          <li><a href="tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="tools.html">科研工作台</a></li>
+          <li><a href="library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
+  <script src="assets/app.js"></script>
 </body>
 </html>
