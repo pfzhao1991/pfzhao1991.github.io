@@ -1612,3 +1612,5 @@ html[data-theme="dark"] .save-lib-btn:hover { color: #0f1012 !important; }
   .tracker-toast { left: 14px; right: 14px; bottom: 14px; max-width: none; }
 }
 
+
+@media (max-width: 720px) { .showcase-more-list { columns: 1 !important; } }
