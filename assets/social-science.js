@@ -1248,10 +1248,42 @@
       }));
   }
 
+  function parseBingNewsMarkdown(md) {
+    const { body } = parseFrontMatter(md);
+    const lines = body.split("\n");
+    const out = [];
+    for (let i = 0; i < lines.length; i++) {
+      const m = lines[i].match(/^##\s+\[([^\]]+)\]\((https?:[^)\s]+)\)/);
+      if (!m) continue;
+      const url = m[2];
+      if (/bing\.com/.test(url)) continue;
+      let snippet = "";
+      for (let j = i + 1; j < lines.length; j++) {
+        const l = lines[j].trim();
+        if (!l) continue;
+        if (/^##\s+/.test(l)) break;
+        if (/^\[[^\]]+\]\(https?:\/\/www\.bing\.com/.test(l)) continue;
+        snippet = l;
+        break;
+      }
+      out.push({ channel: "bing", title: m[1].replace(/\.\.\.$/, "").trim(), source: hostOf(url), date: "", url, snippet: snippet.slice(0, 220) });
+    }
+    return out.filter((x) => x.title && x.url);
+  }
+
   async function bingNewsSearch(q) {
-    const r = await engineFetch(CORS_PROXY + "https://www.bing.com/news/search?q=" + encodeURIComponent(q) + "&format=rss");
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const txt = await r.text();
+    let txt = "";
+    try {
+      const r = await engineFetch(CORS_PROXY + "https://www.bing.com/news/search?q=" + encodeURIComponent(q) + "&format=rss", 9000);
+      if (r.ok) txt = await r.text();
+    } catch { /* fall through */ }
+    if (!txt || !/<item[\s>]/.test(txt)) {
+      const r2 = await engineFetch("https://defuddle.md/https://www.bing.com/news/search?q=" + encodeURIComponent(q) + "&setlang=zh-hans", 18000);
+      if (!r2.ok) throw new Error("HTTP " + r2.status);
+      const md = await r2.text();
+      if (!/^---/.test(md)) throw new Error("unexpected response");
+      return parseBingNewsMarkdown(md);
+    }
     const d = new DOMParser().parseFromString(txt, "text/xml");
     if (d.querySelector("parsererror")) throw new Error("bad xml");
     return Array.from(d.querySelectorAll("item")).map((it) => {
@@ -1268,12 +1300,16 @@
   }
 
   async function googleNewsSearch(q) {
-    const r = await engineFetch(CORS_PROXY + "https://news.google.com/rss/search?q=" + encodeURIComponent(q) + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans");
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const txt = await r.text();
-    const d = new DOMParser().parseFromString(txt, "text/xml");
-    if (d.querySelector("parsererror")) throw new Error("bad xml");
-    return Array.from(d.querySelectorAll("item")).slice(0, 30).map((it) => {
+    const feed = "https://news.google.com/rss/search?q=" + encodeURIComponent(q) + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans";
+    let txt = "";
+    try {
+      const r = await engineFetch(CORS_PROXY + feed, 9000);
+      if (r.ok) txt = await r.text();
+    } catch { /* fall through */ }
+    if (txt && /<item[\s>]/.test(txt)) {
+      const d = new DOMParser().parseFromString(txt, "text/xml");
+      if (d.querySelector("parsererror")) throw new Error("bad xml");
+      return Array.from(d.querySelectorAll("item")).slice(0, 30).map((it) => {
       let title = (it.querySelector("title")?.textContent || "").trim();
       const srcEl = it.querySelector("source");
       const source = srcEl ? srcEl.textContent.trim() : "";
@@ -1287,6 +1323,18 @@
         snippet: "",
         via_google: true,
       };
+    }).filter((x) => x.title && x.url && !/^微信公众平台$/.test(x.title));
+    }
+    const r2 = await engineFetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed), 10000);
+    const j = await r2.json().catch(() => null);
+    if (!r2.ok || !j || j.status !== "ok") throw new Error("google news unavailable");
+    return (j.items || []).slice(0, 30).map((it) => {
+      let title = String(it.title || "").trim();
+      const source = String(it.author || "").trim();
+      const m = title.match(/^(.*) - ([^-]+)$/);
+      let src = source;
+      if (m) { title = m[1].trim(); if (!src) src = m[2].trim(); }
+      return { channel: "gnews", title, source: src, date: rssDateToIso(it.pubDate), url: String(it.link || "").trim(), snippet: "", via_google: true };
     }).filter((x) => x.title && x.url && !/^微信公众平台$/.test(x.title));
   }
 
@@ -1416,6 +1464,22 @@
     return Array.from(new Set(paras)).join("\n");
   }
 
+  async function proxyText(target, ms) {
+    // proxy.corsfix.com 仅允许已登记域名（localhost 可用，github.io 返回 403），失败时改用 defuddle.md
+    try {
+      const r = await engineFetch(CORS_PROXY + target, ms || 12000);
+      if (r.ok) {
+        const t = await r.text();
+        if (t && !/corsfix_error/.test(t.slice(0, 300))) return { kind: "html", text: t, buf: null };
+      }
+    } catch { /* fall through */ }
+    const r2 = await engineFetch("https://defuddle.md/" + target, 18000);
+    if (!r2.ok) throw new Error("HTTP " + r2.status);
+    const md = await r2.text();
+    if (!/^---/.test(md)) throw new Error("unexpected response");
+    return { kind: "md", text: md };
+  }
+
   async function fetchHtmlViaProxy(url) {
     const r = await engineFetch(CORS_PROXY + url, 15000);
     if (!r.ok) throw new Error("HTTP " + r.status);
@@ -1496,6 +1560,29 @@
         if (!out.ok) out.reason = "no-body";
       } catch (e) {
         out.reason = "fetch-failed";
+      }
+      if (!out.ok || !out.title) {
+        try {
+          const jr = await engineFetch("https://r.jina.ai/" + url, 18000);
+          const jt = jr.ok ? await jr.text() : "";
+          if (jt && /^Title:/m.test(jt) && !/AuthenticationRequiredError/.test(jt)) {
+            const tm = jt.match(/^Title:\s*(.+)$/m);
+            const pm = jt.match(/^Published Time:\s*(.+)$/m);
+            const body = jt.split(/Markdown Content:/)[1] || "";
+            if (body.replace(/\s+/g, "").length > 80) {
+              out.text = body;
+              out.ok = true;
+              out.parser = "jina";
+            }
+            if (!out.title && tm) out.title = cleanArticleTitle(tm[1]);
+            if (!out.date && pm) out.date = rssDateToIso(pm[1]);
+            if (!out.source || out.source === hostOf(url)) {
+              const sm = body.match(/来源[：:]\s*([一-龥A-Za-z0-9·]{2,20})/);
+              if (sm) out.source = sm[1];
+            }
+            if (!out.date) out.date = rssDateToIso((body.match(/20\d{2}年\d{1,2}月\d{1,2}日/) || [""])[0]);
+          }
+        } catch { /* ignore */ }
       }
       if (!out.ok || !out.title) {
         try {
