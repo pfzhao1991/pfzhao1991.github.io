@@ -6,7 +6,7 @@
   <title>社科资讯 · 赵鹏飞科研科普</title>
   <meta name="description" content="汇聚中央党报党刊、社科文献库与基金平台、国家及高校高端智库、交通物流新能源与城市治理 23 个权威信息源，提供实时资讯追踪与网页端社科摘录引用笔记工作台。">
   <link rel="stylesheet" href="assets/style.css?v=20261228b">
-  <link rel="stylesheet" href="assets/social-science.css?v=20261228a">
+  <link rel="stylesheet" href="assets/social-science.css?v=20261229s1">
 </head>
 <body data-page="social-science" data-root="">
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
@@ -137,6 +137,62 @@
           <button type="button" class="ss-btn ss-btn--accent" id="ss-quick-new-note">+ 新建摘录笔记</button>
         </div>
       </div>
+    </section>
+
+    <!-- TITLE SEARCH ENGINE & URL CAPTURE -->
+    <section class="ss-engine" id="ss-engine" aria-label="全网与公众号文章按题检索">
+      <div class="ss-engine__head">
+        <div>
+          <p class="ss-engine__kicker">按题检索 · TITLE SEARCH &amp; URL CAPTURE</p>
+          <h2>全网与公众号文章按题检索</h2>
+          <p class="ss-engine__desc">看到微信公众号或网页文章时，输入<strong>文章题目 / 关键词</strong>，或直接<strong>粘贴文章链接</strong>（含 <code>mp.weixin.qq.com</code>）。结果可一键同时收藏到「我的资源库」并生成「社科摘录与引用笔记」。</p>
+        </div>
+        <button type="button" class="ss-btn ss-btn--sm" id="ss-engine-manual-toggle" aria-expanded="false" aria-controls="ss-engine-manual">手动快速录入（粘贴标题/来源/正文一键抽句）</button>
+      </div>
+
+      <form class="ss-engine__bar" id="ss-engine-form" role="search">
+        <input type="search" id="ss-engine-input" class="ss-engine__input" placeholder="输入文章题目 / 关键词，或粘贴 https:// 文章链接（公众号、gov.cn、人民网、求是网等）" aria-label="按题目检索或粘贴文章链接" autocomplete="off">
+        <button type="submit" class="ss-btn ss-btn--primary ss-engine__go" id="ss-engine-go">检索 / 解析</button>
+      </form>
+
+      <div class="ss-engine__scopes" id="ss-engine-scopes" role="group" aria-label="检索通道">
+        <span class="ss-engine__scopes-label">检索通道</span>
+        <button type="button" class="ss-pill is-active" data-scope="all">全部通道</button>
+        <button type="button" class="ss-pill" data-scope="local">站内已收录</button>
+        <button type="button" class="ss-pill" data-scope="web">全网资讯/新闻</button>
+        <button type="button" class="ss-pill" data-scope="wechat">微信公众号</button>
+        <button type="button" class="ss-pill" data-scope="academic">学术文献 (OpenAlex/Crossref)</button>
+      </div>
+
+      <details class="ss-engine__exact" id="ss-engine-exact">
+        <summary>展开精确检索直达（搜狗微信 / 百度 / 必应 / Google 精准搜题）</summary>
+        <p class="ss-engine__exact-hint">若最新公众号文章尚未被公开索引收录，可一键在外部搜索引擎按题目精确检索，打开文章后复制链接，粘贴回上方输入框即可解析并保存。</p>
+        <div class="ss-engine__exact-links" id="ss-engine-exact-links">
+          <a class="ss-btn ss-btn--sm" data-exact="sogou" href="https://weixin.sogou.com/" target="_blank" rel="noopener">搜狗微信搜索 ↗</a>
+          <a class="ss-btn ss-btn--sm" data-exact="baidu" href="https://www.baidu.com/" target="_blank" rel="noopener">百度精准搜题 ↗</a>
+          <a class="ss-btn ss-btn--sm" data-exact="bing" href="https://www.bing.com/" target="_blank" rel="noopener">必应搜题 ↗</a>
+          <a class="ss-btn ss-btn--sm" data-exact="google" href="https://www.google.com/" target="_blank" rel="noopener">Google 搜题 ↗</a>
+        </div>
+      </details>
+
+      <div class="ss-engine__manual" id="ss-engine-manual" hidden>
+        <div class="ss-engine__manual-grid">
+          <label>文章标题 <input type="text" id="ss-manual-title" placeholder="粘贴文章标题"></label>
+          <label>来源 / 公众号名称 <input type="text" id="ss-manual-source" placeholder="如：人民日报、某某公众号"></label>
+          <label>发表日期 <input type="text" id="ss-manual-date" placeholder="YYYY-MM-DD"></label>
+          <label>原文链接 <input type="url" id="ss-manual-url" placeholder="https://mp.weixin.qq.com/s/..."></label>
+        </div>
+        <label class="ss-engine__manual-body">正文（粘贴全文或片段，自动抽取关键句候选）
+          <textarea id="ss-manual-text" rows="5" placeholder="在微信或浏览器中复制文章正文，粘贴到这里..."></textarea>
+        </label>
+        <div class="ss-engine__manual-actions">
+          <button type="button" class="ss-btn ss-btn--accent" id="ss-manual-extract">自动抽句并生成条目</button>
+          <span class="ss-engine__manual-hint">适用于公众号触发访问验证、付费墙或网页无法自动解析的情况。</span>
+        </div>
+      </div>
+
+      <div class="ss-engine__status" id="ss-engine-status" aria-live="polite"></div>
+      <div class="ss-engine__results" id="ss-engine-results"></div>
     </section>
 
     <!-- VIEW 1: LIVE FEED -->
@@ -360,6 +416,6 @@
   </footer>
 
   <script src="assets/app.js?v=20261228"></script>
-  <script src="assets/social-science.js?v=20261228ev1"></script>
+  <script src="assets/social-science.js?v=20261229s1"></script>
 </body>
 </html>

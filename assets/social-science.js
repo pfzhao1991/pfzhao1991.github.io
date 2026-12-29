@@ -319,6 +319,7 @@
           '  <div class="ss-article-card__actions">' +
           '    <div class="ss-article-card__actions-left">' +
           '      <button type="button" class="ss-btn ss-btn--sm ss-btn--accent" data-action="excerpt" data-id="' + esc(it.id) + '">摘录为笔记</button>' +
+          '      <button type="button" class="ss-btn ss-btn--sm' + (isInLibrary({ url: it.url, title: it.title }) ? " is-saved" : "") + '" data-action="lib" data-id="' + esc(it.id) + '">' + (isInLibrary({ url: it.url, title: it.title }) ? "★ 已收藏" : "收藏到资源库") + '</button>' +
           '      <a class="ss-btn ss-btn--sm" href="' + esc(it.url) + '" target="_blank" rel="noopener">阅读原文 ↗</a>' +
           '    </div>' +
           '    <button type="button" class="ss-btn ss-btn--sm ss-btn--danger" data-action="delete-item" data-id="' + esc(it.id) + '">删除</button>' +
@@ -365,8 +366,11 @@
     document.getElementById("ss-form-cancel-edit").hidden = true;
   }
 
-  function prefillNoteFromArticle(article) {
+  function prefillNoteFromArticle(article, quotes) {
     resetNoteForm();
+    if (Array.isArray(quotes) && quotes.length) {
+      document.getElementById("note-quotes").value = quotes.join("\n");
+    }
     document.getElementById("note-title").value = article.title || "";
     document.getElementById("note-source").value = article.source_name || "";
     document.getElementById("note-date").value = article.date || "";
@@ -776,6 +780,18 @@
         updateStats();
         renderFeed();
         showToast("已永久隐藏该条目（可点击“恢复”找回）");
+      } else if (action === "lib" && id) {
+        const item = (payload.items || []).find((x) => x.id === id);
+        if (!item) return;
+        const libItem = { url: item.url, title: item.title, source: item.source_name, date: item.date, tags: item.tags || [] };
+        if (isInLibrary(libItem)) {
+          removeFromLibrary(libItem);
+          showToast("已从「我的资源库」移出");
+        } else {
+          saveToLibrary(libItem);
+          showToast("已收藏到「我的资源库」");
+        }
+        refreshEngineButtons();
       } else if (action === "excerpt" && id) {
         const item = (payload.items || []).find((x) => x.id === id);
         if (item) prefillNoteFromArticle(item);
@@ -934,9 +950,1170 @@
     });
   }
 
+
+  /* ======================================================================
+     全网与公众号文章按题检索 · Title Search Engine & URL Capture
+     ====================================================================== */
+  const LIB_KEY = "pfzhao_library_v1";
+  const CORS_PROXY = "https://proxy.corsfix.com/?";
+  const ENGINE_TIMEOUT = 12000;
+  const engineResults = new Map();
+  const engineOrder = [];
+  let engineScope = "all";
+  let engineSeq = 0;
+
+  const CHANNEL_LABEL = {
+    local: "站内已收录",
+    bing: "Bing 资讯",
+    gnews: "Google 新闻",
+    wechat: "微信公众号",
+    openalex: "OpenAlex",
+    crossref: "Crossref",
+    url: "链接解析",
+    manual: "手动录入",
+  };
+
+  function engineFetch(url, ms) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ms || ENGINE_TIMEOUT);
+    return fetch(url, { signal: ctl.signal }).finally(() => clearTimeout(timer));
+  }
+
+  function isUrlInput(s) {
+    return /^https?:\/\/\S+$/i.test(String(s || "").trim());
+  }
+
+  function hostOf(url) {
+    try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
+  }
+
+  function isWechatUrl(url) {
+    return /(^|\.)mp\.weixin\.qq\.com$/i.test(hostOf(url));
+  }
+
+  function isGoogleNewsUrl(url) {
+    return /(^|\.)news\.google\.com$/i.test(hostOf(url));
+  }
+
+  function normUrl(url) {
+    let u = String(url || "").trim();
+    if (!u) return "";
+    u = u.replace(/^http:\/\//i, "https://").replace(/#.*$/, "");
+    if (isWechatUrl(u)) {
+      try {
+        const x = new URL(u);
+        if (x.pathname === "/s" && x.searchParams.get("__biz")) {
+          return "https://mp.weixin.qq.com/s?__biz=" + x.searchParams.get("__biz") + "&mid=" + (x.searchParams.get("mid") || "") + "&idx=" + (x.searchParams.get("idx") || "");
+        }
+        return "https://mp.weixin.qq.com" + x.pathname.replace(/\/$/, "");
+      } catch { /* ignore */ }
+    }
+    return u.replace(/\/$/, "");
+  }
+
+  function normTitle(t) {
+    return String(t || "").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, "");
+  }
+
+  function rssDateToIso(s) {
+    if (!s) return "";
+    const str = String(s);
+    const m0 = str.match(/(20\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})/);
+    if (m0 && !/[A-Za-z]{3},/.test(str)) return m0[1] + "-" + m0[2].padStart(2, "0") + "-" + m0[3].padStart(2, "0");
+    const t = Date.parse(str);
+    if (isNaN(t)) return m0 ? m0[1] + "-" + m0[2].padStart(2, "0") + "-" + m0[3].padStart(2, "0") : "";
+    const d = new Date(t + 8 * 3600 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function decodeBingLink(link) {
+    try {
+      const u = new URL(link);
+      const inner = u.searchParams.get("url");
+      if (inner && /^https?:/i.test(inner)) {
+          try { return new URL(inner).href; } catch { return inner; }
+        }
+    } catch { /* ignore */ }
+    return link;
+  }
+
+  function stripHtml(html) {
+    const d = new DOMParser().parseFromString(String(html || ""), "text/html");
+    return (d.body.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function notifyStateChanged() {
+    try { window.dispatchEvent(new CustomEvent("pfz:state-changed")); } catch { /* ignore */ }
+  }
+
+  /* ---------- Library (pfzhao_library_v1) ---------- */
+  function readLibrary() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(LIB_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+
+  function refreshLibBadge(arr) {
+    if (window.PfzApp && typeof window.PfzApp.refreshLibraryUI === "function") {
+      try { window.PfzApp.refreshLibraryUI(); return; } catch { /* ignore */ }
+    }
+    document.querySelectorAll("[data-lib-count]").forEach((el) => { el.textContent = String(arr.length); });
+  }
+
+  function writeLibrary(arr) {
+    try { localStorage.setItem(LIB_KEY, JSON.stringify(arr)); } catch { /* ignore */ }
+    refreshLibBadge(arr);
+    notifyStateChanged();
+  }
+
+  function findLibraryIndex(lib, item) {
+    const nu = normUrl(item.url);
+    const nt = normTitle(item.title);
+    return lib.findIndex((x) => {
+      if (!x || typeof x !== "object") return false;
+      if (nu && x.url && normUrl(x.url) === nu) return true;
+      if (nt && normTitle(x.title) === nt && (!nu || !x.url || isGoogleNewsUrl(x.url))) return true;
+      return false;
+    });
+  }
+
+  function isInLibrary(item) {
+    return findLibraryIndex(readLibrary(), item) >= 0;
+  }
+
+  function saveToLibrary(item) {
+    const lib = readLibrary();
+    if (findLibraryIndex(lib, item) >= 0) return false;
+    const idBasis = normUrl(item.url) || normTitle(item.title);
+    let h = 5381;
+    for (let i = 0; i < idBasis.length; i++) h = ((h << 5) + h + idBasis.charCodeAt(i)) >>> 0;
+    const quotes = (item.quotes || []).filter(Boolean);
+    lib.unshift({
+      id: "ss-" + h.toString(36),
+      title: item.title || "",
+      authors: item.authors && item.authors.length ? item.authors : (item.source ? [item.source] : []),
+      journal: item.source || "",
+      date: item.date || "",
+      doi: item.doi || "",
+      url: item.url || "",
+      category: "社科资讯",
+      source_page: "social-science",
+      tags: Array.from(new Set(["社科资讯"].concat(item.wechat ? ["微信公众号"] : []).concat(item.academic ? ["学术文献"] : []).concat(item.tags || []))),
+      note: quotes.length ? "摘录：" + quotes.join(" / ") : (item.snippet || ""),
+      saved_at: new Date().toISOString().slice(0, 19) + "Z",
+    });
+    writeLibrary(lib);
+    return true;
+  }
+
+  function removeFromLibrary(item) {
+    const lib = readLibrary();
+    const idx = findLibraryIndex(lib, item);
+    if (idx < 0) return false;
+    lib.splice(idx, 1);
+    writeLibrary(lib);
+    return true;
+  }
+
+  /* ---------- Notes ---------- */
+  function findNoteIndex(item) {
+    const nu = normUrl(item.url);
+    const nt = normTitle(item.title);
+    return notes.findIndex((n) => (nu && n.url && normUrl(n.url) === nu) || (nt && normTitle(n.title) === nt && (!nu || !n.url)));
+  }
+
+  async function saveExcerptNote(item) {
+    const nowIso = new Date().toISOString();
+    let quotes = (item.quotes || []).map((q) => String(q).trim()).filter(Boolean);
+    if (!quotes.length && item.snippet && !/^研究方向：/.test(item.snippet)) quotes = [String(item.snippet).trim()];
+    if (!quotes.length) quotes = ["（待补充摘录）原文标题：" + (item.title || "")];
+    const idx = findNoteIndex(item);
+    if (idx >= 0) {
+      const prev = notes[idx];
+      const add = quotes.filter((q) => !q.startsWith("（待补充摘录）"));
+      const merged = Array.from(new Set([...(prev.quotes || []), ...add]));
+      notes[idx] = Object.assign({}, prev, {
+        title: prev.title || item.title,
+        source: prev.source || item.source,
+        date: prev.date || item.date,
+        url: prev.url || item.url,
+        quotes: merged.length ? merged : prev.quotes,
+        updated_at: nowIso,
+      });
+      await saveNotes();
+      return "updated";
+    }
+    notes.unshift({
+      id: "note_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+      title: item.title || "无标题",
+      source: item.source || hostOf(item.url) || "来源未注明",
+      date: item.date || "",
+      url: item.url || "",
+      usage: item.academic ? "文献综述" : "论文引言/政策背景",
+      topics: item.topics || [],
+      quotes,
+      commentary: "",
+      created_at: nowIso,
+      updated_at: nowIso,
+    });
+    await saveNotes();
+    return "created";
+  }
+
+  /* ---------- Key sentence extraction ---------- */
+  const SIGNAL_WORDS = ["指出", "强调", "提出", "要求", "明确", "坚持", "必须", "加快", "推进", "推动", "完善", "构建", "建设", "深化", "提升", "促进", "实现", "关键", "核心", "重点", "首次", "部署", "印发", "意见", "规划", "战略", "体系", "机制", "改革", "高质量"];
+
+  function splitSentences(text) {
+    const clean = String(text || "")
+      .replace(/\r/g, "")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/[*#>`|]+/g, " ")
+      .replace(/[ \t]+/g, " ");
+    const out = [];
+    clean.split(/\n+/).forEach((line) => {
+      const l = line.trim();
+      if (!l) return;
+      const parts = l.match(/[^。！？!?]+[。！？!?]+[”’」』]?|[^。！？!?]+$/g) || [];
+      parts.forEach((p) => {
+        const s = p.trim().replace(/^([-–—*•·]+|\d{1,2}[.、)]|[（(][一二三四五六七八九十\d]+[)）])\s*/, "").trim();
+        if (s) out.push(s);
+      });
+    });
+    return out;
+  }
+
+  function extractKeySentences(text, title, limit) {
+    const sents = splitSentences(text);
+    const titleN = normTitle(title);
+    const seen = new Set();
+    const scored = [];
+    sents.forEach((s, idx) => {
+      const n = normTitle(s);
+      if (s.length < 16 || s.length > 220) return;
+      if (n === titleN || seen.has(n)) return;
+      if (/^(来源|编辑|责编|责任编辑|原标题|免责声明|版权|扫码|点击|阅读原文|分享|收藏|点赞|在小说阅读器|去阅读)/.test(s)) return;
+      if (/https?:\/\//.test(s)) return;
+      if (/^[一二三四五六七八九十]+、/.test(s) && s.length < 40) return;
+      if (/[：:]$/.test(s)) return;
+      if (/责编|订阅|点击播报|字号|打印本页|分享到|扫一扫/.test(s)) return;
+      const chinese = (s.match(/[\u4e00-\u9fa5]/g) || []).length;
+      if (chinese < Math.min(10, s.length * 0.4)) return;
+      seen.add(n);
+      let score = 0;
+      SIGNAL_WORDS.forEach((w) => { if (s.includes(w)) score += 1.2; });
+      if (/\d/.test(s)) score += 1.5;
+      if (/[“”"]/.test(s)) score += 0.8;
+      if (/^(要|必须|坚持|加快|推进|完善|深化)/.test(s)) score += 1;
+      if (s.length >= 30 && s.length <= 140) score += 1.5;
+      if (idx < 12) score += 0.8;
+      scored.push({ s, idx, score });
+    });
+    const top = scored.sort((a, b) => b.score - a.score).slice(0, limit || 6);
+    top.sort((a, b) => a.idx - b.idx);
+    return top.map((x) => x.s);
+  }
+
+  /* ---------- Search channels ---------- */
+  function localSearch(q) {
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const qn = normTitle(q);
+    return (payload.items || [])
+      .filter((it) => !deletedIds.has(it.id))
+      .map((it) => {
+        const hay = (it.title + " " + it.source_name + " " + (it.domain_label || "") + " " + (it.tags || []).join(" ")).toLowerCase();
+        const tn = normTitle(it.title);
+        let score = 0;
+        if (qn && tn === qn) score += 100;
+        else if (qn && tn.includes(qn)) score += 60;
+        const hit = terms.filter((t) => hay.includes(t)).length;
+        if (terms.length && hit === terms.length) score += 30;
+        else if (hit) score += 8 * hit;
+        return { it, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score || String(b.it.date).localeCompare(String(a.it.date)))
+      .slice(0, 20)
+      .map(({ it }) => ({
+        channel: "local",
+        title: it.title,
+        source: it.source_name,
+        date: it.date || "",
+        url: it.url,
+        snippet: (it.domain_label ? "研究方向：" + it.domain_label : "") + (it.tags && it.tags.length ? " · 标签：" + it.tags.join("、") : ""),
+        domain: it.domain,
+        tags: it.tags || [],
+        wechat: isWechatUrl(it.url),
+      }));
+  }
+
+  async function bingNewsSearch(q) {
+    const r = await engineFetch(CORS_PROXY + "https://www.bing.com/news/search?q=" + encodeURIComponent(q) + "&format=rss");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const txt = await r.text();
+    const d = new DOMParser().parseFromString(txt, "text/xml");
+    if (d.querySelector("parsererror")) throw new Error("bad xml");
+    return Array.from(d.querySelectorAll("item")).map((it) => {
+      const srcEl = Array.from(it.children).find((c) => /source$/i.test(c.tagName));
+      return {
+        channel: "bing",
+        title: (it.querySelector("title")?.textContent || "").trim(),
+        source: srcEl ? srcEl.textContent.trim() : "",
+        date: rssDateToIso(it.querySelector("pubDate")?.textContent),
+        url: decodeBingLink((it.querySelector("link")?.textContent || "").trim()),
+        snippet: stripHtml(it.querySelector("description")?.textContent || "").slice(0, 220),
+      };
+    }).filter((x) => x.title && x.url);
+  }
+
+  async function googleNewsSearch(q) {
+    const r = await engineFetch(CORS_PROXY + "https://news.google.com/rss/search?q=" + encodeURIComponent(q) + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const txt = await r.text();
+    const d = new DOMParser().parseFromString(txt, "text/xml");
+    if (d.querySelector("parsererror")) throw new Error("bad xml");
+    return Array.from(d.querySelectorAll("item")).slice(0, 30).map((it) => {
+      let title = (it.querySelector("title")?.textContent || "").trim();
+      const srcEl = it.querySelector("source");
+      const source = srcEl ? srcEl.textContent.trim() : "";
+      if (source && title.endsWith(" - " + source)) title = title.slice(0, -(" - " + source).length).trim();
+      return {
+        channel: "gnews",
+        title,
+        source,
+        date: rssDateToIso(it.querySelector("pubDate")?.textContent),
+        url: (it.querySelector("link")?.textContent || "").trim(),
+        snippet: "",
+        via_google: true,
+      };
+    }).filter((x) => x.title && x.url && !/^微信公众平台$/.test(x.title));
+  }
+
+  function openAlexAbstract(inv) {
+    if (!inv || typeof inv !== "object") return "";
+    const words = [];
+    Object.keys(inv).forEach((w) => { (inv[w] || []).forEach((p) => { words[p] = w; }); });
+    return words.filter(Boolean).join("");
+  }
+
+  async function openAlexSearch(q) {
+    const r = await engineFetch("https://api.openalex.org/works?search=" + encodeURIComponent(q) + "&per-page=8");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    return (j.results || []).map((w) => {
+      const authors = (w.authorships || []).map((a) => a.author && a.author.display_name).filter(Boolean);
+      const src = w.primary_location && w.primary_location.source && w.primary_location.source.display_name;
+      const abs = openAlexAbstract(w.abstract_inverted_index);
+      return {
+        channel: "openalex",
+        academic: true,
+        title: w.title || w.display_name || "",
+        source: src || "OpenAlex",
+        authors,
+        date: w.publication_date || String(w.publication_year || ""),
+        url: w.doi || (w.primary_location && w.primary_location.landing_page_url) || w.id,
+        doi: w.doi ? w.doi.replace(/^https?:\/\/doi\.org\//, "") : "",
+        snippet: (authors.length ? authors.slice(0, 4).join("，") + (authors.length > 4 ? " 等" : "") + (abs ? " · " : "") : "") + abs.slice(0, 200),
+        abstract: abs,
+      };
+    }).filter((x) => x.title);
+  }
+
+  async function crossrefSearch(q) {
+    const r = await engineFetch("https://api.crossref.org/works?query.bibliographic=" + encodeURIComponent(q) + "&rows=8");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    return ((j.message && j.message.items) || []).map((w) => {
+      const authors = (w.author || []).map((a) => a.name || ((a.family || "") + (a.given ? (/[\u4e00-\u9fa5]/.test(a.family || "") ? "" : " ") + a.given : "")).trim()).filter(Boolean);
+      const dp = w.issued && w.issued["date-parts"] && w.issued["date-parts"][0];
+      const date = dp ? dp.map((n, i) => (i ? String(n).padStart(2, "0") : String(n))).join("-") : "";
+      const abs = w.abstract ? stripHtml(w.abstract) : "";
+      return {
+        channel: "crossref",
+        academic: true,
+        title: (w.title || [])[0] || "",
+        source: (w["container-title"] || [])[0] || w.publisher || "Crossref",
+        authors,
+        date,
+        url: w.URL || (w.DOI ? "https://doi.org/" + w.DOI : ""),
+        doi: w.DOI || "",
+        snippet: (authors.length ? authors.slice(0, 4).join("，") + (authors.length > 4 ? " 等" : "") : "") + (abs ? " · " + abs.slice(0, 200) : ""),
+        abstract: abs,
+      };
+    }).filter((x) => x.title);
+  }
+
+  /* ---------- Article parsing ---------- */
+  function parseFrontMatter(md) {
+    const meta = {};
+    let body = md;
+    const m = md.match(/^---\n([\s\S]*?)\n---\n?/);
+    if (m) {
+      m[1].split("\n").forEach((line) => {
+        const kv = line.match(/^(\w+):\s*(.*)$/);
+        if (kv) meta[kv[1]] = kv[2].replace(/^"|"$/g, "").trim();
+      });
+      body = md.slice(m[0].length);
+    }
+    return { meta, body };
+  }
+
+  function cleanArticleTitle(t) {
+    return String(t || "").trim().replace(/_(政策解读|新闻报道)_中国政府网$/, "").replace(/[-_|]\s*(中国社会科学网|求是网|人民网.*|新华网|光明网.*)$/, "").trim();
+  }
+
+  function extractDateFromDoc(doc, text) {
+    const metas = ['meta[property="article:published_time"]', 'meta[name="publishdate"]', 'meta[name="PubDate"]', 'meta[name="pubdate"]', 'meta[name="publish_date"]', 'meta[itemprop="datePublished"]', 'meta[name="weibo: article:create_at"]'];
+    for (const sel of metas) {
+      const el = doc.querySelector(sel);
+      const v = el && (el.getAttribute("content") || "");
+      const iso = rssDateToIso(v);
+      if (iso) return iso;
+    }
+    const m = String(text || "").match(/(20\d{2})[-年/.](\d{1,2})[-月/.](\d{1,2})/);
+    if (m) return m[1] + "-" + m[2].padStart(2, "0") + "-" + m[3].padStart(2, "0");
+    return "";
+  }
+
+  function extractSourceFromDoc(doc, url) {
+    const host = hostOf(url);
+    const known = (payload.sources || []).find((s) => s.domain && host.endsWith(String(s.domain).replace(/^www\./, "")));
+    const srcLine0 = ((doc.body && doc.body.textContent) || "").match(/来源[：:]\s*([\u4e00-\u9fa5A-Za-z0-9·]{2,20})/);
+    if (srcLine0 && !/^(本站|网络|互联网)/.test(srcLine0[1])) return srcLine0[1];
+    const metas = ['meta[name="source"]', 'meta[property="og:site_name"]', 'meta[name="SiteName"]', 'meta[name="sitename"]'];
+    for (const sel of metas) {
+      const el = doc.querySelector(sel);
+      const v = el && (el.getAttribute("content") || "").trim();
+      if (v && v.length <= 30 && !/^\d+$/.test(v)) return v;
+    }
+    if (known) return known.name;
+    const srcLine = ((doc.body && doc.body.textContent) || "").match(/来源[：:]\s*([\u4e00-\u9fa5A-Za-z0-9·]{2,20})/);
+    if (srcLine) return srcLine[1];
+    return host;
+  }
+
+  function docParagraphs(doc) {
+    doc.querySelectorAll("script,style,noscript,nav,header,footer,aside,form").forEach((n) => n.remove());
+    const selectors = ["#js_content", "#UCAP-CONTENT", ".pages_content", ".TRS_Editor", ".trs_editor_view", ".article-content", "#article_content", ".article", "#article", ".content", "#content", ".rm_txt_con", ".text_con", ".detail-content", ".article-box"];
+    let best = null;
+    let bestLen = 0;
+    selectors.forEach((sel) => {
+      doc.querySelectorAll(sel).forEach((el) => {
+        const len = (el.textContent || "").trim().length;
+        if (len > bestLen) { best = el; bestLen = len; }
+      });
+    });
+    const root = best && bestLen > 200 ? best : doc.body;
+    if (!root) return "";
+    let paras = Array.from(root.querySelectorAll("p")).map((p) => (p.textContent || "").replace(/\s+/g, " ").trim()).filter((t) => t.length >= 12);
+    if (paras.join("").length < 120) {
+      paras = (root.textContent || "").split(/\n+/).map((t) => t.replace(/\s+/g, " ").trim()).filter((t) => t.length >= 12);
+    }
+    if (paras.join("").length < 120) {
+      paras = (root.textContent || "").split(/(?<=[。！？])/).map((t) => t.replace(/\s+/g, " ").trim()).filter((t) => t.length >= 12);
+    }
+    return Array.from(new Set(paras)).join("\n");
+  }
+
+  async function fetchHtmlViaProxy(url) {
+    const r = await engineFetch(CORS_PROXY + url, 15000);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const buf = await r.arrayBuffer();
+    let txt = new TextDecoder("utf-8").decode(buf);
+    const cs = (txt.slice(0, 3000).match(/charset=["']?([\w-]+)/i) || [])[1];
+    if (cs && /gb|big5/i.test(cs)) {
+      try { txt = new TextDecoder(/^big/i.test(cs) ? "big5" : "gbk").decode(buf); } catch { /* keep */ }
+    }
+    return txt;
+  }
+
+  async function parseWithDefuddle(url) {
+    const r = await engineFetch("https://defuddle.md/" + url, 18000);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const md = await r.text();
+    if (!/^---/.test(md)) throw new Error("unexpected response");
+    return parseFrontMatter(md);
+  }
+
+  async function microlinkMeta(url) {
+    try {
+      const r = await engineFetch("https://api.microlink.io/?url=" + encodeURIComponent(url), 15000);
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.status === "success" ? j.data : null;
+    } catch { return null; }
+  }
+
+  async function parseArticle(url) {
+    const out = { url, title: "", source: "", date: "", text: "", candidates: [], ok: false, reason: "", parser: "" };
+    const wechat = isWechatUrl(url);
+    if (isGoogleNewsUrl(url)) {
+      out.reason = "google-news";
+      return out;
+    }
+    if (wechat) {
+      try {
+        const { meta, body } = await parseWithDefuddle(url);
+        const text = body || "";
+        if (meta.title && !/环境异常/.test(meta.title) && text.replace(/\s+/g, "").length > 60 && !/wappoc_appmsgcaptcha/.test(text)) {
+          out.title = meta.title;
+          out.source = meta.author && !/^\d+$/.test(meta.author) ? meta.author + "（微信公众号）" : "微信公众号";
+          out.date = rssDateToIso(meta.published || "");
+          out.text = text;
+          out.parser = "defuddle";
+          out.ok = true;
+        } else {
+          out.reason = "wechat-blocked";
+        }
+      } catch (e) {
+        out.reason = "wechat-blocked";
+      }
+      if (!out.ok || !out.date) {
+        const ml = await microlinkMeta(url);
+        if (ml) {
+          if (!out.title && ml.title) out.title = ml.title;
+          if ((!out.source || out.source === "微信公众号") && ml.author) out.source = ml.author + "（微信公众号）";
+          if (!out.date && ml.date) out.date = rssDateToIso(ml.date);
+          if (!out.ok && ml.description && !out.title) out.text = ml.description;
+        }
+      }
+      if (!out.source) out.source = "微信公众号";
+    } else {
+      try {
+        const html = await fetchHtmlViaProxy(url);
+        if (/wappoc_appmsgcaptcha|环境异常|请完成安全验证/.test(html.slice(0, 5000)) && html.length < 30000) throw new Error("blocked");
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const og = doc.querySelector('meta[property="og:title"]');
+        const h1 = doc.querySelector("h1");
+        out.title = cleanArticleTitle((og && og.getAttribute("content")) || (h1 && h1.textContent.trim()) || doc.title || "");
+        const text = docParagraphs(doc);
+        out.source = extractSourceFromDoc(doc, url);
+        out.date = extractDateFromDoc(doc, ((doc.body && doc.body.textContent) || "").slice(0, 30000));
+        out.text = text;
+        out.parser = "corsfix";
+        out.ok = text.replace(/\s+/g, "").length > 80;
+        if (!out.ok) out.reason = "no-body";
+      } catch (e) {
+        out.reason = "fetch-failed";
+      }
+      if (!out.ok || !out.title) {
+        try {
+          const { meta, body } = await parseWithDefuddle(url);
+          if ((body || "").replace(/\s+/g, "").length > 80) {
+            out.text = body;
+            out.ok = true;
+            out.parser = "defuddle";
+          }
+          if (!out.title && meta.title) out.title = cleanArticleTitle(meta.title);
+          if (!out.date && meta.published) out.date = rssDateToIso(meta.published);
+          if ((!out.source || out.source === hostOf(url)) && meta.site && !/^\d+$/.test(meta.site)) out.source = meta.site;
+        } catch { /* ignore */ }
+      }
+      if (!out.title || !out.date || !out.ok) {
+        const ml = await microlinkMeta(url);
+        if (ml) {
+          if (!out.title && ml.title) out.title = cleanArticleTitle(ml.title);
+          if (!out.date && ml.date) out.date = rssDateToIso(ml.date);
+          if (!out.source && ml.publisher) out.source = ml.publisher;
+        }
+      }
+    }
+    out.candidates = extractKeySentences(out.text, out.title, 6);
+    if (out.ok && !out.candidates.length && out.text) out.candidates = splitSentences(out.text).filter((s) => s.length >= 10).slice(0, 4);
+    return out;
+  }
+
+  /* ---------- Rendering ---------- */
+  function cssEscape(s) {
+    return String(s).replace(/["\\]/g, "\\$&");
+  }
+
+  function resultKey(r) {
+    if (r.url && !isGoogleNewsUrl(r.url)) return "u:" + normUrl(r.url);
+    return "t:" + normTitle(r.title);
+  }
+
+  function setChannelStatus(id, state, text) {
+    const box = document.getElementById("ss-engine-status");
+    if (!box) return;
+    let el = box.querySelector('[data-chan="' + id + '"]');
+    if (!el) {
+      el = document.createElement("span");
+      el.dataset.chan = id;
+      box.appendChild(el);
+    }
+    el.className = "ss-chan is-" + state;
+    el.textContent = text;
+  }
+
+  function addEngineResults(list) {
+    list.forEach((r) => {
+      r.wechat = r.wechat || isWechatUrl(r.url) || /微信公众|公众号/.test(r.source || "");
+      const k = resultKey(r);
+      if (engineResults.has(k)) {
+        const prev = engineResults.get(k);
+        if (!prev.snippet && r.snippet) prev.snippet = r.snippet;
+        if (prev.via_google && !r.via_google && r.url) { prev.url = r.url; prev.via_google = false; }
+        if (!prev.source && r.source) prev.source = r.source;
+        return;
+      }
+      // Google 新闻条目若与已有同标题条目重复，则合并
+      const tk = "t:" + normTitle(r.title);
+      const dupKey = engineOrder.find((ek) => {
+        const e = engineResults.get(ek);
+        return e && normTitle(e.title) === normTitle(r.title) && normTitle(r.title);
+      });
+      if (dupKey) {
+        const prev = engineResults.get(dupKey);
+        if (!prev.snippet && r.snippet) prev.snippet = r.snippet;
+        if (prev.via_google && !r.via_google && r.url) {
+          engineResults.delete(dupKey);
+          prev.url = r.url;
+          prev.via_google = false;
+          prev.key = k;
+          engineResults.set(k, prev);
+          engineOrder[engineOrder.indexOf(dupKey)] = k;
+        }
+        return;
+      }
+      void tk;
+      r.key = k;
+      engineResults.set(k, r);
+      engineOrder.push(k);
+    });
+    renderEngineResults();
+  }
+
+  function scopeMatch(r) {
+    if (engineScope === "all") return true;
+    if (engineScope === "local") return r.channel === "local";
+    if (engineScope === "web") return r.channel === "bing" || r.channel === "gnews";
+    if (engineScope === "wechat") return !!r.wechat;
+    if (engineScope === "academic") return !!r.academic;
+    return true;
+  }
+
+  function libButtonLabel(item) {
+    return isInLibrary(item) ? "★ 已收藏 · 移出资源库" : "仅收藏到资源库";
+  }
+
+  function renderEngineResults() {
+    const box = document.getElementById("ss-engine-results");
+    if (!box) return;
+    const stash = {};
+    box.querySelectorAll(".ss-result__detail").forEach((d) => {
+      if (d.hidden) return;
+      stash[d.dataset.key] = {
+        html: d.innerHTML,
+        cands: d._candidates,
+        parsed: d.dataset.parsed,
+        values: Array.from(d.querySelectorAll("[data-field]")).map((el) => el.value),
+        checks: Array.from(d.querySelectorAll(".ss-cand input")).map((c) => c.checked),
+      };
+    });
+    const list = engineOrder.map((k) => engineResults.get(k)).filter((r) => r && (r.pinned || scopeMatch(r)));
+    if (!list.length) {
+      const any = engineOrder.length > 0;
+      box.innerHTML = engineSeq && !box.dataset.loading
+        ? '<div class="ss-empty-state"><h3>' + (any ? "当前通道下暂无结果" : "未检索到结果") + '</h3><p>' +
+          (engineScope === "wechat"
+            ? "公开新闻索引暂未返回公众号文章。请点击上方「展开精确检索直达」中的「搜狗微信搜索」，打开文章后复制链接粘贴回检索框即可解析并保存；若公众号触发访问验证，可使用「手动快速录入」粘贴正文一键抽句。"
+            : "可更换关键词、切换到「全部通道」，或使用「精确检索直达」按题目查找后复制文章链接粘贴回检索框解析。") +
+          "</p></div>"
+        : "";
+      return;
+    }
+    const pinned = list.filter((r) => r.pinned);
+    const rank = { local: 0, bing: 1, gnews: 2, openalex: 3, crossref: 4 };
+    const rest = list.filter((r) => !r.pinned).sort((a, b) => (rank[a.channel] ?? 9) - (rank[b.channel] ?? 9));
+    const html = [];
+    pinned.forEach((r) => html.push(renderResultCard(r)));
+    if (rest.length) {
+      html.push('<div class="ss-engine__group-title">' + (pinned.length ? "按文章标题检索到的相关结果" : "检索结果") + "（" + rest.length + "）</div>");
+      rest.forEach((r) => html.push(renderResultCard(r)));
+    }
+    box.innerHTML = html.join("");
+    Object.keys(stash).forEach((k) => {
+      const d = box.querySelector('.ss-result__detail[data-key="' + cssEscape(k) + '"]');
+      if (!d) return;
+      const s = stash[k];
+      d.innerHTML = s.html;
+      d.hidden = false;
+      d._candidates = s.cands;
+      if (s.parsed) d.dataset.parsed = s.parsed;
+      const fields = d.querySelectorAll("[data-field]");
+      s.values.forEach((v, i) => { if (fields[i]) fields[i].value = v; });
+      const inputs = d.querySelectorAll(".ss-cand input");
+      s.checks.forEach((v, i) => { if (inputs[i]) inputs[i].checked = v; });
+    });
+  }
+
+  function renderResultCard(r) {
+    const chanCls = r.wechat ? " ss-result__chan--wechat" : r.academic ? " ss-result__chan--academic" : r.channel === "local" ? " ss-result__chan--local" : "";
+    const chanLabel = r.wechat && r.channel !== "url" && r.channel !== "manual" ? "微信公众号 · " + CHANNEL_LABEL[r.channel] : CHANNEL_LABEL[r.channel] || r.channel;
+    const titleHtml = r.url
+      ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + "</a>"
+      : esc(r.title);
+    const savedNote = findNoteIndex(r) >= 0;
+    return (
+      '<article class="ss-result" data-key="' + esc(r.key) + '">' +
+      '<div class="ss-result__meta">' +
+      '<span class="ss-result__chan' + chanCls + '">' + esc(chanLabel) + "</span>" +
+      (r.source ? "<span>" + esc(r.source) + "</span>" : "") +
+      (r.date ? "<span>" + esc(r.date) + "</span>" : "") +
+      (r.url ? "<span>" + esc(hostOf(r.url)) + "</span>" : "") +
+      (r.via_google ? "<span>链接为 Google 新闻跳转页</span>" : "") +
+      (isInLibrary(r) ? '<span class="ss-saved-flag">已在资源库</span>' : "") +
+      (savedNote ? '<span class="ss-saved-flag">已有摘录笔记</span>' : "") +
+      "</div>" +
+      '<h3 class="ss-result__title">' + titleHtml + "</h3>" +
+      (r.snippet ? '<p class="ss-result__snippet">' + esc(r.snippet) + "</p>" : "") +
+      '<div class="ss-result__actions">' +
+      '<button type="button" class="ss-btn ss-btn--sm ss-btn--primary" data-engine-action="dual" data-key="' + esc(r.key) + '">一键双存（资源库 + 摘录笔记）</button>' +
+      '<button type="button" class="ss-btn ss-btn--sm' + (isInLibrary(r) ? " is-saved" : "") + '" data-engine-action="lib" data-key="' + esc(r.key) + '">' + libButtonLabel(r) + "</button>" +
+      '<button type="button" class="ss-btn ss-btn--sm ss-btn--accent" data-engine-action="parse" data-key="' + esc(r.key) + '">解析正文并抽句</button>' +
+      '<button type="button" class="ss-btn ss-btn--sm" data-engine-action="edit" data-key="' + esc(r.key) + '">打开摘录笔记编辑</button>' +
+      (r.url ? '<a class="ss-btn ss-btn--sm" href="' + esc(r.url) + '" target="_blank" rel="noopener">打开原文 ↗</a>' : "") +
+      "</div>" +
+      '<div class="ss-result__detail" data-key="' + esc(r.key) + '" hidden></div>' +
+      "</article>"
+    );
+  }
+
+  function detailEl(r) {
+    return document.querySelector('.ss-result__detail[data-key="' + cssEscape(r.key) + '"]');
+  }
+
+  function renderDetail(r, parsed, opts) {
+    const box = detailEl(r);
+    if (!box) return;
+    const o = opts || {};
+    const cands = (parsed && parsed.candidates) || [];
+    const notice = o.notice ? '<p class="ss-result__notice' + (o.ok ? " is-ok" : "") + '">' + o.notice + "</p>" : "";
+    const urlVal = (parsed && parsed.url) || (r.via_google ? "" : r.url) || "";
+    box.hidden = false;
+    box.innerHTML =
+      notice +
+      '<div class="ss-parsed-meta">' +
+      '<label>标题</label><input type="text" data-field="title" value="' + esc((parsed && parsed.title) || r.title || "") + '">' +
+      '<label>来源 / 公众号</label><input type="text" data-field="source" value="' + esc((parsed && parsed.source) || r.source || "") + '">' +
+      '<label>发表日期</label><input type="text" data-field="date" value="' + esc((parsed && parsed.date) || r.date || "") + '" placeholder="YYYY-MM-DD">' +
+      '<label>原文链接</label><input type="text" data-field="url" value="' + esc(urlVal) + '" placeholder="可粘贴原文真实链接">' +
+      "</div>" +
+      '<div class="ss-cand-title">关键句候选（勾选后写入摘录笔记；未勾选时默认取前 3 条）</div>' +
+      (cands.length
+        ? '<div class="ss-cand-list">' + cands.map((c, i) => '<label class="ss-cand"><input type="checkbox" data-cand="' + i + '"' + (i < 3 ? " checked" : "") + "><span>" + esc(c) + "</span></label>").join("") + "</div>"
+        : '<p class="ss-cand-empty">暂未抽取到关键句。可在下方粘贴正文后点击「从粘贴正文抽句」。</p>') +
+      '<div class="ss-engine__manual-body"><label>手动补全 / 粘贴正文自动抽句<textarea rows="4" data-field="paste" placeholder="若自动解析失败或需补充，请打开原文复制正文粘贴到这里..."></textarea></label>' +
+      '<div class="ss-engine__manual-actions"><button type="button" class="ss-btn ss-btn--sm" data-engine-action="paste-extract" data-key="' + esc(r.key) + '">从粘贴正文抽句</button>' +
+      (r.url ? '<a class="ss-btn ss-btn--sm" href="' + esc(r.url) + '" target="_blank" rel="noopener">打开原文复制正文 ↗</a>' : "") +
+      "</div></div>" +
+      '<div class="ss-detail-actions">' +
+      '<button type="button" class="ss-btn ss-btn--sm ss-btn--primary" data-engine-action="dual" data-key="' + esc(r.key) + '" data-from-detail="1">一键双存（资源库 + 摘录笔记）</button>' +
+      '<button type="button" class="ss-btn ss-btn--sm' + (isInLibrary(r) ? " is-saved" : "") + '" data-engine-action="lib" data-key="' + esc(r.key) + '" data-from-detail="1">' + libButtonLabel(r) + "</button>" +
+      '<button type="button" class="ss-btn ss-btn--sm" data-engine-action="edit" data-key="' + esc(r.key) + '" data-from-detail="1">打开摘录笔记编辑</button>' +
+      "</div>";
+    box._candidates = cands;
+  }
+
+  function collectDetail(r) {
+    const box = detailEl(r);
+    const item = {
+      title: r.title,
+      source: r.source,
+      date: r.date,
+      url: r.url || "",
+      snippet: r.snippet,
+      academic: r.academic,
+      wechat: r.wechat,
+      authors: r.authors || [],
+      doi: r.doi || "",
+      tags: r.tags || [],
+      topics: [],
+      quotes: [],
+    };
+    if (r.domain && DOMAIN_TO_TOPIC[r.domain]) item.topics = [DOMAIN_TO_TOPIC[r.domain]];
+    if (box && !box.hidden) {
+      const val = (f) => { const el = box.querySelector('[data-field="' + f + '"]'); return el ? el.value.trim() : ""; };
+      item.title = val("title") || item.title;
+      item.source = val("source") || item.source;
+      item.date = val("date") || item.date;
+      const u = val("url");
+      if (u) item.url = u;
+      const cands = box._candidates || [];
+      const checks = Array.from(box.querySelectorAll(".ss-cand input"));
+      const picked = checks.filter((c) => c.checked).map((c) => cands[Number(c.dataset.cand)]).filter(Boolean);
+      item.quotes = picked.length ? picked : cands.slice(0, 3);
+    }
+    if (!item.quotes.length && r.abstract) item.quotes = splitSentences(r.abstract).filter((s) => s.length >= 8).slice(0, 3);
+    if (!item.quotes.length && r.snippet && !/^研究方向：/.test(r.snippet) && !r.academic) item.quotes = [r.snippet];
+    if (!item.source) item.source = hostOf(item.url) || "来源未注明";
+    return item;
+  }
+
+  async function parseResult(r) {
+    let box = detailEl(r);
+    if (box) {
+      box.hidden = false;
+      box.innerHTML = '<p class="ss-loading">正在解析正文并抽取关键句...</p>';
+    }
+    if (r.academic) {
+      const abs = r.abstract || "";
+      const parsed = { title: r.title, source: r.source, date: r.date, url: r.url, ok: !!abs, candidates: abs ? extractKeySentences(abs, r.title, 6) : [] };
+      if (abs && !parsed.candidates.length) parsed.candidates = splitSentences(abs).filter((s) => s.length >= 8).slice(0, 4);
+      renderDetail(r, parsed, { ok: !!abs, notice: abs ? "学术文献：已从摘要中抽取关键句候选。" : "该学术条目未提供摘要，可粘贴摘要或正文后抽句。" });
+      markParsed(r);
+      return;
+    }
+    if (!r.url) {
+      renderDetail(r, { title: r.title, source: r.source, date: r.date, candidates: [] }, { notice: "该条目没有可用链接，请粘贴正文后抽句。" });
+      markParsed(r);
+      return;
+    }
+    let target = r.url;
+    let resolvedNote = "";
+    if (isGoogleNewsUrl(target)) {
+      try {
+        const hits = await bingNewsSearch(r.title.replace(/["“”]/g, " "));
+        const tn = normTitle(r.title);
+        const hit = hits.find((h) => normTitle(h.title) === tn) || hits.find((h) => tn.length > 6 && (normTitle(h.title).includes(tn) || tn.includes(normTitle(h.title))));
+        if (hit && hit.url && !isGoogleNewsUrl(hit.url)) {
+          target = hit.url;
+          resolvedNote = "已通过 Bing 资讯将 Google 新闻跳转链接还原为原文链接。";
+        }
+      } catch { /* ignore */ }
+      if (isGoogleNewsUrl(target)) {
+        renderDetail(r, { title: r.title, source: r.source, date: r.date, url: "", candidates: [] }, {
+          notice: "该结果的链接是 Google 新闻跳转页，无法直接解析正文。请点击「打开原文 ↗」进入文章后复制真实链接填入「原文链接」，或直接粘贴正文后点击「从粘贴正文抽句」。",
+        });
+        markParsed(r);
+        return;
+      }
+    }
+    const parsed = await parseArticle(target);
+    parsed.url = target;
+    if (!parsed.title || /^正在解析/.test(parsed.title)) parsed.title = /^正在解析/.test(r.title) ? "" : r.title;
+    if (!parsed.source) parsed.source = r.source;
+    if (!parsed.date) parsed.date = r.date;
+    if (resolvedNote) {
+      r.url = target;
+      r.via_google = false;
+    }
+    r.parsed = parsed;
+    box = detailEl(r);
+    if (parsed.ok) {
+      renderDetail(r, parsed, {
+        ok: true,
+        notice: esc((resolvedNote ? resolvedNote + " " : "") + "已解析正文" + (parsed.candidates.length ? "，抽取 " + parsed.candidates.length + " 条关键句候选" : "，但未抽取到合适的关键句，可粘贴正文补充") + "。请核对标题、来源与日期后保存。"),
+      });
+    } else {
+      const why = parsed.reason === "wechat-blocked"
+        ? "微信公众号对该自动解析通道返回了访问验证页，未能读取正文。"
+        : "该网页暂时无法自动解析正文（站点限制或网络超时）。";
+      renderDetail(r, parsed, {
+        notice: esc(why) + "已尽量填入可获得的标题、来源与日期；请点击「打开原文复制正文 ↗」，将正文粘贴到下方后点击「从粘贴正文抽句」，或直接手动补全后保存。",
+      });
+    }
+    markParsed(r);
+  }
+
+  function markParsed(r) {
+    const box = detailEl(r);
+    if (box) box.dataset.parsed = "1";
+  }
+
+  /* ---------- Engine actions ---------- */
+  function updateExactLinks(q) {
+    const query = (q || "").trim();
+    const quoted = query ? '"' + query.replace(/["“”]/g, "") + '"' : "";
+    const map = {
+      sogou: query ? "https://weixin.sogou.com/weixin?type=2&query=" + encodeURIComponent(query) : "https://weixin.sogou.com/",
+      baidu: query ? "https://www.baidu.com/s?wd=" + encodeURIComponent(quoted) : "https://www.baidu.com/",
+      bing: query ? "https://www.bing.com/search?q=" + encodeURIComponent(quoted) : "https://www.bing.com/",
+      google: query ? "https://www.google.com/search?q=" + encodeURIComponent(quoted) : "https://www.google.com/",
+    };
+    document.querySelectorAll("#ss-engine-exact-links a[data-exact]").forEach((a) => {
+      a.href = map[a.dataset.exact];
+    });
+  }
+
+  async function runUrlCapture(url) {
+    const seq = ++engineSeq;
+    engineResults.clear();
+    engineOrder.length = 0;
+    const status = document.getElementById("ss-engine-status");
+    if (status) status.innerHTML = "";
+    const resultsBox = document.getElementById("ss-engine-results");
+    if (resultsBox) resultsBox.dataset.loading = "1";
+    setChannelStatus("url", "loading", "链接解析：正在读取文章...");
+    const r = {
+      channel: "url",
+      pinned: true,
+      title: "正在解析：" + url,
+      source: isWechatUrl(url) ? "微信公众号" : hostOf(url),
+      date: "",
+      url,
+      snippet: "",
+      wechat: isWechatUrl(url),
+    };
+    const localHit = (payload.items || []).find((it) => normUrl(it.url) === normUrl(url));
+    if (localHit) {
+      r.title = localHit.title;
+      r.source = localHit.source_name;
+      r.date = localHit.date || "";
+      r.domain = localHit.domain;
+      r.tags = localHit.tags || [];
+    }
+    addEngineResults([r]);
+    await parseResult(r);
+    if (seq !== engineSeq) return;
+    if (resultsBox) delete resultsBox.dataset.loading;
+    const p = r.parsed;
+    if (p && p.title) {
+      r.title = p.title;
+      if (p.source) r.source = p.source;
+      if (p.date) r.date = p.date;
+    } else if (/^正在解析/.test(r.title)) {
+      r.title = (isWechatUrl(url) ? "微信公众号文章（待补全标题）：" : "网页文章（待补全标题）：") + url;
+    }
+    setChannelStatus("url", p && p.ok ? "ok" : "fail", p && p.ok ? "链接解析：成功读取正文" : "链接解析：未能自动读取正文，请在卡片内手动补全 / 粘贴正文抽句");
+    renderEngineResults();
+    if (p && p.title) {
+      runTitleSearch(p.title, { keepPinned: true, seq });
+    }
+  }
+
+  async function runTitleSearch(q, opts) {
+    const o = opts || {};
+    const seq = o.seq || ++engineSeq;
+    if (!o.keepPinned) {
+      engineResults.clear();
+      engineOrder.length = 0;
+      const status = document.getElementById("ss-engine-status");
+      if (status) status.innerHTML = "";
+    }
+    updateExactLinks(q);
+    const resultsBox = document.getElementById("ss-engine-results");
+
+    const t0 = performance.now();
+    const local = localSearch(q);
+    addEngineResults(local);
+    setChannelStatus("local", local.length ? "ok" : "empty", "站内已收录：" + local.length + " 条（" + Math.round(performance.now() - t0) + "ms）");
+
+    const jobs = [
+      { id: "bing", label: "Bing 资讯", run: () => bingNewsSearch(q) },
+      { id: "gnews", label: "Google 新闻", run: () => googleNewsSearch(q) },
+      { id: "openalex", label: "OpenAlex", run: () => openAlexSearch(q) },
+      { id: "crossref", label: "Crossref", run: () => crossrefSearch(q) },
+    ];
+    jobs.forEach((j) => setChannelStatus(j.id, "loading", j.label + "：检索中..."));
+    if (resultsBox && !engineOrder.length) resultsBox.dataset.loading = "1";
+    await Promise.allSettled(jobs.map(async (j) => {
+      try {
+        const list = await j.run();
+        if (seq !== engineSeq) return;
+        addEngineResults(list);
+        setChannelStatus(j.id, list.length ? "ok" : "empty", j.label + "：" + list.length + " 条");
+      } catch (e) {
+        if (seq !== engineSeq) return;
+        setChannelStatus(j.id, "fail", j.label + "：暂时不可用");
+      }
+    }));
+    if (seq !== engineSeq) return;
+    const wx = engineOrder.map((k) => engineResults.get(k)).filter((r) => r && r.wechat).length;
+    setChannelStatus("wechat", wx ? "ok" : "empty", wx ? "微信公众号：匹配 " + wx + " 条" : "微信公众号：公开索引未返回公众号条目，可用「精确检索直达 → 搜狗微信搜索」后粘贴链接");
+    if (resultsBox) delete resultsBox.dataset.loading;
+    renderEngineResults();
+  }
+
+  function runEngine() {
+    const input = document.getElementById("ss-engine-input");
+    const q = ((input && input.value) || "").trim();
+    if (!q) {
+      showToast("请输入文章题目、关键词或粘贴文章链接");
+      return;
+    }
+    if (isUrlInput(q)) runUrlCapture(q);
+    else runTitleSearch(q);
+  }
+
+  function manualExtract() {
+    const title = document.getElementById("ss-manual-title").value.trim();
+    const source = document.getElementById("ss-manual-source").value.trim();
+    const date = document.getElementById("ss-manual-date").value.trim();
+    const url = document.getElementById("ss-manual-url").value.trim();
+    const text = document.getElementById("ss-manual-text").value;
+    if (!title && !url) {
+      showToast("请至少填写文章标题或原文链接");
+      return;
+    }
+    const r = {
+      channel: "manual",
+      pinned: true,
+      title: title || url,
+      source: source || (isWechatUrl(url) ? "微信公众号" : hostOf(url)),
+      date,
+      url,
+      snippet: "",
+      wechat: isWechatUrl(url) || /公众号/.test(source),
+    };
+    engineSeq++;
+    engineResults.clear();
+    engineOrder.length = 0;
+    const status = document.getElementById("ss-engine-status");
+    if (status) status.innerHTML = "";
+    addEngineResults([r]);
+    let cands = extractKeySentences(text, r.title, 6);
+    if (!cands.length && text.trim()) cands = splitSentences(text).filter((s) => s.length >= 8).slice(0, 6);
+    renderDetail(r, { title: r.title, source: r.source, date, url, ok: true, candidates: cands }, {
+      ok: true,
+      notice: cands.length ? "手动录入：已从粘贴正文中抽取 " + cands.length + " 条关键句候选。" : "手动录入：未粘贴正文或未抽取到关键句，可直接保存后在摘录笔记中补充。",
+    });
+    markParsed(r);
+    showToast("已生成手动录入条目，可勾选关键句后保存");
+  }
+
+  function refreshEngineButtons() {
+    document.querySelectorAll('#ss-engine-results button[data-engine-action="lib"]').forEach((b) => {
+      const r = engineResults.get(b.dataset.key);
+      if (!r) return;
+      b.textContent = libButtonLabel(r);
+      b.classList.toggle("is-saved", isInLibrary(r));
+    });
+    document.querySelectorAll("#ss-feed-grid button[data-action='lib']").forEach((b) => {
+      const it = (payload.items || []).find((x) => x.id === b.dataset.id);
+      if (!it) return;
+      const saved = isInLibrary({ url: it.url, title: it.title });
+      b.textContent = saved ? "★ 已收藏" : "收藏到资源库";
+      b.classList.toggle("is-saved", saved);
+    });
+  }
+
+  async function handleEngineAction(btn) {
+    const action = btn.dataset.engineAction;
+    const r = engineResults.get(btn.dataset.key);
+    if (!r) return;
+    if (action === "parse") {
+      await parseResult(r);
+      return;
+    }
+    if (action === "paste-extract") {
+      const box = btn.closest(".ss-result__detail");
+      const ta = box && box.querySelector('[data-field="paste"]');
+      const text = ta ? ta.value : "";
+      if (!text.trim()) { showToast("请先粘贴正文"); return; }
+      const vals = {};
+      box.querySelectorAll(".ss-parsed-meta [data-field]").forEach((el) => { vals[el.dataset.field] = el.value; });
+      let cands = extractKeySentences(text, vals.title || r.title, 6);
+      if (!cands.length) cands = splitSentences(text).filter((s) => s.length >= 8).slice(0, 6);
+      renderDetail(r, { title: vals.title, source: vals.source, date: vals.date, url: vals.url, ok: true, candidates: cands }, {
+        ok: true,
+        notice: cands.length ? "已从粘贴正文中抽取 " + cands.length + " 条关键句候选。" : "粘贴内容中未找到合适的关键句。",
+      });
+      const d = detailEl(r);
+      const ta2 = d && d.querySelector('[data-field="paste"]');
+      if (ta2) ta2.value = text;
+      markParsed(r);
+      return;
+    }
+    if (action === "dual" || action === "lib" || action === "edit") {
+      if (!btn.dataset.fromDetail && action !== "lib") {
+        const box = detailEl(r);
+        if (!box || box.hidden || box.dataset.parsed !== "1") await parseResult(r);
+      }
+      const item = collectDetail(r);
+      if (/^正在解析|^.*待补全标题/.test(item.title) && !btn.dataset.fromDetail) {
+        showToast("请先补全文章标题");
+      }
+      if (action === "lib") {
+        if (isInLibrary(item)) {
+          removeFromLibrary(item);
+          showToast("已从「我的资源库」移出");
+        } else {
+          saveToLibrary(item);
+          showToast("已收藏到「我的资源库」");
+        }
+        refreshEngineButtons();
+        return;
+      }
+      if (action === "dual") {
+        const added = saveToLibrary(item);
+        const noteRes = await saveExcerptNote(item);
+        notifyStateChanged();
+        updateStats();
+        renderNotes();
+        refreshEngineButtons();
+        showToast((added ? "已收藏到「我的资源库」" : "「我的资源库」中已有该条目") + "；摘录笔记" + (noteRes === "created" ? "已生成" : "已合并更新") + "（共 " + notes.length + " 条笔记）");
+        return;
+      }
+      if (action === "edit") {
+        const existing = findNoteIndex(item);
+        prefillNoteFromArticle({
+          title: item.title,
+          source_name: item.source,
+          date: item.date,
+          url: item.url,
+          domain: r.domain,
+        }, item.quotes);
+        if (existing >= 0) {
+          const n = notes[existing];
+          document.getElementById("note-edit-id").value = n.id;
+          document.getElementById("note-commentary").value = n.commentary || "";
+          if (n.usage) document.getElementById("note-usage").value = n.usage;
+          if ((n.topics || []).length) setSelectedTopics(n.topics);
+          const merged = Array.from(new Set([...(n.quotes || []), ...(item.quotes || [])]));
+          document.getElementById("note-quotes").value = merged.join("\n");
+          document.getElementById("ss-form-heading").textContent = "正在编辑摘录笔记";
+          document.getElementById("ss-form-submit").textContent = "更新笔记";
+          document.getElementById("ss-form-cancel-edit").hidden = false;
+        }
+      }
+    }
+  }
+
+  function bindEngine() {
+    const form = document.getElementById("ss-engine-form");
+    if (!form) return;
+    form.addEventListener("submit", (e) => { e.preventDefault(); runEngine(); });
+    const input = document.getElementById("ss-engine-input");
+    input.addEventListener("input", () => updateExactLinks(isUrlInput(input.value) ? "" : input.value));
+    input.addEventListener("paste", () => {
+      setTimeout(() => {
+        const v = input.value.trim();
+        updateExactLinks(isUrlInput(v) ? "" : v);
+        if (isUrlInput(v)) runUrlCapture(v);
+      }, 30);
+    });
+    document.getElementById("ss-engine-scopes").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-scope]");
+      if (!b) return;
+      engineScope = b.dataset.scope || "all";
+      document.querySelectorAll("#ss-engine-scopes .ss-pill").forEach((x) => x.classList.toggle("is-active", x === b));
+      renderEngineResults();
+    });
+    document.getElementById("ss-engine-manual-toggle").addEventListener("click", () => {
+      const panel = document.getElementById("ss-engine-manual");
+      const open = panel.hidden;
+      panel.hidden = !open;
+      document.getElementById("ss-engine-manual-toggle").setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        const v = input.value.trim();
+        if (isUrlInput(v) && !document.getElementById("ss-manual-url").value) document.getElementById("ss-manual-url").value = v;
+        else if (v && !document.getElementById("ss-manual-title").value) document.getElementById("ss-manual-title").value = v;
+      }
+    });
+    document.getElementById("ss-manual-extract").addEventListener("click", manualExtract);
+    document.getElementById("ss-engine-results").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-engine-action]");
+      if (btn) handleEngineAction(btn);
+    });
+  }
+
   /* ---------- Init ---------- */
   async function init() {
     bindEvents();
+    bindEngine();
     await loadPersistedState();
 
     try {
