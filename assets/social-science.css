@@ -1179,3 +1179,16 @@ html[data-theme="dark"] .ss-usage-badge {
   .ss-result__actions .ss-btn,
   .ss-detail-actions .ss-btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* 检索结果中的长串无空格文本（如丢失空格的外文摘要、长链接）自动断行，避免撑宽页面 */
+.ss-result,
+.ss-result__title,
+.ss-result__title a,
+.ss-result__snippet,
+.ss-result__meta,
+.ss-result__notice,
+.ss-cand span,
+.ss-parsed-meta input {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
