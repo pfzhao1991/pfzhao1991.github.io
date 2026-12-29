@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28 16:23 UTC+8",
-  "today": "2026-12-28",
+  "updated_at": "2026-12-29 16:31 UTC+8",
+  "today": "2026-12-29",
   "counts": {
     "total": 38,
     "journal_si": 16,
@@ -29,7 +29,7 @@
       "summary": "WikiCFP 实时收录（检索词：uav）。 会期：Feb 10, 2027 - Feb 12, 2027。 地点：Crowne Plaza hotel, Geneva, Switzerland。 截稿说明：Nov 15, 2026 (Dec 30, 2026)。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=201271&copyownerid=93289",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "wcfp-edf05f7386",
@@ -47,7 +47,7 @@
       "summary": "WikiCFP 实时收录（检索词：intelligent transportation）。 会期：Mar 24, 2027 - Mar 26, 2027。 地点：Dubai, UAE。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204217&copyownerid=60067",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "si-sciencedirect-mt-336102",
@@ -103,7 +103,7 @@
       "summary": "WikiCFP 实时收录（检索词：intelligent transportation）。 会期：Mar 5, 2027 - Mar 7, 2027。 地点：Chengdu, China。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204736&copyownerid=197560",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "si-ieee-tits-risk-aware",
@@ -206,13 +206,13 @@
       "organizer": "ICSCIS 2027",
       "deadline": "2027-01-08",
       "deadline_label": null,
-      "event_date": "Jan 22, 2027 - Jan 24, 2027",
+      "event_date": "Mar 26, 2027 - Mar 28, 2027",
       "location_or_region": "Penang, Malaysia",
       "budget": null,
-      "summary": "WikiCFP 实时收录（检索词：transportation）。 会期：Jan 22, 2027 - Jan 24, 2027。 地点：Penang, Malaysia。",
+      "summary": "WikiCFP 实时收录（检索词：transportation）。 会期：Mar 26, 2027 - Mar 28, 2027。 地点：Penang, Malaysia。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204353&copyownerid=182680",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "wcfp-19e25f5fa4",
@@ -230,7 +230,7 @@
       "summary": "WikiCFP 实时收录（检索词：logistics）。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=194196&copyownerid=33993",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "tender-bj-jtw-service-2027",
@@ -399,7 +399,7 @@
       "summary": "IEEE 智能交通领域年度旗舰顶会。常规论文与特邀专题论文截稿 2027-03-01，专题提案截稿 2027-02-01，涵盖网联自动驾驶、交通控制、多式联运与智能出行。",
       "url": "https://ieee-itsc.org/2027/contributions/call-for-papers/",
       "source_name": "IEEE ITSC 官网",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "wcfp-166b02bf9f",
@@ -417,7 +417,7 @@
       "summary": "WikiCFP 实时收录（检索词：transportation）。 会期：Aug 20, 2027 - Aug 22, 2027。 地点：Macau, China。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=203833&copyownerid=13881",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "wcfp-4f497a5c88",
@@ -436,7 +436,7 @@
       "summary": "WikiCFP 实时收录（检索词：transportation）。 会期：Aug 20, 2027 - Aug 22, 2027。 地点：Macau, China。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=203835&copyownerid=13881",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "wcfp-bcc9ffa5e4",
@@ -454,7 +454,7 @@
       "summary": "WikiCFP 实时收录（检索词：logistics）。 会期：May 13, 2027 - May 14, 2027。 地点：Belgrade, Serbia。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204316&copyownerid=200968",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "wcfp-305ffd862d",
@@ -472,7 +472,7 @@
       "summary": "WikiCFP 实时收录（检索词：transportation）。 会期：Aug 20, 2027 - Aug 22, 2027。 地点：Seoul, Korea。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204370&copyownerid=13881",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "si-sciencedirect-trb-higher-order",
@@ -508,7 +508,7 @@
       "summary": "WikiCFP 实时收录（检索词：transportation）。 会期：Sep 1, 2027 - Sep 3, 2027。 地点：Paris, France。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=205057&copyownerid=13881",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "wcfp-4826d4fa7e",
@@ -526,7 +526,7 @@
       "summary": "WikiCFP 实时收录（检索词：autonomous vehicles）。 会期：Jun 2, 2027 - Jun 4, 2027。 地点：Istanbul。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204882&copyownerid=201646",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "si-sciencedirect-jtg-decolonising",
@@ -599,7 +599,7 @@
       "summary": "WikiCFP 实时收录（检索词：traffic）。 会期：Sep 26, 2027 - Sep 30, 2027。 地点：Porto, Portugal。",
       "url": "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204452&copyownerid=83510",
       "source_name": "WikiCFP",
-      "fetched_at": "2026-12-28"
+      "fetched_at": "2026-12-29"
     },
     {
       "id": "si-sciencedirect-tra-337115",
