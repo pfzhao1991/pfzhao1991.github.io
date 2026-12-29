@@ -511,6 +511,34 @@
     return Array.from(map.values()).sort((x, y) => tsOf(y) - tsOf(x));
   }
 
+  function dismissalTime(r) {
+    const t = Date.parse(String((r && (r.updatedAt || r.dismissedAt)) || ""));
+    return isNaN(t) ? 0 : t;
+  }
+
+  function mergeDismissals(a, b) {
+    const map = new Map();
+    const add = (list) => {
+      (Array.isArray(list) ? list : []).forEach((r) => {
+        if (!r || typeof r !== "object" || typeof r.key !== "string" || !r.key) return;
+        const item = Object.assign({}, r);
+        const prev = map.get(item.key);
+        if (!prev) { map.set(item.key, item); return; }
+        const ti = dismissalTime(item), tp = dismissalTime(prev);
+        if (ti > tp) map.set(item.key, item);
+        else if (ti === tp) {
+          // Deterministic tie-break, independent of merge order.
+          const ai = item.active !== false, ap = prev.active !== false;
+          if (ai && !ap) map.set(item.key, item);
+          else if (ai === ap && JSON.stringify(item) > JSON.stringify(prev)) map.set(item.key, item);
+        }
+      });
+    };
+    add(a);
+    add(b);
+    return Array.from(map.values()).sort((x, y) => x.key < y.key ? -1 : x.key > y.key ? 1 : 0);
+  }
+
   function mergeTrackerPrefs(a, b) {
     if (!a && !b) return null;
     const x = a && typeof a === "object" ? a : {};
@@ -537,7 +565,7 @@
     });
     const newer = tsOf(x) >= tsOf(y) ? x : y;
     const older = newer === x ? y : x;
-    return {
+    const merged = {
       version: 1,
       updatedAt: new Date(Math.max(tsOf(x), tsOf(y), Date.now())).toISOString(),
       views,
@@ -546,6 +574,10 @@
       journalWeights: Object.assign({}, older.journalWeights || {}, newer.journalWeights || {}),
       ignoredTopics: mergeStringUnion(older.ignoredTopics || [], newer.ignoredTopics || []),
     };
+    if (Array.isArray(x.dismissed) || Array.isArray(y.dismissed)) {
+      merged.dismissed = mergeDismissals(x.dismissed, y.dismissed);
+    }
+    return merged;
   }
 
   function mergeAcademicTerms(localArr, remoteArr) {
@@ -726,6 +758,17 @@
       } else {
         // Bidirectional safe merge (default)
         finalState = remote.exists && remote.data ? mergeStates(localState, remote.data) : localState;
+        // Preserve dismissals or undo actions made while the remote state was loading.
+        const currentTracker = lsGetJson("pfzhao_tracker_prefs_v1", null);
+        if (currentTracker && Array.isArray(currentTracker.dismissed) && finalState.modules) {
+          if (finalState.modules.trackerPrefs) {
+            finalState.modules.trackerPrefs.dismissed = mergeDismissals(
+              finalState.modules.trackerPrefs.dismissed, currentTracker.dismissed
+            );
+          } else {
+            finalState.modules.trackerPrefs = currentTracker;
+          }
+        }
         await applyStateLocally(finalState);
         await writeRemoteStateFile(finalState, remote.sha, "sync: bidirectional merge");
       }
@@ -1572,6 +1615,7 @@
     deletePrivatePdf,
     clearConfig,
     collectLocalState,
+    mergeTrackerPrefs,
     EXCLUDED_KEYS: Array.from(EXCLUDED_KEYS),
     SYNCED_LS_KEYS: Array.from(SYNCED_LS_KEYS),
   };

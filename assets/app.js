@@ -639,6 +639,9 @@
       const visible = [];
       let hiddenCount = 0;
       for (const p of allItems) {
+        if (mode === "journals" && rec && rec.isDismissed && rec.isDismissed(p)) {
+          continue;
+        }
         if (isSavedInLibrary(p)) {
           hiddenCount += 1;
         } else {
@@ -807,8 +810,46 @@
       return out;
     }
 
+    function renderDismissedPill() {
+      if (mode !== "journals" || !rec || !rec.getDismissed) return;
+      let pill = document.getElementById("tracker-dismissed-pill");
+      const dismissed = rec.getDismissed();
+      if (!pill) {
+        if (!dismissed.length) return;
+        const host = document.querySelector(".tracker-toolbar__left");
+        if (!host) return;
+        pill = document.createElement("span");
+        pill.id = "tracker-dismissed-pill";
+        pill.className = "tracker-hidden-pill tracker-dismissed-pill";
+        pill.innerHTML =
+          '<span>已屏蔽不再推荐 <strong id="tracker-dismissed-cnt">0</strong> 篇</span>' +
+          '<span aria-hidden="true">·</span>' +
+          '<button type="button" data-dismiss-undo>撤销上一篇</button>' +
+          '<span aria-hidden="true" data-dismiss-multi>·</span>' +
+          '<button type="button" data-dismiss-all data-dismiss-multi>恢复全部</button>';
+        host.appendChild(pill);
+        pill.querySelector("[data-dismiss-undo]").addEventListener("click", () => {
+          if (rec.undoLastDismissed()) {
+            renderAll();
+            showToast("已恢复上一篇论文的推荐。");
+          }
+        });
+        pill.querySelector("[data-dismiss-all]").addEventListener("click", () => {
+          if (!window.confirm("确认恢复全部已屏蔽的论文，使其重新出现在推荐列表中？")) return;
+          rec.restoreAllDismissed();
+          renderAll();
+          showToast("已恢复全部论文的推荐。");
+        });
+      }
+      pill.hidden = dismissed.length === 0;
+      if (!dismissed.length) return;
+      pill.querySelector("#tracker-dismissed-cnt").textContent = String(dismissed.length);
+      pill.querySelectorAll("[data-dismiss-multi]").forEach((el) => { el.hidden = dismissed.length < 2; });
+    }
+
     function renderAll() {
       const { visible, hiddenCount } = getVisiblePool();
+      renderDismissedPill();
       if (savedHiddenCntEl) savedHiddenCntEl.textContent = String(hiddenCount);
       renderPills(visible);
       populateJournalOptions(visible);
@@ -934,6 +975,7 @@
               renderStarButtons(idx, info.stars) +
               (hasAbs ? '<button type="button" class="btn sm" data-abs-btn="' + idx + '">展开摘要</button>' : '') +
               '<button type="button" class="btn sm mark-read-btn" data-mark-read="' + idx + '">' + (info.views > 0 ? "已阅 (" + info.views + ")" : "标为已阅") + '</button>' +
+              (mode === "journals" && rec && rec.dismissPaper ? '<label class="btn sm dismiss-paper-btn" title="勾选后永久不再推荐这篇论文"><input type="checkbox" data-dismiss="' + idx + '" aria-label="' + esc("不再推荐：" + (p.title || "")) + '"><span>不再推荐</span></label>' : '') +
               (localPdfState.bound ? '<button type="button" class="btn sm local-pdf-btn" data-pdf-btn="' + idx + '">打开本机 PDF</button>' : '') +
             '</div>' +
             (hasAbs ? '<div class="abstract-box" id="abs-' + idx + '" hidden>' + esc(p.abstract) + '</div>' : '') +
@@ -1035,6 +1077,22 @@
           const { hiddenCount: hc } = getVisiblePool();
           renderPrefDrawer(hc);
           showToast("已记录阅读（累计 " + v + " 次），后续推荐频率已降低。");
+        });
+      });
+
+      // Bind permanent dismissal
+      listEl.querySelectorAll("[data-dismiss]").forEach((input) => {
+        input.addEventListener("change", () => {
+          if (!input.checked || !rec) return;
+          const p = currentPageItems[Number(input.dataset.dismiss)];
+          if (!p || !rec.dismissPaper(p)) {
+            input.checked = false;
+            return;
+          }
+          const y = window.scrollY;
+          renderAll();
+          window.scrollTo({ top: y, behavior: "instant" });
+          showToast("已设为不再推荐，这篇论文不会再出现在推荐列表中。");
         });
       });
 
@@ -1157,6 +1215,10 @@
         renderAll();
         showToast("已重置全部浏览与推荐记忆。");
       });
+    }
+
+    if (mode === "journals" && rec) {
+      window.addEventListener("pfz:tracker-dismissals-changed", () => renderAll());
     }
 
     renderAll();
@@ -1608,7 +1670,7 @@
 
   function loadGitHubPrivateSync() {
     if (document.getElementById("pfz-gh-sync-js")) return;
-    const ver = "20261228";
+    const ver = "20261229dismiss";
     if (!document.getElementById("pfz-gh-sync-css")) {
       const link = document.createElement("link");
       link.id = "pfz-gh-sync-css";

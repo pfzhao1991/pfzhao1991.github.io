@@ -32,6 +32,7 @@
 
   let state = emptyState();
   let readyPromise = null;
+  let initialized = false;
 
   function normKey(s) {
     return String(s || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, " ").trim();
@@ -148,6 +149,171 @@
     }
   }
 
+  function dismissalTime(r) {
+    const t = Date.parse(String((r && (r.updatedAt || r.dismissedAt)) || ""));
+    return isNaN(t) ? 0 : t;
+  }
+
+  function mergeDismissals(a, b) {
+    const map = new Map();
+    const add = (list) => {
+      (Array.isArray(list) ? list : []).forEach((r) => {
+        if (!r || typeof r !== "object" || typeof r.key !== "string" || !r.key) return;
+        const item = Object.assign({}, r);
+        const prev = map.get(item.key);
+        if (!prev) { map.set(item.key, item); return; }
+        const ti = dismissalTime(item), tp = dismissalTime(prev);
+        if (ti > tp) map.set(item.key, item);
+        else if (ti === tp) {
+          // Deterministic tie-break, independent of merge order.
+          const ai = item.active !== false, ap = prev.active !== false;
+          if (ai && !ap) map.set(item.key, item);
+          else if (ai === ap && JSON.stringify(item) > JSON.stringify(prev)) map.set(item.key, item);
+        }
+      });
+    };
+    add(a);
+    add(b);
+    return Array.from(map.values()).sort((x, y) => x.key < y.key ? -1 : x.key > y.key ? 1 : 0);
+  }
+
+  function dismissalSignature(p) {
+    p = p || {};
+    let doi = String(p.doi || "").trim();
+    try { doi = decodeURIComponent(doi); } catch (_) {}
+    doi = doi.toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//, "").replace(/^doi:\s*/, "").trim();
+    let title = String(p.title || "").replace(/<[^>]*>/g, "");
+    try { title = title.normalize("NFKC"); } catch (_) {}
+    title = title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    const id = p.id == null ? "" : String(p.id).trim();
+    return { id: id, doi: doi, title: title };
+  }
+
+  let dismissalIndex = null;
+  function sameDismissal(a, b) {
+    if (a.doi && b.doi && a.doi === b.doi) return true;
+    if (a.id && b.id && a.id === b.id) return true;
+    // Distinct issues can reuse a generic title; different DOIs remain distinct
+    // unless their IDs or DOIs identify the same paper.
+    if (a.title && b.title && a.title === b.title) {
+      return !(a.doi && b.doi && a.doi !== b.doi);
+    }
+    return false;
+  }
+
+  function getDismissalIndex() {
+    if (dismissalIndex) return dismissalIndex;
+    const idx = { id: new Map(), doi: new Map(), title: new Map() };
+    (state.dismissed || []).forEach((r) => {
+      if (r.active === false) return;
+      const sig = dismissalSignature(r);
+      ["id", "doi", "title"].forEach((k) => {
+        if (!sig[k]) return;
+        if (!idx[k].has(sig[k])) idx[k].set(sig[k], []);
+        idx[k].get(sig[k]).push(sig);
+      });
+    });
+    dismissalIndex = idx;
+    return idx;
+  }
+
+  function isDismissed(paper) {
+    if (!paper || !state.dismissed || !state.dismissed.length) return false;
+    const sig = dismissalSignature(paper);
+    const idx = getDismissalIndex();
+    for (const k of ["doi", "id", "title"]) {
+      if (!sig[k]) continue;
+      const candidates = idx[k].get(sig[k]);
+      if (candidates && candidates.some((r) => sameDismissal(r, sig))) return true;
+    }
+    return false;
+  }
+
+  function dismissalStamp() {
+    let t = Date.now();
+    (state.dismissed || []).forEach((r) => { t = Math.max(t, dismissalTime(r) + 1); });
+    return new Date(t).toISOString();
+  }
+
+  function syncStoredDismissals(stored) {
+    if (!stored || !Array.isArray(stored.dismissed)) return false;
+    const before = JSON.stringify(state.dismissed || []);
+    const merged = mergeDismissals(state.dismissed || [], stored.dismissed);
+    state.dismissed = merged;
+    const changed = before !== JSON.stringify(merged);
+    if (changed || !dismissalIndex) dismissalIndex = null;
+    return changed;
+  }
+
+  function notifyDismissals() {
+    dismissalIndex = null;
+    persist();
+    try {
+      window.dispatchEvent(new CustomEvent("pfz:state-changed", { detail: { key: LS_KEY } }));
+    } catch (_) {}
+  }
+
+  function getDismissed() {
+    return (state.dismissed || []).filter((r) => r.active !== false)
+      .slice().sort((a, b) => {
+        const ta = Date.parse(a.dismissedAt || a.updatedAt || "") || 0;
+        const tb = Date.parse(b.dismissedAt || b.updatedAt || "") || 0;
+        return tb - ta || dismissalTime(b) - dismissalTime(a) || (a.key < b.key ? -1 : 1);
+      });
+  }
+
+  function dismissPaper(paper) {
+    if (!paper) return false;
+    syncStoredDismissals(lsGet());
+    const sig = dismissalSignature(paper);
+    const key = sig.doi ? "doi:" + sig.doi : sig.id ? "id:" + sig.id : sig.title ? "title:" + sig.title : "";
+    if (!key) return false;
+    const at = dismissalStamp();
+    const list = (state.dismissed || []).slice();
+    const record = {
+      key: key,
+      id: sig.id,
+      doi: sig.doi,
+      title: sig.title,
+      dismissedAt: at,
+      updatedAt: at,
+      active: true,
+    };
+    const existing = list.findIndex((r) => r.key === key);
+    if (existing >= 0) list[existing] = record;
+    else list.push(record);
+    state.dismissed = list;
+    notifyDismissals();
+    return true;
+  }
+
+  function undoLastDismissed() {
+    syncStoredDismissals(lsGet());
+    const last = getDismissed()[0];
+    if (!last) return false;
+    const at = dismissalStamp();
+    const sig = dismissalSignature(last);
+    state.dismissed = (state.dismissed || []).map((r) => {
+      if (r.active !== false && (r.key === last.key || sameDismissal(sig, dismissalSignature(r)))) {
+        return Object.assign({}, r, { active: false, updatedAt: at });
+      }
+      return r;
+    });
+    notifyDismissals();
+    return true;
+  }
+
+  function restoreAllDismissed() {
+    syncStoredDismissals(lsGet());
+    if (!getDismissed().length) return false;
+    const at = dismissalStamp();
+    state.dismissed = (state.dismissed || []).map((r) =>
+      r.active !== false ? Object.assign({}, r, { active: false, updatedAt: at }) : r
+    );
+    notifyDismissals();
+    return true;
+  }
+
   function sanitizeState(raw) {
     const base = emptyState();
     if (!raw || typeof raw !== "object") return base;
@@ -155,6 +321,7 @@
     base.views = raw.views && typeof raw.views === "object" ? raw.views : {};
     base.ratings = raw.ratings && typeof raw.ratings === "object" ? raw.ratings : {};
     base.ignoredTopics = Array.isArray(raw.ignoredTopics) ? raw.ignoredTopics.filter((x) => typeof x === "string") : [];
+    if (Array.isArray(raw.dismissed)) base.dismissed = mergeDismissals(raw.dismissed, []);
     recomputeWeights(base);
     return base;
   }
@@ -194,6 +361,8 @@
   }
 
   function persist() {
+    syncStoredDismissals(lsGet());
+    dismissalIndex = null;
     state.updatedAt = new Date().toISOString();
     lsSet(state);
     idbSet(state);
@@ -211,10 +380,24 @@
         chosen = fromLs || fromIdb || null;
       }
       state = sanitizeState(chosen);
+      dismissalIndex = null;
+      const latestLs = lsGet();
+      const sources = [fromLs, fromIdb, latestLs].filter(Boolean);
+      if (sources.some((s) => Array.isArray(s.dismissed))) {
+        state.dismissed = sources.reduce((acc, s) => mergeDismissals(acc, s.dismissed || []), []);
+      }
+      initialized = true;
       // Self-heal missing mirror
       if (chosen) {
         if (!fromLs) lsSet(state);
         if (!fromIdb) idbSet(state);
+        if (state.dismissed) {
+          if (JSON.stringify((fromLs && fromLs.dismissed) || []) !== JSON.stringify(state.dismissed)) lsSet(state);
+          if (fromIdb && JSON.stringify(fromIdb.dismissed || []) !== JSON.stringify(state.dismissed)) idbSet(state);
+        }
+      } else if (state.dismissed) {
+        lsSet(state);
+        idbSet(state);
       }
       return state;
     })();
@@ -395,16 +578,37 @@
 
   function importJson(jsonStr) {
     const parsed = JSON.parse(jsonStr);
+    const previous = state.dismissed || [];
     state = sanitizeState(parsed);
+    if (previous.length || state.dismissed) {
+      state.dismissed = mergeDismissals(previous, state.dismissed || []);
+    }
     persist();
     return getSummary();
   }
 
   function resetAll() {
+    // Resetting reading history and ratings must not restore permanently dismissed papers.
+    syncStoredDismissals(lsGet());
+    const previous = state.dismissed;
     state = emptyState();
+    if (previous) state.dismissed = previous;
     persist();
     return getSummary();
   }
+
+  function receiveExternalDismissals(event) {
+    if (!initialized) return;
+    let changed = syncStoredDismissals(lsGet());
+    const detail = event && event.type === "pfz:sync-applied" && event.detail;
+    const cloud = detail && detail.modules && detail.modules.trackerPrefs;
+    if (syncStoredDismissals(cloud)) changed = true;
+    if (changed) window.dispatchEvent(new CustomEvent("pfz:tracker-dismissals-changed"));
+  }
+  window.addEventListener("pfz:sync-applied", receiveExternalDismissals);
+  window.addEventListener("storage", (event) => {
+    if (event.key === LS_KEY) receiveExternalDismissals(event);
+  });
 
   window.TrackerRecommender = {
     ready,
@@ -420,5 +624,11 @@
     exportJson,
     importJson,
     resetAll,
+    isDismissed,
+    dismissPaper,
+    getDismissed,
+    undoLastDismissed,
+    restoreAllDismissed,
+    mergeDismissals,
   };
 })();

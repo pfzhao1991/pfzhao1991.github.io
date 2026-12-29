@@ -1584,6 +1584,16 @@ html[data-theme="dark"] .aw-pill.is-active { color: #0f1012; }
 .kw-chip:hover { border-color: var(--accent); color: var(--accent); }
 
 .tracker-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* 期刊追踪：不再推荐 */
+.dismiss-paper-btn { white-space: nowrap; user-select: none; border-color: var(--muted); color: var(--ink-secondary); font-weight: 500; line-height: normal; }
+.dismiss-paper-btn input { width: 13px; height: 13px; margin: 0; padding: 0; accent-color: var(--accent); cursor: pointer; flex: 0 0 auto; }
+.dismiss-paper-btn:hover { color: var(--accent-red); border-color: var(--accent-red); background: var(--surface); }
+.dismiss-paper-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tracker-dismissed-pill { flex-wrap: wrap; gap: 4px 6px; max-width: 100%; line-height: 1.6; }
+.tracker-dismissed-pill[hidden], .tracker-dismissed-pill [hidden] { display: none !important; }
+.tracker-dismissed-pill button { border: 0; background: transparent; padding: 0; margin: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.tracker-dismissed-pill strong { color: var(--ink-secondary); }
+
 .save-lib-btn { border-color: var(--accent-teal) !important; color: var(--accent-teal) !important; font-weight: 500; }
 .save-lib-btn:hover { background: var(--accent-teal) !important; color: #fff !important; }
 html[data-theme="dark"] .save-lib-btn:hover { color: #0f1012 !important; }
