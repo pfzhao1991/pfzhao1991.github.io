@@ -1685,6 +1685,74 @@
     document.head.appendChild(script);
   }
 
+  function initMembershipEntries() {
+    let root = ROOT;
+    if (!root && !document.body.hasAttribute("data-root")) {
+      const own = Array.from(document.scripts).find(s => /(?:^|\/)assets\/app\.js(?:\?|$)/.test(s.getAttribute("src") || ""));
+      if (own) root = (own.getAttribute("src") || "").replace(/assets\/app\.js(?:\?.*)?$/, "");
+    }
+    function makeLink(cls) {
+      const a = document.createElement("a");
+      if (cls) a.className = cls;
+      a.href = root + "membership.html";
+      a.textContent = "会员与合作";
+      a.dataset.membershipEntry = "true";
+      if (PAGE === "membership") a.setAttribute("aria-current", "page");
+      return a;
+    }
+    const drawerNav = document.querySelector("#nav-drawer .drawer-sections") || document.getElementById("nav-drawer");
+    if (drawerNav && !drawerNav.querySelector('[data-membership-entry]')) {
+      drawerNav.appendChild(makeLink("drawer-section-link"));
+    }
+    const footer = document.querySelector("footer.site-footer") || document.querySelector("footer");
+    if (footer && !footer.querySelector('[data-membership-entry]')) {
+      const col = Array.from(footer.querySelectorAll(".footer-col")).find(c => {
+        const h = c.querySelector("h4");
+        return h && h.textContent.trim() === "站内栏目";
+      });
+      const list = col && col.querySelector("ul");
+      if (list) {
+        const li = document.createElement("li");
+        li.appendChild(makeLink(""));
+        list.appendChild(li);
+      } else {
+        const div = document.createElement("div");
+        div.style.marginTop = "12px";
+        div.appendChild(makeLink(""));
+        footer.appendChild(div);
+      }
+    }
+
+    const banners = Array.from(document.querySelectorAll("[data-membership-banner]"));
+    if (!banners.length) return;
+    if (!document.getElementById("pfz-membership-banner-css")) {
+      const style = document.createElement("style");
+      style.id = "pfz-membership-banner-css";
+      style.textContent =
+        ".pfz-mem-banner{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;" +
+        "margin:18px 0;padding:12px 14px 12px 18px;background:var(--surface);border:1px solid var(--border);" +
+        "border-left:3px solid var(--accent);color:var(--ink-secondary);font-size:13.5px;line-height:1.6;min-width:0}" +
+        ".pfz-mem-banner[hidden]{display:none!important}" +
+        ".pfz-mem-banner p{margin:0;min-width:0;flex:1;overflow-wrap:anywhere}" +
+        ".pfz-mem-banner a{font-weight:600;color:var(--accent);white-space:normal}" +
+        ".pfz-mem-banner button{flex:none;border:0;background:transparent;color:var(--muted);" +
+        "font-size:20px;line-height:1;width:30px;height:30px;padding:0;cursor:pointer;border-radius:2px}" +
+        ".pfz-mem-banner button:hover{color:var(--ink);background:var(--surface-hover)}" +
+        ".pfz-mem-banner button:focus-visible{outline:2px solid var(--accent-teal);outline-offset:2px}" +
+        "@media(max-width:560px){.pfz-mem-banner{align-items:flex-start;padding:10px 8px 10px 12px;font-size:13px}}";
+      document.head.appendChild(style);
+    }
+    banners.forEach(b => {
+      const key = "pfz_membership_banner_dismissed_" + b.dataset.membershipBanner;
+      try { if (localStorage.getItem(key) === "1") b.hidden = true; } catch (_) {}
+      const close = b.querySelector("[data-membership-dismiss]");
+      if (close) close.addEventListener("click", () => {
+        b.hidden = true;
+        try { localStorage.setItem(key, "1"); } catch (_) {}
+      });
+    });
+  }
+
   async function boot() {
     window.PfzApp = Object.assign(window.PfzApp || {}, {
       paperKey,
@@ -1692,6 +1760,7 @@
     });
     initTheme();
     initNavigation();
+    initMembershipEntries();
     loadGitHubPrivateSync();
     await Promise.all([loadRepoLibrary(), initLocalPdfState()]);
     initLiveTicker();
