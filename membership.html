@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会员与合作 · 赵鹏飞科研科普</title>
+  <meta name="description" content="赵鹏飞科研科普：个人科研情报订阅、课题组授权与政企定制合作方案。">
+  <link rel="stylesheet" href="assets/style.css?v=20261228">
+  <link rel="stylesheet" href="assets/membership.css?v=20261231">
+</head>
+<body data-page="membership" data-root="">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="栏目与站内搜索" aria-hidden="true">
+    <div class="nav-drawer__header">
+      <span class="nav-drawer__brand">赵鹏飞科研科普</span>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="关闭导航">&times;</button>
+    </div>
+    <form class="drawer-search-form" id="drawer-search-form" role="search">
+      <input type="search" placeholder="搜索论文、期刊或工具..." aria-label="站内搜索">
+      <button type="submit" class="drawer-go-btn">搜索</button>
+    </form>
+    <nav class="drawer-sections" aria-label="全站栏目">
+      <a class="drawer-section-link" href="index.html">首页</a>
+      <a class="drawer-section-link" href="publications.html">科研成果</a>
+      <a class="drawer-section-link" href="tracker-journals.html">期刊追踪</a>
+      <a class="drawer-section-link" href="tracker-hotspots.html">热点追踪</a>
+      <a class="drawer-section-link" href="models.html">模型与动画</a>
+      <a class="drawer-section-link" href="tools.html">科研工作台</a>
+      <a class="drawer-section-link" href="calls.html">征稿与招标</a>
+      <a class="drawer-section-link" href="social-science.html">社科资讯</a>
+      <a class="drawer-section-link" href="library.html">我的资源库</a>
+    </nav>
+    <div class="drawer-secondary">
+      <span class="drawer-secondary__label">学术主页与工具</span>
+      <a class="drawer-sub-link" href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="drawer-sub-link" href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a>
+      <a class="drawer-sub-link" href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a>
+      <a class="drawer-sub-link" href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="drawer-sub-link" href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a>
+      <a class="drawer-sub-link" href="library.html#local-pdf">本机 PDF 关联（仅本机）</a>
+    </div>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="top-bar">
+      <div class="top-bar__left">
+        <button type="button" class="icon-btn" id="menu-toggle" aria-label="打开栏目菜单" aria-expanded="false" aria-controls="nav-drawer">☰</button>
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="展开站内搜索">⌕</button>
+      </div>
+      <div class="top-bar__center">
+        <a class="masthead-link" href="index.html">
+          <span class="masthead__title">赵鹏飞科研科普</span>
+          <span class="masthead__sub">ZHAO LAB · 交通工程科研科普与前沿动态</span>
+        </a>
+      </div>
+      <div class="top-bar__right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">◐</button>
+        <a class="lib-pill" href="library.html">我的资源库 <span class="lib-pill__badge" data-lib-count>0</span></a>
+      </div>
+    </div>
+
+    <div class="dateline-strip">
+      <div class="dateline-strip__date">
+        <span id="dateline-date">2026年12月28日</span>
+        <span class="dateline-strip__edition">北京建筑大学 · 交通工程</span>
+      </div>
+      <a class="live-ticker" href="tracker-journals.html">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span class="live-ticker__headline" id="live-ticker-headline">加载最新期刊论文追踪...</span>
+        <span class="live-ticker__time" id="live-ticker-time"></span>
+      </a>
+    </div>
+
+    <nav class="section-nav" aria-label="主导航">
+      <div class="section-nav__inner">
+        <a href="index.html">首页</a>
+        <a href="publications.html">科研成果</a>
+        <a href="tracker-journals.html">期刊追踪</a>
+        <a href="tracker-hotspots.html">热点追踪</a>
+        <a href="models.html">模型与动画</a>
+        <a href="tools.html">科研工作台</a>
+        <a href="calls.html">征稿与招标</a>
+        <a href="social-science.html">社科资讯</a>
+        <a href="library.html">我的资源库</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-search-bar" id="header-search-bar" hidden>
+    <form class="header-search-form" id="header-search-form" role="search">
+      <input type="search" placeholder="输入关键词搜索已发表论文、追踪期刊或科研工具..." aria-label="站内搜索">
+      <button type="submit" class="btn sm primary">搜索</button>
+    </form>
+  </div>
+
+  <main class="container membership-page">
+    <section class="mem-hero" aria-labelledby="mem-title">
+      <div>
+        <p class="kicker">会员与合作 · SUBSCRIPTIONS &amp; COLLABORATION</p>
+        <h1 id="mem-title">科研情报订阅 · 课题组授权 · 政企定制合作</h1>
+        <p class="mem-hero__deck">面向交通、物流、低空、停车与电动汽车充电领域的研究者和实践者，提供持续的文献情报、选题分析与科研工作流支持。</p>
+        <p class="mem-hero__note">公开平台将继续保持免费浏览。个人 Pro 与课题组服务用于支持期刊追踪、研究空白归纳和定制工作流的持续维护。</p>
+        <div class="mem-actions">
+          <a class="btn primary mem-btn" href="#plans">查看方案与参考价格</a>
+          <a class="btn mem-btn" href="#inquiry">登记需求或洽谈合作</a>
+        </div>
+      </div>
+      <aside class="mem-hero__aside" aria-label="当前服务状态">
+        <p class="mem-kicker-small">当前进展</p>
+        <p class="mem-status" id="mem-status">正在征集首批使用者的需求</p>
+        <p id="mem-status-note">付费服务尚未正式开通。您可以告诉我们最需要哪些功能，帮助确定优先开放的内容。</p>
+        <dl>
+          <div><dt>关注方向</dt><dd>交通 · 物流 · 低空 · 停车 · 电动汽车充电</dd></div>
+          <div><dt>维护机构</dt><dd id="mem-institution">北京建筑大学土木与交通工程学院 · 交通实验室</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="mem-section" id="plans" aria-labelledby="plans-title">
+      <div class="mem-section-head">
+        <div><p class="kicker">01 / PLANS</p><h2 id="plans-title">服务方案</h2></div>
+        <p>付费方案为早鸟参考价格，具体服务范围与开通时间以正式沟通确认为准。</p>
+      </div>
+      <div class="mem-tiers">
+        <article class="mem-tier" id="free">
+          <p class="mem-tier__num">01 — 公开访问</p>
+          <h3>免费公开版</h3>
+          <p class="mem-tier__desc">适合日常浏览研究成果与检索科研资源的读者。</p>
+          <div class="mem-price"><strong data-price="free">¥0</strong></div>
+          <p class="mem-price-sub">无需注册，直接浏览</p>
+          <ul>
+            <li>研究成果展示与论文科普解读</li>
+            <li>科研工作台 2000+ 网址导航</li>
+            <li>期刊追踪近期精选</li>
+            <li>热点追踪基础趋势与词云</li>
+            <li>征稿与招标浏览</li>
+            <li>收藏与笔记的本机存储</li>
+          </ul>
+          <a class="btn mem-btn" href="index.html">进入公开平台 →</a>
+        </article>
+        <article class="mem-tier mem-tier--pro" id="pro">
+          <p class="mem-tier__num">02 — 个人研究者</p>
+          <h3>个人 Pro 情报与效率版</h3>
+          <p class="mem-tier__desc">适合需要持续追踪专题文献、整理选题的个人研究者。</p>
+          <div class="mem-price"><strong data-price="proYearly">¥149/年</strong><span class="mem-tag">早鸟参考价</span></div>
+          <p class="mem-price-sub">在读硕博 <b data-price="proStudent">¥99/年</b><span aria-hidden="true"> · </span>按月 <b data-price="proMonthly">¥19/月</b></p>
+          <ul>
+            <li>热点追踪全量 Callon 战略图谱、Burt 结构洞分析，以及研究空白与可检验选题周报</li>
+            <li>63 刊全量追踪与个性化推荐</li>
+            <li>征稿与招标自定义筛选方案，截止前邮件 / 微信提醒</li>
+            <li>社科资讯按题检索与一键引用导出</li>
+            <li>免配置多端加密云同步</li>
+            <li>可选站内 AI 翻译 / 润色额度包（按需另购）</li>
+          </ul>
+          <a class="btn primary mem-btn" href="#inquiry" data-intent="pro">登记 Pro 早鸟意向 →</a>
+        </article>
+        <article class="mem-tier" id="team">
+          <p class="mem-tier__num">03 — 团队与机构</p>
+          <h3>课题组授权 &amp; 政企定制</h3>
+          <p class="mem-tier__desc">适合高校课题组，以及需要专题行业与政策情报的机构。</p>
+          <div class="mem-price mem-price--team"><strong data-price="teamYearly">¥980–¥2,980/组/年</strong></div>
+          <p class="mem-price-sub">或按需求协商横向合作</p>
+          <ul>
+            <li>5–20 人课题组共享文献笔记</li>
+            <li>课题组专属关注期刊池</li>
+            <li>定制研究方向、行业动态与政策追踪简报</li>
+            <li>文献检索、计量分析与学术工作流培训</li>
+            <li>横向课题与专题研究咨询</li>
+          </ul>
+          <a class="btn mem-btn" href="#inquiry" data-intent="team">洽谈课题组或机构合作 →</a>
+        </article>
+      </div>
+      <p class="mem-footnote">本页仅介绍拟推出的服务。现阶段不设置付费墙，站内现有公开内容仍可免费使用。</p>
+    </section>
+
+    <section class="mem-section" id="inquiry" aria-labelledby="inquiry-title">
+      <div class="mem-section-head">
+        <div><p class="kicker">02 / SUBSCRIPTION &amp; INQUIRY</p><h2 id="inquiry-title">首批早鸟意向与需求登记 / 课题组合作意向生成</h2></div>
+      </div>
+
+      <div class="mem-channels" id="mem-channels" hidden></div>
+
+      <div class="mem-inquiry-grid">
+        <form class="mem-form" id="mem-form" novalidate>
+          <fieldset>
+            <legend>意向方案</legend>
+            <div class="mem-options">
+              <label class="mem-option"><input type="radio" name="mem-plan" value="pro" checked><span>个人 Pro</span></label>
+              <label class="mem-option"><input type="radio" name="mem-plan" value="student"><span>在读硕博年订</span></label>
+              <label class="mem-option"><input type="radio" name="mem-plan" value="monthly"><span>个人 Pro 月订</span></label>
+              <label class="mem-option"><input type="radio" name="mem-plan" value="team"><span>课题组授权 / 政企定制</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>您的身份</legend>
+            <div class="mem-options">
+              <label class="mem-option"><input type="radio" name="mem-role" value="高校教师"><span>高校教师</span></label>
+              <label class="mem-option"><input type="radio" name="mem-role" value="硕博研究生"><span>硕博研究生</span></label>
+              <label class="mem-option"><input type="radio" name="mem-role" value="政企研究员"><span>政企研究员</span></label>
+              <label class="mem-option"><input type="radio" name="mem-role" value="其他"><span>其他</span></label>
+            </div>
+          </fieldset>
+          <fieldset aria-describedby="mem-feature-help">
+            <legend>最希望使用的付费功能 <small id="mem-feature-count">已选 0 / 3</small></legend>
+            <p class="mem-help" id="mem-feature-help">请选择 1–3 项。</p>
+            <div class="mem-features">
+              <label class="mem-option"><input type="checkbox" name="mem-feature" value="热点研究空白与选题简报"><span>热点研究空白与选题简报</span></label>
+              <label class="mem-option"><input type="checkbox" name="mem-feature" value="专刊与招标截止提醒"><span>专刊与招标截止提醒</span></label>
+              <label class="mem-option"><input type="checkbox" name="mem-feature" value="免配置跨端云同步"><span>免配置跨端云同步</span></label>
+              <label class="mem-option"><input type="checkbox" name="mem-feature" value="站内 AI 翻译润色额度包"><span>站内 AI 翻译润色额度包</span></label>
+              <label class="mem-option"><input type="checkbox" name="mem-feature" value="课题组专属部署与定制"><span>课题组专属部署与定制</span></label>
+            </div>
+            <p class="mem-help" id="mem-limit" aria-live="polite"></p>
+          </fieldset>
+          <div class="mem-note-field">
+            <label for="mem-note">补充说明 <small>选填</small></label>
+            <textarea id="mem-note" rows="4" maxlength="1000" placeholder="例如：关注的研究方向、期望的更新频率，或课题组人数。请勿填写密码、令牌等敏感信息。"></textarea>
+          </div>
+        </form>
+
+        <div class="mem-preview">
+          <div class="mem-preview__top"><h3><label for="mem-output">意向单预览</label></h3><span>仅在本页生成</span></div>
+          <textarea id="mem-output" readonly rows="13" aria-label="意向单预览"></textarea>
+          <div class="mem-actions">
+            <button type="button" class="btn primary mem-btn" id="mem-copy">一键复制意向单</button>
+            <a class="btn mem-btn" id="mem-email" hidden>用邮件发送意向</a>
+          </div>
+          <p class="mem-feedback" id="mem-feedback" role="status" aria-live="polite"></p>
+          <p class="mem-help">复制后，请通过微信或邮件自行发送给维护者。本页面不会自动提交或保存您填写的内容；意向单不构成付款或订阅。</p>
+          <div id="mem-contact" class="mem-contact"></div>
+          <details class="mem-public">
+            <summary>其他反馈方式：GitHub 公开 Issues</summary>
+            <p class="mem-help">如需通过 GitHub 留言，请注意 Issues 内容对所有人公开。确认内容不包含个人信息后再发布。</p>
+            <a class="btn mem-btn" id="mem-github" href="https://github.com/pfzhao1991/pfzhao1991.github.io/issues/new" target="_blank" rel="noopener noreferrer">前往 GitHub 公开留言 ↗</a>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="mem-section" id="faq" aria-labelledby="faq-title">
+      <div class="mem-section-head"><div><p class="kicker">03 / FAQ</p><h2 id="faq-title">常见问题</h2></div></div>
+      <div class="mem-faq">
+        <details><summary>推出付费服务后，公开平台还能免费使用吗？</summary><p>可以。研究成果、科研工作台导航及基础文献与政策资讯将继续保持公开免费浏览。</p></details>
+        <details><summary>现在可以购买或开通付费服务吗？</summary><p id="mem-faq-purchase">目前先收集早鸟用户与课题组的需求。订阅渠道开通后，本页会展示相应的外部平台入口。生成或复制意向单不会产生任何费用。</p></details>
+        <details><summary>如何申请在读硕博优惠或课题组授权？</summary><p>请在意向单中选择相应方案，并注明身份、团队规模等需求。学生优惠将在开通前核实在读身份；课题组与政企定制的具体交付内容和价格，以双方确认的约定为准。</p></details>
+        <details><summary>个人收藏、笔记和文献资料如何保存？</summary><p>默认情况下，您的个人内容保存在当前浏览器中。拟推出的云同步服务仅用于同步元数据与笔记，不用于分发受版权保护的论文原文。</p></details>
+      </div>
+    </section>
+
+    <section class="mem-compliance" aria-labelledby="compliance-title">
+      <h2 id="compliance-title">版权与学术规范声明</h2>
+      <p>本站绝不售卖任何受版权保护的论文 PDF 原文，仅提供公开元数据整理、文献计量分析、方法论工具与个人效率服务。论文原文请通过出版社、DOI 或其他合法渠道获取。</p>
+      <p>研究空白推断、政策资讯整理及 AI 辅助工具的结果仅供科研参考，须由研究者自行核验，并遵守所在机构、期刊及研究领域的学术规范。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <span class="footer-brand">赵鹏飞科研科普</span>
+      <a href="#top">返回顶部 &uarr;</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于本站</h4>
+        <p style="margin:0 0 6px;">赵鹏飞 · 北京建筑大学土木与交通工程学院 · 交通实验室主任 · 硕士研究生导师</p>
+        <p style="margin:0;">本站为科研科普与文献追踪页面，条目均依据公开来源核对，不托管或公开分发期刊全文 PDF。</p>
+      </div>
+      <div class="footer-col">
+        <h4>站内栏目</h4>
+        <ul>
+          <li><a href="publications.html">科研成果目录</a></li>
+          <li><a href="tracker-journals.html">10 本期刊自动追踪</a></li>
+          <li><a href="tracker-hotspots.html">8 大研究热点追踪</a></li>
+          <li><a href="tools.html">科研工作台</a></li>
+          <li><a href="calls.html">征稿与招标</a></li>
+          <li><a href="social-science.html">社科资讯</a></li>
+          <li><a href="library.html">我的资源库</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学术主页</h4>
+        <ul>
+          <li><a href="https://scholar.google.com/citations?user=j9EzXvMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-7443-5857" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://xueshu.baidu.com/scholarID/CN-BL77ZYUJ" target="_blank" rel="noopener">百度学术</a></li>
+          <li><a href="https://www.researchgate.net/profile/Pengfei-Zhao-18" target="_blank" rel="noopener">ResearchGate</a></li>
+          <li><a href="https://faculty.bucea.edu.cn/zhaopengfei/zh_CN/index.htm" target="_blank" rel="noopener">北京建筑大学学者主页</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/app.js?v=20261229dismiss"></script>
+  <script src="assets/membership.js?v=20261231"></script>
+</body>
+</html>

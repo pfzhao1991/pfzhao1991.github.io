@@ -1,0 +1,40 @@
+{
+  "channels": {
+    "xiaobot": {
+      "label": "小报童",
+      "url": "",
+      "badge": "订阅",
+      "note": "通过小报童订阅定期科研情报。"
+    },
+    "zsxq": {
+      "label": "知识星球",
+      "url": "",
+      "badge": "社群",
+      "note": "通过知识星球获取文献解读与交流。"
+    },
+    "afdian": {
+      "label": "爱发电",
+      "url": "",
+      "badge": "支持",
+      "note": "通过爱发电支持平台持续维护。"
+    },
+    "customUrl": {
+      "label": "自定义订阅 / 合作登记",
+      "url": "",
+      "badge": "",
+      "note": "订阅或提交合作需求。"
+    }
+  },
+  "contact": {
+    "email": "",
+    "wechatId": "",
+    "institutionNote": "北京建筑大学土木与交通工程学院 · 交通实验室"
+  },
+  "pricing": {
+    "free": "¥0",
+    "proYearly": "¥149/年",
+    "proStudent": "¥99/年",
+    "proMonthly": "¥19/月",
+    "teamYearly": "¥980–¥2,980/组/年"
+  }
+}
