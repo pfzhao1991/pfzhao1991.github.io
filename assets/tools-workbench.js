@@ -68,7 +68,7 @@
 
   function filterNode(node, q) {
     if (!q) return node;
-    const hit = (node.title || "").toLowerCase().includes(q) || (node.url || "").toLowerCase().includes(q);
+    const hit = (node.title || "").toLowerCase().includes(q) || (node.url || "").toLowerCase().includes(q) || (node.desc || "").toLowerCase().includes(q);
     if (hit) return node;
     const keptChildren = [];
     for (const ch of node.children || []) {
@@ -194,7 +194,7 @@
      missing categories). User-added items, edits and earlier deletions of
      older default items are kept. The revision is recorded so an item the
      user deletes afterwards is not re-added on the next visit. */
-  const CATALOG_REV = "20261228-xlj";
+  const CATALOG_REV = "20261231-skill-desc";
   const CATALOG_REV_KEY = "pfzhao_tools4science_catalog_rev";
   const CATALOG_PREFIX = "xlj-";
 
@@ -276,14 +276,43 @@
     return added;
   }
 
+  /* Copy shipped descriptions onto the visitor's saved tree. Matching is by
+     node id, then by normalized URL. A description the visitor already has is
+     kept unless it is identical to the shipped one. */
+  function mergeCatalogDescriptions(stored, defaults) {
+    const byId = new Map();
+    const byUrl = new Map();
+    (function index(n) {
+      if (n.desc) {
+        byId.set(n.id, n.desc);
+        const k = catalogUrlKey(n.url);
+        if (k && !byUrl.has(k)) byUrl.set(k, n.desc);
+      }
+      for (const ch of n.children || []) index(ch);
+    })(defaults);
+    let changed = 0;
+    (function apply(n) {
+      const k = catalogUrlKey(n.url);
+      const d = byId.get(n.id) || (k ? byUrl.get(k) : "");
+      if (d && n.desc !== d && (!n.desc || byId.has(n.id))) {
+        n.desc = d;
+        changed++;
+      }
+      for (const ch of n.children || []) apply(ch);
+    })(stored);
+    return changed;
+  }
+
   function applyCatalogUpgrade(stored) {
     let rev = null;
     try { rev = localStorage.getItem(CATALOG_REV_KEY); } catch (_) {}
     if (rev === CATALOG_REV) return stored;
     let added = 0;
     try { added = mergeCatalogAdditions(stored, defaultTree); } catch (_) { added = 0; }
+    let described = 0;
+    try { described = mergeCatalogDescriptions(stored, defaultTree); } catch (_) { described = 0; }
     try {
-      if (added > 0) localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+      if (added > 0 || described > 0) localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
       localStorage.setItem(CATALOG_REV_KEY, CATALOG_REV);
     } catch (_) {}
     return stored;
@@ -431,26 +460,87 @@
     return "备注";
   }
 
+  /* A linked entry whose descendants are only text notes (descriptions) is shown
+     as one card: the notes are folded into its description instead of being
+     rendered as separate note cards. */
+  function descendantsAreNotes(n) {
+    for (const ch of n.children || []) {
+      if (ch.url) return false;
+      if (!descendantsAreNotes(ch)) return false;
+    }
+    return true;
+  }
+
+  function isFoldedEntry(n) {
+    // A note entry (no URL) whose descendants are only placeholder notes (标题 / 子主题).
+    if (!n.url && hasKids(n) && descendantsAreNotes(n) && n.desc) return true;
+    if (!(n.url && hasKids(n))) return false;
+    if (descendantsAreNotes(n)) return true;
+    // Notes that only repeat this entry's own URL (e.g. install/update links) are folded too.
+    const own = catalogUrlKey(n.url);
+    let ok = true;
+    (function walk(x) {
+      for (const ch of x.children || []) {
+        if (ch.url && catalogUrlKey(ch.url) !== own) ok = false;
+        walk(ch);
+      }
+    })(n);
+    return ok;
+  }
+
+  function noteTexts(n, out) {
+    for (const ch of n.children || []) {
+      const t = String(ch.title || "").trim();
+      if (t && t !== "标题" && t !== "子主题") out.push(t);
+      noteTexts(ch, out);
+    }
+    return out;
+  }
+
+  function descOf(n) {
+    const d = String(n.desc || "").trim();
+    if (d) return d;
+    if (isFoldedEntry(n)) return noteTexts(n, []).join(" ");
+    return "";
+  }
+
+  function shortUrl(u) {
+    let s = String(u || "").trim().replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+    if (s.length > 64) s = s.slice(0, 40) + "…" + s.slice(-20);
+    return s;
+  }
+
+  function descHtml(n, cls) {
+    const d = descOf(n);
+    return d ? '<span class="' + cls + '">' + highlight(d) + "</span>" : "";
+  }
+
   function cardHtml(n) {
     const title = displayTitle(n);
     const meta = metaLine(n);
-    const tip = (n.title || "") + (n.url ? "\n" + n.url : "");
+    const desc = descOf(n);
+    const tip = (n.title || "") + (desc ? "\n" + desc : "") + (n.url ? "\n" + n.url : "");
+    const urlLine = n.url ? '<span class="t4s-card__url" title="' + esc(n.url) + '">' + highlight(shortUrl(n.url)) + "</span>" : "";
     const inner =
       iconHtml(n, "") +
       '<span class="t4s-card__text">' +
         '<span class="t4s-card__title">' + highlight(title) + "</span>" +
-        '<span class="t4s-card__meta">' + highlight(meta) + "</span>" +
+        descHtml(n, "t4s-card__desc") +
+        (n.url ? urlLine : '<span class="t4s-card__meta">' + highlight(meta) + "</span>") +
       "</span>";
     const main = n.url
       ? '<a class="t4s-card__main" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + inner + "</a>"
       : '<span class="t4s-card__main" title="' + esc(tip) + '">' + inner + "</span>";
-    return '<div class="t4s-card' + (n.url ? "" : " is-note") + '" data-node="' + esc(n.id) + '">' + main + opsHtml(n.id, "t4s-card__ops") + "</div>";
+    return '<div class="t4s-card' + (n.url ? "" : " is-note") + (desc ? " has-desc" : "") + '" data-node="' + esc(n.id) + '">' + main + opsHtml(n.id, "t4s-card__ops") + "</div>";
   }
 
   function chipHtml(n) {
     const title = displayTitle(n);
     const tip = (n.title || "") + (n.url ? "\n" + n.url : "");
-    const inner = iconHtml(n, "t4s-ico--sm") + '<span class="t4s-dchip__label">' + highlight(title) + "</span>";
+    const dDesc = descOf(n);
+    const inner = iconHtml(n, "t4s-ico--sm") + '<span class="t4s-dchip__label">' + highlight(title) + "</span>" +
+      (dDesc ? '<span class="t4s-dchip__desc">' + highlight(dDesc) + "</span>" : "") +
+      (n.url ? '<span class="t4s-dchip__url">' + esc(shortUrl(n.url)) + "</span>" : "");
     const ops = opsHtml(n.id, "t4s-dchip__ops");
     if (n.url) {
       return '<a class="t4s-dchip" data-node="' + esc(n.id) + '" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + inner + ops + "</a>";
@@ -475,6 +565,7 @@
     return (
       '<div class="t4s-sub' + (nested ? " t4s-sub--nested" : "") + '">' +
         '<span class="t4s-sub__label">' + label + "</span>" +
+        (n.desc ? '<span class="t4s-sub__desc">' + highlight(n.desc) + "</span>" : "") +
         '<span class="t4s-sub__cnt">' + leafCount(n) + "</span>" +
         '<span class="t4s-sub__line"></span>' +
         '<span class="t4s-sub__ops">' +
@@ -489,7 +580,7 @@
   /* Emit children in source order: leaves become cards; groups become inline sub-labels. */
   function emitChildren(node, out, itemFn, depth) {
     for (const ch of node.children || []) {
-      if (hasKids(ch)) {
+      if (hasKids(ch) && !isFoldedEntry(ch)) {
         out.push(subHeadHtml(ch, depth > 0, ""));
         emitChildren(ch, out, itemFn, depth + 1);
       } else {
@@ -786,12 +877,13 @@
         ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(n.url) + '">' + labelText + "</a>"
         : (kids ? '<strong' + (depth === 0 ? ' class="outline-cat"' : "") + ">" + labelText + "</strong>" : "<span>" + labelText + "</span>");
       const host = hostnameOf(n.url);
-      const dom = host && !kids ? '<span class="t4s-domain">' + esc(host) + "</span>" : "";
+      const dom = host ? '<span class="t4s-domain">' + esc(host) + "</span>" : "";
+      const oDesc = n.desc ? '<span class="t4s-outline-desc">' + highlight(n.desc) + "</span>" : "";
       return (
         '<li class="outline-node">' +
           '<div class="outline-row">' +
             (kids ? '<button type="button" class="outline-toggle" data-ol-toggle="' + esc(n.id) + '">' + (isCollapsed ? "+" : "−") + "</button>" : '<span style="display:inline-block;width:20px;text-align:center;color:var(--muted);">·</span>') +
-            icon + label + dom +
+            icon + label + dom + oDesc +
             '<button type="button" class="wb-mini-btn" data-edit="' + esc(n.id) + '" title="编辑">✎</button>' +
             '<button type="button" class="wb-mini-btn" data-del="' + esc(n.id) + '" title="删除">×</button>' +
           "</div>" +
