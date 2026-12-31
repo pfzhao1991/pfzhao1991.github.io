@@ -194,7 +194,7 @@
      missing categories). User-added items, edits and earlier deletions of
      older default items are kept. The revision is recorded so an item the
      user deletes afterwards is not re-added on the next visit. */
-  const CATALOG_REV = "20261231-skill-desc";
+  const CATALOG_REV = "20261231-skill-desc2";
   const CATALOG_REV_KEY = "pfzhao_tools4science_catalog_rev";
   const CATALOG_PREFIX = "xlj-";
 

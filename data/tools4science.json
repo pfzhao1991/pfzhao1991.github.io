@@ -1954,7 +1954,7 @@
           }
         ],
         "items": [],
-        "desc": "一级分类「Skills」：相关网站与资料合集，共收录约 22 个链接。"
+        "desc": "一级分类「Skills」：相关网站与资料合集，共收录 61 个链接。"
       },
       {
         "id": "n148",
@@ -3477,7 +3477,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "腾讯元宝 AI 助手。"
+                "desc": "腾讯元宝：腾讯推出的 AI 助手，基于混元与 DeepSeek 等大模型，支持对话问答、写作、文档阅读与 AI 搜索。"
               },
               {
                 "id": "xlj-1006",
@@ -10015,7 +10015,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "国家园艺种质资源信息网"
+                "desc": "国家园艺种质资源信息网：园艺作物种质资源的信息共享平台，可查询种质资源的保存、特性与分布等信息。"
               },
               {
                 "id": "xlj-1658",
@@ -10075,7 +10075,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "寄生虫种质资源保藏中心"
+                "desc": "寄生虫种质资源保藏中心：寄生虫种质资源的保藏与共享平台，提供寄生虫资源信息查询与服务。"
               },
               {
                 "id": "xlj-1664",
@@ -10867,7 +10867,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "稀土掘金：编程与算法相关资源，来源网站 juejin.cn。"
+                "desc": "稀土掘金：面向开发者的技术社区，分享编程、前端、后端、人工智能等技术文章与沸点动态。"
               },
               {
                 "id": "xlj-1743",
@@ -10887,7 +10887,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "51CTO：编程与算法相关资源，来源网站 www.51cto.com。"
+                "desc": "51CTO：面向 IT 技术人员的技术社区与学习平台，提供技术文章、资讯与在线课程。"
               },
               {
                 "id": "xlj-1745",
@@ -10927,7 +10927,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "最优化教材：编程与算法相关资源，来源网站 faculty.bicmr.pku.edu.cn。"
+                "desc": "最优化教材：北京大学教师的最优化课程教材页面，提供最优化理论与算法的教材资料。"
               },
               {
                 "id": "xlj-1749",
@@ -10997,7 +10997,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "GitCode：编程与算法相关资源，来源网站 gitcode.com。"
+                "desc": "GitCode：面向开发者的代码托管与开源协作平台，可浏览、托管和协作开发代码仓库。"
               },
               {
                 "id": "xlj-1756",
@@ -11037,7 +11037,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Gurubi申请：编程与算法相关资源。页面标题「刃之砺信息科技（上海）有限公司」。"
+                "desc": "Gurobi 申请：Gurobi 优化求解器的许可申请相关页面，链接指向其中国合作方刃之砺信息科技网站。"
               },
               {
                 "id": "xlj-1760",
@@ -11067,7 +11067,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "在线MATLAB：编程与算法相关资源，来源网站 matlab.mathworks.com。"
+                "desc": "在线 MATLAB：MathWorks 的浏览器版 MATLAB，登录后无需安装即可在线编写和运行 MATLAB 程序。"
               },
               {
                 "id": "xlj-1763",
@@ -11087,7 +11087,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "微分方程与动力系统：编程与算法相关资源。页面标题「Datawhale 数学建模教程」。"
+                "desc": "Datawhale 数学建模教程第 2 章「微分方程与动力系统」，讲解数学建模中的微分方程与动力系统模型。"
               },
               {
                 "id": "xlj-1765",
@@ -11097,7 +11097,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "GNU Octave：编程与算法相关资源，来源网站 octave.org。"
+                "desc": "GNU Octave：免费开源的科学计算编程语言，语法与 MATLAB 高度兼容，适合数值计算与教学。"
               },
               {
                 "id": "xlj-1766",
@@ -11117,7 +11117,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "User Portal：编程与算法相关资源，来源网站 portal.gurobi.com。"
+                "desc": "Gurobi User Portal：Gurobi 优化求解器官方用户门户，登录后管理账户、许可证与下载。"
               },
               {
                 "id": "xlj-1768",
@@ -11137,7 +11137,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "全国大学生数学建模竞赛：编程与算法相关资源，来源网站 www.mcm.edu.cn。"
+                "desc": "全国大学生数学建模竞赛官网：发布竞赛通知、赛题、获奖名单与相关活动信息。"
               },
               {
                 "id": "xlj-1770",
@@ -11147,7 +11147,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "天筹求解器服务-华为云：编程与算法相关资源，来源网站 www.huaweicloud.com。"
+                "desc": "天筹求解器服务（华为云）：华为云提供的数学规划求解器云服务，用于求解线性、整数与组合优化等问题。"
               },
               {
                 "id": "xlj-1771",
@@ -11197,7 +11197,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "联系我们-Gurobi 中国：编程与算法相关资源，来源网站 www.gurobi.cn。"
+                "desc": "Gurobi 中国官网「联系我们」页面，提供 Gurobi 中国的联系方式。"
               },
               {
                 "id": "xlj-1776",
@@ -11207,7 +11207,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "许可申请-Gurobi 中国：编程与算法相关资源，来源网站 www.gurobi.cn。"
+                "desc": "Gurobi 中国官网的许可申请页面，用于申请 Gurobi 优化求解器许可证。"
               },
               {
                 "id": "xlj-1777",
@@ -11227,7 +11227,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "数学建模论文 - 中国大学生在线：编程与算法相关资源，来源网站 dxs.moe.gov.cn。"
+                "desc": "中国大学生在线「数学建模论文」栏目，收录全国大学生数学建模竞赛相关论文。"
               },
               {
                 "id": "xlj-1779",
@@ -11247,7 +11247,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Installing XPPAUT：编程与算法相关资源，来源网站 sites.math.duke.edu。"
+                "desc": "XPPAUT 安装说明页：介绍微分方程与动力系统数值模拟软件 XPP/XPPAUT 的安装方法。"
               },
               {
                 "id": "xlj-1781",
@@ -11317,7 +11317,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "第二次机器革命 ——我们准备好了吗?：编程与算法相关资源，来源网站 qiniu.pattern.swarma.org。"
+                "desc": "PDF 文档：链接文件名为「组合优化问题的机器学习求解——范长俊」，条目标题为「第二次机器革命 ——我们准备好了吗?」。"
               },
               {
                 "id": "xlj-1788",
@@ -11327,7 +11327,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "XPP/XPPAUT Homepage：编程与算法相关资源，来源网站 sites.pitt.edu。"
+                "desc": "XPP/XPPAUT 官方主页：Bard Ermentrout 开发的微分方程与动力系统数值模拟软件的下载与说明页。"
               },
               {
                 "id": "xlj-1789",
@@ -11357,7 +11357,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Weiping Zhang-Teaching：编程与算法相关资源，来源网站 staff.ustc.edu.cn。"
+                "desc": "中国科学技术大学张伟平（Weiping Zhang）的统计计算（Stat-Comp）课程教学页面。"
               },
               {
                 "id": "xlj-1792",
@@ -11407,7 +11407,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "光标目录 --- Cursor Directory：编程与算法相关资源，来源网站 cursor.directory。"
+                "desc": "Cursor Directory：Cursor 编辑器的规则（rules）与相关资源目录，便于查找和分享 Cursor 配置。"
               },
               {
                 "id": "xlj-1797",
@@ -11557,7 +11557,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "【案例研究与实战演练】经典问题的GAMS建模：如运：编程与算法相关资源，来源网站 wenku.csdn.net。"
+                "desc": "CSDN 文库专栏「案例研究与实战演练：经典问题的 GAMS 建模」，介绍用 GAMS 建模求解经典优化问题。"
               },
               {
                 "id": "xlj-1812",
@@ -11847,7 +11847,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Adaptive Re-Start Hybrid：编程与算法相关资源，来源网站 learnwithpanda.com。"
+                "desc": "英文博客文章：介绍自适应重启混合遗传算法（Adaptive Re-Start Hybrid Genetic Algorithm）及其在案例研究中的性能表现。"
               },
               {
                 "id": "xlj-1841",
@@ -16238,7 +16238,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "公考日历：高校、招聘或求职相关网站，来源网站 rili.huatu.com。"
+                "desc": "公考日历（华图）：汇总公务员、事业单位等公考的报名、考试时间节点。"
               },
               {
                 "id": "xlj-2279",
@@ -16258,7 +16258,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "学科评估：高校、招聘或求职相关网站，来源网站 www.cdgdc.edu.cn。"
+                "desc": "学科评估：教育部学位与研究生教育发展中心发布的全国高校学科评估结果页面。"
               },
               {
                 "id": "xlj-2281",
@@ -16278,7 +16278,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "智通直聘：高校、招聘或求职相关网站，来源网站 www.job5156.com。"
+                "desc": "智通直聘：面向企业和求职者的网络招聘平台，提供职位搜索与简历投递。"
               },
               {
                 "id": "xlj-2283",
@@ -16288,7 +16288,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "闪光简历：高校、招聘或求职相关网站，来源网站 www.shineresume.com。"
+                "desc": "闪光简历：在线简历制作工具，提供简历模板并辅助生成和优化简历。"
               },
               {
                 "id": "xlj-2284",
@@ -16298,7 +16298,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "青塔数据：高校、招聘或求职相关网站，来源网站 www.cingta.com。"
+                "desc": "青塔数据：高等教育数据平台，提供高校、学科与人才等数据查询。"
               },
               {
                 "id": "xlj-2285",
@@ -16318,7 +16318,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "中国人社局：高校、招聘或求职相关网站，来源网站 www.mohrss.gov.cn。"
+                "desc": "人力资源和社会保障部官网：发布就业、社保、人事人才与职称等政策信息。"
               },
               {
                 "id": "xlj-2287",
@@ -16328,7 +16328,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "公开真题库：高校、招聘或求职相关网站，来源网站 www.gkzenti.cn。"
+                "desc": "公开真题库：收录公务员、事业单位等考试的公开真题，供备考查阅。"
               },
               {
                 "id": "xlj-2288",
@@ -16338,7 +16338,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "北建大主页：高校、招聘或求职相关网站。页面标题「北京建筑大学」。"
+                "desc": "北京建筑大学官网首页，提供学校新闻、通知公告与院系入口。"
               },
               {
                 "id": "xlj-2289",
@@ -16358,7 +16358,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "蓝字典AI：高校、招聘或求职相关网站，来源网站 ai.lanzidian.com。"
+                "desc": "蓝字典AI：专注于求职领域的 AI 辅助工具，用于简历与求职准备。"
               },
               {
                 "id": "xlj-2291",
@@ -16398,7 +16398,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "国家公务员局：高校、招聘或求职相关网站，来源网站 bm.scs.gov.cn。"
+                "desc": "国家公务员局公务员考试报名入口，用于中央机关及其直属机构公务员考试报名。"
               },
               {
                 "id": "xlj-2295",
@@ -16408,7 +16408,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "中国人事考试网：高校、招聘或求职相关网站，来源网站 www.cpta.com.cn。"
+                "desc": "中国人事考试网：人事考试主管部门网站，发布专业技术人员资格考试等通知、报名与成绩信息。"
               },
               {
                 "id": "xlj-2296",
@@ -16751,7 +16751,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "优品PPT模板网是一家专注于分享高质量的免费PPT模板下载网站，包括图表、背景图片、素材、教程等各类PPT模板相关资源。致力于打造国内最大最权威的PPT下载一站式服务平台。"
+                "desc": "优品PPT：免费 PPT 模板下载网站，提供图表、背景图片、素材与教程等演示资源。"
               },
               {
                 "id": "xlj-2330",
@@ -16771,7 +16771,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "配色：PPT 与演示制作相关资源，来源网站 colorhunt.co。"
+                "desc": "Color Hunt：精选配色方案集合，为设计与演示提供配色灵感。"
               },
               {
                 "id": "xlj-2332",
@@ -16781,7 +16781,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "中国色：PPT 与演示制作相关资源。页面标题「中国色官网 － 传统颜色」。"
+                "desc": "中国色：中国传统颜色色卡网站，提供传统色名称与色值，可用于演示配色。"
               },
               {
                 "id": "xlj-2333",
@@ -16871,7 +16871,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "圆形生成：PPT 与演示制作相关资源，来源网站 www.blobmaker.app。"
+                "desc": "Blobmaker：在线生成有机形状 SVG 图形，可调节复杂度、对比度与颜色，用于演示装饰。"
               },
               {
                 "id": "xlj-2342",
@@ -16881,7 +16881,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "小碗简报：PPT 与演示制作相关资源，来源网站 www.aboutppt.com。"
+                "desc": "小碗简报（aboutppt）：PPT 插件介绍页，小碗（小顽）简报是一款 PPT 效率插件。"
               },
               {
                 "id": "xlj-2343",
@@ -16891,7 +16891,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "常用配色：PPT 与演示制作相关资源，来源网站 tool.c7sky.com。"
+                "desc": "常用配色（c7sky）：网页常用颜色对照与配色查询工具。"
               },
               {
                 "id": "xlj-2344",
@@ -16911,7 +16911,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "曲线生成：PPT 与演示制作相关资源，来源网站 getwaves.io。"
+                "desc": "Get Waves：免费 SVG 波浪图形生成器，可自定义曲线生成波浪装饰素材。"
               },
               {
                 "id": "xlj-2346",
@@ -16931,7 +16931,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "爱PPT：PPT 与演示制作相关资源，来源网站 www.2ppt.com。"
+                "desc": "爱PPT（2ppt.com）：免费 PPT 模板与课件模板下载网站。"
               },
               {
                 "id": "xlj-2348",
@@ -16941,7 +16941,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "英豪插件：PPT 与演示制作相关资源，来源网站 www.aboutppt.com。"
+                "desc": "英豪插件（aboutppt）：PPT 插件介绍页，归在 PPT 与演示分类。"
               },
               {
                 "id": "xlj-2349",
@@ -16951,7 +16951,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "设计工具：PPT 与演示制作相关资源，来源网站 wangyasai.github.io。"
+                "desc": "设计工具：设计工具导航页，汇集配色、素材等设计相关在线工具。"
               },
               {
                 "id": "xlj-2350",
@@ -16961,7 +16961,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "配色参考：PPT 与演示制作相关资源，来源网站 colorbrewer2.org。"
+                "desc": "ColorBrewer：地图与数据可视化配色建议工具，提供分类型、渐变型配色方案。"
               },
               {
                 "id": "xlj-2351",
@@ -16971,7 +16971,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "配色网站：PPT 与演示制作相关资源，来源网站 gradient.shapefactory.co。"
+                "desc": "Gradient（ShapeFactory）：基于 LAB 色彩空间的渐变色生成器，用于制作明亮的渐变配色。"
               },
               {
                 "id": "xlj-2352",
@@ -16981,7 +16981,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "锐普模板：PPT 与演示制作相关资源，来源网站 www.rapidbbs.cn。"
+                "desc": "锐普PPT论坛（rapidbbs.cn）：锐普 PPT 相关的交流论坛与模板资源入口。"
               },
               {
                 "id": "xlj-2353",
@@ -17001,7 +17001,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "PPT世界：PPT 与演示制作相关资源，来源网站 www.pptx.cn。"
+                "desc": "PPT世界（pptx.cn）：PPT 爱好者交流学习社区，提供 PPT 设计与动画教程、模板素材下载。"
               },
               {
                 "id": "xlj-2355",
@@ -17031,7 +17031,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "渐变色设计：PPT 与演示制作相关资源，来源网站 webkul.github.io。"
+                "desc": "CoolHue：精选渐变色集合，可复制 CSS 或下载为图片，用于演示与设计配色。"
               },
               {
                 "id": "xlj-2358",
@@ -17081,7 +17081,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "PPT超级市场：PPT 与演示制作相关资源，来源网站 ai.pptsupermarket.com。"
+                "desc": "PPT超级市场：提供免费 PPT 模板下载、智能生成 PPT 与定制服务的平台。"
               },
               {
                 "id": "xlj-2363",
@@ -17091,7 +17091,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "coolors：PPT 与演示制作相关资源，来源网站 coolors.co。"
+                "desc": "Coolors：配色方案生成与浏览工具，可查看热门配色并生成新的配色方案。"
               },
               {
                 "id": "xlj-2364",
@@ -17101,7 +17101,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "AiPPT 插件：PPT 与演示制作相关资源，来源网站 aippt-plugin.cgref.cn。"
+                "desc": "AiPPT 插件：AiPPT 推出的 AI PPT 制作工具插件版介绍或下载页。"
               },
               {
                 "id": "xlj-2365",
@@ -17121,7 +17121,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Tosea.ai：PPT 与演示制作相关资源，来源网站 tosea.ai。"
+                "desc": "Tosea.ai：AI 演示文稿工具，可将 PDF 转换为幻灯片并管理演示文稿。"
               },
               {
                 "id": "xlj-2367",
@@ -17131,7 +17131,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "aboutppt：PPT 与演示制作相关资源，来源网站 www.aboutppt.com。"
+                "desc": "aboutppt：PPT 相关资源网站，收录 PPT 插件与简报工具介绍。"
               },
               {
                 "id": "xlj-2368",
@@ -17141,7 +17141,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "nicepage：PPT 与演示制作相关资源，来源网站 nicepage.com。"
+                "desc": "Nicepage 功能介绍页：Nicepage 网站设计工具的 400 多项功能说明。"
               },
               {
                 "id": "xlj-2369",
@@ -17151,7 +17151,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "即梦AI视频创作：PPT 与演示制作相关资源，来源网站 dis.csqixiang.cn。"
+                "desc": "即梦AI视频创作：即梦 AI 视频创作工具的入口页面。"
               },
               {
                 "id": "xlj-2370",
@@ -17161,7 +17161,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "茅茅虫答辩PPT：PPT 与演示制作相关资源。页面标题「AI论文初稿 - 学位论文，期刊论文」。"
+                "desc": "茅茅虫答辩PPT：茅茅虫平台的答辩 PPT 制作入口，平台同时提供论文初稿辅助。"
               },
               {
                 "id": "xlj-2371",
@@ -17171,7 +17171,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Ai生成PPT工具：PPT 与演示制作相关资源，来源网站 ai.aipptt.com。"
+                "desc": "AI 生成 PPT 工具（ai.aipptt.com）：在线 AI 生成演示文稿的工具入口。"
               },
               {
                 "id": "xlj-2372",
@@ -17201,7 +17201,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "麦当秀 AiPPT：PPT 与演示制作相关资源，来源网站 mindshow.vip。"
+                "desc": "麦当秀 MindShow AiPPT：AI 生成 PPT 工具，支持快速制作演示文稿。"
               },
               {
                 "id": "xlj-2375",
@@ -17211,7 +17211,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "做PPT-aippt：PPT 与演示制作相关资源，来源网站 www.aippt.com。"
+                "desc": "AiPPT：AI 设计演示文稿工具，可自动生成和美化 PowerPoint 幻灯片。"
               },
               {
                 "id": "xlj-2376",
@@ -17221,7 +17221,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "做PPT-gamma：PPT 与演示制作相关资源，来源网站 gamma.app。"
+                "desc": "Gamma：AI 生成演示文稿、文档与网页的工具，输入主题即可生成幻灯片。"
               },
               {
                 "id": "xlj-2377",
@@ -17231,7 +17231,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "做PPT-popai：PPT 与演示制作相关资源，来源网站 www.popai.pro。"
+                "desc": "PopAi：AI 演示文稿生成工具，可根据提示词、PDF、Word、PPT 或网页生成可编辑幻灯片。"
               },
               {
                 "id": "xlj-2378",
@@ -17251,7 +17251,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Seedance AI：PPT 与演示制作相关资源，来源网站 www.seedance.ai。"
+                "desc": "Seedance AI：AI 视频、图像与语音生成工具平台。"
               },
               {
                 "id": "xlj-2380",
@@ -17261,7 +17261,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "color.space：PPT 与演示制作相关资源，来源网站 mycolor.space。"
+                "desc": "ColorSpace：配色与渐变生成器，输入一个颜色即可生成搭配的配色方案。"
               },
               {
                 "id": "xlj-2381",
@@ -17271,7 +17271,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "poweruser插件：PPT 与演示制作相关资源，来源网站 www.powerusersoftwares.com。"
+                "desc": "Poweruser：面向咨询级演示的 PowerPoint 插件，提供大量幻灯片模板与图表工具。"
               },
               {
                 "id": "xlj-2382",
@@ -17291,7 +17291,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "AskManyAI-PPT生成：PPT 与演示制作相关资源，来源网站 i.askurl.cn。"
+                "desc": "AskManyAI：一站式 AI 聊天与智能体平台，此处作为 PPT 生成入口收录。"
               },
               {
                 "id": "xlj-2384",
@@ -17301,7 +17301,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Mindshow自动生成PPT：PPT 与演示制作相关资源。页面标题「MindShow官网 | 明秀MindShow | AI生成PPT，快速演示你的想法」。"
+                "desc": "MindShow（明秀）：AI 生成 PPT 工具，可快速把想法制作成演示文稿。"
               },
               {
                 "id": "xlj-2385",
@@ -17311,7 +17311,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Remove Watermarks：PPT 与演示制作相关资源，来源网站 www.slidedeckcleaner.com。"
+                "desc": "SlideDeckCleaner：免费去除 Google NotebookLM 导出幻灯片水印的在线工具。"
               },
               {
                 "id": "xlj-2386",
@@ -17341,7 +17341,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Create AI Videos M：PPT 与演示制作相关资源，来源网站 www.vidwud.com。"
+                "desc": "Vidwud：免费在线 AI 视频生成工具，用于制作创意视频。"
               },
               {
                 "id": "xlj-2389",
@@ -17351,7 +17351,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Edit Banana - Imag：PPT 与演示制作相关资源，来源网站 www.editbanana.net。"
+                "desc": "EditBanana：AI 工具，把图片、PDF、截图和科研图转换为可编辑的 PPT、SVG 与 XML。"
               },
               {
                 "id": "xlj-2390",
@@ -17361,7 +17361,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "当前链接有可能已无法访问。。。c7sky：PPT 与演示制作相关资源，来源网站 tool.c7sky.com。"
+                "desc": "c7sky 网页颜色工具（色相页）：网页常用颜色与配色查询；原条目注明链接可能已无法访问。"
               }
             ],
             "items": [],
@@ -18143,7 +18143,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "孟坤工具箱网页版"
+                "desc": "孟坤工具箱网页版：汇集常用在线小工具的工具箱网站。"
               },
               {
                 "id": "xlj-2469",
@@ -19145,7 +19145,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "21个：浏览器扩展或相关资源，来源网站 www.formpl.us。"
+                "desc": "英文博客文章：介绍适合学术研究者使用的 21 个 Chrome 浏览器扩展。"
               },
               {
                 "id": "xlj-2569",
@@ -19155,7 +19155,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "拓展派：浏览器扩展或相关资源，来源网站 www.crxfun.com。"
+                "desc": "拓展派（CRXfun）：Chrome 扩展下载平台，提供浏览器扩展下载。"
               },
               {
                 "id": "xlj-2570",
@@ -19195,7 +19195,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "拓展迷：浏览器扩展或相关资源，来源网站 www.extfans.com。"
+                "desc": "扩展迷（Extfans）：Chrome 浏览器扩展下载网站。"
               },
               {
                 "id": "xlj-2574",
@@ -19205,7 +19205,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "极简插件：浏览器扩展或相关资源，来源网站 chrome.zzzmh.cn。"
+                "desc": "极简插件：Chrome 插件下载网站，可按分类筛选和下载优质 Chrome 插件。"
               },
               {
                 "id": "xlj-2575",
@@ -19245,7 +19245,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "LaTex：浏览器扩展或相关资源，来源网站 www.writefull.com。"
+                "desc": "Writefull：面向学术写作的语言检查与改写工具，提供 LaTeX 与 Overleaf 等场景的英文写作辅助。"
               },
               {
                 "id": "xlj-2579",
@@ -19345,7 +19345,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "gugeapps：浏览器扩展或相关资源，来源网站 www.gugeapps.net。"
+                "desc": "GugeApps：Chrome 网上应用店镜像网站，用于下载 Chrome 扩展。"
               },
               {
                 "id": "xlj-2589",
@@ -19365,7 +19365,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "chrome666：浏览器扩展或相关资源，来源网站 www.chrome666.com。"
+                "desc": "chrome666：Chrome 扩展相关下载网站入口。"
               },
               {
                 "id": "xlj-2591",
@@ -19405,7 +19405,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Tampermonkey：浏览器扩展或相关资源。页面标题「首页 | Tampermonkey」。"
+                "desc": "Tampermonkey：浏览器用户脚本管理器，用于安装和管理网页用户脚本。"
               },
               {
                 "id": "xlj-2595",
@@ -19415,7 +19415,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "国外crx4chrome：浏览器扩展或相关资源，来源网站 www.crx4chrome.com。"
+                "desc": "Crx4Chrome：Chrome 扩展与应用的 CRX 文件下载网站。"
               },
               {
                 "id": "xlj-2596",
@@ -21039,7 +21039,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "京东：购物相关网站，来源网站 www.jd.com。"
+                "desc": "京东：综合网上购物平台，可购买图书、电子产品与办公用品等。"
               },
               {
                 "id": "xlj-2758",
@@ -21079,7 +21079,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "一号店：购物相关网站。页面标题「1号会员店」。"
+                "desc": "1号会员店（原一号店）：会员制网上购物平台。"
               },
               {
                 "id": "xlj-2762",
@@ -21149,7 +21149,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "eBay：购物相关网站，来源网站 www.ebay.com。"
+                "desc": "eBay：国际在线购物与拍卖平台。"
               },
               {
                 "id": "xlj-2769",
@@ -21169,7 +21169,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "亚马逊中国：购物相关网站。页面标题「海外购改版通知」。"
+                "desc": "亚马逊中国：亚马逊中国网站，目前页面为海外购改版通知。"
               },
               {
                 "id": "xlj-2771",
@@ -21179,7 +21179,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "什么值得买：购物相关网站，来源网站 www.smzdm.com。"
+                "desc": "什么值得买：消费指南与购物比价社区，分享商品优惠信息与评测。"
               },
               {
                 "id": "xlj-2772",
@@ -21189,7 +21189,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Amazon：购物相关网站，来源网站 www.amazon.com。"
+                "desc": "Amazon：亚马逊国际网上购物平台，可购买英文图书与科研用品等。"
               },
               {
                 "id": "xlj-2773",
@@ -21209,7 +21209,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "BAI-10美元：购物相关网站，来源网站 b.ai。"
+                "desc": "B.AI：面向 AI 智能体的支付与结算基础设施，提供统一 API 接入全球主流 AI 模型。"
               },
               {
                 "id": "xlj-2775",
@@ -21239,7 +21239,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "Aibijia — AI 订阅，一键：购物相关网站。页面标题「Aibijia — AI 订阅，一键比价，帮你找便宜Token」。"
+                "desc": "Aibijia：AI 订阅与 Token 比价网站，帮助比较不同 AI 服务的价格。"
               },
               {
                 "id": "xlj-2778",
@@ -21269,7 +21269,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "当前链接有可能已无法访问。。。考拉海购：购物相关网站，来源网站 www.kaola.com。"
+                "desc": "考拉海购：跨境电商购物平台；原条目注明链接可能已无法访问。"
               }
             ],
             "items": [],
@@ -21541,7 +21541,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "天涯论坛社区。"
+                "desc": "天涯论坛：中文网络社区论坛。"
               },
               {
                 "id": "xlj-2808",
@@ -21551,7 +21551,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "新浪微博社交平台。"
+                "desc": "新浪微博：社交媒体平台，可关注学术机构与研究者动态。"
               },
               {
                 "id": "xlj-2809",
@@ -21992,7 +21992,7 @@
                 "extra_links": [],
                 "children": [],
                 "items": [],
-                "desc": "QQ邮箱：QQ 邮箱。"
+                "desc": "QQ邮箱：腾讯 QQ 邮箱网页版登录入口。"
               },
               {
                 "id": "xlj-2853",
