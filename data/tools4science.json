@@ -3988,10 +3988,150 @@
                 "children": [],
                 "items": [],
                 "desc": "Hans Moravec 文章《The Role of Raw Power in Intelligence》页面。"
+              },
+              {
+                "id": "xlj-yanweb-441",
+                "title": "千问",
+                "level": 4,
+                "url": "https://www.qianwen.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "千问是阿里基于 Qwen 大模型推出的 AI 助手，覆盖对话问答、深度研究、文档解析、PPT 与表格生成、代码编写、生图生视频及定时任务，支持多端使用，定位为工作、学习与生活中的全能 AI 助手。"
+              },
+              {
+                "id": "xlj-yanweb-442",
+                "title": "ChatGLM",
+                "level": 4,
+                "url": "https://zchat.z.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ChatGLM 是智谱 AI 推出的对话大模型系列，已发展为覆盖语言、多模态与智能体的 GLM 全栈体系，支持深度推理、长上下文、代码编写与工具调用，提供智谱清言对话产品和开放平台 API。"
+              },
+              {
+                "id": "xlj-yanweb-407",
+                "title": "腾讯混元",
+                "level": 4,
+                "url": "https://aistudio.tencent.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "腾讯混元（Tencent HY）是腾讯全链路自研的大模型家族，覆盖文本、图像、视频、3D 与语音，提供 Hy3 推理、多模态生成与腾讯云 API，支持内容创作、知识问答、代码编写及企业自动化。"
+              },
+              {
+                "id": "xlj-yanweb-553",
+                "title": "问小白",
+                "level": 4,
+                "url": "https://www.wenxiaobai.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "问小白是元石科技推出的 AI 智能助手，集成自研问小白 5 旗舰模型与 DeepSeek 系列模型，支持联网搜索、学术搜索、深度研究、文件图片解析与 AI 生图，覆盖网页与移动端。"
+              },
+              {
+                "id": "xlj-yanweb-446",
+                "title": "文心一言",
+                "level": 4,
+                "url": "https://yiyan.baidu.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "文心一言是百度推出的 AI 对话助手，基于自研文心大模型，现已整合升级为百度文心助手统一入口，支持智能问答、文字图片创作、AI 阅读、深度研究与 Office 文档编辑，适用于学习、办公与创作场景。"
+              },
+              {
+                "id": "xlj-yanweb-378",
+                "title": "商量SenseChat",
+                "level": 4,
+                "url": "https://chat.sensetime.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "商量SenseChat是商汤推出的AI聊天问答助手，依托日日新大模型，支持网页检索、文档解析、图片问答与生成、长文本理解和代码编写，适用于论文阅读、资料整理、文案创作与日常学习。"
+              },
+              {
+                "id": "xlj-yanweb-721",
+                "title": "蚂蚁百灵",
+                "level": 4,
+                "url": "https://chat.ant-ling.com/chat",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "蚂蚁百灵Ling Studio是蚂蚁集团的大模型在线体验工作台，支持多轮对话、长程思考与全模态生成，覆盖Ling语言模型、Ming全模态模型及代码、视觉、Agent任务。"
+              },
+              {
+                "id": "xlj-yanweb-722",
+                "title": "华为小艺",
+                "level": 4,
+                "url": "https://xiaoyi.huawei.com/chat/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "小艺网页版是华为小艺的浏览器入口，提供深度思考、深度研究、AI写作、交互式学习与鸿蒙开发辅助，支持多格式文档上传和报告下载，适合资料研读、课题调研、办公创作及学习解题。"
+              },
+              {
+                "id": "xlj-yanweb-723",
+                "title": "LongCat AI",
+                "level": 4,
+                "url": "https://longcat.com/chat/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "LongCat AI是美团推出的AI助手，聊天入口提供吃喝玩乐推荐、附近好店发现、闪购好物和住宿筛选，并可结合深度研究拆解出行与生活消费需求，适合本地生活决策、行程规划与日常问答。"
+              },
+              {
+                "id": "xlj-yanweb-724",
+                "title": "小米MiMo",
+                "level": 4,
+                "url": "https://aistudio.xiaomimimo.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Xiaomi MiMo Studio是小米MiMo的模型演示与云端Agent体验平台，提供MiMo Chat、MiMo Claw、语音库和V2.6展示，支持文档生成、数据分析、开发提效与在线编辑。"
+              },
+              {
+                "id": "xlj-yanweb-726",
+                "title": "百度文心",
+                "level": 4,
+                "url": "https://wenxin.baidu.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "百度文心助手是百度面向办公与学习场景的AI助手，提供任务模式、AI写作、PPT生成、文献速读、AI编程、图片与音乐生成，以及知识库、定时任务和技能广场，适合资料检索、内容创作与复杂问题处理。"
+              },
+              {
+                "id": "xlj-yanweb-727",
+                "title": "知乎直达",
+                "level": 4,
+                "url": "https://zhida.zhihu.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "知乎直答是知乎推出的AI搜索与Agentic助手，整合社区优质内容、联网检索和文献数据，提供溯源问答、专业搜索、文档解析与知识库，适合科研查证、文献阅读和资料整理。"
+              },
+              {
+                "id": "xlj-yanweb-738",
+                "title": "Claude",
+                "level": 4,
+                "url": "https://claude.com/product/overview",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Claude是Anthropic推出的AI助手，提供对话研究、文档写作、代码编写、跨应用协作与Agent开发，支持网页桌面和移动端，适合科研分析、长文处理与团队项目。"
+              },
+              {
+                "id": "xlj-yanweb-extra2",
+                "title": "ChatGPT（chatwo 第三方入口）",
+                "level": 4,
+                "url": "https://www.chatwo.cn/list/#/register",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科研废物导航首页提供的 ChatGPT 第三方注册入口（chatwo.cn），需注册后使用。"
               }
             ],
             "items": [],
-            "desc": "分类「AI 对话与助手」：归在「AI 智能工具」下，汇集AI 对话与智能助手工具，共 54 个链接。"
+            "desc": "分类「AI 对话与助手」：归在「AI 智能工具」下，汇集AI 对话与智能助手工具，共 68 个链接。"
           },
           {
             "id": "xlj-1057",
@@ -4259,10 +4399,90 @@
                 "children": [],
                 "items": [],
                 "desc": "Avidnote - AI for Researc：AI 学术研究工具，来源网站 avidnote.com。"
+              },
+              {
+                "id": "xlj-yanweb-254",
+                "title": "AStudio学术科研",
+                "level": 4,
+                "url": "https://agent.xfyun.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "讯飞AStudio是科大讯飞推出的桌面AI工作台，其学术科研插件提供论文检索综述、写作润色、文献管理与科研绘图等技能，依托可靠学术信源与本地MCP工具，适用于文献研读、论文撰写与研究选题等科研场景。"
+              },
+              {
+                "id": "xlj-yanweb-518",
+                "title": "Codex学术版",
+                "level": 4,
+                "url": "https://schoai.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SchoAI 思果学术是面向师生的科研学术 AI 助手，以本地知识库为底座，提供论文写作、文献综述、教案课件、项目申报与科研绘图，支持多模型切换与自定义技能，回答附引用、无依据则拒答。"
+              },
+              {
+                "id": "xlj-yanweb-953",
+                "title": "leapsea AI4S 智能体",
+                "level": 4,
+                "url": "https://leapsea.cn/leapsea",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "leapsea 是面向科研与工程的 AI4S 开放 Agent 生态平台，整合学科领域专家、技能与连接器，通过自研 AI4S Harness 串联规划、执行与来源核对。"
+              },
+              {
+                "id": "xlj-yanweb-315",
+                "title": "XYZ Science",
+                "level": 4,
+                "url": "https://yanweb.xyzscience.com",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "XYZ Science 降AIGC通过句式重写降低机器特征，专门应对学术诚信检测，适合毕业论文和投稿前自查。"
+              },
+              {
+                "id": "xlj-yanweb-729",
+                "title": "SciAIEngine",
+                "level": 4,
+                "url": "https://sciengine.las.ac.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科技文献知识AI引擎（SciAIEngine）是中国科学院文献情报中心的科技文献挖掘平台，提供语步识别、科研实体抽取、创新句识别与结构化自动综述，适合文献情报分析和科研知识发现。"
+              },
+              {
+                "id": "xlj-yanweb-732",
+                "title": "LeapSpace",
+                "level": 4,
+                "url": "https://www.sciencedirect.com/leapspace",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "LeapSpace是爱思唯尔推出的研究级AI科研工作台，基于同行评审全文与Scopus摘要提供文献综述、深度研究、资助发现、专家检索和写作辅导，回答附来源卡片，适用于高校与企业的文献调研和论文写作。"
+              },
+              {
+                "id": "xlj-yanweb-828",
+                "title": "TXYZ",
+                "level": 4,
+                "url": "https://app.txyz.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "TXYZ 是面向科研人员的 AI 学术工作平台，把文献检索、PDF 阅读、笔记管理与写作辅助整合在同一网页应用中，并以 arXiv 预印本为核心数据源。"
+              },
+              {
+                "id": "xlj-yanweb-extra7",
+                "title": "科研废物导航·科研工作台",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科研废物导航的科研工作台，汇集文献检索、论文写作、翻译、科研绘图和格式转换工具。"
               }
             ],
             "items": [],
-            "desc": "分类「AI 学术与研究」：归在「AI 智能工具」下，汇集AI 学术研究工具，共 26 个链接。"
+            "desc": "分类「AI 学术与研究」：归在「AI 智能工具」下，汇集AI 学术研究工具，共 34 个链接。"
           },
           {
             "id": "xlj-1084",
@@ -4410,10 +4630,100 @@
                 "children": [],
                 "items": [],
                 "desc": "Seedance AI视频：Seedance2.5是火山引擎面向中高阶视频创作的新一代多模态视频创作模型，支持30 秒超长叙事，全模态参考扩容 。"
+              },
+              {
+                "id": "xlj-yanweb-661",
+                "title": "Pavo",
+                "level": 4,
+                "url": "https://app.pavo-ai.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Pavo 是面向视频创作者与内容团队的 AI 短剧与多模态创作平台，集成剧情短剧 Agent、3D 白模预演台与无限画布，支持剧本拆解、角色资产统一、机位运镜预演及图像视频生成。"
+              },
+              {
+                "id": "xlj-yanweb-320",
+                "title": "爆赞AI",
+                "level": 4,
+                "url": "https://www.baozan.tv/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "爆赞AI是一站式AI视频创作平台，以无限画布整合脚本、分镜、图片与视频生成，并提供电商短视频模板和多模型聚合调用。它帮助商家与创作者快速产出带货视频、AI短剧和广告成片，支持网页端与手机端协同创作。"
+              },
+              {
+                "id": "xlj-yanweb-534",
+                "title": "Lovart AI设计",
+                "level": 4,
+                "url": "https://www.lovart.art/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Lovart 是在线 AI 设计智能体，用户写下需求即可在浏览器中完成调研、出图、排版与改稿，提供点选编辑、可编辑文字图层、风格一致性和品牌套件，并整合多款图像与视频模型。"
+              },
+              {
+                "id": "xlj-yanweb-601",
+                "title": "135维视",
+                "level": 4,
+                "url": "https://www.135editor.com/inspo/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "135维视 VizMax 是 135 编辑器推出的专业 AI 视觉创作平台，主打 AI 生图与生视频工作流，把公众号长图、小红书笔记套图、条漫科普、知识卡片等场景封装为预设流程。"
+              },
+              {
+                "id": "xlj-yanweb-914",
+                "title": "音潮 AI音乐创作",
+                "level": 4,
+                "url": "https://web.yinchaoyongxian.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "音潮是自由量级（上海）智能科技推出的全栈自研 AI 音乐创作平台，其创作中心提供极简写歌、图片写歌与自定义模式，可将文字、图片灵感秒速转化为含词曲编曲人声的完整歌曲。"
+              },
+              {
+                "id": "xlj-yanweb-260",
+                "title": "RunningHub",
+                "level": 4,
+                "url": "https://www.runninghub.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "RunningHub 是云端 ComfyUI 创作与 AI 智能体平台，把工作流编辑、无限画布、AI 应用封装和模型 API 整合在浏览器里，聚合 8000 多个模型版本与 10 万多个工作流。"
+              },
+              {
+                "id": "xlj-yanweb-262",
+                "title": "闪剪",
+                "level": 4,
+                "url": "https://app.shanjian.tv/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "闪剪是专注口播视频的数字人创作平台，支持上传短视频一比一复刻形象与声音、一张图片生成数字人，并提供智能成片、直播切片、照片数字人和 AI 消除等工具。"
+              },
+              {
+                "id": "xlj-yanweb-438",
+                "title": "讯飞AI数字人",
+                "level": 4,
+                "url": "https://www.xfzhizuo.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "讯飞智作是科大讯飞推出的 AI 虚拟数字人与配音创作平台，导入 PPT 或文案即可一键生成数字人口播视频，提供超拟人 TTS 配音、形象与声音定制和 API 接入。"
+              },
+              {
+                "id": "xlj-yanweb-495",
+                "title": "立刻MV创作",
+                "level": 4,
+                "url": "https://www.lickmv.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "立刻 MV（LickMV）是一站式 AI 音乐视频创作工具，从一句灵感或已有歌曲出发，按歌词自动生成分镜、画面和视频并合成带字幕的完整 MV，支持首帧预览纠偏与剪映工程导出。"
               }
             ],
             "items": [],
-            "desc": "分类「AI 图像与视频」：归在「AI 智能工具」下，汇集AI 图像或视频生成工具，共 14 个链接。"
+            "desc": "分类「AI 图像与视频」：归在「AI 智能工具」下，汇集AI 图像或视频生成工具，共 23 个链接。"
           },
           {
             "id": "xlj-1099",
@@ -4521,10 +4831,250 @@
                 "children": [],
                 "items": [],
                 "desc": "v0 by Vercel - Bui：您的协作式 AI 助手，帮助您设计、迭代和扩展全栈 Web 应用程序。"
+              },
+              {
+                "id": "xlj-yanweb-396",
+                "title": "函子Zion",
+                "level": 4,
+                "url": "https://www.functorz.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "函子 Zion（Functorz）是全栈 Vibe No-Coding AI 应用开发工具，用自然语言生成前后端完整应用，页面、数据、权限均可可视化修改，支持网页、小程序等多端发布与支付接入。"
+              },
+              {
+                "id": "xlj-yanweb-496",
+                "title": "DeepSeek随心转",
+                "level": 4,
+                "url": "https://www.dssxz.com/i/JwONe",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "DS随心转是把 AI 回答一键转为 Word、PDF、Excel、海报与 PPT 的文档排版工具，可将 LaTeX 公式、Markdown 表格、Mermaid 流程图和代码块完整还原为可编辑格式。"
+              },
+              {
+                "id": "xlj-yanweb-725",
+                "title": "阶跃星辰AI Studio",
+                "level": 4,
+                "url": "https://studio.stepfun.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "阶跃星辰AI Studio是阶跃星辰的AI创作工作台，围绕PPT、分镜脚本与网页、3D、营销等模板，用自然语言生成项目初版并持续迭代，支持Step Plan专属创作额度。"
+              },
+              {
+                "id": "xlj-yanweb-575",
+                "title": "超级麦吉",
+                "level": 4,
+                "url": "https://www.letsmagic.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "超级麦吉是灯塔引擎推出的开源一站式 AI Agent 办公平台，以数字员工体系调度多个专家并行协作，覆盖深度调研、AI PPT、录音纪要、数据分析与设计，直接交付 PPT、看板、报告等成果。"
+              },
+              {
+                "id": "xlj-yanweb-720",
+                "title": "讯飞开放平台",
+                "level": 4,
+                "url": "https://www.xfyun.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "讯飞开放平台是科大讯飞面向开发者与企业的人工智能能力开放平台，提供星火大模型、语音识别、语音合成、文字识别与机器翻译等API和SDK，支持应用集成、行业方案定制与在线体验，适用于科研、教学和产品开发。"
+              },
+              {
+                "id": "xlj-yanweb-487",
+                "title": "WorkBuddy",
+                "level": 4,
+                "url": "https://www.workbuddy.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "WorkBuddy 是腾讯出品的全场景 AI 办公工作台，用一句话描述需求即可自主规划执行任务，交付文档、表格、PPT 与数据分析成果，支持本地文件操作、多任务并行，并可连接腾讯办公生态。"
+              },
+              {
+                "id": "xlj-yanweb-517",
+                "title": "Kimi Work",
+                "level": 4,
+                "url": "https://www.kimi.com/zh-cn/products/kimi-work",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Kimi Work 是月之暗面推出的桌面端本地 AI 智能体，能读写本地文件、运行脚本、自动化网页浏览，内置 Cron 引擎支持定时任务，并可调度 Agent 集群协同完成调研、数据分析与报告制作。"
+              },
+              {
+                "id": "xlj-yanweb-485",
+                "title": "ZCode",
+                "level": 4,
+                "url": "https://zcode.z.ai/cn",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ZCode 是智谱 Z.ai 推出的新一代氛围编程工具与 GLM 官方 Harness，以 Goal 长程任务为核心，调度多智能体协作完成需求拆解、编码、测试到交付。"
+              },
+              {
+                "id": "xlj-yanweb-740",
+                "title": "Codex",
+                "level": 4,
+                "url": "https://openai.com/zh-Hans-CN/codex/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Codex是OpenAI推出的AI编码助手，把棘手工程任务、多智能体并行开发与代码审查集中在云端工作流。"
+              },
+              {
+                "id": "xlj-yanweb-741",
+                "title": "Claude Code",
+                "level": 4,
+                "url": "https://claude.com/product/claude-code",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Claude Code是Anthropic推出的AI编码智能体，把缺陷修复、测试编写、跨仓库重构与多日迁移交给智能体执行，用户设定权限并从终端、IDE、桌面、网页或Slack指导与审查。"
+              },
+              {
+                "id": "xlj-yanweb-742",
+                "title": "OpenCode",
+                "level": 4,
+                "url": "https://opencode.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "OpenCode是Anomaly构建的开源AI编码智能体，可搭配免费模型或接入200多家模型提供商，在桌面、终端、手机与自有代码中调用。"
+              },
+              {
+                "id": "xlj-yanweb-744",
+                "title": "DuMate",
+                "level": 4,
+                "url": "https://www.dumate.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "百度搭子DuMate是百度推出的桌面级AI办公智能体，在本地跨应用、跨文件执行任务，支持文件整理、数据分析、自动生成应用与流程自动化，数据不出设备，适合个人与企业处理重复办公任务。"
+              },
+              {
+                "id": "xlj-yanweb-745",
+                "title": "OpenClaw",
+                "level": 4,
+                "url": "https://openclaw.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "OpenClaw是开源免费的本地AI助手，运行在自己的电脑上，可通过微信外的主流聊天工具收发指令，操作文件、浏览器和系统工具完成真实任务，支持持久记忆与技能扩展，适合注重隐私的个人和团队自动化办公。"
+              },
+              {
+                "id": "xlj-yanweb-746",
+                "title": "Kimi Code",
+                "level": 4,
+                "url": "https://www.kimi.com/code",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Kimi Code是月之暗面推出的AI编程Agent，搭载Kimi K3.1 Pro，覆盖命令行、VS Code插件与桌面客户端，能写代码修bug、读懂代码库、执行命令验证结果并联网查资料。"
+              },
+              {
+                "id": "xlj-yanweb-747",
+                "title": "MiniMax Code",
+                "level": 4,
+                "url": "https://code.minimax.cn/about",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "MiniMax Code是稀宇科技推出的桌面AI编程与办公助手，连接本地文件、工具和浏览器，覆盖编程、PPT、金融分析、多媒体生成与建站，支持端云协同和移动端远程控制，适合把想法落地为可交付成果。"
+              },
+              {
+                "id": "xlj-yanweb-748",
+                "title": "MiMo Code",
+                "level": 4,
+                "url": "https://mimo.xiaomi.com/mimocode",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "MiMo Code是小米推出的开源AI编程助手，采用终端原生设计，主打模型与Agent协同优化、无限上下文和自进化系统，提供Compose模式与内置免费通道，免登录即可上手。"
+              },
+              {
+                "id": "xlj-yanweb-749",
+                "title": "CatPaw",
+                "level": 4,
+                "url": "https://catpaw.meituan.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "美团妙手（CatPaw）是美团推出的AI工作台与Agent平台，搭载LongCat大模型，支持多Agent协同、云端7×24执行、PC手机多端接手和录制即技能，深耕门店经营与数据分析。"
+              },
+              {
+                "id": "xlj-yanweb-759",
+                "title": "纳米Work",
+                "level": 4,
+                "url": "https://work.n.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "纳米Work是360出品的AI办公平台，面向科研、职场与团队提供云端办公、内容编辑、电脑托管和AI工具集，支持多模型调度与7×24小时任务执行，适用于调研分析、报告撰写、数据整理和自动化办公场景。"
+              },
+              {
+                "id": "xlj-yanweb-760",
+                "title": "无界AI",
+                "level": 4,
+                "url": "https://www.wujieai.com/desktop",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "无界AI桌面助手是杭州超节点信息科技推出的桌面级Agent应用，提供办公、视觉、写作、财经、播客与学术等专家智能体，支持本地知识库、多智能体协作与插件扩展，适用于文献梳理、文档处理和视觉创作。"
+              },
+              {
+                "id": "xlj-yanweb-761",
+                "title": "无界Harness",
+                "level": 4,
+                "url": "https://harness.wujieai.com/homepage",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "无界Harness是面向AI-native团队的AI协作、办公与智能体工作流平台，将频道讨论、issue执行、智能体任务、人工验收和经验库集中在同一工作区。"
+              },
+              {
+                "id": "xlj-yanweb-947",
+                "title": "Capy",
+                "level": 4,
+                "url": "https://capy.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Capy 是面向工程与科研计算团队的 AI 智能体集群编排平台，通过 Captains 调度多个编程智能体并行完成代码迁移、测试与评审，支持云端和本地运行及自带模型，适用于科研软件维护与批量验证。"
+              },
+              {
+                "id": "xlj-yanweb-950",
+                "title": "Magpie",
+                "level": 4,
+                "url": "https://usemagpie.ai/zh/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "magpie 是开源免费的本地 AI 模型网关，把已有订阅与密钥汇成资源池，支持智能路由、故障转移、隐私脱敏及记忆与 MCP 跨 Agent 复用，适用于科研多模型调度与数据安全。"
+              },
+              {
+                "id": "xlj-yanweb-951",
+                "title": "CC Switch",
+                "level": 4,
+                "url": "https://ccswitch.io/zh/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CC Switch 是跨平台开源 AI 编程工具统一管理平台，支持一键切换 API Provider、本地协议路由与模型聚合，集中管理 MCP、Skills、Prompts 及用量会话。"
+              },
+              {
+                "id": "xlj-yanweb-952",
+                "title": "Agent2API",
+                "level": 4,
+                "url": "https://agent2api.dev/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Agent2API 是开源免费的本地 AI 路由网关，统一四类模型 API 并提供多账号池、429 自动切换、用量报表与 Agent 客户端接管，适用于科研多模型调度与额度管理。"
               }
             ],
             "items": [],
-            "desc": "分类「AI 编程与智能体」：归在「AI 智能工具」下，汇集AI 编程与智能体工具，共 10 个链接。"
+            "desc": "分类「AI 编程与智能体」：归在「AI 智能工具」下，汇集AI 编程与智能体工具，共 34 个链接。"
           },
           {
             "id": "xlj-1110",
@@ -4732,14 +5282,266 @@
                 "children": [],
                 "items": [],
                 "desc": "DMXAPI官网：中国多模态大模型API聚合平台：大模型 API、模型平台或算力服务，来源网站 www.dmxapi.cn。"
+              },
+              {
+                "id": "xlj-yanweb-461",
+                "title": "七牛云 AI大模型",
+                "level": 4,
+                "url": "https://s.qiniu.com/y2Uj2u",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "七牛云 AI 大模型平台是七牛云推出的模型即服务产品，通过统一 API 接入 DeepSeek、GLM、MiniMax、Kimi 等主流大模型，提供模型广场、在线体验、性能监控与企业订阅。"
+              },
+              {
+                "id": "xlj-yanweb-916",
+                "title": "蚂蚁数科大模型服务平台",
+                "level": 4,
+                "url": "https://maas.antdigital.com/invite/K4TV3BSP",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "蚂蚁数科大模型服务平台（DTMaaS）是蚂蚁数字科技打造的企业级模型即服务平台，通过统一 API 接入 100 余种国内外主流大模型，提供智能路由、按需计费与 Token Plan 订阅。"
+              },
+              {
+                "id": "xlj-yanweb-458",
+                "title": "MiniMax Token Plan",
+                "level": 4,
+                "url": "https://platform.minimax.cn/docs/pricing/overview",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "MiniMax Token Plan 是 MiniMax 在 Coding Plan 基础上升级的全模态订阅计划，一次订阅即可共享调用语言、图像、语音等模型。"
+              },
+              {
+                "id": "xlj-yanweb-743",
+                "title": "TokenPlus",
+                "level": 4,
+                "url": "https://www.tokenplus.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "TokenPlus词元优选是硅基流动推出的一站式Token智能调度平台，用一个API Key接入多家大模型服务商，提供智能路由、故障切换与团队预算管理，帮助开发者和企业降低调用成本、稳定使用模型。"
+              },
+              {
+                "id": "xlj-yanweb-750",
+                "title": "BigModel",
+                "level": 4,
+                "url": "https://bigmodel.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "智谱BigModel开放平台是智谱推出的大模型API与开发平台，提供GLM-5.4旗舰模型、多模态生成与智能体工具，按量计费并提供免费模型，适合开发者与科研人员构建AI应用、处理长文档和开展实验。"
+              },
+              {
+                "id": "xlj-yanweb-751",
+                "title": "StepFun开发平台",
+                "level": 4,
+                "url": "https://platform.stepfun.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "阶跃星辰开放平台是阶跃星辰推出的大模型API与开发工具平台，提供Step 5旗舰模型、StepAudio语音模型和Step Plan订阅，支持OpenAI兼容接口与按量计费。"
+              },
+              {
+                "id": "xlj-yanweb-752",
+                "title": "云知声MaaS平台",
+                "level": 4,
+                "url": "https://maas.unisound.com/model-hub",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "云知声Token Hub是云知声推出的大模型MaaS平台，聚合自研U2系列与Kimi、GLM、Qwen等模型，提供OpenAI兼容API、语音医疗模型与按量计费，适合开发者和企业选型调用。"
+              },
+              {
+                "id": "xlj-yanweb-753",
+                "title": "AIPing",
+                "level": 4,
+                "url": "https://aiping.cn/modelList",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "AI Ping是清程极智技术支持的一站式Token服务平台，聚合数十家厂商大模型与服务供应商，提供模型列表比价、性能监测与智能路由，帮助开发者按价格、吞吐和延迟优选服务商，降低大模型调用成本。"
+              },
+              {
+                "id": "xlj-yanweb-754",
+                "title": "NVIDIA Build",
+                "level": 4,
+                "url": "https://build.nvidia.com/models",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "NVIDIA Build是英伟达的AI模型构建与推理平台，通过NIM微服务提供大模型免费API端点与自选GPU部署，覆盖语言、多模态、科学计算等模型，支持OpenAI兼容调用与技能插件。"
+              },
+              {
+                "id": "xlj-yanweb-755",
+                "title": "AMD Token Factory",
+                "level": 4,
+                "url": "https://developer.amd.com.cn/radeon/tokenfactory",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "AMD Token Factory是AMD中国站Radeon Cloud推出的免费大模型API服务，把多款模型托管在Radeon GPU上，通过OpenAI兼容接口和Anthropic接口提供调用。"
+              },
+              {
+                "id": "xlj-yanweb-756",
+                "title": "千问AI平台",
+                "level": 4,
+                "url": "https://www.qianwenai.com/models",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "千问AI平台是阿里巴巴旗下的企业级大模型服务平台，模型市场聚合通义千问、万相、DeepSeek、GLM、Kimi等数百款模型，覆盖文本图像视频音频生成，兼容OpenAI与Anthropic接口。"
+              },
+              {
+                "id": "xlj-yanweb-757",
+                "title": "Kimi API开放平台",
+                "level": 4,
+                "url": "https://platform.kimi.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Kimi API开放平台是月之暗面推出的大模型API服务，提供K3.1 Pro等旗舰模型，支持百万token上下文、原生视觉理解与工具调用，兼容OpenAI和Anthropic接口。"
+              },
+              {
+                "id": "xlj-yanweb-758",
+                "title": "SCNet模型服务",
+                "level": 4,
+                "url": "https://www.scnet.cn/ui/mall/service/llm",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "超算互联网模型服务是国家超算互联网平台提供的AI模型API服务，聚合通义千问、DeepSeek、MiniMax等主流开源大模型，提供Token Plan调用、智算图文识别与多格式文档解析。"
+              },
+              {
+                "id": "xlj-yanweb-762",
+                "title": "天翼AI开放平台",
+                "level": 4,
+                "url": "https://www.teleai.com.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "天翼AI开放平台（TeleAI）是中国电信推出的大模型与智能体平台，提供星辰语义、语音、多模态理解与生成模型矩阵，以及TeleAgent超级智能体、智能体平台和行业解决方案。"
+              },
+              {
+                "id": "xlj-yanweb-949",
+                "title": "词元所",
+                "level": 4,
+                "url": "https://cysuo.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "词元所是百度智能云运营的开放可信大模型撮合交易服务平台，汇聚文本、视频等多模态模型与多家供应商资源，提供价格与性能对比、信用评价、统一 API 与用量账单，适用于科研模型选型与批量调用。"
               }
             ],
             "items": [],
-            "desc": "分类「模型 API 与算力」：归在「AI 智能工具」下，汇集大模型 API、模型平台或算力服务，共 20 个链接。"
+            "desc": "分类「模型 API 与算力」：归在「AI 智能工具」下，汇集大模型 API、模型平台或算力服务，共 35 个链接。"
+          },
+          {
+            "id": "xlj-yanweb-cat-content",
+            "title": "AI 内容创作",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "xlj-yanweb-261",
+                "title": "潮际好麦",
+                "level": 4,
+                "url": "https://marketing.k-fashionshop.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "潮际好麦是专业级 AI 电商营销内容创作平台，主打零拍摄成本的万物上身试穿试戴、照片级商品图与电商营销视频，并提供文生图、图生视频及修复工具箱，适合服装品牌、电商卖家和社媒运营批量制作商品素材。"
+              }
+            ],
+            "items": [],
+            "desc": "汇集 AI 文案、图文及其他内容创作工具。"
+          },
+          {
+            "id": "xlj-yanweb-cat-skills",
+            "title": "AI 技能与插件目录",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "xlj-yanweb-624",
+                "title": "Skillry",
+                "level": 4,
+                "url": "https://skillry.dev/zh/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "面向 Claude Code、Codex、Cursor 的 Agent Skills 商店，可发现和安装幻灯片、视频及图像类工作流。"
+              },
+              {
+                "id": "xlj-yanweb-906",
+                "title": "Astron SkillHub",
+                "level": 4,
+                "url": "https://skill.xfyun.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Astron SkillHub 是科大讯飞开源的企业级AI智能体技能注册中心，提供技能搜索、安装、发布与团队治理，支持语义化版本、命名空间、权限控制与私有化部署，面向开发者、企业与AI Agent。"
+              },
+              {
+                "id": "xlj-yanweb-526",
+                "title": "魔搭社区 Skills",
+                "level": 4,
+                "url": "https://www.modelscope.cn/skills",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "魔搭社区 Skills 是 ModelScope 推出的技能汇聚专区，聚合 GitHub 开源技能，覆盖开发工具、前端与多媒体处理等类别。"
+              },
+              {
+                "id": "xlj-yanweb-528",
+                "title": "ClawHub",
+                "level": 4,
+                "url": "https://clawhub.ai/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ClawHub 是面向 AI Agent 的技能与插件目录，收录官方与创作者发布的 Skills 和 Plugins，覆盖 GitHub、VS Code、Notion、Slack 等常用工具。"
+              },
+              {
+                "id": "xlj-yanweb-529",
+                "title": "skills.sh",
+                "level": 4,
+                "url": "https://www.skills.sh/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "skills.sh 是开放的 Agent Skills 目录站，收录可复用技能并提供排行榜与一行命令安装，支持按累计、趋势和热门维度发现技能，适合兼容 Agent 的用户快速扩展能力。"
+              },
+              {
+                "id": "xlj-yanweb-530",
+                "title": "awesome-dsh-plugin",
+                "level": 4,
+                "url": "https://awesome-dsh-plugin.com/zh/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Awesome DSH Plugin 是 DeepSeek Harness 社区插件精选列表，按会话、工具能力、远程移动端和 UI 增强等类别收录插件，提供市场与命令行两种安装方式。"
+              },
+              {
+                "id": "xlj-yanweb-531",
+                "title": "dsh.so",
+                "level": 4,
+                "url": "https://www.dsh.so/zh/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "dsh.so 是 DeepSeek Harness 插件市场，按编程开发、安全与隐私、理财行情、客户端与 App 等分类收录插件，提供星标、简介与安全扫描、沙盒安装信息。"
+              }
+            ],
+            "items": [],
+            "desc": "汇集 AI Agent 技能、插件和工作流的发现与安装平台。"
           }
         ],
         "items": [],
-        "desc": "一级分类「AI 智能工具」：相关网站与资料合集，共收录约 124 个链接。"
+        "desc": "一级分类「AI 智能工具」：相关网站与资料合集，共收录约 202 个链接。"
       },
       {
         "id": "xlj-1131",
@@ -5254,10 +6056,130 @@
                 "children": [],
                 "items": [],
                 "desc": "耦合改进图注意力网络与深度强化学习的公共服务设施智：中文学术文献数据库或期刊网站。页面标题「耦合改进图注意力网络与深度强化学习的公共服务设施智能化选址方法」。"
+              },
+              {
+                "id": "xlj-yanweb-643",
+                "title": "高校学位论文服务系统",
+                "level": 4,
+                "url": "https://etd2.calis.edu.cn/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CALIS高校学位论文服务系统是中国高等教育文献保障系统提供的中外文学位论文检索平台，收录1990年后国内高校博硕士论文及国外学位论文元数据，支持简单与高级检索、全文链接与馆际文献传递。"
+              },
+              {
+                "id": "xlj-yanweb-644",
+                "title": "中国知网学位论文库",
+                "level": 4,
+                "url": "https://kns.cnki.net/res/category/dissertation",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CNKI学位论文库是中国知网收录中国博士与优秀硕士学位论文的全文数据库，覆盖540余家博士与850余家硕士培养单位、828余万篇论文，回溯至1984年，支持多字段检索与单位导航。"
+              },
+              {
+                "id": "xlj-yanweb-645",
+                "title": "中国学位论文全文数据库",
+                "level": 4,
+                "url": "https://c.wanfangdata.com.cn/thesis",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国学位论文全文数据库是万方数据知识服务平台的中文学位论文库，收录始于1980年，年增45万余篇，涵盖理工农医与人文社科，提供导航、多模式检索、在线阅读下载与原文传递。"
+              },
+              {
+                "id": "xlj-yanweb-92",
+                "title": "读秀学术搜索",
+                "level": 4,
+                "url": "https://www.duxiu.com/login.jsp",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "读秀是超星集团旗下的学术搜索与文献服务平台，以海量中文图书为基础，提供深入章节与知识点的全文检索、原文试读、文献传递与一站式检索，适用于图书查找、知识点定位与馆际互借。"
+              },
+              {
+                "id": "xlj-yanweb-627",
+                "title": "哲学社会科学主文献平台",
+                "level": 4,
+                "url": "https://zszwx.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "哲社主文献是中国人民大学主办、书报资料中心承办的哲学社会科学精品文献平台，从近十年400余万篇论文中精选2万余篇主文献，提供学科导航、检索与全文阅读，服务于教学科研与深度研读。"
+              },
+              {
+                "id": "xlj-yanweb-628",
+                "title": "中国地方历史文献数据库",
+                "level": 4,
+                "url": "https://ndfwx.datahistory.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国地方历史文献数据库是收录明清至20世纪50年代民间写本文献的全文检索数据库，涵盖徽州、石仓、鄱阳湖等专题与契约、账本等13类文书，服务于历史学、人类学、社会学与民俗学研究。"
+              },
+              {
+                "id": "xlj-yanweb-629",
+                "title": "中国农业科技文献与信息服务平台",
+                "level": 4,
+                "url": "https://nais.net.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国农业科技文献与信息服务平台（NAIS）由中国农科院农业信息研究所自主研发，整合国家农业图书馆馆藏与电子资源，提供目录检索、资源检索、原文传递与定题服务，服务农业科研、教学与产业创新。"
+              },
+              {
+                "id": "xlj-yanweb-635",
+                "title": "人民邮电出版社电子书平台",
+                "level": 4,
+                "url": "https://ryebook.ptpress.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "人民邮电出版社电子书平台是人邮社自建的正版电子书服务，收录1.8万余本2011年以来出版物，覆盖计算机、通信、经管与艺术传媒，提供PDF在线阅读与教师样书申请，面向机构用户。"
+              },
+              {
+                "id": "xlj-yanweb-636",
+                "title": "全国报刊索引",
+                "level": 4,
+                "url": "https://www.cnbksy.com/v1/home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "全国报刊索引是上海图书馆主管主办的文献信息服务品牌，其平台提供近代期刊、报纸、图书与图片的一站式检索，收录文献5000余万篇、报刊5万余种，支持专业检索与高级检索，服务近代史与人文研究。"
+              },
+              {
+                "id": "xlj-yanweb-638",
+                "title": "中国光学期刊网",
+                "level": 4,
+                "url": "https://www.opticsjournal.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国光学期刊网是中国激光杂志社承办的光电期刊数字出版平台，整合80余种光电期刊，提供论文检索、网络首发、视频论文、学术会议与知识图谱服务，面向光学研究与产业用户。"
+              },
+              {
+                "id": "xlj-yanweb-641",
+                "title": "中国共产党思想理论资源数据库",
+                "level": 4,
+                "url": "https://data.lilun.cn/index_custom.html",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国共产党思想理论资源数据库由人民出版社开发建成，收录12个子库1.3万余册图书，提供按语句、章节、图书检索与引文比对，服务党政干部和高校师生的理论学习与研究。"
+              },
+              {
+                "id": "xlj-yanweb-642",
+                "title": "思政教育学科资源平台",
+                "level": 4,
+                "url": "https://sz.gxsentu.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "思政教育学科资源平台是北京森途教育建设的高校思政数字化平台，覆盖六门必修课、课程思政、元素图谱、热点思政与实践地图，提供AI备课与VR全景研学，按机构授权使用。"
               }
             ],
             "items": [],
-            "desc": "分类「中文数据库」：归在「文献与学术资源」下，汇集中文学术文献数据库或期刊网站，共 50 个链接。"
+            "desc": "分类「中文数据库」：归在「文献与学术资源」下，汇集中文学术文献数据库或期刊网站，共 62 个链接。"
           },
           {
             "id": "xlj-1183",
@@ -6355,10 +7277,550 @@
                 "children": [],
                 "items": [],
                 "desc": "一种新型多尺度地理和时间重力加权回归模型：算法原理：IEEE Xplore 数字图书馆页面。"
+              },
+              {
+                "id": "xlj-yanweb-342",
+                "title": "AIChE",
+                "level": 4,
+                "url": "https://www.aiche.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "AIChE 是美国化学工程师学会官网，作为全球化工专业人士的会员制门户，提供期刊与 CEP 杂志、会议活动、在线培训、过程安全资源和行业新闻，覆盖传统流程工业与生物医药等新兴领域。"
+              },
+              {
+                "id": "xlj-yanweb-680",
+                "title": "The European Mathematical Society",
+                "level": 4,
+                "url": "https://ems.press/journals",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "EMS Press 期刊平台是欧洲数学会旗下的同行评审数学出版平台，收录代数几何、组合数学、计算数学等 25 种以上期刊，提供开放获取与订阅转开放等多种模式，支持单刊或期刊包订阅。"
+              },
+              {
+                "id": "xlj-yanweb-340",
+                "title": "AGU Publications",
+                "level": 4,
+                "url": "https://agupubs.onlinelibrary.wiley.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "AGU Publications 是美国地球物理联盟在 Wiley 平台运营的地球与空间科学出版门户，汇集 24 种同行评审期刊、专题合集与丛书，覆盖大气、海洋、固体地球与空间物理。"
+              },
+              {
+                "id": "xlj-yanweb-681",
+                "title": "The Optical Society of America",
+                "level": 4,
+                "url": "https://opg.optica.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Optica Publishing Group 是 Optica（原美国光学学会）旗下光学与光子学出版平台，汇集 20 种同行评审期刊、会议论文与视频，覆盖成像、激光、量子光学等方向。"
+              },
+              {
+                "id": "xlj-yanweb-682",
+                "title": "Aerospace Research Central",
+                "level": 4,
+                "url": "https://arc.aiaa.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Aerospace Research Central（ARC）是美国航空航天学会的数字图书馆，汇聚二十余万篇航空航天论文与九十余年技术文献，覆盖期刊、会议论文与图书。"
+              },
+              {
+                "id": "xlj-yanweb-683",
+                "title": "Global Science Press",
+                "level": 4,
+                "url": "https://www.global-sci.com/index/en",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Global Science Press 是总部位于香港与加拿大温哥华的科学出版机构，出版 33 种数学、物理、化学与计算科学同行评审期刊，覆盖计算物理、应用数学与机器学习。"
+              },
+              {
+                "id": "xlj-yanweb-685",
+                "title": "The DataBase systems and Logic Programming",
+                "level": 4,
+                "url": "https://dblp.uni-trier.de/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "dblp 是计算机科学开放书目数据库，1993 年源于德国特里尔大学、现由 Schloss Dagstuhl 运营，收录 800 多万篇出版物与近 400 万名作者，覆盖会议与期刊论文。"
+              },
+              {
+                "id": "xlj-yanweb-686",
+                "title": "EDP Sciences Journals",
+                "level": 4,
+                "url": "https://publications.edpsciences.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "EDP Sciences Journals 是法国 EDP Sciences 出版社的学术期刊平台，汇集 70 余种同行评审期刊与各学科 Web of Conferences 会议论文集。"
+              },
+              {
+                "id": "xlj-yanweb-687",
+                "title": "Electrochemical Society",
+                "level": 4,
+                "url": "https://www.electrochem.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Electrochemical Society（ECS）是美国电化学学会官网，作为 1902 年成立的非营利学术组织，提供电化学与固态科学期刊、会议论文集、会员服务和奖项。"
+              },
+              {
+                "id": "xlj-yanweb-688",
+                "title": "Knovel",
+                "level": 4,
+                "url": "https://app.knovel.com/kn/guest",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Knovel 是爱思唯尔旗下的工程信息数据库，整合 160 个权威来源的技术参考书、材料属性与工程数据，提供可排序表格、交互图表、单位换算与方程工具，支持机构和个人订阅访问。"
+              },
+              {
+                "id": "xlj-yanweb-689",
+                "title": "Mathematical Sciences Publishers",
+                "level": 4,
+                "url": "https://msp.org/publications/journals/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "MSP 期刊平台是数学科学出版社的出版门户，汇集几何拓扑、代数数论、分析 PDE 等 20 余种高选择性数学期刊，采用订阅转开放与钻石开放获取模式，提供高质量排版与 EditFlow 评审服务。"
+              },
+              {
+                "id": "xlj-yanweb-690",
+                "title": "Math-Net.Ru",
+                "level": 4,
+                "url": "https://www.mathnet.ru/index.phtml?&option_lang=eng",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Math-Net.Ru 是俄罗斯科学院斯捷克洛夫数学研究所运营的全俄科学门户，汇集数学、物理与信息技术领域的 159 种期刊和 40 余万篇出版物。"
+              },
+              {
+                "id": "xlj-yanweb-691",
+                "title": "Science Explorer",
+                "level": 4,
+                "url": "https://scixplorer.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SciX（Science Explorer）是 NASA 天体物理数据系统团队开发的免费科学探索平台，汇集 3900 余万篇文献与 4 亿余条引用，覆盖地球、行星、天体与空间科学。"
+              },
+              {
+                "id": "xlj-yanweb-692",
+                "title": "OnePetro",
+                "level": 4,
+                "url": "https://onepetro.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "OnePetro 是石油工程师学会运营的油气行业技术文献在线图书馆，汇聚 24 家出版伙伴的 140 余万篇期刊、会议论文与电子书，覆盖勘探开发上游领域，提供检索、访问码兑换与机构订阅。"
+              },
+              {
+                "id": "xlj-yanweb-693",
+                "title": "UCI Machine Learning Repository",
+                "level": 4,
+                "url": "https://archive.ics.uci.edu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "UCI Machine Learning Repository 机器学习仓库是加州大学欧文分校维护的机器学习数据集库，收录 690 个数据集，涵盖分类、回归、聚类等任务。"
+              },
+              {
+                "id": "xlj-yanweb-705",
+                "title": "National Agricultural Library",
+                "level": 4,
+                "url": "https://www.nal.usda.gov/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "美国国家农业图书馆（NAL）是美国五大国家图书馆之一，隶属农业部，收藏 350 余万件农业及相关科学资料，提供 AGRICOLA、PubAg、开放数据集与数字馆藏。"
+              },
+              {
+                "id": "xlj-yanweb-706",
+                "title": "American Society of Plant Biologists",
+                "level": 4,
+                "url": "https://aspb.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "美国植物生物学家学会（ASPB）是 1924 年成立的非营利植物科学专业组织。"
+              },
+              {
+                "id": "xlj-yanweb-707",
+                "title": "EconPapers",
+                "level": 4,
+                "url": "https://econpapers.repec.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "EconPapers 是 RePEc 经济学研究文献库的免费检索门户，汇集 560 余万条工作论文、期刊文章、图书章节与软件条目，多数可下载，支持 JEL 分类、高级检索与专题订阅。"
+              },
+              {
+                "id": "xlj-yanweb-708",
+                "title": "American Economic Association",
+                "level": 4,
+                "url": "https://www.aeaweb.org/journals",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "AEA Journals 是美国经济学会的期刊出版门户，收录 American Economic Review 等 9 种经济学核心期刊，覆盖综合、应用、政策、宏观与微观方向。"
+              },
+              {
+                "id": "xlj-yanweb-709",
+                "title": "Elgaronline",
+                "level": 4,
+                "url": "https://china.elgaronline.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Elgaronline 是 Edward Elgar 出版社的学术资源平台，中国站面向国内机构提供经济学、管理学、法律与社会科学电子书、研究手册、百科全书和期刊。"
+              },
+              {
+                "id": "xlj-yanweb-710",
+                "title": "IGI Global Scientific Publishing",
+                "level": 4,
+                "url": "https://www.igi-global.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "IGI Global Scientific Publishing 是 1988 年成立的独立国际学术出版社，出版 1.15 万余种电子书、22 万余章节与近 200 种全开放获取期刊。"
+              },
+              {
+                "id": "xlj-yanweb-711",
+                "title": "IMF eLibrary",
+                "level": 4,
+                "url": "https://www.elibrary.imf.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "IMF eLibrary 是国际货币基金组织的免费在线出版平台，汇集 2.7 万余种图书、报告、工作论文与旗舰出版物，档案可回溯至 1946 年，支持多格式阅读、图表导出与文献提醒。"
+              },
+              {
+                "id": "xlj-yanweb-712",
+                "title": "DataBank",
+                "level": 4,
+                "url": "https://databank.worldbank.org/home.aspx",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "DataBank是世界银行的发展数据查询与可视化平台，用于检索和整理跨国时序统计数据。"
+              },
+              {
+                "id": "xlj-yanweb-713",
+                "title": "Emerald Publishing",
+                "level": 4,
+                "url": "https://www.emerald.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Emerald Publishing是学术出版平台，Emerald Insight 汇集期刊、图书和教学案例，覆盖管理、教育、工程与社会科学，支持检索、PDF阅读与开放获取，适用于高校科研和实务决策。"
+              },
+              {
+                "id": "xlj-yanweb-714",
+                "title": "Wharton Research Data Services",
+                "level": 4,
+                "url": "https://wrds-www.wharton.upenn.edu/pages/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "WRDS（沃顿研究数据服务）是商业研究数据平台，聚合600多个数据库和60多家供应商，覆盖会计、金融、经济与ESG等领域，提供研究应用、事件研究、链接工具与课堂资源，适用于高校、企业和政府研究人员。"
+              },
+              {
+                "id": "xlj-yanweb-715",
+                "title": "HeinOnline",
+                "level": 4,
+                "url": "https://heinonline.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "HeinOnline是法律与多学科研究数据库，收录3400多种期刊、政府文件、判例法与国际资源，提供图像版PDF全文、加权检索和MyHein个人空间，适合法学、历史与政治学研究。"
+              },
+              {
+                "id": "xlj-yanweb-716",
+                "title": "Beck Online",
+                "level": 4,
+                "url": "https://beck-online.beck.de/Home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Beck-Online是C.H.Beck出版社的法律数据库，收录法律注释、判例、法规、期刊与教科书等德文文献，提供全文检索、学科模块和 beck-chat 智能问答。"
+              },
+              {
+                "id": "xlj-yanweb-717",
+                "title": "LexisNexis Gateway",
+                "level": 4,
+                "url": "https://www.lexisnexis.com/en-us/gateway.page",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "LexisNexis Gateway是LexisNexis统一入口，汇集法律研究与风险解决方案，覆盖判例法规检索、新闻商业情报、专利分析和反欺诈风控，面向律所、企业、政府、学术机构及保险医疗用户。"
+              },
+              {
+                "id": "xlj-yanweb-718",
+                "title": "Bloomsbury Collections",
+                "level": 4,
+                "url": "https://www.bloomsburycollections.com/collections",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Bloomsbury Collections是学术电子书平台，覆盖艺术、人文与社科45多个学科，收录5万多册电子书与参考工具书，支持全文检索、章节PDF下载和无DRM阅读，适用于高校教学与科研。"
+              },
+              {
+                "id": "xlj-yanweb-719",
+                "title": "Project MUSE",
+                "level": 4,
+                "url": "https://muse.jhu.edu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Project MUSE是人文社科数字出版平台，汇集400多家非营利出版社的800多种期刊和10万多册图书，提供全文检索、MyMUSE收藏、开放获取内容和无DRM下载，适用于高校教学与科研。"
+              },
+              {
+                "id": "xlj-yanweb-771",
+                "title": "UC Press",
+                "level": 4,
+                "url": "https://www.ucpress.edu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "加州大学出版社是1893年成立的非营利学术出版机构，隶属加州大学系统，出版人文、社科与自然科学领域的图书和40多种同行评审期刊，并提供Luminos开放获取专著项目。"
+              },
+              {
+                "id": "xlj-yanweb-132",
+                "title": "HEP Journals",
+                "level": 4,
+                "url": "https://journal.hep.com.cn/hep/EN/home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "HEP Journals是高等教育出版社运营的英文期刊集群平台，覆盖自然科学、工程、生命科学与医学及人文社科，提供期刊浏览、专题合集、视频摘要与最新文章检索，开放获取期刊可即时免费访问。"
+              },
+              {
+                "id": "xlj-yanweb-146",
+                "title": "MathSciNet",
+                "level": 4,
+                "url": "https://mathscinet.ams.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "MathSciNet是美国数学会建设的数学文献数据库，以数学评论为核心，收录论文与专著并提供专家评述、作者档案、引文网络与MSC分类检索，适用于数学研究与成果评价。"
+              },
+              {
+                "id": "xlj-yanweb-663",
+                "title": "SAGE Journals",
+                "level": 4,
+                "url": "https://journals.sagepub.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SAGE Journals是SAGE出版公司运营的学术期刊全文平台，收录1400余种同行评议期刊，覆盖健康科学、生命与生物医学、材料科学与工程及人文社科，提供学科浏览、全文检索与金色开放获取。"
+              },
+              {
+                "id": "xlj-yanweb-664",
+                "title": "Britannica Academic",
+                "level": 4,
+                "url": "https://academic.eb.cnpereading.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Britannica Academic（大英百科学术版）是大英百科全书公司为高校与研究机构设计的在线全科参考数据库，整合百科全文、韦氏词典、期刊杂志全文与多媒体资源，提供权威词条检索与学术网站导航。"
+              },
+              {
+                "id": "xlj-yanweb-666",
+                "title": "Cambridge Core",
+                "level": 4,
+                "url": "https://www.cambridge.org/core",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Cambridge Core是剑桥大学出版社运营的学术内容平台，整合420余种同行评议期刊与5.5万余种图书，覆盖自然科学、人文社科与医学，提供检索、引用导出与开放获取阅读。"
+              },
+              {
+                "id": "xlj-yanweb-667",
+                "title": "Choice Reviews",
+                "level": 4,
+                "url": "https://www.choicereviews.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Choice Reviews是美国大学与研究图书馆协会出品的学术书评数据库，收录20万余篇学科专家撰写的书评，覆盖人文社科与理工各科，提供推荐等级与读者层级筛选及馆藏采选工具，服务高校图书馆选书决策。"
+              },
+              {
+                "id": "xlj-yanweb-668",
+                "title": "De Gruyter Brill",
+                "level": 4,
+                "url": "https://www.degruyterbrill.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "De Gruyter Brill是德古意特与博睿合并后的学术出版平台，整合图书、期刊与在线资源，覆盖29个学科领域，提供5000余种开放获取图书及作者与馆员服务，服务科研人员检索阅读与投稿选刊。"
+              },
+              {
+                "id": "xlj-yanweb-669",
+                "title": "Cengage学科资源中心",
+                "level": 4,
+                "url": "https://www.cengagetrc.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Cengage学科资源中心（TRC）是圣智出版集团搭建的高等教育教学参考平台，覆盖37个一级学科上千门课程，提供教材电子书、教学PPT、题库与习题解答，按校园IP授权，服务高校教师备课与学生自学。"
+              },
+              {
+                "id": "xlj-yanweb-670",
+                "title": "Gale Databases",
+                "level": 4,
+                "url": "https://link.gale.com/apps/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Gale数据库入口（Gale Institution Finder）是圣智集团旗下Gale的订阅资源访问通道，提供期刊全文、报纸、电子书、原始档案与视频播客检索。"
+              },
+              {
+                "id": "xlj-yanweb-672",
+                "title": "OCLC Research Publications",
+                "level": 4,
+                "url": "https://www.oclc.org/research/publications.html",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "OCLC Research Publications是OCLC研究部门发布的图书馆学研究成果库，汇集研究报告、期刊文章与简报，覆盖馆藏共建、元数据、开放获取与用户体验，免费在线阅读。"
+              },
+              {
+                "id": "xlj-yanweb-673",
+                "title": "Oxford Bibliographies Online",
+                "level": 4,
+                "url": "https://academic.oup.com/oxford-bibliographies",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Oxford Bibliographies 是牛津大学出版社的在线学术文献指南，由专家撰写并评审注释书目，覆盖四十多个学科，帮助用户快速定位核心文献与档案数据库，适用于课题入门和课程研读。"
+              },
+              {
+                "id": "xlj-yanweb-343",
+                "title": "ASME Digital Collection",
+                "level": 4,
+                "url": "https://asmedigitalcollection.asme.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ASME Digital Collection 是美国机械工程师学会的权威在线文献库，汇集期刊、会议论文集与 ASME Press 电子书，覆盖机械设计、能源、制造、纳米技术与核工程。"
+              },
+              {
+                "id": "xlj-yanweb-369",
+                "title": "ASTM International",
+                "level": 4,
+                "url": "https://www.astm.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ASTM International 是全球标准化组织，制定 1.3 万多项技术标准，覆盖材料、石油、建筑、医疗器械与环境等领域，通过 Compass 平台和数字图书馆提供标准全文与技术文献。"
+              },
+              {
+                "id": "xlj-yanweb-371",
+                "title": "Begell House Digital Library",
+                "level": 4,
+                "url": "https://www.dl.begellhouse.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Begell House Digital Library 是 Begell House 推出的工程与生物医学数字图书馆，汇集 34 种同行评审期刊、电子书与会议论文集。"
+              },
+              {
+                "id": "xlj-yanweb-674",
+                "title": "Oxford Academic",
+                "level": 4,
+                "url": "https://academic.oup.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Oxford Academic 是牛津大学出版社的学术资源整合平台，集中提供期刊、图书、参考工具书与专题合集，支持高级检索、个性化账号和机构访问，适用于文献查找、课程研读与科研出版。"
+              },
+              {
+                "id": "xlj-yanweb-339",
+                "title": "SPIE Digital Library",
+                "level": 4,
+                "url": "https://www.spiedigitallibrary.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SPIE Digital Library 是国际光学与光子学学会旗下的学术数字图书馆，汇集期刊、会议论文集与电子书，覆盖生物医学、天文、国防与能源等方向，支持全文检索与个人收藏。"
+              },
+              {
+                "id": "xlj-yanweb-344",
+                "title": "Institution of Mechanical Engineers",
+                "level": 4,
+                "url": "https://www.imeche.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Institution of Mechanical Engineers（IMechE）是英国机械工程师学会官网，作为全球机械工程专业机构。"
+              },
+              {
+                "id": "xlj-yanweb-675",
+                "title": "University of Chicago Press Journals",
+                "level": 4,
+                "url": "https://www.journals.uchicago.edu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "University of Chicago Press Journals 是芝加哥大学出版社的同行评审期刊平台，汇集90余种期刊，覆盖人文、社科与理工生命科学，提供目录浏览和机构访问，适合文献检索。"
+              },
+              {
+                "id": "xlj-yanweb-341",
+                "title": "American Institute of Mathematical Sciences",
+                "level": 4,
+                "url": "https://www.aimsciences.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "AIMS（美国数学科学研究所）是数学与应用科学出版平台，运营 20 余种同行评审期刊、会议论文集与丛书，以动力系统、微分方程和数据科学为特色，提供混合出版与开放获取模式，适合数学研究者检索文献与投稿。"
+              },
+              {
+                "id": "xlj-yanweb-676",
+                "title": "World Scientific Publishing",
+                "level": 4,
+                "url": "https://www.worldscientific.com/page/connect",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "World Scientific Connect 是世界科技出版公司的学术资源平台，整合多学科电子书、期刊与文章，提供统一检索和机构认证访问，适合科研人员查找文献与图书馆管理订阅资源。"
+              },
+              {
+                "id": "xlj-yanweb-677",
+                "title": "Institution of Civil Engineers",
+                "level": 4,
+                "url": "https://www.ice.org.uk/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Institution of Civil Engineers（ICE）是英国土木工程师学会官网，提供会员体系、职业资格、CPD资源、工程知识库和行业资讯，面向全球基础设施专业人士。"
+              },
+              {
+                "id": "xlj-yanweb-678",
+                "title": "SAE Mobilus",
+                "level": 4,
+                "url": "https://saemobilus.sae.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SAE Mobilus 是 SAE International 的移动工程资源平台，汇集标准、技术论文、研究报告、期刊与图书，支持增强检索和分类浏览，适用于汽车、航空航天及国防领域的研发与合规工作。"
+              },
+              {
+                "id": "xlj-yanweb-679",
+                "title": "SIAM Publications Library",
+                "level": 4,
+                "url": "https://epubs.siam.org/journals",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SIAM Publications Library 是美国工业与应用数学学会的出版平台，集中提供应用数学与计算科学期刊、图书和会议论文集，支持期刊目录浏览、全文检索与高被引追踪，适合科研与教学。"
               }
             ],
             "items": [],
-            "desc": "分类「外文期刊与数据库」：归在「文献与学术资源」下，汇集外文学术期刊或文献数据库，共 109 个链接。"
+            "desc": "分类「外文期刊与数据库」：归在「文献与学术资源」下，汇集外文学术期刊或文献数据库，共 163 个链接。"
           },
           {
             "id": "xlj-1293",
@@ -6696,10 +8158,180 @@
                 "children": [],
                 "items": [],
                 "desc": "arXiv 论文「IDEAS: Information-Driven」，可在线阅读全文。"
+              },
+              {
+                "id": "xlj-yanweb-637",
+                "title": "哲学社会科学预印本",
+                "level": 4,
+                "url": "https://zsyyb.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "哲社预印本是中国人民大学建设的社会科学预印本平台，覆盖30个学科，提供预印发布、首发存证、开放评阅与智能投审稿，入驻期刊超1000家、注册作者近8万，论文可免费下载。"
+              },
+              {
+                "id": "xlj-yanweb-655",
+                "title": "生物医学科技论文预印本系统",
+                "level": 4,
+                "url": "https://www.biomedrxiv.org.cn/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "biomedRxiv是中国医学科学院医学信息研究所构建的公益性预印本系统，支持生物医学论文免费投稿与发布，覆盖20个一级学科，提供DOI存缴、版本追溯、引用导出与公开评论，保障科研首发权。"
+              },
+              {
+                "id": "xlj-yanweb-766",
+                "title": "PsyArXiv",
+                "level": 4,
+                "url": "https://www.psyarxiv.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "PsyArXiv是由心理科学促进学会运营的免费心理学预印本平台，收录心理学及相关领域的预印本、后印本与学术成果，提供预审、版本化DOI、布尔检索、结果导出和开放API，适合优先发布与系统综述检索。"
+              },
+              {
+                "id": "xlj-yanweb-767",
+                "title": "国家预印本平台",
+                "level": 4,
+                "url": "https://sinoxiv.napstic.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "国家预印本平台是中国国家级综合性预印本服务，面向多学科接收中英文论文手稿，提供实名投稿、初审、DOI分配、电子首发证书、开放检索与国内外平台互联，适合科研人员抢先发布成果并保障首发权。"
+              },
+              {
+                "id": "xlj-yanweb-808",
+                "title": "ChemRxiv",
+                "level": 4,
+                "url": "https://chemrxiv.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ChemRxiv是由美国、中国、日本、德国、英国五大化学会联合运营的免费化学预印本平台，覆盖有机、无机、材料、计算化学等17个学科，提供未审稿成果的快速发布、DOI标识、版本修订与开放获取。"
+              },
+              {
+                "id": "xlj-yanweb-809",
+                "title": "Research Square",
+                "level": 4,
+                "url": "https://www.researchsquare.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Research Square是施普林格·自然旗下的多学科预印本与作者服务平台，覆盖物理科学、生物医学与社会科学，提供免费发布、全文HTML、DOI标识、编辑预筛与In Review期刊集成服务。"
+              },
+              {
+                "id": "xlj-yanweb-558",
+                "title": "SciOpen",
+                "level": 4,
+                "url": "https://www.sciopen.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SciOpen是清华大学出版社自主开发的科技期刊国际化数字出版平台，提供256种开放获取期刊、11万余篇文章免费阅读，覆盖理工医农与人文社科，集投审稿、生产发布、国际传播与知识服务于一体。"
+              },
+              {
+                "id": "xlj-yanweb-656",
+                "title": "HEP Preprint",
+                "level": 4,
+                "url": "https://preprint.hep.com.cn/home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "HEP Preprint是高等教育出版社面向全球学者打造的预印本首发平台，由中国高校科技期刊研究会合作运营，以AI与区块链为底座，提供快速发布、首发权存证、双语浏览与期刊联动服务。"
+              },
+              {
+                "id": "xlj-yanweb-694",
+                "title": "zbMATH Open",
+                "level": 4,
+                "url": "https://zbmath.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "zbMATH Open 是全球权威的数学摘要与评论数据库，由欧洲数学会等机构编辑，收录 500 余万条文献与 20 余万种图书，覆盖 1868 年至今。"
+              },
+              {
+                "id": "xlj-yanweb-730",
+                "title": "GoOA",
+                "level": 4,
+                "url": "http://gooa.las.ac.cn/paperc/#/home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "GoOA全球优质开放论文交流中心（paperc）是中国科学院文献情报中心的开放获取论文发现平台，提供检索下载、论文评价、在线交流会与期刊投稿参考，适合科研人员查找开放全文和追踪同行讨论。"
+              },
+              {
+                "id": "xlj-yanweb-733",
+                "title": "OARL",
+                "level": 4,
+                "url": "https://oarl.org.cn/zh",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "国际开放获取期刊推荐名录是由清华大学图书馆等机构联合研制的OA期刊评价与检索平台，提供高质量开放获取期刊遴选、学科浏览和投稿信息查询，适合科研人员识别可信期刊、图书馆开展投稿指导。"
+              },
+              {
+                "id": "xlj-yanweb-763",
+                "title": "BioMed Central",
+                "level": 4,
+                "url": "https://link.springer.com/brands/bmc/journals",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "BioMed Central是施普林格·自然旗下BMC品牌的开放获取期刊导航页，按生命科学、健康科学、人文社科、工程技术等学科分类收录期刊，提供期刊指标、征稿合集与最新论文检索。"
+              },
+              {
+                "id": "xlj-yanweb-764",
+                "title": "SCOAP3",
+                "level": 4,
+                "url": "https://scoap3.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SCOAP3是高能物理领域开放获取出版联盟，由3000多家图书馆、资助机构与研究中心共同参与，通过集中支付文章处理费把关键期刊转为作者免费发表、读者免费获取的OA模式，并延伸到图书专著与开放科学评估。"
+              },
+              {
+                "id": "xlj-yanweb-765",
+                "title": "InTech Open Access",
+                "level": 4,
+                "url": "https://www.intechopen.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "IntechOpen是金级开放获取学术出版平台，以开放获取图书和章节为核心，覆盖理工、生命科学、健康科学与人文社科，提供投稿、同行评审、在线优先出版、索引传播与出版指标服务。"
+              },
+              {
+                "id": "xlj-yanweb-768",
+                "title": "Socolar",
+                "level": 4,
+                "url": "https://www.socolar.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Socolar是由中国教育图书进出口有限公司打造的开放获取学术资源一站式平台，提供全球OA期刊、文章的检索浏览与全文链接，并引入AI语义检索与个性化推荐。"
+              },
+              {
+                "id": "xlj-yanweb-769",
+                "title": "Scientific Research Publishing",
+                "level": 4,
+                "url": "https://www.scirp.org/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SCIRP科研出版社是开放获取学术出版机构，运营200多种英文同行评审OA期刊，并出版学术图书与会议论文集，覆盖理工、医学、农业与社科，提供在线投稿、同行评审与全文免费下载。"
+              },
+              {
+                "id": "xlj-yanweb-810",
+                "title": "Zenodo",
+                "level": 4,
+                "url": "https://zenodo.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Zenodo是欧盟OpenAIRE项目下、由CERN运营的免费通用型开放科研仓储，收纳数据集、软件、论文、报告等全学科成果，为每项内容分配可引用DOI并支持版本管理、社区共建与GitHub集成。"
               }
             ],
             "items": [],
-            "desc": "分类「开放获取与下载」：归在「文献与学术资源」下，汇集开放获取或文献下载资源，共 33 个链接。"
+            "desc": "分类「开放获取与下载」：归在「文献与学术资源」下，汇集开放获取或文献下载资源，共 50 个链接。"
           },
           {
             "id": "xlj-1327",
@@ -7627,10 +9259,180 @@
                 "children": [],
                 "items": [],
                 "desc": "主页-基于AI的文献综述工具-德克萨斯A&M大学的：学术搜索与文献分析工具，来源网站 tamu.libguides.com。"
+              },
+              {
+                "id": "xlj-yanweb-159",
+                "title": "Deep Search",
+                "level": 4,
+                "url": "https://product.medpeer.cn/product/index/productDetails?page=deep_search",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Deep Search 是 MedPeer 平台推出的智能文献调研工具，覆盖 3 亿余篇学术文献与优质网页资源，支持自然语言精准检索、基于真实文献一键生成调研报告，并可导出文献与标准引文。"
+              },
+              {
+                "id": "xlj-yanweb-827",
+                "title": "必应学术",
+                "level": 4,
+                "url": "https://cn.bing.com/academic/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "必应学术是微软必应搜索的学术垂直频道，通过关键词检索论文、作者、期刊与会议，展示年份、被引数、摘要和 PDF 链接，并提供会议日历与最新文献。"
+              },
+              {
+                "id": "xlj-yanweb-153",
+                "title": "CBOA智能检索",
+                "level": 4,
+                "url": "https://www.cboa.org.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CBOA智能检索是重庆非晓数据科技有限公司（维普资讯子公司）推出的 OA 学术文献一站式免费检索、下载与传播平台，收录约 3.5 万种中外期刊、约 5600 万篇文献，涵盖多学科多语种。"
+              },
+              {
+                "id": "xlj-yanweb-651",
+                "title": "国家学术搜索",
+                "level": 4,
+                "url": "https://search.napstic.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "国家学术搜索是国家科研论文和科技信息高端交流平台的学术检索入口，汇聚期刊、专利等八类资源与3亿引文数据，以学者为中心揭示合著、机构合作与引文关联。"
+              },
+              {
+                "id": "xlj-yanweb-654",
+                "title": "SciEngine",
+                "level": 4,
+                "url": "https://www.sciengine.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SciEngine是科学出版社自主建设的科技期刊全流程数字出版平台，覆盖投审稿、生产、传播与知识服务，汇聚900余种期刊与百万余篇文章，提供多语种检索和AI辅助，服务期刊出版与科研传播。"
+              },
+              {
+                "id": "xlj-yanweb-662",
+                "title": "慧科研",
+                "level": 4,
+                "url": "https://www.stpaper.cn/microapp/explore",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "慧科研是中国科学院文献情报中心打造的移动知识服务平台，提供文献检索与认证下载、知识推送、知识元检索、学术名片与智能工具，支持所外全文获取和期刊订阅，服务科研人员随时随地的文献情报需求。"
+              },
+              {
+                "id": "xlj-yanweb-775",
+                "title": "科技查新检索服务平台",
+                "level": 4,
+                "url": "https://chaxin.las.ac.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科技查新检索服务平台是中国科学院文献情报中心运营的查新与引证服务机构，提供科技查新、论文收录引用检索和专题文献调研，出具第三方评价报告，服务课题立项、成果鉴定、职称评定与项目申报。"
+              },
+              {
+                "id": "xlj-yanweb-804",
+                "title": "Crossref",
+                "level": 4,
+                "url": "https://www.crossref.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Crossref是全球最大的DOI注册与学术元数据非营利组织，由出版商于2000年创建，为论文、图书、数据集等分配持久DOI并提供开放元数据检索，支持引用链接、Crossmark状态与科研诚信工具。"
+              },
+              {
+                "id": "xlj-yanweb-773",
+                "title": "国家科技报告服务系统",
+                "level": 4,
+                "url": "https://www.nstrs.cn/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "国家科技报告服务系统是科技部推动、中国科学技术信息研究所建设的科技报告开放共享平台，收录财政科技计划产生的数十万份科技报告，提供摘要检索、实名全文浏览与统计分析。"
+              },
+              {
+                "id": "xlj-yanweb-805",
+                "title": "DOI.org",
+                "level": 4,
+                "url": "https://www.doi.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "DOI.org是国际DOI基金会运营的持久标识符系统主页，为论文、数据集、的标准等各类对象分配可长期追溯的DOI，并提供通用的doi.org链接解析服务，由全球注册机构共同治理。"
+              },
+              {
+                "id": "xlj-yanweb-829",
+                "title": "The Lens",
+                "level": 4,
+                "url": "https://www.lens.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "The Lens 是面向科研人员与专利从业者的专利与学术知识检索分析平台，将全球专利、学术文献与专利生物序列整合为开放资源，提供引文检索、专利分析与专家发现。"
+              },
+              {
+                "id": "xlj-yanweb-832",
+                "title": "Litmaps",
+                "level": 4,
+                "url": "https://www.litmaps.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Litmaps 是文献综述辅助工具，基于引文网络与高级检索把种子论文扩展为可交互的文献图谱，支持追踪新文献、发现研究空白和团队协作。"
+              },
+              {
+                "id": "xlj-yanweb-931",
+                "title": "Findata",
+                "level": 4,
+                "url": "https://www.findata.cn/#/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Findata 是中国科学院科学数据总中心发布的科学数据搜索引擎，聚合国内外开放科学数据集，覆盖地理、生物、物理、生态环境等领域，提供统一检索与精准发现服务，面向科研人员与研究生。"
+              },
+              {
+                "id": "xlj-yanweb-933",
+                "title": "CNKI学术图片库",
+                "level": 4,
+                "url": "https://image.cnki.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CNKI学术图片知识库是中国知网推出的学术图片检索平台，从期刊、学位论文与会议文献中提取逾 1.3 亿张学术图表，支持关键词检索、以图搜图与原文定位，面向科研人员与高校师生。"
+              },
+              {
+                "id": "xlj-yanweb-936",
+                "title": "arXivDaily",
+                "level": 4,
+                "url": "https://www.arxivdaily.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "arXivDaily 是面向中文科研读者的 arXiv 论文速递与 AI 解读平台，提供每日新提交论文的中文标题、AI 总结、学科分类与高级检索，支持按主题、机构、作者和会议订阅。"
+              },
+              {
+                "id": "xlj-yanweb-945",
+                "title": "e读学术资源发现系统",
+                "level": 4,
+                "url": "https://yidu.calis.edu.cn/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "e读学术资源发现系统是 CALIS 面向全国高校读者的学术资源发现平台，检索千余家高校图书馆的图书、期刊论文、学位论文等逾 3 亿条资源，支持高级检索、馆藏定位与文献传递衔接。"
+              },
+              {
+                "id": "xlj-yanweb-946",
+                "title": "CALIS 联合目录",
+                "level": 4,
+                "url": "https://opac2.calis.edu.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CALIS 联合目录公共检索系统（OPAC）是面向全国高校图书馆与读者的书目联合目录平台，涵盖书目、名称规范与古籍三类数据库。"
               }
             ],
             "items": [],
-            "desc": "分类「学术搜索与分析」：归在「文献与学术资源」下，汇集学术搜索与文献分析工具，共 92 个链接。"
+            "desc": "分类「学术搜索与分析」：归在「文献与学术资源」下，汇集学术搜索与文献分析工具，共 109 个链接。"
           },
           {
             "id": "xlj-1420",
@@ -7828,14 +9630,1036 @@
                 "children": [],
                 "items": [],
                 "desc": "MendeleyVIP2026-10-03：Mendeley：文献管理与学术社交工具。"
+              },
+              {
+                "id": "xlj-yanweb-182",
+                "title": "小绿鲸英文文献阅读器",
+                "level": 4,
+                "url": "https://www.xljsci.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "小绿鲸英文文献阅读器是面向研究生、教师与科研人员的英文文献阅读与科研工作台，提供学科翻译、全文翻译、AI要点提炼、笔记批注和引文管理，适用于SCI精读、综述梳理、文献汇报与多端同步阅读。"
+              },
+              {
+                "id": "xlj-yanweb-184",
+                "title": "Zotero",
+                "level": 4,
+                "url": "https://www.zotero.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Zotero是一款面向学生与研究者的免费开源文献管理工具，支持网页采集、分类标签、PDF标注、跨设备同步与Word、LibreOffice、Google Docs引用，适合论文写作和书目建设。"
+              },
+              {
+                "id": "xlj-yanweb-188",
+                "title": "知网研学",
+                "level": 4,
+                "url": "https://x.cnki.net/web/search/#/down",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "知网研学是面向学生、教师与科研人员的文献阅读与创作工具，集成中外文数据库检索、CNKI批量下载、专题分类、批注笔记、全文翻译和AI研读，适用于文献调研、精读整理与论文写作。"
+              },
+              {
+                "id": "xlj-yanweb-778",
+                "title": "RefWorks",
+                "level": 4,
+                "url": "https://fusion-endnote.zendesk.com/hc/en-us",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "RefWorks是ProQuest旗下的云端参考文献管理工具，支持从数百个数据库导入文献、自动格式化引文与参考文献、全文批注管理和团队协作，兼容Word与Google Docs。"
+              },
+              {
+                "id": "xlj-yanweb-781",
+                "title": "ReadCube",
+                "level": 4,
+                "url": "https://about.readcube.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ReadCube是Digital Science旗下的AI文献管理与系统综述平台，提供全文检索、共享文献库、PDF批注、AI问答溯源与SmartCite引文插入。"
+              },
+              {
+                "id": "xlj-yanweb-942",
+                "title": "CSL Editor",
+                "level": 4,
+                "url": "https://editor.citationstyles.org/about/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CSL Editor 是面向科研人员的开源在线引文样式编辑工具，可按名称或示例检索 Citation Style Language 样式，通过可视化界面与 XML 代码修改文内引用和参考文献格式。"
               }
             ],
             "items": [],
-            "desc": "分类「文献管理与阅读」：归在「文献与学术资源」下，汇集文献管理与阅读工具，共 19 个链接。"
+            "desc": "分类「文献管理与阅读」：归在「文献与学术资源」下，汇集文献管理与阅读工具，共 25 个链接。"
+          },
+          {
+            "id": "xlj-yanweb-cat-medbio",
+            "title": "医学与生物信息",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "xlj-yanweb-696",
+                "title": "McGraw Hill Medical Access",
+                "level": 4,
+                "url": "https://access.mhmedical.com/umbrella-main.aspx",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "McGraw Hill Medical Access 是麦格劳-希尔旗下的在线医学学习平台总入口，整合教科书、视频、病例与复习题，覆盖临床各科与药学、护理、康复等方向，支持机构订阅与个人购买。"
+              },
+              {
+                "id": "xlj-yanweb-697",
+                "title": "American Physiological Society",
+                "level": 4,
+                "url": "https://journals.physiology.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "American Physiological Society Publications 是美国生理学会的期刊出版门户，汇集 16 种同行评审期刊，覆盖从细胞分子到器官系统的生理学各分支。"
+              },
+              {
+                "id": "xlj-yanweb-698",
+                "title": "American Society for Microbiology",
+                "level": 4,
+                "url": "https://journals.asm.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ASM Journals 是美国微生物学会的期刊出版平台，汇集 17 种同行评审期刊，覆盖基础、应用与临床微生物学，提供多家开放获取刊物与 S2O 计划，支持投稿、转移与审稿。"
+              },
+              {
+                "id": "xlj-yanweb-699",
+                "title": "Bentham Science Publishers",
+                "level": 4,
+                "url": "https://www.eurekaselect.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Eurekaselect 是 Bentham Science Publishers 的在线出版门户与内容商城，汇集 130 余种科技医学期刊和 1000 多种电子书。"
+              },
+              {
+                "id": "xlj-yanweb-700",
+                "title": "ClinicalKey",
+                "level": 4,
+                "url": "https://www.clinicalkey.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ClinicalKey 是爱思唯尔旗下的临床决策支持平台，整合临床概览、药物专论、最新指南、电子书期刊与操作视频，提供智能检索、EHR 集成和 AI 辅助，面向医师、护士、药师与医学生。"
+              },
+              {
+                "id": "xlj-yanweb-701",
+                "title": "Cochrane Library",
+                "level": 4,
+                "url": "https://www.cochranelibrary.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Cochrane Library 是国际循证医学合作组织的高质量健康证据数据库，核心收录 Cochrane 系统评价、随机对照试验注册库与临床问答，提供标准检索、PICO 高级检索与搜索管理器。"
+              },
+              {
+                "id": "xlj-yanweb-702",
+                "title": "Karger Publishers",
+                "level": 4,
+                "url": "https://karger.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Karger Publishers 是 1890 年创立于瑞士巴塞尔的健康科学出版社，现为牛津大学出版社旗下机构，出版近 100 种同行评审医学期刊与 9000 多种图书。"
+              },
+              {
+                "id": "xlj-yanweb-703",
+                "title": "Repbase",
+                "level": 4,
+                "url": "https://www.girinst.org/repbase/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Repbase 是遗传信息研究所（GIRI）建立的真核生物重复 DNA 元件数据库，收录重复序列原型与共有序列，作为 RepeatMasker、CENSOR 等工具的参考库用于基因组屏蔽与注释。"
+              },
+              {
+                "id": "xlj-yanweb-811",
+                "title": "NCBI",
+                "level": 4,
+                "url": "https://www.ncbi.nlm.nih.gov/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "NCBI 是美国国家生物技术信息中心运营的生物医学数据库平台，提供 PubMed 文献检索、GenBank 序列查询、PMC 全文与 BLAST 序列比对，支持跨库检索和数据下载。"
+              },
+              {
+                "id": "xlj-yanweb-812",
+                "title": "UniProt",
+                "level": 4,
+                "url": "https://www.uniprot.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "UniProt 是免费开放的蛋白质序列与功能注释数据库，核心库 UniProtKB 分为人工审编的 Swiss-Prot 与自动注释的 TrEMBL。"
+              },
+              {
+                "id": "xlj-yanweb-813",
+                "title": "RCSB PDB",
+                "level": 4,
+                "url": "https://www.rcsb.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "RCSB PDB 是蛋白质数据银行的美国数据中心，收录蛋白质、DNA 和 RNA 的实验解析三维结构与计算预测模型。"
+              },
+              {
+                "id": "xlj-yanweb-814",
+                "title": "Ensembl",
+                "level": 4,
+                "url": "https://www.ensembl.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Ensembl 是面向基因组学研究的基因组注释与浏览平台，由 EMBL-EBI 与 Wellcome Sanger 研究所联合维护。"
+              },
+              {
+                "id": "xlj-yanweb-815",
+                "title": "UCSC Genome Browser",
+                "level": 4,
+                "url": "https://www.genome.ucsc.edu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "UCSC Genome Browser 是加州大学圣克鲁兹分校基因组研究所维护的基因组浏览器与可视化平台。"
+              },
+              {
+                "id": "xlj-yanweb-816",
+                "title": "NCBI BLAST",
+                "level": 4,
+                "url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "BLAST 是 NCBI 提供的序列相似性搜索工具，通过比对核酸或蛋白序列与数据库序列并计算统计显著性，识别同源片段与物种来源。"
+              },
+              {
+                "id": "xlj-yanweb-817",
+                "title": "KEGG",
+                "level": 4,
+                "url": "https://www.kegg.jp/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "KEGG 是京都大学 Kanehisa 实验室维护的生物系统数据库资源，以人工绘制的 PATHWAY 通路图和 KO 直系同源系统为核心，整合基因、化合物、反应、疾病与药物信息。"
+              },
+              {
+                "id": "xlj-yanweb-818",
+                "title": "Gene Ontology",
+                "level": 4,
+                "url": "https://geneontology.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Gene Ontology 是基因本体联盟维护的结构化生物知识库，用标准化术语从分子功能、生物过程和细胞组分三个方面描述基因产物，提供 GO 注释、富集分析与本体下载。"
+              },
+              {
+                "id": "xlj-yanweb-819",
+                "title": "STRING",
+                "level": 4,
+                "url": "https://cn.string-db.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "STRING 是收集已知与预测蛋白质相互作用的数据库，整合实验、数据库注释、文本挖掘、共表达和基因组上下文等证据，用 0 到 1 的置信度评分描述物理结合与功能关联。"
+              },
+              {
+                "id": "xlj-yanweb-820",
+                "title": "DrugBank",
+                "level": 4,
+                "url": "https://go.drugbank.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "DrugBank 是整合药物与靶点信息的生物医学数据库，收录小分子、生物制品及实验性药物的化学结构、作用机制、适应证、药代动力学和相互作用，并提供靶点、酶、转运体与载体关联。"
+              },
+              {
+                "id": "xlj-yanweb-821",
+                "title": "GeneCards",
+                "level": 4,
+                "url": "https://www.genecards.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "GeneCards 是整合人类基因信息的综合数据库，自动汇集数百个数据源，在单条基因卡片中呈现别名与标识符、基因组定位、功能注释、表达调控、疾病关联和药物线索。"
+              },
+              {
+                "id": "xlj-yanweb-822",
+                "title": "EMBL-EBI",
+                "level": 4,
+                "url": "https://www.ebi.ac.uk/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "EMBL-EBI 是欧洲分子生物学实验室下属的生物信息学研究所，提供免费开放的分子生物学数据资源与分析工具，涵盖基因组、蛋白质、结构、化学、表达与文献。"
+              },
+              {
+                "id": "xlj-yanweb-823",
+                "title": "NCBI GEO",
+                "level": 4,
+                "url": "https://www.ncbi.nlm.nih.gov/geo/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "GEO 是 NCBI 维护的公共功能基因组数据仓库，收录微阵列、RNA-seq 等高通量表达数据，按 Platform、Sample、Series 和 DataSet 组织。"
+              },
+              {
+                "id": "xlj-yanweb-824",
+                "title": "TCGA",
+                "level": 4,
+                "url": "https://www.tcga.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "TCGA 是 NCI 与 NHGRI 联合发起的癌症基因组计划，对 33 种癌症的上万例肿瘤与配对正常样本进行分子表征，产出基因组、表观组、转录组和蛋白组数据。"
+              },
+              {
+                "id": "xlj-yanweb-825",
+                "title": "Reactome",
+                "level": 4,
+                "url": "https://reactome.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Reactome 是开源、人工审编并同行评议的生物通路数据库，以反应为核心组织信号转导、代谢、转录调控、凋亡与疾病等通路，提供通路浏览、基因列表过代表分析与表达数据叠加。"
+              },
+              {
+                "id": "xlj-yanweb-826",
+                "title": "DisGeNET",
+                "level": 4,
+                "url": "https://disgenet.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "DisGeNET 是疾病基因组学情报平台，整合数据库、生物样本库、临床试验与文献文本挖掘证据，构建基因—变异—疾病—药物关联知识图谱，并提供可追溯的评分体系。"
+              },
+              {
+                "id": "xlj-yanweb-833",
+                "title": "Genomic Data Commons",
+                "level": 4,
+                "url": "https://portal.gdc.cancer.gov/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "GDC 数据门户是美国国家癌症研究所运营的癌症基因组数据仓储与分析平台，整合 TCGA、CPTAC、HCMI 等研究的协调化临床与组学数据，提供队列构建、突变与生存可视化及批量下载。"
+              },
+              {
+                "id": "xlj-yanweb-834",
+                "title": "Human Protein Atlas",
+                "level": 4,
+                "url": "https://www.proteinatlas.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "人类蛋白质组图谱（Human Protein Atlas）是开放获取的蛋白质组学知识资源，整合抗体成像、质谱与转录组数据，展示蛋白在组织、细胞、血液和癌症中的表达与定位。"
+              },
+              {
+                "id": "xlj-yanweb-835",
+                "title": "cBioPortal",
+                "level": 4,
+                "url": "https://www.cbioportal.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "cBioPortal 是面向癌症研究的基因组学可视化分析平台，由纪念斯隆—凯特琳癌症中心等机构开发，整合 TCGA 等研究的突变、拷贝数与表达数据。"
+              },
+              {
+                "id": "xlj-yanweb-836",
+                "title": "GEPIA 2",
+                "level": 4,
+                "url": "http://gepia2.cancer-pku.cn/#index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "GEPIA2 是北京大学张泽民团队开发的癌症基因表达在线分析平台，基于 TCGA 与 GTEx 的肿瘤和正常样本 RNA 测序数据，提供差异表达、生存分析、相关性分析与降维等功能。"
+              },
+              {
+                "id": "xlj-yanweb-837",
+                "title": "TIMER3",
+                "level": 4,
+                "url": "https://compbio.cn/timer3/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "TIMER3 是四川大学李太文团队开发的肿瘤免疫浸润分析平台，基于 TCGA 数据整合多种免疫去卷积算法，提供免疫浸润与基因表达、突变、拷贝数及预后的关联分析，并支持免疫治疗响应预测。"
+              },
+              {
+                "id": "xlj-yanweb-838",
+                "title": "UALCAN",
+                "level": 4,
+                "url": "https://ualcan.path.uab.edu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "UALCAN 是阿拉巴马大学伯明翰分校开发的癌症组学在线分析平台，基于 TCGA、CPTAC、MET500 等数据，提供基因表达、启动子甲基化、生存分析与泛癌比较。"
+              },
+              {
+                "id": "xlj-yanweb-839",
+                "title": "Metascape",
+                "level": 4,
+                "url": "https://metascape.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Metascape 是面向实验生物学家的基因列表功能注释与组学分析平台，整合四十余个知识库，提供 GO/KEGG 富集、蛋白互作网络、基因注释与多列表比较分析。"
+              },
+              {
+                "id": "xlj-yanweb-840",
+                "title": "SWISS-MODEL",
+                "level": 4,
+                "url": "https://swissmodel.expasy.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "SWISS-MODEL 是完全自动化的蛋白质结构同源建模服务器，通过 ExPASy 平台提供模板搜索、序列比对、模型构建与质量评估全流程。"
+              }
+            ],
+            "items": [],
+            "desc": "汇集医学文献数据库、生物医学资源与生物信息数据库。"
+          },
+          {
+            "id": "xlj-yanweb-cat-library",
+            "title": "图书馆",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "xlj-yanweb-632",
+                "title": "化学工业出版社电子图书馆",
+                "level": 4,
+                "url": "https://www.cipread.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "化学工业出版社电子图书馆系统是化工社打造的正版数字内容投送平台，整合2万余种电子书及标准、工具书、期刊资源，覆盖化工材料等学科，支持多维检索与AI伴读，按机构IP授权使用。"
+              },
+              {
+                "id": "xlj-yanweb-841",
+                "title": "中国建筑数字图书馆",
+                "level": 4,
+                "url": "https://dlib.cabplink.com/indexs",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国建筑数字图书馆是中国建筑出版传媒有限公司打造的建筑工程领域数字资源平台，收录建工社出版的电子图书及视频、课程、案例、图库等资源，提供分类浏览、高级检索与在线阅读，面向建筑院校师生与行业技术人员。"
+              },
+              {
+                "id": "xlj-yanweb-842",
+                "title": "工程科技数字图书馆",
+                "level": 4,
+                "url": "https://ebooks.cmpbook.com/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "工程科技数字图书馆是机械工业出版社开发运营的工程科技领域数字阅读与知识服务平台，汇集电子图书、期刊、数字手册、年鉴、工业视频与机电百科等资源，提供全站检索与在线阅读，支持 PC 与移动端使用。"
+              },
+              {
+                "id": "xlj-yanweb-843",
+                "title": "库客数字音乐图书馆",
+                "level": 4,
+                "url": "https://www.kuke.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "库客数字音乐图书馆是库客音乐运营的正版非流行音乐数字平台，汇集古典、世界音乐与爵士音频，以及音乐会、歌剧视频和有声读物，提供分类浏览与在线订阅阅读，面向高校、公共图书馆等机构用户和音乐爱好者。"
+              },
+              {
+                "id": "xlj-yanweb-870",
+                "title": "美国国会图书馆",
+                "level": 4,
+                "url": "https://www.loc.gov/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "美国国会图书馆（LOC）是全球规模最大的图书馆之一，兼具国会研究与版权登记职能，提供馆藏检索、公共领域影像下载、JSON API 和数字学术资源，服务科研人员、师生、创作者与开发者。"
+              },
+              {
+                "id": "xlj-yanweb-871",
+                "title": "纽约公共图书馆",
+                "level": 4,
+                "url": "https://www.nypl.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "纽约公共图书馆（NYPL）是美国规模最大的公共图书馆系统之一，提供馆藏目录检索、数字馆藏浏览、电子书借阅与参考咨询服务，面向研究人员、学生、教师和公众，适用于文献查找、历史图像获取和在线学习研究。"
+              },
+              {
+                "id": "xlj-yanweb-872",
+                "title": "哈佛大学图书馆",
+                "level": 4,
+                "url": "https://library.harvard.edu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "哈佛大学图书馆（Harvard Library）是全球规模最大的大学图书馆系统之一，提供 HOLLIS 馆藏检索、数字馆藏浏览、开放获取仓储与研究咨询服务，面向高校师生、研究人员和社会读者。"
+              },
+              {
+                "id": "xlj-yanweb-873",
+                "title": "澳大利亚国家图书馆",
+                "level": 4,
+                "url": "https://www.library.gov.au/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "澳大利亚国家图书馆（NLA）是澳大利亚的国家级图书馆与法定送存机构，提供馆藏目录检索、Trove 数字资源发现、数字化报纸查阅与参考咨询服务，面向研究人员、学生和公众。"
+              },
+              {
+                "id": "xlj-yanweb-874",
+                "title": "日本国立国会图书馆",
+                "level": 4,
+                "url": "https://www.ndl.go.jp/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "日本国立国会图书馆（NDL）是日本的国家图书馆与国会调查机构，依托法定送存制度收藏日本出版物，提供 NDL Search 整合检索、数字馆藏浏览、博士论文与古典籍查阅及网页存档服务。"
+              },
+              {
+                "id": "xlj-yanweb-875",
+                "title": "韩国国立中央图书馆",
+                "level": 4,
+                "url": "https://www.nl.go.kr/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "韩国国立中央图书馆（NLK）是韩国的国家图书馆与法定送存机构，提供馆藏目录检索、数字化资料全文阅览、学位论文与报纸档案查询及联合目录服务，面向研究人员、学生和公众。"
+              },
+              {
+                "id": "xlj-yanweb-876",
+                "title": "大英图书馆",
+                "level": 4,
+                "url": "https://www.bl.uk/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "大英图书馆（British Library）是英国的国家图书馆，也是全球规模最大的学术图书馆之一，提供馆藏目录检索、数字手稿与档案阅览、博士论文查询和开放书目数据服务，面向研究人员、学生与企业用户。"
+              },
+              {
+                "id": "xlj-yanweb-877",
+                "title": "法国国家图书馆",
+                "level": 4,
+                "url": "https://www.bnf.fr/fr",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "法国国家图书馆（BnF）是法国的国家图书馆与法定送存机构，提供馆藏目录检索、Gallica 数字图书馆阅览、开放书目数据与远程参考咨询服务，面向研究人员、师生和公众。"
+              },
+              {
+                "id": "xlj-yanweb-878",
+                "title": "德国国家图书馆",
+                "level": 4,
+                "url": "https://www.dnb.de/DE/Home/home_node.html",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "德国国家图书馆（DNB）是德国的国家图书馆与法定送存机构，提供馆藏目录检索、数字馆藏阅览、规范数据服务与开放元数据，面向研究人员、师生和图书馆从业者。"
+              },
+              {
+                "id": "xlj-yanweb-879",
+                "title": "俄罗斯国家图书馆",
+                "level": 4,
+                "url": "https://www.rsl.ru/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "俄罗斯国家图书馆（RSL）是俄罗斯的国家级图书馆与法定送存机构，提供电子目录检索、数字图书馆阅览、学位论文查询和虚拟阅览室服务，面向研究人员、师生和公众，适用于学术调研、文献获取与俄文史料查证。"
+              },
+              {
+                "id": "xlj-yanweb-880",
+                "title": "博德利图书馆",
+                "level": 4,
+                "url": "https://www.bodleian.ox.ac.uk/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "博德利图书馆（Bodleian Libraries）是牛津大学的图书馆系统与法定送存图书馆，提供 SOLO 馆藏检索、数字特藏阅览、开放获取论文库和远程资源访问服务，面向师生、研究人员与社会读者。"
+              },
+              {
+                "id": "xlj-yanweb-881",
+                "title": "耶鲁大学图书馆",
+                "level": 4,
+                "url": "https://library.yale.edu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "耶鲁大学图书馆（Yale Library）是美国规模最大的大学图书馆系统之一，提供馆藏目录检索、数字特藏阅览、研究支持服务和电子资源访问，面向师生、研究人员与访问学者。"
+              },
+              {
+                "id": "xlj-yanweb-882",
+                "title": "斯坦福大学图书馆",
+                "level": 4,
+                "url": "https://library.stanford.edu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "斯坦福大学图书馆（Stanford University Libraries）是美国重要的研究型大学图书馆系统。"
+              },
+              {
+                "id": "xlj-yanweb-883",
+                "title": "麻省理工学院图书馆",
+                "level": 4,
+                "url": "https://libraries.mit.edu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "麻省理工学院图书馆（MIT Libraries）是美国知名的研究型大学图书馆系统，提供统一检索、DSpace 开放获取仓储、学位论文全文与数据管理服务，面向师生、研究人员和社会公众。"
+              },
+              {
+                "id": "xlj-yanweb-884",
+                "title": "多伦多大学图书馆",
+                "level": 4,
+                "url": "https://library.utoronto.ca/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "多伦多大学图书馆（UTL）是加拿大规模最大的学术图书馆系统，提供统一目录检索、学科数据库与研究指南、Scholars Portal 开放电子书和特藏数字资源，面向师生、研究人员与访问学者。"
+              },
+              {
+                "id": "xlj-yanweb-885",
+                "title": "剑桥大学图书馆",
+                "level": 4,
+                "url": "https://www.libraries.cam.ac.uk/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "剑桥大学图书馆（Cambridge University Libraries）是英国剑桥大学的图书馆与档案馆系统。"
+              },
+              {
+                "id": "xlj-yanweb-886",
+                "title": "苏黎世联邦理工学院图书馆",
+                "level": 4,
+                "url": "https://library.ethz.ch/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "苏黎世联邦理工学院图书馆（ETH Library）是瑞士知名的研究型大学图书馆。"
+              },
+              {
+                "id": "xlj-yanweb-887",
+                "title": "索邦大学文学院图书馆",
+                "level": 4,
+                "url": "https://lettres.sorbonne-universite.fr/bibliotheques",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "索邦大学文学院图书馆是法国索邦大学文学与人文领域的图书馆网络，由 18 所主题分馆组成，提供 Primo 联合目录检索、电子书与数据库访问及特藏阅览，面向师生与研究人员。"
+              },
+              {
+                "id": "xlj-yanweb-888",
+                "title": "东京大学附属图书馆",
+                "level": 4,
+                "url": "https://www.lib.u-tokyo.ac.jp/ja",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "东京大学附属图书馆是日本规模最大的大学图书馆系统之一，提供 TREE 资源检索、OPAC 目录、数字档案门户与亚洲研究数字馆藏，面向师生、研究人员与社会读者。"
+              },
+              {
+                "id": "xlj-yanweb-889",
+                "title": "京都大学图书馆",
+                "level": 4,
+                "url": "https://www.kulib.kyoto-u.ac.jp/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "京都大学图书馆机构（KULIB）是日本规模领先的大学图书馆系统，提供 KULINE 目录检索、贵重视资料数字档案、KURENAI 研究仓储与电子资源访问，面向师生、研究人员与社会读者。"
+              },
+              {
+                "id": "xlj-yanweb-890",
+                "title": "新加坡国立大学图书馆",
+                "level": 4,
+                "url": "https://nus.edu.sg/nuslibraries",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "新加坡国立大学图书馆（NUS Libraries）是新加坡历史最悠久的大学图书馆系统，提供馆藏目录检索、Digital Gems 东南亚特藏、ScholarBank 机构仓储与电子资源访问。"
+              },
+              {
+                "id": "xlj-yanweb-891",
+                "title": "悉尼大学图书馆",
+                "level": 4,
+                "url": "https://www.library.sydney.edu.au/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "悉尼大学图书馆（University of Sydney Library）是南半球规模领先的大学图书馆系统。"
+              },
+              {
+                "id": "xlj-yanweb-892",
+                "title": "墨尔本大学图书馆",
+                "level": 4,
+                "url": "https://library.unimelb.edu.au/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "墨尔本大学图书馆（University of Melbourne Library）是澳大利亚规模领先的大学图书馆系统。"
+              },
+              {
+                "id": "xlj-yanweb-607",
+                "title": "浙江省图书馆",
+                "level": 4,
+                "url": "https://www.zjlib.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "浙江图书馆是浙江省省级公共图书馆，提供馆藏检索、数字资源远程访问、文献传递与信阅网借等服务，整合电子图书、期刊、地方文献与自建专题库，适用于全省读者的阅读与文献获取。"
+              },
+              {
+                "id": "xlj-yanweb-608",
+                "title": "四川省图书馆",
+                "level": 4,
+                "url": "https://www.sclib.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "四川省图书馆是省级公共图书馆，建有全省数字资源共享平台，整合川话、民国文献、地方与古籍等自建资源及期刊论文音视频资源，提供统一检索、云借阅与AI咨询，适用于阅读与学术研究。"
+              },
+              {
+                "id": "xlj-yanweb-609",
+                "title": "广西壮族自治区图书馆",
+                "level": 4,
+                "url": "https://www.gxlib.org.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "广西壮族自治区图书馆是省级公共图书馆，数字资源规模居全区前列，购置知网、万方、维普等数据库并免费开放，提供统一检索、馆外远程访问与文献传递，适用于阅读研究与地方文献查找。"
+              },
+              {
+                "id": "xlj-yanweb-610",
+                "title": "中山纪念图书馆",
+                "level": 4,
+                "url": "https://www.zslib.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中山纪念图书馆是中山市公共图书馆总分馆中心馆，建有e启阅数字资源平台与统一检索系统，提供通借通还、网借快递、电子阅览与智能客服，香山与孙中山文献特色鲜明，适用于市民阅读研究。"
+              },
+              {
+                "id": "xlj-yanweb-611",
+                "title": "福建省图书馆",
+                "level": 4,
+                "url": "https://www.fjlib.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "福建省图书馆是省级公共图书馆，拥有百余个数据库，涵盖中外文图书期刊、古籍与地方文化资源，提供八闽书房、闽图大学堂与AI搜问译服务，支持多终端访问，适用于阅读与文化学习。"
+              },
+              {
+                "id": "xlj-yanweb-612",
+                "title": "江西省图书馆",
+                "level": 4,
+                "url": "https://www.jxlibrary.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "江西省图书馆是省级公共图书馆，建有全省公共图书馆数字资源共享平台，整合电子书刊、科研论文、方志古籍与职业教育等资源，支持电子社保卡认证访问，适用于全民阅读与科研备考。"
+              },
+              {
+                "id": "xlj-yanweb-613",
+                "title": "重庆市图书馆",
+                "level": 4,
+                "url": "https://www.cqlib.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "重庆图书馆是重庆市市级公共图书馆，前身可追溯至国立罗斯福图书馆，馆藏民国文献、古籍与联合国资料，提供统一检索、成渝数字资源共享、云上重图与智慧借阅，适用于研究与阅读。"
+              },
+              {
+                "id": "xlj-yanweb-615",
+                "title": "湖北省图书馆",
+                "level": 4,
+                "url": "https://www.library.hb.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "湖北省图书馆是省级公共图书馆，提供百余种数据库的馆外远程访问，涵盖学术期刊、电子书、古籍方志与少儿资源，并开展e海悦读资源推介，适用于科研、自学与全民阅读。"
+              },
+              {
+                "id": "xlj-yanweb-844",
+                "title": "首都图书馆",
+                "level": 4,
+                "url": "https://www.clcn.net.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "首都图书馆是面向社会公众提供公共文化服务的省级公共图书馆官网，采用一馆三址服务模式，提供数字资源导航、电子书与期刊推荐、活动资讯、办证借阅指南和智能参考咨询，服务北京地区读者与研究人员。"
+              },
+              {
+                "id": "xlj-yanweb-845",
+                "title": "天津市图书馆",
+                "level": 4,
+                "url": "https://www.tjl.tj.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "天津图书馆是面向公众提供公共文化服务的省级公共图书馆官网，提供阅览一码通远程数字资源、阅听移动端阅读、电子图书期刊数据库、活动资讯与读者服务指南，服务天津市民和科研人员。"
+              },
+              {
+                "id": "xlj-yanweb-846",
+                "title": "河北省图书馆",
+                "level": 4,
+                "url": "https://www.helib.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "河北省图书馆是河北省唯一的省级综合性研究型公共图书馆官网，提供数字资源远程访问、移动图书馆、电子书刊与音视频数据库、冀图讲坛活动资讯及读者服务，服务河北市民、学生与研究人员。"
+              },
+              {
+                "id": "xlj-yanweb-847",
+                "title": "山西图书馆",
+                "level": 4,
+                "url": "https://lib.sx.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "山西省图书馆是山西省省级公共图书馆官网，同时承载山西省公共图书馆云，提供电子图书、期刊、专利标准与自建山西地方文献数据库，支持数字资源统一检索、读者证远程访问与三晋约书服务，服务山西公众与研究人员。"
+              },
+              {
+                "id": "xlj-yanweb-848",
+                "title": "内蒙古自治区图书馆",
+                "level": 4,
+                "url": "https://www.nmglib.com/#/home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "内蒙古自治区图书馆是内蒙古省级公共图书馆官网，提供数字资源统一检索、电子图书期刊、有声读物及蒙古族与草原文化等自建专题库，支持读者证远程访问和微信端阅读，服务内蒙古公众与研究人员。"
+              },
+              {
+                "id": "xlj-yanweb-849",
+                "title": "辽宁省图书馆",
+                "level": 4,
+                "url": "https://www.lnlib.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "辽宁省图书馆是辽宁省省级公共图书馆官网，同时挂辽宁省古籍保护中心，提供数字资源统一检索、馆外访问系统、学术数据库与自建满族碑石等特色资源，发布辽图讲坛与读者活动，服务辽宁公众与研究人员。"
+              },
+              {
+                "id": "xlj-yanweb-850",
+                "title": "吉林省图书馆",
+                "level": 4,
+                "url": "https://www.jilinlib.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "吉林省图书馆是吉林省省级公共图书馆官网，提供古籍数字资源库、民国文献、缩微文献、日文文献与自建外购数据库检索，以及\"吉阅万家\"惠民数字阅读和读者证远程授权访问。"
+              },
+              {
+                "id": "xlj-yanweb-851",
+                "title": "黑龙江省图书馆",
+                "level": 4,
+                "url": "http://www.hljlib.org.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "黑龙江省图书馆是黑龙江省省级公共图书馆官网，提供电子期刊、电子图书、学位论文、古籍与自建数据库等数字资源，并设馆藏数字资源统一揭示平台、参考咨询联盟文献传递和龙江讲坛等栏目。"
+              },
+              {
+                "id": "xlj-yanweb-852",
+                "title": "上海市图书馆",
+                "level": 4,
+                "url": "https://www.library.sh.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "上海图书馆（上海科学技术情报研究所）是研究型公共图书馆与综合性情报研究中心，以古籍善本、家谱方志、专利标准为特色，提供电子资源远程服务、科技查新、专利分析与上图讲座，服务公众、科研人员与决策部门。"
+              },
+              {
+                "id": "xlj-yanweb-853",
+                "title": "南京市图书馆",
+                "level": 4,
+                "url": "https://www.jslib.org.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "南京市图书馆是江苏省省级公共图书馆官网，整合电子图书、期刊、古籍民国文献与江苏地方特色数据库，提供古籍数字资源集成平台、联合参考咨询、文献传递与南图讲座。"
+              },
+              {
+                "id": "xlj-yanweb-854",
+                "title": "安徽省图书馆",
+                "level": 4,
+                "url": "https://www.lib.ah.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "安徽省图书馆是安徽省省级公共图书馆官网，整合中国知网、维普、读秀等数字文献库与安徽戏曲、家谱文献等自建特色资源，提供书目检索、网上借书、座位预约、远程访问与在线办证。"
+              },
+              {
+                "id": "xlj-yanweb-855",
+                "title": "山东省图书馆",
+                "level": 4,
+                "url": "http://www.sdlib.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "山东省图书馆是山东省省级公共图书馆官网，整合知网、万方、维普等专题数据库与电子书刊、多媒体资源，提供古籍数字资源平台、山东智慧图书馆云、联合参考咨询和大众讲坛。"
+              },
+              {
+                "id": "xlj-yanweb-856",
+                "title": "河南省图书馆",
+                "level": 4,
+                "url": "https://www.henanlib.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "河南省图书馆是河南省省级公共图书馆官网，整合知网、万方、读秀等数据库与听书、视频、少儿资源，提供特色专题库、书目检索、豫图讲堂与全民阅读活动。"
+              },
+              {
+                "id": "xlj-yanweb-857",
+                "title": "湖南省图书馆",
+                "level": 4,
+                "url": "https://www.library.hn.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "湖南图书馆是湖南省省级综合性公共图书馆官网，提供湘图发现系统、数字阅读平台、电子书刊数据库与湖南非遗、地方文献等特色资源，并设豫图式讲堂讲座与全民阅读活动。"
+              },
+              {
+                "id": "xlj-yanweb-858",
+                "title": "广东省立中山图书馆",
+                "level": 4,
+                "url": "https://www.zslib.com.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "广东省立中山图书馆是广东省省级公共图书馆官网，整合 CNKI、超星发现、博看期刊等数据库与缩微文献、民国报刊、华侨报刊、古籍等特色资源，提供馆外访问、文献传递与湾区联合服务。"
+              },
+              {
+                "id": "xlj-yanweb-859",
+                "title": "海南省图书馆",
+                "level": 4,
+                "url": "https://www.hilib.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "海南省图书馆是省政府投资兴建的省级公共图书馆官网，提供知网等数据库远程访问、电子书刊、有声读物与海南地方文献资源，并设线上退证、读者活动与智能咨询等服务。"
+              },
+              {
+                "id": "xlj-yanweb-860",
+                "title": "贵州省图书馆",
+                "level": 4,
+                "url": "https://www.gzlib.com.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "贵州省图书馆是贵州省省级公共图书馆官网，提供知网、万方等数据库远程访问、电子图书有声书与贵州府县志、古籍联合目录等特色资源，并支持全省 IP 免登录使用、黔图有约网上借书与云上贵图数字阅读。"
+              },
+              {
+                "id": "xlj-yanweb-861",
+                "title": "云南省图书馆",
+                "level": 4,
+                "url": "https://www.ynlib.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "云南省图书馆是云南省省级公共图书馆官网，整合知网、维普、龙源等数据库与云南地方文献、古籍、西南联大专题等特色资源，通过电子资源统一服务平台提供一次登录访问数十个数据库。"
+              },
+              {
+                "id": "xlj-yanweb-862",
+                "title": "陕西省图书馆",
+                "level": 4,
+                "url": "https://www.sxlib.org.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "陕西省图书馆是陕西省省级公共图书馆官网，整合知网、万方、大为专利等数据库与陕甘宁边区红色记忆、陕西文献集成、国脉秦岭等自建特色资源，提供统一资源访问平台、参考咨询、陕图讲坛与线上办证。"
+              },
+              {
+                "id": "xlj-yanweb-863",
+                "title": "甘肃省图书馆",
+                "level": 4,
+                "url": "https://www.gslib.com.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "甘肃省图书馆是甘肃省省级公共图书馆官网，整合知网、维普、读秀等数据库与西北地方文献、文溯阁四库全书、牦牛专题等自建资源，提供数字资源统一管理平台、云端图书馆活动与线上办证。"
+              },
+              {
+                "id": "xlj-yanweb-864",
+                "title": "青海省图书馆",
+                "level": 4,
+                "url": "http://qhslib.org.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "青海省图书馆是青海省级公共图书馆官网，提供数字资源统一检索与馆外访问，整合知网、读秀、书香中国及青海地方文献等数据库，覆盖图书期刊、学术论文、有声读物与少儿考试资源。"
+              },
+              {
+                "id": "xlj-yanweb-865",
+                "title": "宁夏回族自治区图书馆",
+                "level": 4,
+                "url": "https://www.nxlib.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "宁夏图书馆是宁夏回族自治区省级公共图书馆官网，提供馆藏查询、发现检索与塞上阅享数字资源服务，整合知网、汇雅电子书及古籍、岩画、宁夏地方文献等资源。"
+              },
+              {
+                "id": "xlj-yanweb-866",
+                "title": "新疆维吾尔自治区图书馆",
+                "level": 4,
+                "url": "https://www.xjlib.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "新疆图书馆是新疆维吾尔自治区省级公共图书馆官网，又称新疆数字图书馆，提供数字资源云阅读服务，整合知网、读秀、超星、少儿绘本与有声听书等资源，覆盖学术研究、图书期刊、少儿与音视频。"
+              },
+              {
+                "id": "xlj-yanweb-867",
+                "title": "香港公共图书馆",
+                "level": 4,
+                "url": "https://www.hkpl.gov.hk/tc/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "香港公共图书馆是中国香港康乐及文化事务署运营的公共图书馆系统官网，提供线上检索预约续借、电子书与电子数据库、数码馆藏及自助图书站服务。"
+              },
+              {
+                "id": "xlj-yanweb-868",
+                "title": "澳门公共图书馆",
+                "level": 4,
+                "url": "https://www.library.gov.mo/zh-hant/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "澳门公共图书馆是中国澳门文化局运营的公共图书馆系统官网，提供 reader 账号登录的电子资源、古籍与澳门资料数字化馆藏、线上展览及\"我家图书馆\"移动应用。"
+              },
+              {
+                "id": "xlj-yanweb-869",
+                "title": "台湾图书馆",
+                "level": 4,
+                "url": "https://www.ncl.edu.tw/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "台湾图书馆是位于中国台湾地区台北市的公共图书馆与法定送存机构，提供馆藏资源探索、博硕士论文查询、期刊文献检索与电子资源访问等服务，面向科研人员、师生与社会公众。"
+              },
+              {
+                "id": "xlj-yanweb-944",
+                "title": "江苏省高等学校数字图书馆",
+                "level": 4,
+                "url": "https://jalis.nju.edu.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "江苏省高等学校数字图书馆（JALIS）是面向江苏高校师生的省级文献保障与资源共享平台，由南京大学图书馆管理中心统筹，整合 CALIS 联合目录、JALIS 特色库与长三角资源。"
+              }
+            ],
+            "items": [],
+            "desc": "汇集国内外国家图书馆、公共图书馆、专业图书馆及省市图书馆入口。"
           }
         ],
         "items": [],
-        "desc": "一级分类「文献与学术资源」：相关网站与资料合集，共收录约 303 个链接。"
+        "desc": "一级分类「文献与学术资源」：相关网站与资料合集，共收录约 503 个链接。"
       },
       {
         "id": "xlj-1440",
@@ -8170,10 +10994,70 @@
                 "children": [],
                 "items": [],
                 "desc": "Submissions | Periodica P：论文写作与润色工具，来源网站 www.pp.bme.hu。"
+              },
+              {
+                "id": "xlj-yanweb-323",
+                "title": "茅茅虫论文写作",
+                "level": 4,
+                "url": "https://www.mmc.cc",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "茅茅虫是面向学生与科研人员的AI论文写作平台，提供智能选题、大纲生成、文献综述、初稿撰写与查重降重等功能，适用于学位论文和期刊论文的开题准备、正文起草与答辩材料整理场景。"
+              },
+              {
+                "id": "xlj-yanweb-393",
+                "title": "PaperGeek",
+                "level": 4,
+                "url": "https://www.papergeek.cn",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "PaperGeek是面向高校学生与科研人员的AI论文写作辅助平台，提供免费大纲生成、论文查重、AIGC检测与格式排版等功能，适用于学位论文和期刊论文的初稿起草、定稿自查与答辩准备场景。"
+              },
+              {
+                "id": "xlj-yanweb-345",
+                "title": "笔灵AI论文写作",
+                "level": 4,
+                "url": "https://ibiling.cn/paper",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "笔灵AI论文写作是笔灵AI写作旗下的论文辅助页面，输入文章标题即可生成大纲并逐章修改，配合续写润色、开题报告与答辩PPT等工具，采用模板化中文写作思路，适合学生和职场人快速搭建论文与文稿初稿。"
+              },
+              {
+                "id": "xlj-yanweb-334",
+                "title": "MedPeer天生会写",
+                "level": 4,
+                "url": "https://product.medpeer.cn/product/index/productDetails?page=progendoc",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "面向医学科研写作，MedPeer天生会写是科研写作平台，AI写作和论文写作辅助覆盖论文润色与语言润色。"
+              },
+              {
+                "id": "xlj-yanweb-346",
+                "title": "笔灵AI写作工具库",
+                "level": 4,
+                "url": "https://ibiling.cn/tool",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "笔灵AI写作工具库是笔灵AI写作的AI工具与模板聚合页，提供AI率检测、论文降重与降AI率、小说创作、改写续写及18类写作模板，面向学生、职场人和创作者，适合快速生成大纲、润色稿件与准备汇报材料。"
+              },
+              {
+                "id": "xlj-yanweb-extra3",
+                "title": "毕业季·论文写作专题",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/a/ai-paper/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科研废物导航的毕业季论文写作专题，汇总并比较多种 AI 论文写作工具。"
               }
             ],
             "items": [],
-            "desc": "分类「写作与润色」：归在「论文写作与投稿」下，汇集论文写作与润色工具，共 32 个链接。"
+            "desc": "分类「写作与润色」：归在「论文写作与投稿」下，汇集论文写作与润色工具，共 38 个链接。"
           },
           {
             "id": "xlj-1474",
@@ -8261,10 +11145,110 @@
                 "children": [],
                 "items": [],
                 "desc": "PaperFake AI写论文：欢迎访问【PaperFake写论文】，国内领先的AI论文写作助手。我们提供专业的ai论文写作助手，各类论文写作服务，包括毕业论文、课程论文和计算机毕业论文等…"
+              },
+              {
+                "id": "xlj-yanweb-452",
+                "title": "PaperIdea",
+                "level": 4,
+                "url": "https://mo.paperidea.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "PaperIdea是中文学术写作场景的论文辅助平台，提供AI降重、AIGC检测、在线排版与论文Agent等功能，支持术语锁定和每日免费额度，适用于毕业论文的定稿修改、格式套用与写作流程辅助。"
+              },
+              {
+                "id": "xlj-yanweb-318",
+                "title": "早降重",
+                "level": 4,
+                "url": "https://yanweb.paper880.com/zjchong/index.html",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Paper880智能降重是论文检测系统提供的文稿降重服务，支持上传检测报告或原文进行定向改写，覆盖中文段落替换与报告降重场景，适用于毕业论文初稿的重复内容处理和提交前自查。"
+              },
+              {
+                "id": "xlj-yanweb-796",
+                "title": "比话降AI",
+                "level": 4,
+                "url": "https://www.bihuapass.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "比话降AI是面向论文的AIGC痕迹去除工具，通过自研Pallas引擎重构句式与段落节奏，帮助降低知网AIGC检测率并适配维普、万方、格子达，支持文档上传与7天内无限修改。"
+              },
+              {
+                "id": "xlj-yanweb-907",
+                "title": "笔灵论文AI率检测",
+                "level": 4,
+                "url": "https://ibiling.cn/paper-ai-detect",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "笔灵论文AI率是笔灵AI助手旗下的论文AI检测工具，模拟知网、维普、格子达等平台逻辑，提供全文AI率、逐段风险标注与报告下载，支持文档上传与文本粘贴，面向高校学生与论文作者。"
+              },
+              {
+                "id": "xlj-yanweb-616",
+                "title": "朱雀AI检测助手",
+                "level": 4,
+                "url": "https://matrix.tencent.com/ai-detect/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "朱雀AI检测助手是腾讯朱雀实验室推出的免费AI生成内容检测工具，支持文本、图片与视频的多模态识别，可标注可疑段落并给出分析报告，适用于学术诚信与社交媒体内容识别。"
+              },
+              {
+                "id": "xlj-yanweb-617",
+                "title": "知网AIGC检测",
+                "level": 4,
+                "url": "https://cx.cnki.net/#/aigc",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "知网AIGC检测是面向个人用户的学术文本AI特征检测服务，基于知识增强技术从语言模式与语义逻辑两条链路识别，提供可视化报告与AI特征值标注，适用于学位论文与期刊投稿自查。"
+              },
+              {
+                "id": "xlj-yanweb-618",
+                "title": "万方文察",
+                "level": 4,
+                "url": "https://wencha.wanfangdata.com.cn/aigc/#/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "万方文察是万方数据推出的论文智能察验平台，提供文本AIGC检测、相似性检测、图像检测与参考文献风险核查等多维服务，支持一次送检多要素报告，适用于科研诚信综合审查。"
+              },
+              {
+                "id": "xlj-yanweb-619",
+                "title": "AIGC-X",
+                "level": 4,
+                "url": "https://aigcx.people.cn/AIGC-X",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "AIGC-X是传播内容认知全国重点实验室等机构联合推出的AI生成内容检测工具，通过深度语言与视觉建模区分机器与人工创作，支持文本和图像检测，适用于内容风控与学术造假识别。"
+              },
+              {
+                "id": "xlj-yanweb-954",
+                "title": "ImageCheck 图片查重",
+                "level": 4,
+                "url": "https://imagecheck.com.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ImageCheck 是面向科研人员的论文图片查重工具，支持稿件内自查与 PubMed Central 开放获取论文子图比对，识别旋转、镜像、裁剪等复用，并导出 PDF 报告。"
+              },
+              {
+                "id": "xlj-yanweb-412",
+                "title": "万方查重",
+                "level": 4,
+                "url": "https://check.wanfangdata.com.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "万方查重是万方数据推出的文献相似性检测服务，采用句子级软聚类算法与海量学术资源全文比对并提供多版本报告，适用于学位论文、期刊投稿与职称成果检测。"
               }
             ],
             "items": [],
-            "desc": "分类「查重降重与降 AI」：归在「论文写作与投稿」下，汇集论文查重、降重或降 AI 率工具，共 8 个链接。"
+            "desc": "分类「查重降重与降 AI」：归在「论文写作与投稿」下，汇集论文查重、降重或降 AI 率工具，共 18 个链接。"
           },
           {
             "id": "xlj-1483",
@@ -8472,10 +11456,90 @@
                 "children": [],
                 "items": [],
                 "desc": "WordsTalk 论文翻译润色：【首页】WordsTalk翻译助手支持多模型智能翻译、自定义术语表与专业领域、写作场景组合设定，面向论文与专业文档提供可审校、风格统一的英文输出…"
+              },
+              {
+                "id": "xlj-yanweb-783",
+                "title": "沉浸式翻译",
+                "level": 4,
+                "url": "https://www.immersivetranslate.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "沉浸式翻译是AI双语对照翻译工具，提供网页、PDF、视频字幕、EPUB电子书和图片漫画翻译，内置多种AI引擎并支持100多种语言，适合科研人员和学生阅读外文资料、观看外语课程与制作双语读物。"
+              },
+              {
+                "id": "xlj-yanweb-784",
+                "title": "百度翻译",
+                "level": 4,
+                "url": "https://fanyi.baidu.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "百度翻译是百度推出的AI大模型翻译平台，提供文本、文档、图片、音视频转写和网页翻译，并集成AI论文精翻、译后编辑、术语库与AI同传，适合科研人员、学生、企业团队及开发者处理多语言内容。"
+              },
+              {
+                "id": "xlj-yanweb-789",
+                "title": "腾讯交互翻译",
+                "level": 4,
+                "url": "https://transmart.qq.com/zh-CN/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "腾讯交互翻译TranSmart是腾讯AI Lab推出的AI辅助翻译工具，融合交互式机器翻译、翻译记忆与翻译输入法，提供译文片段推荐、整句补全和文件翻译。"
+              },
+              {
+                "id": "xlj-yanweb-790",
+                "title": "阿里翻译",
+                "level": 4,
+                "url": "https://translate.alibaba.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "阿里翻译是阿里巴巴达摩院提供技术支持的机器翻译平台，支持全球214种语言互译，覆盖文本、文档、语音、图像与视频翻译，并提供电商、医疗、金融等垂直引擎和人机协同工具，适合企业出海、跨境电商与开发者集成。"
+              },
+              {
+                "id": "xlj-yanweb-791",
+                "title": "彩云小译",
+                "level": 4,
+                "url": "https://fanyi.caiyunapp.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "彩云小译是彩云科技推出的AI翻译工具，提供文字、文档、图片和图文翻译，支持中日英同声传译、网页双语对照阅读、术语库与译文风格调整，适合科研人员、学生和职场用户阅读外文与跨语言沟通。"
+              },
+              {
+                "id": "xlj-yanweb-792",
+                "title": "海词词典",
+                "level": 4,
+                "url": "https://dict.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "海词词典是中国首个在线词典，提供查词、句海查询、全文翻译、生词本与背单词等功能，覆盖20多个语种和80多个行业词汇，适合学生、职场人士与翻译爱好者查词和学习。"
+              },
+              {
+                "id": "xlj-yanweb-802",
+                "title": "LanguageTool",
+                "level": 4,
+                "url": "https://languagetool.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "LanguageTool是2003年起源于开源项目的多语言AI语法检查与写作助手，支持30多种语言，提供拼写、语法、标点和风格校对及AI改写，可嵌入浏览器与办公软件。"
+              },
+              {
+                "id": "xlj-yanweb-803",
+                "title": "Ludwig",
+                "level": 4,
+                "url": "https://ludwig.guru/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Ludwig是以真实例句为支撑的英文AI写作助手，依托3亿多条来自权威出版物的语料，提供例句检索、搭配对比、翻译、改写、语法校对与PDF问答，适合科研人员、学生和职场人士写出地道自然的英文。"
               }
             ],
             "items": [],
-            "desc": "分类「翻译与语言」：归在「论文写作与投稿」下，汇集翻译与语言工具，共 20 个链接。"
+            "desc": "分类「翻译与语言」：归在「论文写作与投稿」下，汇集翻译与语言工具，共 28 个链接。"
           },
           {
             "id": "xlj-1504",
@@ -8693,10 +11757,160 @@
                 "children": [],
                 "items": [],
                 "desc": "SCI期刊影响因子查询_2025年(2022年度)：影响因子,SCI期刊影响因子,2026影响因子预测,2026影响因子,英文期刊,中文核心期刊,中科院分区查询,科技核心,北大核心,分区查询…"
+              },
+              {
+                "id": "xlj-yanweb-913",
+                "title": "中文核心期刊检索",
+                "level": 4,
+                "url": "https://yanweb.top/cn-journal/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中文核心期刊检索是科研废物导航旗下期刊查询栏目，收录 1.5 万余种中文期刊，标注北大核心、CSSCI、CSCD、科技核心等收录情况，提供 ISSN、主管主办单位、投稿邮箱与期刊简介查询。"
+              },
+              {
+                "id": "xlj-yanweb-375",
+                "title": "科学引文数据库",
+                "level": 4,
+                "url": "https://www.yaxue.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科学引文数据库（SCD）是武书连研发的国内综合性引文数据库，作为《中国大学评价》源期刊库，覆盖全部非保密学科。"
+              },
+              {
+                "id": "xlj-yanweb-376",
+                "title": "中国科学院科技期刊网",
+                "level": 4,
+                "url": "https://www.sciengine.com/publications/pnav",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国科学院科技期刊网是中科院的期刊聚合平台，汇聚全院数百种期刊并集成多个数字化平台，提供检索与投稿入口。"
+              },
+              {
+                "id": "xlj-yanweb-402",
+                "title": "国家科技期刊平台",
+                "level": 4,
+                "url": "https://stjournal.napstic.cn/periodicals/journal/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "国家科技期刊平台是科技部牵头的国家科研论文和科技信息高端交流平台子平台之一，承担国家层面的科技期刊汇聚与服务职能。"
+              },
+              {
+                "id": "xlj-yanweb-377",
+                "title": "北京大学期刊网",
+                "level": 4,
+                "url": "https://ccj.pku.edu.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "北京大学期刊网是北京大学主办期刊的聚合平台，集中呈现北大系列学术期刊并提供检索、阅读与投稿入口。"
+              },
+              {
+                "id": "xlj-yanweb-414",
+                "title": "中国农业期刊集群平台",
+                "level": 4,
+                "url": "https://www.agri-sci.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国农业期刊集群平台是农业领域期刊的集群化平台，汇聚农业与相关学科期刊，提供检索、导航与投稿服务。"
+              },
+              {
+                "id": "xlj-yanweb-403",
+                "title": "Cover Search",
+                "level": 4,
+                "url": "https://covers.springernature.com/search/CoverSearch.html",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Springer Nature Cover Search 是施普林格·自然提供的免费封面检索服务，支持按ISBN、JournalID、卷期编号或SeriesID查找图书、期刊、单期与丛书封面。"
+              },
+              {
+                "id": "xlj-yanweb-640",
+                "title": "中国高校科技期刊信息汇聚平台",
+                "level": 4,
+                "url": "https://jourtrics.hep.com.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国高校科技期刊信息汇聚平台是面向编辑与作者的期刊信息公益平台，集成1538种高校期刊信息与建设案例，提供期刊导航、分级目录、开放获取展示与选刊服务，用于投稿选刊与办刊对标。"
+              },
+              {
+                "id": "xlj-yanweb-657",
+                "title": "中华医药学会期刊集群",
+                "level": 4,
+                "url": "https://www.tcmjc.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中华中医药学会期刊集群是中华中医药学会运营的传统医学期刊平台，收录129种期刊与2.5万余篇全文，提供期刊检索、投稿服务、特色专辑与临床案例库，服务中医药科研人员的文献查阅与投稿选刊。"
+              },
+              {
+                "id": "xlj-yanweb-665",
+                "title": "CALIS外文期刊网",
+                "level": 4,
+                "url": "https://ccc2.calis.edu.cn/ccc/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CALIS外文期刊网是中国高等教育文献保障系统建设的外文期刊综合服务平台，收录14.5万种期刊与上亿篇文献，提供篇名目次检索、期刊浏览、数据库导航与文献传递入口，服务高校师生获取外文期刊论文。"
+              },
+              {
+                "id": "xlj-yanweb-806",
+                "title": "Scopus",
+                "level": 4,
+                "url": "https://www.scopus.com/sources",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Scopus来源出版物是爱思唯尔Scopus数据库的来源检索入口，收录全球期刊、图书丛书、会议论文集与商业出版物。"
+              },
+              {
+                "id": "xlj-yanweb-807",
+                "title": "Beall's List",
+                "level": 4,
+                "url": "https://beallslist.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Beall's List（贝尔名单）是识别潜在掠夺性开放获取出版商与期刊的经典黑名单资源，由图书管理员Jeffrey Beall创建，分为出版商、独立期刊、被劫持期刊等栏目，提供投稿前风险核查参考。"
+              },
+              {
+                "id": "xlj-yanweb-893",
+                "title": "GoingPub",
+                "level": 4,
+                "url": "https://www.goingpub.com/journal/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "GoingPub 是面向科研人员的 SCI 期刊查询与选刊分析工具，提供影响因子、中科院分区、学科领域、自引率与投稿信息查询，并含国家自然科学基金检索，适用于投稿选刊、期刊评估与基金立项查证。"
+              },
+              {
+                "id": "xlj-yanweb-935",
+                "title": "OpenReview",
+                "level": 4,
+                "url": "https://openreview.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "OpenReview 是面向科研人员与会议组织者的开放同行评审平台，提供论文投稿、公开评审与作者答辩、会议流程管理及开放 API，适用于顶会投稿跟踪、评审意见查阅与学术语料研究。"
+              },
+              {
+                "id": "xlj-yanweb-937",
+                "title": "Paper Copilot",
+                "level": 4,
+                "url": "https://staging.papercopilot.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Paper Copilot 是面向科研人员与会议组织者的学术会议投稿与同行评审统计分析平台，汇总 OpenReview、会议官网与社区填报数据，提供录用率、审稿分数、机构作者统计和开放数据集。"
               }
             ],
             "items": [],
-            "desc": "分类「期刊分区与选刊」：归在「论文写作与投稿」下，汇集期刊分区查询与选刊工具，共 21 个链接。"
+            "desc": "分类「期刊分区与选刊」：归在「论文写作与投稿」下，汇集期刊分区查询与选刊工具，共 36 个链接。"
           },
           {
             "id": "xlj-1526",
@@ -9384,14 +12598,94 @@
                 "children": [],
                 "items": [],
                 "desc": "全国哲学社会科学工作办公室现将2025年国家社会科学基金后期资助暨优秀博士学位论文出版、优秀学术著作再版项目申报有关事项公告如下。一、项目宗旨国家社会科学基金后期资助项目…"
+              },
+              {
+                "id": "xlj-yanweb-312",
+                "title": "国自然申报全能助手",
+                "level": 4,
+                "url": "https://product.medpeer.cn/product/index/productDetails?page=fund",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "MedPeer国自然申报辅助平台，81万课题项目+708万研究成果数据+AI辅助，从查项目、定选题、生成申请书，到本子预评审、再到申报/执行/结题阶段排查学术风险，一站式搞定申报全流程。"
+              },
+              {
+                "id": "xlj-yanweb-731",
+                "title": "全球科研基金项目平台",
+                "level": 4,
+                "url": "https://fund.las.ac.cn/home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "全球科研基金项目平台是中国科学院文献情报中心建设的科研资助监测与检索平台，汇集重要资助机构项目与通知动态，提供项目检索、申报通知和信息动态浏览，适用于科研选题、立项跟踪与申报信息整理。"
+              },
+              {
+                "id": "xlj-yanweb-772",
+                "title": "中国专利信息中心",
+                "level": 4,
+                "url": "https://www.cnpat.com.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国专利信息中心是国家知识产权局直属的国家级知识产权信息服务机构，提供专利检索分析、审查预审、专利管理、机器翻译与专利价值 evaluation 等服务，覆盖106个国家和地区的亿级专利数据。"
+              },
+              {
+                "id": "xlj-yanweb-894",
+                "title": "万方中外专利数据库",
+                "level": 4,
+                "url": "https://c.wanfangdata.com.cn/patent",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "万方中外专利数据库（WFPD）是万方数据知识服务平台旗下的专利检索资源，收录约 1.8 亿条国内外专利数据，覆盖 172 个国家与地区，提供简单检索、高级检索与 IPC 分类浏览。"
+              },
+              {
+                "id": "xlj-yanweb-895",
+                "title": "国家知识产权公共服务平台",
+                "level": 4,
+                "url": "https://ggfw.cnipa.gov.cn/homeindex",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "国家知识产权公共服务平台是国家知识产权局运营的官方一站式服务门户，提供专利、商标、地理标志、集成电路布图设计的申请办理、信息查询、专利检索与数据下载，面向创新主体、企业与公众。"
+              },
+              {
+                "id": "xlj-yanweb-896",
+                "title": "上海市知识产权专利检索分析平台",
+                "level": 4,
+                "url": "https://xxfw.sipa.sh.gov.cn/search/#/home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "上海市知识产权专利检索分析平台是上海市知识产权信息服务平台的检索子系统，支持中国及多国专利的申请号、申请人、关键词检索，并提供专利导航、统计分析与专题数据库，面向企业、代理机构与公众。"
+              },
+              {
+                "id": "xlj-yanweb-897",
+                "title": "北京市知识产权公共信息服务平台",
+                "level": 4,
+                "url": "https://www.beijingip.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "北京市知识产权公共信息服务平台是北京市知识产权局主管的官方知识产权信息服务平台，提供多国专利、商标、著作权等数据的表格检索、IPC/LOC 分类检索与产业专题库，面向企业、科研机构与公众。"
+              },
+              {
+                "id": "xlj-yanweb-898",
+                "title": "粤港澳知识产权大数据综合服务平台",
+                "level": 4,
+                "url": "https://www.gpic.gd.cn/#/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "粤港澳知识产权大数据综合服务平台是广东省知识产权保护中心运营的公益性信息服务平台，提供多国外观设计、港澳台专利、商标与地理标志检索及产业专题数据库，面向企业、科研机构与公众。"
               }
             ],
             "items": [],
-            "desc": "分类「专利·基金·会议」：归在「论文写作与投稿」下，汇集专利、科研基金或学术会议相关平台，共 68 个链接。"
+            "desc": "分类「专利·基金·会议」：归在「论文写作与投稿」下，汇集专利、科研基金或学术会议相关平台，共 76 个链接。"
           }
         ],
         "items": [],
-        "desc": "一级分类「论文写作与投稿」：相关网站与资料合集，共收录约 149 个链接。"
+        "desc": "一级分类「论文写作与投稿」：相关网站与资料合集，共收录约 196 个链接。"
       },
       {
         "id": "xlj-1595",
@@ -10526,10 +13820,30 @@
                 "children": [],
                 "items": [],
                 "desc": "Interprovincial and intra：数据平台或数据集资源，来源网站 www150.statcan.gc.ca。"
+              },
+              {
+                "id": "xlj-yanweb-653",
+                "title": "中国生物志库",
+                "level": 4,
+                "url": "https://species.sciencereading.cn/home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国生物志库是科学出版社建设的生命科学综合数据库，以中国植物志等三志为基础，收录近10万种现生生物，设物种库、知识库、术语库与图像库，提供智能检索、图片识别与拉丁名检查。"
+              },
+              {
+                "id": "xlj-yanweb-660",
+                "title": "农业科技信息资源共建共享平台",
+                "level": 4,
+                "url": "https://www.agrisearch.cn/home.htm",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "农业科技信息资源共建共享平台由中国农科院农业信息研究所牵头建设，整合5800余万条文献与450余个农业科学数据集，面向联盟成员提供一站式检索、文献传递、代查代借与原文下载服务。"
               }
             ],
             "items": [],
-            "desc": "分类「数据平台与数据集」：归在「数据·计算·制图」下，汇集数据平台或数据集资源，共 112 个链接。"
+            "desc": "分类「数据平台与数据集」：归在「数据·计算·制图」下，汇集数据平台或数据集资源，共 114 个链接。"
           },
           {
             "id": "xlj-1709",
@@ -10727,10 +14041,70 @@
                 "children": [],
                 "items": [],
                 "desc": "The Interactive Handbook：统计分析与建模软件，来源网站 cartesian.app。"
+              },
+              {
+                "id": "xlj-yanweb-927",
+                "title": "Seaborn",
+                "level": 4,
+                "url": "https://seaborn.pydata.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Seaborn 是基于 matplotlib 的 Python 统计可视化库，提供面向数据集的高层绘图接口，涵盖关系图、分布图、分类图、回归图与多图网格，并内置主题配色与示例数据集。"
+              },
+              {
+                "id": "xlj-yanweb-928",
+                "title": "Plotly",
+                "level": 4,
+                "url": "https://plotly.com/python/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Plotly 是开源免费的 Python 交互式可视化库，可生成出版级质量的图表，涵盖基础图表、统计图表、地图、3D 图、金融与生物信息专用图，并支持缩放悬停、自定义控件、动画与 Dash 应用。"
+              },
+              {
+                "id": "xlj-yanweb-938",
+                "title": "Python Graph Gallery",
+                "level": 4,
+                "url": "https://python-graph-gallery.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Python Graph Gallery 是面向科研人员与数据分析师的 Python 数据可视化图表案例库，按图表类型收录约 400 个可复现示例。"
+              },
+              {
+                "id": "xlj-yanweb-939",
+                "title": "R Graph Gallery",
+                "level": 4,
+                "url": "https://r-graph-gallery.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "R Graph Gallery 是面向科研人员与统计分析师的 R 语言数据可视化代码案例库，按图表类型收录约 400 个可复现示例，以 tidyverse 与 ggplot2 为核心。"
+              },
+              {
+                "id": "xlj-yanweb-940",
+                "title": "Quarto",
+                "level": 4,
+                "url": "https://quarto.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Quarto 是面向科研人员与技术写作团队的开源科学技术出版系统，基于 Pandoc Markdown，支持 Python、R、Julia 代码嵌入与可复现渲染。"
+              },
+              {
+                "id": "xlj-yanweb-941",
+                "title": "RAWGraphs",
+                "level": 4,
+                "url": "https://rawgraphs.io/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "RAWGraphs 是面向科研人员与数据设计师的免费开源在线数据可视化工具，内置近 30 种图表模型，支持粘贴或导入 CSV、JSON 表格数据并拖拽映射变量，所有计算均在浏览器本地完成。"
               }
             ],
             "items": [],
-            "desc": "分类「统计分析与建模」：归在「数据·计算·制图」下，汇集统计分析与建模软件，共 19 个链接。"
+            "desc": "分类「统计分析与建模」：归在「数据·计算·制图」下，汇集统计分析与建模软件，共 25 个链接。"
           },
           {
             "id": "xlj-1729",
@@ -11978,10 +15352,40 @@
                 "children": [],
                 "items": [],
                 "desc": "MTTD：IEEE TIP 2023 论文（多路变换张量分解用于多维图像恢复）的配套代码。"
+              },
+              {
+                "id": "xlj-yanweb-903",
+                "title": "飞桨AI Studio",
+                "level": 4,
+                "url": "https://aistudio.baidu.com/overview",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "飞桨AI Studio星河社区是百度旗下的一站式人工智能学习与实训社区，集成体系化课程、免费GPU算力、在线Notebook开发环境、开源项目与数据集、模型库和算法竞赛。"
+              },
+              {
+                "id": "xlj-yanweb-905",
+                "title": "魔搭社区",
+                "level": 4,
+                "url": "https://www.modelscope.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "魔搭社区（ModelScope）是阿里巴巴达摩院发起的AI模型开源社区，提供海量开源模型库、数据集、创空间应用、免费Notebook算力与大模型训练评测工具链，面向开发者、研究人员和企业。"
+              },
+              {
+                "id": "xlj-yanweb-948",
+                "title": "GitHub Store",
+                "level": 4,
+                "url": "https://git.hiwiki.org/zh-CN",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "GitHub Store 是面向科研人员与开发者的开源软件目录聚合平台，按用途与平台整理 GitHub 项目的安装包、历史版本与 SHA256 校验值，提供镜像加速和细分榜单。"
               }
             ],
             "items": [],
-            "desc": "分类「编程与算法」：归在「数据·计算·制图」下，汇集编程与算法相关资源，共 124 个链接。"
+            "desc": "分类「编程与算法」：归在「数据·计算·制图」下，汇集编程与算法相关资源，共 127 个链接。"
           },
           {
             "id": "xlj-1854",
@@ -12439,10 +15843,60 @@
                 "children": [],
                 "items": [],
                 "desc": "Hiplot (ORG) | Cloud-base：科研绘图与图表工具，来源网站 hiplot.cn。"
+              },
+              {
+                "id": "xlj-yanweb-208",
+                "title": "MedPeer科研绘图",
+                "level": 4,
+                "url": "https://product.medpeer.cn/product/index/productDetails?page=drawing",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "MedPeer 智能科研绘图平台是面向生命科学、农学、化学等多学科的矢量科研绘图工具，提供 10 万余个矢量图标素材、专业模板、AI 辅助绘图、全局调色与全格式高清导出。"
+              },
+              {
+                "id": "xlj-yanweb-492",
+                "title": "Next AI Drawio",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/a/next-ai-drawio/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Next AI Drawio 是对话式 draw.io 图表生成与编辑工具，用文字描述或上传截图、PDF 即可让 AI 在真实 draw.io 画布上画图，支持手动编辑、AI 局部修改与版本回退。"
+              },
+              {
+                "id": "xlj-yanweb-511",
+                "title": "颜色提取器",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/a/color-capture/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科研废物导航提供的在线图片取色工具，上传图片后点击任意位置即可提取颜色，并可复制色值用于绘图。"
+              },
+              {
+                "id": "xlj-yanweb-915",
+                "title": "Unlimited SVG",
+                "level": 4,
+                "url": "https://unlimited-svg.github.io/demo/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "文心 Unlimited SVG 在线体验 Demo 是百度开源的图片转矢量图模型演示页，可将上传图片重绘为可无限缩放、可逐层编辑的 SVG，支持 CAD、户型图与论文配图等复杂图形。"
+              },
+              {
+                "id": "xlj-yanweb-943",
+                "title": "Mermaid Live Editor",
+                "level": 4,
+                "url": "https://mermaid.live/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Mermaid Live Editor 是 Mermaid 官方在线代码绘图编辑器，用文本语法实时生成流程图、时序图、甘特图、ER 图与思维导图等 30 余类图示。"
               }
             ],
             "items": [],
-            "desc": "分类「科研绘图与图表」：归在「数据·计算·制图」下，汇集科研绘图与图表工具，共 45 个链接。"
+            "desc": "分类「科研绘图与图表」：归在「数据·计算·制图」下，汇集科研绘图与图表工具，共 50 个链接。"
           },
           {
             "id": "xlj-1900",
@@ -13084,10 +16538,201 @@
             ],
             "items": [],
             "desc": "分类「GIS 与地图制图」：归在「数据·计算·制图」下，汇集GIS 与地图制图资源，共 63 个链接。"
+          },
+          {
+            "id": "xlj-yanweb-cat-structure",
+            "title": "物质与分子结构",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "xlj-yanweb-602",
+                "title": "钙钛矿结构绘制",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/a/perovskite/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "钙钛矿结构绘制是科研废物导航旗下的在线晶体结构绘图工具，用于绘制 ABX3 钙钛矿结构，可自由更换 A、B、X 位元素，调节超胞规模、位点颜色大小与八面体面棱。"
+              },
+              {
+                "id": "xlj-yanweb-603",
+                "title": "ZIF结构绘制",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/a/zif/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ZIF 菱形十二面体绘制是科研废物导航旗下的在线晶体结构绘图工具，用于绘制 ZIF-8、ZIF-67 等沸石咪唑酯骨架材料的菱形十二面体结构，可调菱形面与棱的颜色、透明度和大小。"
+              },
+              {
+                "id": "xlj-yanweb-604",
+                "title": "纳米粒子绘制",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/a/nanoparticle/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "纳米粒子绘制是科研废物导航旗下的在线纳米结构示意图工具，支持绘制单球、纳米片与球状粒子，可调小球颜色与间距、纳米片阵列的行列层数与层间距，实时显示粒子数量统计，提供三维旋转预览并导出 PNG。"
+              },
+              {
+                "id": "xlj-yanweb-605",
+                "title": "石墨烯绘制",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/a/graphene/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "石墨烯绘制是科研废物导航旗下的在线碳材料结构绘图工具，用于绘制单层或多层石墨烯六方蜂窝晶格示意图，可调碳原子与化学键的颜色、大小和粗细，设置原胞长宽与叠层，实时统计原子与键数并导出 PNG。"
+              },
+              {
+                "id": "xlj-yanweb-606",
+                "title": "碳纳米管绘制",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/a/cnts/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "碳纳米管绘制是科研废物导航旗下的在线碳材料结构绘图工具，用于绘制单壁或多壁碳纳米管结构示意图，可调碳原子与化学键的颜色、大小和粗细，设置管径、长度与壁数层间距，实时统计原子与键数并导出 PNG。"
+              },
+              {
+                "id": "xlj-yanweb-365",
+                "title": "空心碳纳米球绘制",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/a/nanospheres/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "碳纳米球绘制是科研废物导航的在线科研绘图工具，按六方石墨晶格生成空心碳纳米球三维模型，可调原子键样式、球面密度与壳层数，支持旋转预览并导出PNG，适用于材料示意与论文配图。"
+              },
+              {
+                "id": "xlj-yanweb-271",
+                "title": "CSDD",
+                "level": 4,
+                "url": "https://cmpdc.iphy.ac.cn/diff/#/materials",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "晶体结构与衍射数据库（CSDD）由中科院物理所凝聚态物质科学数据中心建设，收录晶体结构、X射线与中子粉末衍射及单晶衍射数据，提供元素检索、物相检索、晶胞匹配与PXRDGen结构解析。"
+              },
+              {
+                "id": "xlj-yanweb-273",
+                "title": "化学专业数据库",
+                "level": 4,
+                "url": "https://organchem.csdb.cn/scdb/default.asp",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "化学专业数据库由中国科学院上海有机化学研究所建设，是面向化学化工研究的综合数据平台，涵盖化合物结构、核磁与质谱谱图、物化性质、晶体结构、药物与天然产物、毒理安全及化学文献等子库。"
+              },
+              {
+                "id": "xlj-yanweb-498",
+                "title": "ChemSpider",
+                "level": 4,
+                "url": "https://www.chemspider.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ChemSpider 是英国皇家化学会拥有的免费化学结构数据库，整合数百个数据源、收录超过1.2亿个小分子结构，支持名称、SMILES、InChIKey与结构式检索。"
+              },
+              {
+                "id": "xlj-yanweb-392",
+                "title": "COD",
+                "level": 4,
+                "url": "https://qiserver.ugr.es/cod/index.php",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Crystallography Open Database（COD）是开放获取的晶体结构数据库，收录有机、无机、金属有机化合物及矿物的晶体结构数据，不包含生物大分子，所有数据由贡献者置于公共领域。"
+              },
+              {
+                "id": "xlj-yanweb-291",
+                "title": "PubChem",
+                "level": 4,
+                "url": "https://pubchem.ncbi.nlm.nih.gov/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "PubChem 是美国国家生物技术信息中心维护的免费化学信息数据库，面向科研人员提供化合物、物质、生物活性、专利与文献数据检索，支持按名称、分子式、结构和标识符查询。"
+              },
+              {
+                "id": "xlj-yanweb-175",
+                "title": "Materials Project",
+                "level": 4,
+                "url": "https://next-gen.materialsproject.org/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Materials Project 是基于高通量第一性原理计算的开放材料数据库，提供已知与预测材料的晶体结构、形成能、带隙、弹性与电池、催化、合成等数据。"
+              },
+              {
+                "id": "xlj-yanweb-292",
+                "title": "ChemExper",
+                "level": 4,
+                "url": "https://www.chemexper.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ChemExper 是化学品目录与供应商产品检索平台，收录化学品名称、分子式、CAS号、InChI、InChIKey与SMILES等检索字段，提供快速检索、结构检索和高级检索。"
+              },
+              {
+                "id": "xlj-yanweb-352",
+                "title": "CAS",
+                "level": 4,
+                "url": "https://www.cas.org/zh-hans",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CAS（美国化学文摘社）是化学信息与科学文献服务机构，依托涵盖150余年科学发现的CAS Content Collection。"
+              },
+              {
+                "id": "xlj-yanweb-406",
+                "title": "ICSD",
+                "level": 4,
+                "url": "https://icsd.products.fiz-karlsruhe.de/en",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "ICSD（无机晶体结构数据库）由德国FIZ Karlsruhe运营，是全球权威的全解析无机晶体结构数据库，收录晶胞参数、空间群、原子坐标、占位因子与结构类型，支持粉末衍射模拟。"
+              },
+              {
+                "id": "xlj-yanweb-423",
+                "title": "CCDC",
+                "level": 4,
+                "url": "https://www.ccdc.cam.ac.uk/structures/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Access Structures 是英国剑桥晶体数据中心与FIZ Karlsruhe提供的免费晶体结构检索服务，可查看和下载CSD与ICSD中的单个结构记录。"
+              },
+              {
+                "id": "xlj-yanweb-147",
+                "title": "MPDS ASM",
+                "level": 4,
+                "url": "https://asm.mpds.io/#start",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "MPDS ASM是基于PAULING FILE的材料科学数据平台，收录相图、晶体结构与物理性质数据，支持元素、化学式、空间群和物性检索，提供图形界面与API，服务于材料计算、机器学习与数据挖掘。"
+              },
+              {
+                "id": "xlj-yanweb-684",
+                "title": "CHEMnetBASE",
+                "level": 4,
+                "url": "https://www.chemnetbase.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CHEMnetBASE 是 Taylor & Francis 旗下的在线化学数据库平台，整合 CRC 化学物理手册、联合化学词典与天然产物、药物、有机化合物等 11 个数据库。"
+              }
+            ],
+            "items": [],
+            "desc": "汇集化学物质、晶体、材料及分子结构的检索与绘制工具。"
           }
         ],
         "items": [],
-        "desc": "一级分类「数据·计算·制图」：相关网站与资料合集，共收录约 363 个链接。"
+        "desc": "一级分类「数据·计算·制图」：相关网站与资料合集，共收录约 397 个链接。"
       },
       {
         "id": "xlj-1964",
@@ -16108,10 +19753,40 @@
                 "children": [],
                 "items": [],
                 "desc": "Yuan-Rui Yang's research：ResearchGate 学术社交平台页面。"
+              },
+              {
+                "id": "xlj-yanweb-797",
+                "title": "PubPeer",
+                "level": 4,
+                "url": "https://pubpeer.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "PubPeer是2012年创立的开放发表后同行评议平台，由非营利机构PubPeer基金会运营，允许注册用户以匿名或实名方式对已发表论文留言讨论、指出数据或图像疑点，并自动通知作者回应。"
+              },
+              {
+                "id": "xlj-yanweb-910",
+                "title": "NAPSTIC",
+                "level": 4,
+                "url": "https://napstic.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "国家科研论文和科技信息高端交流平台（NAPSTIC）是由中国科学技术信息研究所建设的国家级学术交流基础设施，提供预印本发布、卓越期刊优质论文、科学数据与会议成果等服务，面向科研人员与机构。"
+              },
+              {
+                "id": "xlj-yanweb-extra0",
+                "title": "科研视频合集",
+                "level": 4,
+                "url": "https://space.bilibili.com/314877358",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科研废物导航推荐的科研视频合集，可在哔哩哔哩观看相关科研视频。"
               }
             ],
             "items": [],
-            "desc": "分类「学术社区」：归在「学习与成长」下，汇集学术社区或学者相关页面，共 96 个链接。"
+            "desc": "分类「学术社区」：归在「学习与成长」下，汇集学术社区或学者相关页面，共 99 个链接。"
           },
           {
             "id": "xlj-2266",
@@ -16449,14 +20124,195 @@
                 "children": [],
                 "items": [],
                 "desc": "超级简历WonderCV是专业的AI简历制作工具，支持AI智能生成简历内容、一键优化措辞、智能纠错。3000万+用户的选择，提供5000+行业中英文简历模板免费下载，涵盖校招/社招/留学全场景…"
+              },
+              {
+                "id": "xlj-yanweb-306",
+                "title": "熊猫简历",
+                "level": 4,
+                "url": "https://www.pandaresume.cn/resume-templates",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "熊猫简历是面向求职者的在线简历制作平台，提供 AI 生成简历、专业模板套用、JD 匹配度检测与 ATS 格式体检，支持投递管理和模拟面试。它帮助应届生和社招人员快速完成专业简历，无需注册即可免费制作。"
+              },
+              {
+                "id": "xlj-yanweb-305",
+                "title": "自媒体·副业",
+                "level": 4,
+                "url": "https://cakegrowth.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "CakeGrowth联盟营销平台，汇集AI应用推广项目，提供项目精选、佣金规则说明、全托管运营和双重归因统计，适用于创作者开展副业变现。"
               }
             ],
             "items": [],
-            "desc": "分类「高校与求职」：归在「学习与成长」下，汇集高校、招聘或求职相关网站，共 33 个链接。"
+            "desc": "分类「高校与求职」：归在「学习与成长」下，汇集高校、招聘或求职相关网站，共 35 个链接。"
+          },
+          {
+            "id": "xlj-yanweb-cat-knowledge",
+            "title": "知识服务与科普",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "xlj-yanweb-633",
+                "title": "文泉学堂",
+                "level": 4,
+                "url": "https://lib-tsinghua.wqxuetang.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "文泉学堂是清华大学出版社出品的高等教育专业知识库，清华专版以3万余种正版电子书为基础，聚合多媒体附件与在线课程，支持多维检索、全文搜索和教师服务，供校内IP范围使用。"
+              },
+              {
+                "id": "xlj-yanweb-634",
+                "title": "书递",
+                "level": 4,
+                "url": "https://www.elib.link/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "书递网是CADAL数字知识服务联盟的中文电子图书平台，由浙江大学出版社牵头联合百余家出版机构共建，聚合14万余种学术电子书，提供单本荐购、20页试读与在线阅读服务。"
+              },
+              {
+                "id": "xlj-yanweb-646",
+                "title": "悦读",
+                "level": 4,
+                "url": "https://yd.51zhy.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "悦读是电子工业出版社建设的电子书在线阅读系统，收录电子社2.85万册正版电子书，支持中图法与悦读分类、高级检索、专题推荐和在线阅读，适用于PC端与移动端。"
+              },
+              {
+                "id": "xlj-yanweb-652",
+                "title": "科学智码",
+                "level": 4,
+                "url": "https://digital.sciencereading.cn/pc/index.html",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科学智码是科学出版社的数字资源服务平台，以科学智码为桥梁贯通纸质图书与数字资源，提供随书资源扫码激活、数字教材、分类检索与排行榜，服务教学、科研与学习。"
+              },
+              {
+                "id": "xlj-yanweb-658",
+                "title": "农业智能知识服务平台",
+                "level": 4,
+                "url": "https://www.agriknow.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "农业智能知识服务平台是中国农科院农业信息研究所建设的农业知识服务平台，汇聚6,400余万条文献、1,200余万件专利等资源，提供农知搜索、县域服务、农情监测、智能问答与产销对接。"
+              },
+              {
+                "id": "xlj-yanweb-659",
+                "title": "农科机构知识库联盟",
+                "level": 4,
+                "url": "https://www.agriir.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "农科机构知识库联盟是中国农科院农业信息研究所建设的农业科研机构知识库共建共享平台，收录35家成员单位的科研成果与专家学者信息，提供分类检索、机构对比、专家分析与数据分析，服务农业科研产出管理与评价。"
+              },
+              {
+                "id": "xlj-yanweb-900",
+                "title": "中国科普网",
+                "level": 4,
+                "url": "https://www.zgkpw.org.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国科普网是由科技日报社主管主办、科普时报社运营的国家级科普平台，提供科普资讯、谣言粉碎机、科普视频、科学教育、科普好书等栏目，面向广大公众、青少年与科普从业者。"
+              },
+              {
+                "id": "xlj-yanweb-908",
+                "title": "人工智能知识服务平台",
+                "level": 4,
+                "url": "https://www.nicksp.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "人工智能知识服务平台是由人民邮电出版社发起、联合多家国家级专业出版机构打造的数字知识服务平台，提供人工智能、大数据等专业课程与电子书，面向高校师生和自学者，适用于在线学习、教学参考与学科建设。"
+              },
+              {
+                "id": "xlj-yanweb-909",
+                "title": "国家知识仓储平台",
+                "level": 4,
+                "url": "https://pubnr.napstic.cn/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "国家知识仓储平台是中国科学技术信息研究所运营的国家科研论文和科技信息高端交流平台子平台，汇集财政性资金支持的科研成果，提供数据浏览、数据呈交与机构专区服务，面向科研人员与机构。"
+              },
+              {
+                "id": "xlj-yanweb-911",
+                "title": "术语在线",
+                "level": 4,
+                "url": "https://www.termonline.cn/index",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "术语在线是全国科学技术名词审定委员会主办的公益性术语知识服务平台，提供规范术语检索、术语分享、纠错、收藏与征集，聚合审定公布名词库、海峡两岸名词对照库等资源，面向科研人员、编辑与师生。"
+              },
+              {
+                "id": "xlj-yanweb-929",
+                "title": "学习强国",
+                "level": 4,
+                "url": "https://www.xuexi.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "学习强国是由中共中央宣传部主管、中央宣传部宣传舆情研究中心建设运营的综合性在线学习平台，提供新闻资讯、理论文章、慕课公开课、电子书、视频与答题积分等功能，面向党员干部、师生与公众。"
+              },
+              {
+                "id": "xlj-yanweb-930",
+                "title": "中科院学习平台",
+                "level": 4,
+                "url": "https://zgkxy.xuexi.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "中国科学院学习平台是学习强国平台下聚焦中国科学院与科技领域的主题子站，设科苑要闻、科苑学习、科研进展、科学人物、科学普及、科学文化等栏目，面向科研人员、师生与公众。"
+              },
+              {
+                "id": "xlj-yanweb-934",
+                "title": "敖仓·国家级科技语料库",
+                "level": 4,
+                "url": "https://aicorpus.ac.cn/home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "敖仓·国家级科技语料库是中国科学院文献情报中心牵头建设的科技语料基础设施，汇聚 360 亿条多模态科技语料，支持大模型微调、RAG 向量库与 MCP 智能体调用，面向科研人员与大模型团队。"
+              },
+              {
+                "id": "xlj-yanweb-extra1",
+                "title": "All in Academic",
+                "level": 4,
+                "url": "https://www.yanweb.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科研废物导航的 yanweb.net 学术导航站，汇集文献检索、论文写作、查重降重、文献管理与科研绘图等工具。"
+              },
+              {
+                "id": "xlj-yanweb-extra6",
+                "title": "科研知识库",
+                "level": 4,
+                "url": "https://www.yanweb.top/article/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科研废物导航的科研文章资讯栏目，提供学术前沿、人工智能与科研工具结合方向的实用教程和资源。"
+              }
+            ],
+            "items": [],
+            "desc": "汇集知识库、专业术语、科技知识服务与科普网站。"
           }
         ],
         "items": [],
-        "desc": "一级分类「学习与成长」：相关网站与资料合集，共收录约 195 个链接。"
+        "desc": "一级分类「学习与成长」：相关网站与资料合集，共收录约 215 个链接。"
       },
       {
         "id": "xlj-2300",
@@ -17362,10 +21218,20 @@
                 "children": [],
                 "items": [],
                 "desc": "c7sky 网页颜色工具（色相页）：网页常用颜色与配色查询；原条目注明链接可能已无法访问。"
+              },
+              {
+                "id": "xlj-yanweb-546",
+                "title": "高校定制PPT模板",
+                "level": 4,
+                "url": "https://www.platform.yanweb.top/a/ppt-template/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科研PPT模板是科研废物导航提供的学术演示素材下载页，收录多所高校通用答辩 PPT 模板，标注答辩汇报类别并提供下载入口，适合研究生与本科生准备毕业答辩和课程汇报。"
               }
             ],
             "items": [],
-            "desc": "分类「PPT 与演示」：归在「办公与效率」下，汇集PPT 与演示制作相关资源，共 62 个链接。"
+            "desc": "分类「PPT 与演示」：归在「办公与效率」下，汇集PPT 与演示制作相关资源，共 63 个链接。"
           },
           {
             "id": "xlj-2391",
@@ -19430,10 +23296,71 @@
             ],
             "items": [],
             "desc": "分类「浏览器扩展」：归在「办公与效率」下，汇集浏览器扩展或相关资源，共 29 个链接。"
+          },
+          {
+            "id": "xlj-yanweb-cat-online",
+            "title": "在线综合工具",
+            "level": 3,
+            "url": "",
+            "extra_links": [],
+            "children": [
+              {
+                "id": "xlj-yanweb-922",
+                "title": "在线时间工具箱",
+                "level": 4,
+                "url": "https://timetool.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "在线时间工具箱是专注时间与日期计算的在线工具站，提供 28 款免费工具，涵盖时间戳转换、日期间隔计算、农历八字换算与批量时间处理，面向程序员、办公人员与日常用户，适用于时间换算、倒计时与日程管理。"
+              },
+              {
+                "id": "xlj-yanweb-923",
+                "title": "工具狗",
+                "level": 4,
+                "url": "https://www.toolg.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "工具狗是覆盖生活、开发、设计与站长场景的综合在线工具箱，设置 12 个栏目、收录数百款工具，提供加密解密、编码转码、图片颜色处理、PDF 操作与理财计算等功能，面向开发者、站长与普通用户。"
+              },
+              {
+                "id": "xlj-yanweb-924",
+                "title": "百川在线工具箱",
+                "level": 4,
+                "url": "https://rivers.chaitin.cn/tools/home",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "百川在线工具箱是百川云推出的在线工具集合，按编码解码、加密解密、辅助开发、JSON 加工、图片视频、安全工具等分类提供数十款小工具。"
+              },
+              {
+                "id": "xlj-yanweb-925",
+                "title": "UU在线工具",
+                "level": 4,
+                "url": "https://uutool.cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "UU在线工具是免安装免注册的在线工具集合站，已上线 700 多款小工具，覆盖文本处理、OCR识别、图片压缩、证件照制作、文件转换与音视频处理，多数工具在本地浏览器处理，面向办公、学习与开发用户。"
+              },
+              {
+                "id": "xlj-yanweb-extra5",
+                "title": "科研工具导航",
+                "level": 4,
+                "url": "https://yanweb.top/download/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "科研废物导航的独立工具栏目，提供科研工具及使用教程，按常见使用场景帮助用户发现工具和资源。"
+              }
+            ],
+            "items": [],
+            "desc": "汇集免安装的在线文字、图像、时间及日常处理工具。"
           }
         ],
         "items": [],
-        "desc": "一级分类「办公与效率」：相关网站与资料合集，共收录约 290 个链接。"
+        "desc": "一级分类「办公与效率」：相关网站与资料合集，共收录约 296 个链接。"
       },
       {
         "id": "xlj-2597",
@@ -22474,14 +26401,94 @@
                 "children": [],
                 "items": [],
                 "desc": "音述 - AI音乐创作平台：休闲娱乐小工具或网页游戏，来源网站 yinshu.cgref.cn。"
+              },
+              {
+                "id": "xlj-yanweb-338",
+                "title": "摸鱼小游戏",
+                "level": 4,
+                "url": "https://yanweb.top/moyu/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "摸鱼小游戏是科研废物导航旗下的在线小游戏合集，收录 2048、扫雷、数独、俄罗斯方块、五子棋、赛博木鱼等 14 款免费小游戏，无需下载注册、打开即玩，适合写论文、跑实验与改代码的间隙短暂解压。"
+              },
+              {
+                "id": "xlj-yanweb-372",
+                "title": "每日必应壁纸",
+                "level": 4,
+                "url": "https://bing.wdbyte.com/zh-cn/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "必应壁纸是归档必应每日首页高清壁纸的在线壁纸库，按日期整理历年 4K 与 1080P 原图并提供一键下载，详情页标注拍摄地点与版权信息，适合壁纸收藏、桌面美化与图片素材参考。"
+              },
+              {
+                "id": "xlj-yanweb-373",
+                "title": "全景故宫",
+                "level": 4,
+                "url": "https://pano.dpm.org.cn/#/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "全景故宫是故宫博物院推出的在线全景游览平台，将古建筑外景与原状内景制作成360度影像，提供地图、中轴线等导览入口，适合远程参观、建筑赏析与历史文化学习。"
+              },
+              {
+                "id": "xlj-yanweb-385",
+                "title": "tree.fm",
+                "level": 4,
+                "url": "https://tree.fm/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "tree.fm 是在线森林环境音播放网站，汇集全球用户录制的森林声音，支持随机收听与切换地点，展示录音地区与影像，并提供录音提交和植树入口，适合放松、专注与睡眠辅助。"
+              },
+              {
+                "id": "xlj-yanweb-413",
+                "title": "没用的网站",
+                "level": 4,
+                "url": "https://theuselessweb.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "The Useless Web 是一个随机网站导航，点击首页按钮即可进入无实用目的但有趣的站点，收录荒诞动画、互动实验和迷你游戏，适合短暂放松与探索网络创意。"
+              },
+              {
+                "id": "xlj-yanweb-520",
+                "title": "今日黄历",
+                "level": 4,
+                "url": "https://www.huangli123.net/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "老黄历网是在线黄历与万年历查询网站，提供公历农历对照、每日宜忌、干支生肖、节气、吉神凶煞、时辰吉凶和生肖冲合信息，适合查询传统历法与民俗择日参考。"
+              },
+              {
+                "id": "xlj-yanweb-533",
+                "title": "魔方模拟器",
+                "level": 4,
+                "url": "https://www.cubzor.com/zh/simulator/3x3",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "Cubzor 是在线 3D 魔方模拟器，支持拖拽转层、键盘记号操作、WCA 风格打乱、计时、算法播放与状态分享，适合初学者和速拧选手练习。"
+              },
+              {
+                "id": "xlj-yanweb-734",
+                "title": "工具哇！",
+                "level": 4,
+                "url": "https://toolwa.com/",
+                "extra_links": [],
+                "children": [],
+                "items": [],
+                "desc": "工具哇是在线工具大全网站，汇集开发调试、图片音视频处理、站长查询、硬件测试与小游戏等免费网页工具，无需安装即可使用，适合程序员、科研人员做数据处理、格式转换和设备检测。"
               }
             ],
             "items": [],
-            "desc": "分类「趣味休闲」：归在「视听与生活」下，汇集休闲娱乐小工具或网页游戏，共 23 个链接。"
+            "desc": "分类「趣味休闲」：归在「视听与生活」下，汇集休闲娱乐小工具或网页游戏，共 31 个链接。"
           }
         ],
         "items": [],
-        "desc": "一级分类「视听与生活」：相关网站与资料合集，共收录约 296 个链接。"
+        "desc": "一级分类「视听与生活」：相关网站与资料合集，共收录约 304 个链接。"
       }
     ],
     "items": []

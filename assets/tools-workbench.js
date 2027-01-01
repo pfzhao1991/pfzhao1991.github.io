@@ -181,6 +181,14 @@
       : ("确定删除「" + found.node.title + "」吗？");
     if (!confirm(msg)) return;
     found.parent.children = (found.parent.children || []).filter((c) => c.id !== id);
+    try {
+      const deleted = new Set(loadCatalogDeletions());
+      (function mark(n) {
+        deleted.add(String(n.id));
+        for (const ch of n.children || []) mark(ch);
+      })(found.node);
+      localStorage.setItem(CATALOG_DELETED_KEY, JSON.stringify(Array.from(deleted)));
+    } catch (_) {}
     saveTree();
     renderAll();
   }
@@ -194,7 +202,8 @@
      missing categories). User-added items, edits and earlier deletions of
      older default items are kept. The revision is recorded so an item the
      user deletes afterwards is not re-added on the next visit. */
-  const CATALOG_REV = "20261231-skill-desc2";
+  const CATALOG_REV = "20270101-yanweb";
+  const PREVIOUS_CATALOG_REV = "20261231-skill-desc2";
   const CATALOG_REV_KEY = "pfzhao_tools4science_catalog_rev";
   const CATALOG_PREFIX = "xlj-";
 
@@ -231,34 +240,81 @@
     return (node.children || []).some(hasCatalogAdditions);
   }
 
-  function mergeCatalogAdditions(stored, defaults) {
+  const CATALOG_DELETED_KEY = "pfzhao_tools4science_deleted_v1";
+  function loadCatalogDeletions() {
+    try {
+      const d = JSON.parse(localStorage.getItem(CATALOG_DELETED_KEY) || "[]");
+      return Array.isArray(d) ? d : [];
+    } catch (_) { return []; }
+  }
+
+  function yanwebUrlKey(u) {
+    const k = catalogUrlKey(u);
+    if (!k) return "";
+    try {
+      const x = new URL(String(u).trim());
+      const tracking = new Set(["source","ref","from","channel","channelcode","invite","invite_code","inviter","invitecode","icode","passagecode","aff","affiliate","partner","p_s_c","invitationcode","invitation_code","sharecode","share_code","share","promoter","promo","spm","referrer","referer","yq","kwd","bd_vid","spread","invitation","code_from","via","cmp","sc","sales","sale","agent","aid_channel","cg_click_id","cgv","utm","ch","hmmd","inviteid","regfrom","track_id","fromid","stat","attr_tracker_id","sourceid","channelid","ad_channel","referral","campaign_id","tracking_id","__cf_chl_rt_tk","__cf_chl_tk"]);
+      for (const q of Array.from(x.searchParams.keys())) {
+        if (tracking.has(q.toLowerCase()) || q.toLowerCase().startsWith("utm_")) x.searchParams.delete(q);
+      }
+      return catalogUrlKey(x.href);
+    } catch (_) { return k; }
+  }
+
+  function hasYanwebAdditions(node) {
+    if (String(node.id || "").startsWith("xlj-yanweb-")) return true;
+    return (node.children || []).some(hasYanwebAdditions);
+  }
+
+  function mergeCatalogAdditions(stored, defaults, incremental) {
     const urls = new Set();
     const ids = new Set();
     collectUrlKeys(stored, urls);
     collectIds(stored, ids);
+    const deleted = new Set(loadCatalogDeletions());
+    const normalized = new Set();
+    (function index(n) {
+      if (n.url) normalized.add(yanwebUrlKey(n.url));
+      for (const e of n.extra_links || []) {
+        const u = typeof e === "string" ? e : e && e.url;
+        if (u) normalized.add(yanwebUrlKey(u));
+      }
+      for (const ch of n.children || []) index(ch);
+    })(stored);
     let added = 0;
 
     function place(parent, dn) {
       const kids = dn.children || [];
       const isLink = !!dn.url && kids.length === 0;
+      const isYanweb = String(dn.id || "").startsWith("xlj-yanweb-");
       if (isLink) {
         if (!String(dn.id || "").startsWith(CATALOG_PREFIX)) return;
+        if (incremental && !isYanweb) return;
         const k = catalogUrlKey(dn.url);
-        if (!k || urls.has(k) || ids.has(dn.id)) return;
+        if (!k || urls.has(k) || ids.has(dn.id) || deleted.has(String(dn.id))) return;
+        if (isYanweb && normalized.has(yanwebUrlKey(dn.url))) return;
         const copy = clone(dn);
         copy.level = Math.min(6, (parent.level || 1) + 1);
         parent.children = parent.children || [];
         parent.children.push(copy);
         urls.add(k);
+        normalized.add(yanwebUrlKey(dn.url));
         ids.add(copy.id);
         added++;
         return;
       }
-      if (!hasCatalogAdditions(dn)) return;
+      if (incremental ? !hasYanwebAdditions(dn) : !hasCatalogAdditions(dn)) return;
       let target = (parent.children || []).find((c) => c.id === dn.id) ||
         (parent.children || []).find((c) => (c.title || "") === (dn.title || "") && !(c.url && !(c.children || []).length));
+      if (!target && incremental) {
+        const moved = findNodeAndParent(stored, dn.id);
+        if (moved) target = moved.node;
+      }
       if (!target) {
-        if (ids.has(dn.id)) return;
+        if (ids.has(dn.id) || deleted.has(String(dn.id))) return;
+        // A category that existed before this import was deliberately removed
+        // by a visitor who already had the previous catalog.
+        if (incremental && !isYanweb) return;
         target = clone(dn);
         target.level = Math.min(6, (parent.level || 1) + 1);
         const freshKids = target.children || [];
@@ -308,7 +364,7 @@
     try { rev = localStorage.getItem(CATALOG_REV_KEY); } catch (_) {}
     if (rev === CATALOG_REV) return stored;
     let added = 0;
-    try { added = mergeCatalogAdditions(stored, defaultTree); } catch (_) { added = 0; }
+    try { added = mergeCatalogAdditions(stored, defaultTree, rev === PREVIOUS_CATALOG_REV); } catch (_) { added = 0; }
     let described = 0;
     try { described = mergeCatalogDescriptions(stored, defaultTree); } catch (_) { described = 0; }
     try {
@@ -1129,7 +1185,7 @@
 
     document.getElementById("wb-reset-default").addEventListener("click", () => {
       if (!confirm("确定清除本地修改，恢复为网站默认的 Tools4Science 工具树吗？")) return;
-      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(CATALOG_DELETED_KEY); } catch (_) {}
       tree = clone(defaultTree);
       activeCategory = "ALL";
       collapsedIds.clear();
