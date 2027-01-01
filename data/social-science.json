@@ -1,31 +1,31 @@
 {
   "meta": {
-    "updated_at": "2026-12-31 15:45 UTC+8",
-    "updated_iso": "2026-12-31T15:45:52+08:00",
-    "total_items": 178,
+    "updated_at": "2027-01-01 15:54 UTC+8",
+    "updated_iso": "2027-01-01T15:54:41+08:00",
+    "total_items": 154,
     "total_sources": 23,
-    "active_sources": 19,
+    "active_sources": 18,
     "sources_status": [
       {
         "id": "people_theory",
         "name": "人民网理论频道",
         "status": "ok",
         "http_status": 200,
-        "count": 10
+        "count": 9
       },
       {
         "id": "gmw_theory",
         "name": "光明网理论频道",
         "status": "ok",
         "http_status": 200,
-        "count": 12
+        "count": 3
       },
       {
         "id": "qstheory",
         "name": "求是网",
         "status": "ok",
         "http_status": 200,
-        "count": 12
+        "count": 11
       },
       {
         "id": "cssn",
@@ -81,7 +81,7 @@
         "name": "中国社会科学院",
         "status": "ok",
         "http_status": 200,
-        "count": 10
+        "count": 8
       },
       {
         "id": "pku_nsd",
@@ -149,16 +149,16 @@
       {
         "id": "evcipa",
         "name": "中国充电联盟",
-        "status": "url_error:timed out",
-        "http_status": 0,
+        "status": "fetched_empty",
+        "http_status": 200,
         "count": 0
       },
       {
         "id": "planning",
         "name": "中国城市规划网",
-        "status": "ok",
-        "http_status": 200,
-        "count": 12
+        "status": "http_502",
+        "http_status": 502,
+        "count": 0
       },
       {
         "id": "stats_data",
@@ -455,20 +455,21 @@
       "score": 13
     },
     {
-      "id": "ss_cdf46109bcc8",
-      "title": "11月交通运输经济运行情况",
-      "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202612/t20261231_4230814.html",
-      "source_id": "mot_shuju",
-      "source_name": "交通运输部数据频道",
-      "source_domain": "mot.gov.cn",
+      "id": "ss_76822e072622",
+      "title": "国家能源局召开2026年推进高质量充电基础设施体系建设工作会议",
+      "url": "https://www.nea.gov.cn/20261228/b55bf036ad184b848f5884faeb1f4389/c.html",
+      "source_id": "nea",
+      "source_name": "国家能源局",
+      "source_domain": "nea.gov.cn",
       "category": "policy_industry",
-      "domain": "traffic",
-      "domain_label": "交通强国",
+      "domain": "energy_ev",
+      "domain_label": "电动汽车充电与V2G",
       "tags": [
-        "交通强国"
+        "电动汽车充电与V2G",
+        "国家治理与社科基金"
       ],
       "date": "2026-12-31",
-      "score": 12
+      "score": 13
     },
     {
       "id": "ss_3e95e186c7a2",
@@ -493,6 +494,38 @@
       "source_id": "zgjtb",
       "source_name": "中国交通新闻网",
       "source_domain": "zgjtb.com",
+      "category": "policy_industry",
+      "domain": "traffic",
+      "domain_label": "交通强国",
+      "tags": [
+        "交通强国"
+      ],
+      "date": "2026-12-31",
+      "score": 12
+    },
+    {
+      "id": "ss_98f62959503c",
+      "title": "【云南】师宗至丘北高速公路正式通车运营",
+      "url": "https://www.zgjtb.com/zhitong/2026-12/31/content_551406.html",
+      "source_id": "zgjtb",
+      "source_name": "中国交通新闻网",
+      "source_domain": "zgjtb.com",
+      "category": "policy_industry",
+      "domain": "traffic",
+      "domain_label": "交通强国",
+      "tags": [
+        "交通强国"
+      ],
+      "date": "2026-12-31",
+      "score": 12
+    },
+    {
+      "id": "ss_cdf46109bcc8",
+      "title": "11月交通运输经济运行情况",
+      "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202612/t20261231_4230814.html",
+      "source_id": "mot_shuju",
+      "source_name": "交通运输部数据频道",
+      "source_domain": "mot.gov.cn",
       "category": "policy_industry",
       "domain": "traffic",
       "domain_label": "交通强国",
@@ -530,22 +563,6 @@
       "domain_label": "电动汽车充电与V2G",
       "tags": [
         "电动汽车充电与V2G"
-      ],
-      "date": "2026-12-31",
-      "score": 11
-    },
-    {
-      "id": "ss_cf8107a68648",
-      "title": "西部物流新变化激发消费新活力",
-      "url": "https://www.rmlt.com.cn/2026/1231/760297.shtml",
-      "source_id": "rmlt",
-      "source_name": "人民论坛网",
-      "source_domain": "rmlt.com.cn",
-      "category": "party_theory",
-      "domain": "logistics",
-      "domain_label": "现代物流",
-      "tags": [
-        "现代物流"
       ],
       "date": "2026-12-31",
       "score": 11
@@ -615,6 +632,22 @@
       "score": 9
     },
     {
+      "id": "ss_df590a099634",
+      "title": "以体系化治理拓展人工智能应用空间",
+      "url": "http://theory.people.com.cn/n1/2026/1231/c40531-40861078.html",
+      "source_id": "people_theory",
+      "source_name": "人民网理论频道",
+      "source_domain": "theory.people.com.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
+      "tags": [
+        "国家治理与社科基金"
+      ],
+      "date": "2026-12-31",
+      "score": 7
+    },
+    {
       "id": "ss_7aff96d9a053",
       "title": "发展新质生产力关键在因地制宜",
       "url": "http://views.ce.cn/view/ent/202612/t20261231_3348192.shtml",
@@ -631,29 +664,13 @@
       "score": 7
     },
     {
-      "id": "ss_4a94455c4ea2",
-      "title": "数字技术赋能历史经典产业高质量发展",
-      "url": "https://theory.gmw.cn/2026-12/31/content_39185842.htm",
-      "source_id": "gmw_theory",
-      "source_name": "光明网理论频道",
-      "source_domain": "theory.gmw.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-31",
-      "score": 7
-    },
-    {
-      "id": "ss_4b6e065e1c9c",
-      "title": "“十五五”如何让生活更“智慧”？",
-      "url": "https://theory.gmw.cn/2026-12/31/content_39181905.htm",
-      "source_id": "gmw_theory",
-      "source_name": "光明网理论频道",
-      "source_domain": "theory.gmw.cn",
-      "category": "party_theory",
+      "id": "ss_5604e3df182f",
+      "title": "2026年国家社会科学基金后期资助暨优秀博士学位论文出版、优秀学术著作再版项目立项名单公布",
+      "url": "http://www.nopss.gov.cn/n1/2026/1231/c431030-40861441.html",
+      "source_id": "nopss",
+      "source_name": "全国哲学社会科学工作办公室",
+      "source_domain": "nopss.gov.cn",
+      "category": "literature_fund",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",
       "tags": [
@@ -695,38 +712,6 @@
       "score": 7
     },
     {
-      "id": "ss_b75b85955236",
-      "title": "特别策划｜以高质量党建引领企业高质量发展",
-      "url": "https://www.rmlt.com.cn/magazine/A/2026/1243/",
-      "source_id": "rmlt",
-      "source_name": "人民论坛网",
-      "source_domain": "rmlt.com.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-31",
-      "score": 7
-    },
-    {
-      "id": "ss_df590a099634",
-      "title": "以体系化治理拓展人工智能应用空间",
-      "url": "http://theory.people.com.cn/n1/2026/1231/c40531-40861078.html",
-      "source_id": "people_theory",
-      "source_name": "人民网理论频道",
-      "source_domain": "theory.people.com.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-31",
-      "score": 7
-    },
-    {
       "id": "ss_9b8759fa4148",
       "title": "新年戏曲晚会在京举行 习近平等出席观看",
       "url": "http://www.nopss.gov.cn/n1/2026/1231/c432288-40860993.html",
@@ -743,9 +728,9 @@
       "score": 6
     },
     {
-      "id": "ss_ea9aa2b24f91",
-      "title": "国家主席习近平将发表二〇二七年新年贺词",
-      "url": "http://www.nopss.gov.cn/n1/2026/1231/c432288-40860999.html",
+      "id": "ss_1c9b63ec323b",
+      "title": "福建省习近平新时代中国特色社会主义思想研究中心《守正创新做好新时代党的新闻舆论工作》",
+      "url": "http://www.nopss.gov.cn/n1/2026/1231/c219544-40861006.html",
       "source_id": "nopss",
       "source_name": "全国哲学社会科学工作办公室",
       "source_domain": "nopss.gov.cn",
@@ -759,9 +744,9 @@
       "score": 6
     },
     {
-      "id": "ss_1c9b63ec323b",
-      "title": "福建省习近平新时代中国特色社会主义思想研究中心《守正创新做好新时代党的新闻舆论工作》",
-      "url": "http://www.nopss.gov.cn/n1/2026/1231/c219544-40861006.html",
+      "id": "ss_122f1290367f",
+      "title": "王定毅《以讲忠信的道德观念涵养党性》",
+      "url": "http://www.nopss.gov.cn/n1/2026/1231/c219544-40861007.html",
       "source_id": "nopss",
       "source_name": "全国哲学社会科学工作办公室",
       "source_domain": "nopss.gov.cn",
@@ -840,20 +825,20 @@
       "score": 12
     },
     {
-      "id": "ss_7872ebc10385",
-      "title": "2026年中国城市规划学会城市影像专业委员会年会",
-      "url": "https://www.planning.org.cn/solicity/view_common?type=4&id=1586",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
+      "id": "ss_bcf3b8ee78ec",
+      "title": "中国社会科学院大学区域国别学原创性教材系列（首批）立项发布",
+      "url": "http://theory.people.com.cn/n1/2026/1230/c40531-40860525.html",
+      "source_id": "people_theory",
+      "source_name": "人民网理论频道",
+      "source_domain": "theory.people.com.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
       "tags": [
-        "城市停车与规划"
+        "国家治理与社科基金"
       ],
       "date": "2026-12-30",
-      "score": 11
+      "score": 7
     },
     {
       "id": "ss_38c78e1c2141",
@@ -888,44 +873,12 @@
       "score": 7
     },
     {
-      "id": "ss_ede27b4bc41b",
-      "title": "坚持系统观念提升宏观经济治理效能",
-      "url": "https://theory.gmw.cn/2026-12/30/content_39181912.htm",
+      "id": "ss_0a3a898664e5",
+      "title": "中美人工智能竞争在东南亚的新动态",
+      "url": "https://www.gmw.cn/xueshu/2026-12/30/content_39182807.htm",
       "source_id": "gmw_theory",
       "source_name": "光明网理论频道",
       "source_domain": "theory.gmw.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-30",
-      "score": 7
-    },
-    {
-      "id": "ss_bcf3b8ee78ec",
-      "title": "中国社会科学院大学区域国别学原创性教材系列（首批）立项发布",
-      "url": "http://theory.people.com.cn/n1/2026/1230/c40531-40860525.html",
-      "source_id": "people_theory",
-      "source_name": "人民网理论频道",
-      "source_domain": "theory.people.com.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-30",
-      "score": 7
-    },
-    {
-      "id": "ss_f2e08a30d667",
-      "title": "把握核心内涵与基本架构 构建中国新闻学自主知识体系（加快构建中国哲学社会科学自主知识体系）",
-      "url": "http://theory.people.com.cn/n1/2026/1230/c40531-40860437.html",
-      "source_id": "people_theory",
-      "source_name": "人民网理论频道",
-      "source_domain": "theory.people.com.cn",
       "category": "party_theory",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",
@@ -947,57 +900,6 @@
       "domain_label": "电动汽车充电与V2G",
       "tags": [
         "电动汽车充电与V2G"
-      ],
-      "date": "2026-12-29",
-      "score": 13
-    },
-    {
-      "id": "ss_77f3cc2fa841",
-      "title": "山西能源监管办深化“人工智能+”电力市场监管",
-      "url": "https://www.nea.gov.cn/20261229/3adeec10fbee4ffbb07bcabae3c5fde1/c.html",
-      "source_id": "nea",
-      "source_name": "国家能源局",
-      "source_domain": "nea.gov.cn",
-      "category": "policy_industry",
-      "domain": "energy_ev",
-      "domain_label": "电动汽车充电与V2G",
-      "tags": [
-        "电动汽车充电与V2G",
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-29",
-      "score": 13
-    },
-    {
-      "id": "ss_bc3d15ee4752",
-      "title": "甘肃能源监管办在推进高质量充电基础设施体系建设工作会交流监管经验",
-      "url": "https://www.nea.gov.cn/20261229/494bb3d121c048a9a24119072e0a1503/c.html",
-      "source_id": "nea",
-      "source_name": "国家能源局",
-      "source_domain": "nea.gov.cn",
-      "category": "policy_industry",
-      "domain": "energy_ev",
-      "domain_label": "电动汽车充电与V2G",
-      "tags": [
-        "电动汽车充电与V2G",
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-29",
-      "score": 13
-    },
-    {
-      "id": "ss_9f0bffd11319",
-      "title": "【广东】22座重卡超充站遍7地市 广东完成零碳公路运输通道建设任务",
-      "url": "https://www.zgjtb.com/zhitong/2026-12/29/content_551038.html",
-      "source_id": "zgjtb",
-      "source_name": "中国交通新闻网",
-      "source_domain": "zgjtb.com",
-      "category": "policy_industry",
-      "domain": "energy_ev",
-      "domain_label": "电动汽车充电与V2G",
-      "tags": [
-        "电动汽车充电与V2G",
-        "交通强国"
       ],
       "date": "2026-12-29",
       "score": 13
@@ -1051,28 +953,12 @@
       "score": 9
     },
     {
-      "id": "ss_7d0896855e46",
-      "title": "从三大优势看我国高质量发展的确定性",
-      "url": "http://views.ce.cn/view/ent/202612/t20261229_3345718.shtml",
-      "source_id": "ce_views",
-      "source_name": "中国经济网理论频道",
-      "source_domain": "views.ce.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-29",
-      "score": 7
-    },
-    {
-      "id": "ss_aa1efcf2ffee",
-      "title": "三大优势夯实高质量发展基础",
-      "url": "https://theory.gmw.cn/2026-12/29/content_39180384.htm",
-      "source_id": "gmw_theory",
-      "source_name": "光明网理论频道",
-      "source_domain": "theory.gmw.cn",
+      "id": "ss_a9fd3609d953",
+      "title": "从三大优势看我国高质量发展的确定性（…",
+      "url": "http://theory.people.com.cn/n1/2026/1229/c40531-40859761.html",
+      "source_id": "people_theory",
+      "source_name": "人民网理论频道",
+      "source_domain": "theory.people.com.cn",
       "category": "party_theory",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",
@@ -1115,23 +1001,6 @@
       "score": 13
     },
     {
-      "id": "ss_76822e072622",
-      "title": "国家能源局召开2026年推进高质量充电基础设施体系建设工作会议",
-      "url": "https://www.nea.gov.cn/20261228/b55bf036ad184b848f5884faeb1f4389/c.html",
-      "source_id": "nea",
-      "source_name": "国家能源局",
-      "source_domain": "nea.gov.cn",
-      "category": "policy_industry",
-      "domain": "energy_ev",
-      "domain_label": "电动汽车充电与V2G",
-      "tags": [
-        "电动汽车充电与V2G",
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-28",
-      "score": 13
-    },
-    {
       "id": "ss_9f64d4b56252",
       "title": "2600万个充电枪算出中国能源安全账",
       "url": "https://chinaev100.com/news/detail/3107",
@@ -1164,28 +1033,12 @@
       "score": 9
     },
     {
-      "id": "ss_6c122c5cffb9",
+      "id": "ss_83eb6a220aa8",
       "title": "党的创新理论引领哲学社会科学高质量发展",
-      "url": "http://www.cass.cn/tupianxinwen/202612/t20261228_6087310.shtml",
-      "source_id": "cass",
-      "source_name": "中国社会科学院",
-      "source_domain": "cass.cn",
-      "category": "think_tanks",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-28",
-      "score": 9
-    },
-    {
-      "id": "ss_80853e52c2b0",
-      "title": "以新质生产力激活县域经济新动能",
-      "url": "https://news.gmw.cn/2026-12/28/content_39177228.htm",
-      "source_id": "gmw_theory",
-      "source_name": "光明网理论频道",
-      "source_domain": "theory.gmw.cn",
+      "url": "https://www.cssn.cn/skgz/bwyc/202612/t20261228_6087299.shtml",
+      "source_id": "cssn",
+      "source_name": "中国社会科学网",
+      "source_domain": "cssn.cn",
       "category": "party_theory",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",
@@ -1193,7 +1046,7 @@
         "国家治理与社科基金"
       ],
       "date": "2026-12-28",
-      "score": 7
+      "score": 9
     },
     {
       "id": "ss_e44225f5c2a6",
@@ -1341,22 +1194,6 @@
       "score": 13
     },
     {
-      "id": "ss_a0d58e5cccb1",
-      "title": "2026年国家社科基金高校思想政治理论课研究专项立项名单公布",
-      "url": "http://www.nopss.gov.cn/n1/2026/1224/c431029-40857416.html",
-      "source_id": "nopss",
-      "source_name": "全国哲学社会科学工作办公室",
-      "source_domain": "nopss.gov.cn",
-      "category": "literature_fund",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-24",
-      "score": 11
-    },
-    {
       "id": "ss_9d34deea6421",
       "title": "人民日报：新能源汽车增量从哪来 解码“十五五”专项规划",
       "url": "https://chinaev100.com/news/detail/3101",
@@ -1372,22 +1209,6 @@
       ],
       "date": "2026-12-23",
       "score": 13
-    },
-    {
-      "id": "ss_4e3dbd5bef46",
-      "title": "词元工厂：智能经济时代的新型基础设施",
-      "url": "https://www.studytimes.cn/kjqy/202612/t20261223_95996.html",
-      "source_id": "studytimes",
-      "source_name": "学习时报网",
-      "source_domain": "studytimes.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-23",
-      "score": 9
     },
     {
       "id": "ss_0fe0b8b35066",
@@ -1413,38 +1234,6 @@
       "source_name": "中国经济网理论频道",
       "source_domain": "views.ce.cn",
       "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-23",
-      "score": 7
-    },
-    {
-      "id": "ss_6e5ac6ddfb97",
-      "title": "数字治理赋能生态产品的价值实现机制",
-      "url": "https://theory.gmw.cn/2026-12/23/content_39170242.htm",
-      "source_id": "gmw_theory",
-      "source_name": "光明网理论频道",
-      "source_domain": "theory.gmw.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-23",
-      "score": 7
-    },
-    {
-      "id": "ss_b80b7ac41421",
-      "title": "推动新征程老龄事业高质量发展",
-      "url": "http://www.cass.cn/tupianxinwen/202612/t20261223_6085806.shtml",
-      "source_id": "cass",
-      "source_name": "中国社会科学院",
-      "source_domain": "cass.cn",
-      "category": "think_tanks",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",
       "tags": [
@@ -1502,22 +1291,6 @@
       "score": 7
     },
     {
-      "id": "ss_4d1d8ce94af0",
-      "title": "“以高品质生态环境支撑高质量发展”（总书记的人民情怀）",
-      "url": "http://www.cass.cn/index2019/newstop/202612/t20261222_6085595.shtml",
-      "source_id": "cass",
-      "source_name": "中国社会科学院",
-      "source_domain": "cass.cn",
-      "category": "think_tanks",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-22",
-      "score": 7
-    },
-    {
       "id": "ss_2d13e5aca42a",
       "title": "切实增强高质量发展的底气和信心",
       "url": "https://www.cssn.cn/skgz/bwyc/202612/t20261222_6085576.shtml",
@@ -1566,20 +1339,20 @@
       "score": 13
     },
     {
-      "id": "ss_a117f1801b77",
-      "title": "现代化产业体系从大到强",
-      "url": "http://theory.gmw.cn/2026-12/20/content_39161182.htm",
-      "source_id": "gmw_theory",
-      "source_name": "光明网理论频道",
-      "source_domain": "theory.gmw.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
+      "id": "ss_42da15f36e86",
+      "title": "国家能源局关于修订印发《电力并网运行管理规定》的通知",
+      "url": "https://www.nea.gov.cn/20261221/c8932da61d244c9e81ce4a5cf870e260/c.html",
+      "source_id": "nea",
+      "source_name": "国家能源局",
+      "source_domain": "nea.gov.cn",
+      "category": "policy_industry",
+      "domain": "energy_ev",
+      "domain_label": "电动汽车充电与V2G",
       "tags": [
-        "国家治理与社科基金"
+        "电动汽车充电与V2G"
       ],
-      "date": "2026-12-20",
-      "score": 7
+      "date": "2026-12-21",
+      "score": 13
     },
     {
       "id": "ss_04f73abc923e",
@@ -1596,22 +1369,6 @@
       ],
       "date": "2026-12-18",
       "score": 14
-    },
-    {
-      "id": "ss_2cf8e172ab12",
-      "title": "以“双优”建设引领应用型高校高质量发展",
-      "url": "https://www.studytimes.cn/whjy/202612/t20261218_95921.html",
-      "source_id": "studytimes",
-      "source_name": "学习时报网",
-      "source_domain": "studytimes.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-18",
-      "score": 7
     },
     {
       "id": "ss_e4f719bdb6cb",
@@ -1710,6 +1467,22 @@
       "score": 11
     },
     {
+      "id": "ss_5f72884dd988",
+      "title": "国家能源局关于修订印发《承装（修、试）电力设施许可证注销管理办法》的通知",
+      "url": "http://www.nea.gov.cn/20261209/d059a729d22d44f9abcdfa98100fdd0b/c.html",
+      "source_id": "nea",
+      "source_name": "国家能源局",
+      "source_domain": "nea.gov.cn",
+      "category": "policy_industry",
+      "domain": "energy_ev",
+      "domain_label": "电动汽车充电与V2G",
+      "tags": [
+        "电动汽车充电与V2G"
+      ],
+      "date": "2026-12-15",
+      "score": 13
+    },
+    {
       "id": "ss_2bd4d11c50d2",
       "title": "【图解】《交通运输部办公厅 国家数据局综合司 关于开展交通运输行业高质量数据集建设 “百数争先”创新行动的通知》",
       "url": "https://www.mot.gov.cn/gongkai/zcjd/202612/t20261215_4229898.html",
@@ -1755,22 +1528,6 @@
         "国家治理与社科基金"
       ],
       "date": "2026-12-15",
-      "score": 7
-    },
-    {
-      "id": "ss_06eb533b753e",
-      "title": "发展新质生产力需统筹处理好四大关系",
-      "url": "https://www.studytimes.cn/llsd/202612/t20261211_95577.html",
-      "source_id": "studytimes",
-      "source_name": "学习时报网",
-      "source_domain": "studytimes.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-12-11",
       "score": 7
     },
     {
@@ -2048,22 +1805,6 @@
       "score": 13
     },
     {
-      "id": "ss_9061bee229b8",
-      "title": "因地制宜发展农业新质生产力",
-      "url": "https://theory.gmw.cn/2026-11/23/content_39115519.htm",
-      "source_id": "gmw_theory",
-      "source_name": "光明网理论频道",
-      "source_domain": "theory.gmw.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "2026-11-23",
-      "score": 7
-    },
-    {
       "id": "ss_2798c63176d8",
       "title": "【青年观察】中国人工智能的发展路径与世界选择",
       "url": "http://www.cass.cn/xueshuchengguo/shehuizhengfaxuebu/202611/t20261120_6079820.shtml",
@@ -2080,9 +1821,9 @@
       "score": 7
     },
     {
-      "id": "ss_70d0a1ee2133",
-      "title": "微视频：把人工智能技术转换成新质生产力",
-      "url": "https://theory.gmw.cn/2026-11/18/content_39102369.htm",
+      "id": "ss_edbdc639ae4d",
+      "title": "从东夷农耕看农业新质生产力的文化逻辑",
+      "url": "https://www.gmw.cn/xueshu/2026-11/19/content_39109238.htm",
       "source_id": "gmw_theory",
       "source_name": "光明网理论频道",
       "source_domain": "theory.gmw.cn",
@@ -2092,8 +1833,8 @@
       "tags": [
         "国家治理与社科基金"
       ],
-      "date": "2026-11-18",
-      "score": 9
+      "date": "2026-11-19",
+      "score": 7
     },
     {
       "id": "ss_080cd55b3740",
@@ -2144,9 +1885,9 @@
       "score": 12
     },
     {
-      "id": "ss_7ebbfb817429",
-      "title": "因地制宜，新质生产力这样长出来",
-      "url": "https://theory.gmw.cn/2026-10/22/content_39060514.htm",
+      "id": "ss_446be82ce586",
+      "title": "人工智能时代的中华文化主体性",
+      "url": "https://www.gmw.cn/xueshu/2026-10/21/content_39057610.htm",
       "source_id": "gmw_theory",
       "source_name": "光明网理论频道",
       "source_domain": "theory.gmw.cn",
@@ -2156,7 +1897,7 @@
       "tags": [
         "国家治理与社科基金"
       ],
-      "date": "2026-10-22",
+      "date": "2026-10-21",
       "score": 7
     },
     {
@@ -2224,22 +1965,6 @@
       "score": 11
     },
     {
-      "id": "ss_db0060a65766",
-      "title": "中国的能源“家底”有多厚",
-      "url": "http://theory.gmw.cn/2026-09/04/content_38984594.htm",
-      "source_id": "gmw_theory",
-      "source_name": "光明网理论频道",
-      "source_domain": "theory.gmw.cn",
-      "category": "party_theory",
-      "domain": "energy_ev",
-      "domain_label": "电动汽车充电与V2G",
-      "tags": [
-        "电动汽车充电与V2G"
-      ],
-      "date": "2026-09-04",
-      "score": 11
-    },
-    {
       "id": "ss_e111c8233f45",
       "title": "7月交通运输经济运行情况",
       "url": "https://xxgk.mot.gov.cn/jigou/zhghs/202608/t20260824_4223067.html",
@@ -2271,22 +1996,6 @@
       ],
       "date": "2026-08-11",
       "score": 14
-    },
-    {
-      "id": "ss_0e2e4cc8d269",
-      "title": "世界第一！40亿千瓦家底铸牢中国能源底座",
-      "url": "https://theory.gmw.cn/2026-07/31/content_38919621.htm",
-      "source_id": "gmw_theory",
-      "source_name": "光明网理论频道",
-      "source_domain": "theory.gmw.cn",
-      "category": "party_theory",
-      "domain": "energy_ev",
-      "domain_label": "电动汽车充电与V2G",
-      "tags": [
-        "电动汽车充电与V2G"
-      ],
-      "date": "2026-07-31",
-      "score": 11
     },
     {
       "id": "ss_a06e89c14149",
@@ -2596,23 +2305,6 @@
       "score": 11
     },
     {
-      "id": "ss_43559c8c0175",
-      "title": "交通网络协同的新能源汽车充电设施分类优化—",
-      "url": "https://www.planning.org.cn/thesis/view?id=10899",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "energy_ev",
-      "domain_label": "电动汽车充电与V2G",
-      "tags": [
-        "电动汽车充电与V2G",
-        "交通强国"
-      ],
-      "date": "",
-      "score": 13
-    },
-    {
       "id": "ss_cad6c65edd13",
       "title": "GNEV全球新能源汽车合作发展论坛（2024-2025）",
       "url": "https://chinaev100.com/meetting/detail/16?catid=1",
@@ -2664,118 +2356,6 @@
       "score": 11
     },
     {
-      "id": "ss_38320f865c1b",
-      "title": "国土空间规划体检评估与动",
-      "url": "https://www.planning.org.cn/education/view_magazine/content?id=10889",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
-      "tags": [
-        "城市停车与规划"
-      ],
-      "date": "",
-      "score": 11
-    },
-    {
-      "id": "ss_1db18828d0e9",
-      "title": "国土空间规划背景下城市生态廊道的城市设计响",
-      "url": "https://www.planning.org.cn/thesis/view?id=10841",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
-      "tags": [
-        "城市停车与规划"
-      ],
-      "date": "",
-      "score": 11
-    },
-    {
-      "id": "ss_5a25a7b373a4",
-      "title": "浙江省国土空间规划学会",
-      "url": "https://www.planning.org.cn/solicity/view_common?type=1&id=1133&cid=11",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
-      "tags": [
-        "城市停车与规划"
-      ],
-      "date": "",
-      "score": 11
-    },
-    {
-      "id": "ss_320bcd408036",
-      "title": "山东省国土空间规划协会",
-      "url": "https://www.planning.org.cn/solicity/view_common?type=1&id=1139&cid=11",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
-      "tags": [
-        "城市停车与规划"
-      ],
-      "date": "",
-      "score": 11
-    },
-    {
-      "id": "ss_412d1ca53054",
-      "title": "湖北省国土空间规划学会",
-      "url": "https://www.planning.org.cn/solicity/view_common?type=1&id=1140&cid=11",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
-      "tags": [
-        "城市停车与规划"
-      ],
-      "date": "",
-      "score": 11
-    },
-    {
-      "id": "ss_8900af9b1a61",
-      "title": "湖南省国土空间规划学会",
-      "url": "https://www.planning.org.cn/solicity/view_common?type=1&id=1141&cid=11",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
-      "tags": [
-        "城市停车与规划"
-      ],
-      "date": "",
-      "score": 11
-    },
-    {
-      "id": "ss_efa2d798b15f",
-      "title": "淄博市国土空间规划协会",
-      "url": "https://www.planning.org.cn/solicity/view_common?type=1&id=1142&cid=11",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
-      "tags": [
-        "城市停车与规划"
-      ],
-      "date": "",
-      "score": 11
-    },
-    {
       "id": "ss_1af9b725d752",
       "title": "推动“十五五”可再生能源扩量提质、可靠替代发展",
       "url": "https://www.qstheory.cn/20261108/15505e76d9614d94a2a086a633169c71/c.html",
@@ -2820,6 +2400,22 @@
       "domain_label": "城市停车与规划",
       "tags": [
         "城市停车与规划"
+      ],
+      "date": "",
+      "score": 9
+    },
+    {
+      "id": "ss_c19b9b2a8651",
+      "title": "引导高载能产业向能源富集地区有序转移",
+      "url": "https://www.studytimes.cn/stwm/202701/t20270101_96176.html",
+      "source_id": "studytimes",
+      "source_name": "学习时报网",
+      "source_domain": "studytimes.cn",
+      "category": "party_theory",
+      "domain": "energy_ev",
+      "domain_label": "电动汽车充电与V2G",
+      "tags": [
+        "电动汽车充电与V2G"
       ],
       "date": "",
       "score": 9
@@ -2937,54 +2533,6 @@
       "score": 9
     },
     {
-      "id": "ss_353531278a66",
-      "title": "2026中国城市规划年会全体大会在广州开幕 聚焦“城市规划70年：经纬华夏，智创未来”",
-      "url": "https://mp.weixin.qq.com/s/zpXlaSjKluYogLr4lbyFmg",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
-      "tags": [
-        "城市停车与规划"
-      ],
-      "date": "",
-      "score": 9
-    },
-    {
-      "id": "ss_84b0bd206b32",
-      "title": "湖北全域推进城市更新",
-      "url": "https://www.planning.org.cn/news/view?id=19353",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
-      "tags": [
-        "城市停车与规划"
-      ],
-      "date": "",
-      "score": 9
-    },
-    {
-      "id": "ss_66f5fa079234",
-      "title": "青海全面推进城市更新",
-      "url": "https://www.planning.org.cn/news/view?id=19349",
-      "source_id": "planning",
-      "source_name": "中国城市规划网",
-      "source_domain": "planning.org.cn",
-      "category": "policy_industry",
-      "domain": "parking_urban",
-      "domain_label": "城市停车与规划",
-      "tags": [
-        "城市停车与规划"
-      ],
-      "date": "",
-      "score": 9
-    },
-    {
       "id": "ss_0338abb1c090",
       "title": "以新质生产力推动高质量发展取得更大突破",
       "url": "https://www.qstheory.cn/20261123/8d5f36238a0a413897ee68670933cfdf/c.html",
@@ -3049,9 +2597,25 @@
       "score": 7
     },
     {
-      "id": "ss_8ca2f0e9eb48",
-      "title": "《求是》杂志编辑部：把握好建设现代化产业体系的方向和重点",
-      "url": "https://www.qstheory.cn/20261215/666c1b9b0a5f4a859951345482ac714f/c.html",
+      "id": "ss_db9910719a27",
+      "title": "建设现代化产业体系为什么要因地制宜",
+      "url": "https://www.qstheory.cn/20261226/97cc63d0d2094275ada56a9eb87cd9a0/c.html",
+      "source_id": "qstheory",
+      "source_name": "求是网",
+      "source_domain": "qstheory.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
+      "tags": [
+        "国家治理与社科基金"
+      ],
+      "date": "",
+      "score": 5
+    },
+    {
+      "id": "ss_29b2e077cb80",
+      "title": "【新闻联播】《求是》杂志发表习近平总书记重要文章《扎扎实实建设现代化产业体系》",
+      "url": "https://www.qstheory.cn/20261216/0649437fd0e748efbc168c6ac49a74fa/c.html",
       "source_id": "qstheory",
       "source_name": "求是网",
       "source_domain": "qstheory.cn",
@@ -3097,25 +2661,9 @@
       "score": 5
     },
     {
-      "id": "ss_db9910719a27",
-      "title": "建设现代化产业体系为什么要因地制宜",
-      "url": "https://www.qstheory.cn/20261226/97cc63d0d2094275ada56a9eb87cd9a0/c.html",
-      "source_id": "qstheory",
-      "source_name": "求是网",
-      "source_domain": "qstheory.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "",
-      "score": 5
-    },
-    {
-      "id": "ss_29b2e077cb80",
-      "title": "【新闻联播】《求是》杂志发表习近平总书记重要文章《扎扎实实建设现代化产业体系》",
-      "url": "https://www.qstheory.cn/20261216/0649437fd0e748efbc168c6ac49a74fa/c.html",
+      "id": "ss_4a7ba3d9b17a",
+      "title": "以新质生产力激活县域经济新动能",
+      "url": "https://www.qstheory.cn/20261228/94644168d1564a71ab3c222a067a848e/c.html",
       "source_id": "qstheory",
       "source_name": "求是网",
       "source_domain": "qstheory.cn",
@@ -3177,12 +2725,76 @@
       "score": 5
     },
     {
+      "id": "ss_b75b85955236",
+      "title": "特别策划｜以高质量党建引领企业高质量发展",
+      "url": "https://www.rmlt.com.cn/magazine/A/2026/1243/",
+      "source_id": "rmlt",
+      "source_name": "人民论坛网",
+      "source_domain": "rmlt.com.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
+      "tags": [
+        "国家治理与社科基金"
+      ],
+      "date": "",
+      "score": 5
+    },
+    {
+      "id": "ss_b7a735571014",
+      "title": "精彩专题 | 第十二届国家治理高峰论坛",
+      "url": "https://special.rmlt.com.cn/20261214",
+      "source_id": "rmlt",
+      "source_name": "人民论坛网",
+      "source_domain": "rmlt.com.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
+      "tags": [
+        "国家治理与社科基金"
+      ],
+      "date": "",
+      "score": 5
+    },
+    {
       "id": "ss_b5869ccab848",
       "title": "“迈向高质量发展的中国经济”主题年会在北京举行",
       "url": "http://theory.people.com.cn/n1/2018/0406/c40531-29909827.html",
       "source_id": "people_theory",
       "source_name": "人民网理论频道",
       "source_domain": "theory.people.com.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
+      "tags": [
+        "国家治理与社科基金"
+      ],
+      "date": "",
+      "score": 5
+    },
+    {
+      "id": "ss_88826b5c204b",
+      "title": "推进国家治理现代化的重要部署",
+      "url": "https://www.studytimes.cn/dszx/202701/t20270101_96144.html",
+      "source_id": "studytimes",
+      "source_name": "学习时报网",
+      "source_domain": "studytimes.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
+      "tags": [
+        "国家治理与社科基金"
+      ],
+      "date": "",
+      "score": 5
+    },
+    {
+      "id": "ss_e8f937b8d089",
+      "title": "确保人工智能始终成为人类的可控可信工具",
+      "url": "https://www.studytimes.cn/kjqy/202701/t20270101_96185.html",
+      "source_id": "studytimes",
+      "source_name": "学习时报网",
+      "source_domain": "studytimes.cn",
       "category": "party_theory",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",

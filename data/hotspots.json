@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T07:40:15+00:00",
+  "updated_at": "2027-01-01T07:50:49+00:00",
   "source": "openalex",
   "themes": [
     {
@@ -83,7 +83,7 @@
         "Urban Design and Spatial Analysis"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -114,7 +114,7 @@
         "battery replacement"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -145,7 +145,7 @@
         "secure communication"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -176,7 +176,7 @@
         "revenue distribution"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -207,7 +207,7 @@
         "solid waste management"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -235,7 +235,7 @@
         "trajectory planning"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -265,7 +265,7 @@
         "supply chain coordination"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -299,7 +299,7 @@
         "queueing theory"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -333,7 +333,41 @@
         "parking accumulation"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
+      "source_mode": "latest"
+    },
+    {
+      "id": "10.3390/aerospace13111082",
+      "title": "A Two-Stage Multi-Objective Optimization Framework for Urban Low-Altitude Public Air Route Network Planning",
+      "authors": [
+        "Hang Zhao",
+        "Yanjun Ma",
+        "Xuefu Zeng",
+        "Bokuan Zhang",
+        "Yamin Zhang"
+      ],
+      "abstract": "This paper investigates the planning of urban low-altitude public air route networks for drone logistics. Given the vertiports, their flight demand and the three-dimensional building environment, a route network is sought that serves all demand while minimizing both the demand-weighted flight cost and the total network length, the main determinant of deployment cost. We formulate this bi-objective problem and…",
+      "year": 2026,
+      "date": "2026-11-19",
+      "pub_date": "2026-11-19",
+      "doi": "10.3390/aerospace13111082",
+      "url": "https://doi.org/10.3390/aerospace13111082",
+      "journal_id": "",
+      "journal": "Aerospace",
+      "journal_short": "Aerospace",
+      "category": "低空交通与垂直起降场",
+      "tier": "",
+      "tier_label": "",
+      "keywords": [
+        "drone logistics",
+        "vertiports",
+        "multi-objective optimization",
+        "bi-objective optimization",
+        "network design",
+        "NSGA-II"
+      ],
+      "cited_by_count": 1,
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -367,7 +401,7 @@
         "Vehicle Routing Optimization Methods"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -398,7 +432,7 @@
         "gradient clipping"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -429,7 +463,7 @@
         "computational cost"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -460,7 +494,7 @@
         "roundabouts"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -494,7 +528,7 @@
         "trucking regulation"
       ],
       "cited_by_count": 1,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -526,7 +560,7 @@
         "non-IID data"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -559,7 +593,7 @@
         "privacy-utility trade-off"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -591,7 +625,7 @@
         "demand-responsive transport"
       ],
       "cited_by_count": 3,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -624,7 +658,7 @@
         "charging connectors"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -654,7 +688,7 @@
         "privacy-utility trade-off"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -685,7 +719,7 @@
         "transportation costs"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -719,7 +753,7 @@
         "traffic congestion"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -751,7 +785,7 @@
         "health facility location"
       ],
       "cited_by_count": 2,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -782,7 +816,7 @@
         "pedestrians"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -814,7 +848,7 @@
         "mental workload"
       ],
       "cited_by_count": 1,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -848,7 +882,7 @@
         "3D object detection"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -878,7 +912,7 @@
         "dispossession"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -912,7 +946,7 @@
         "fast charging"
       ],
       "cited_by_count": 2,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -942,7 +976,7 @@
         "secure aggregation"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -972,7 +1006,7 @@
         "transportation"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1004,7 +1038,7 @@
         "science mapping"
       ],
       "cited_by_count": 4,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1034,7 +1068,7 @@
         "growth poles"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1067,7 +1101,7 @@
         "accident prediction models"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1101,7 +1135,7 @@
         "grid impact"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1135,7 +1169,7 @@
         "profit maximization"
       ],
       "cited_by_count": 3,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1168,8 +1202,8 @@
         "memory structure",
         "human development"
       ],
-      "cited_by_count": 364,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "cited_by_count": 367,
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1203,15 +1237,15 @@
         "data management"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
-      "id": "W7216869081",
+      "id": "W7217821186",
       "title": "A PRIVACY-PRESERVING AND SECURE MACHINE LEARNING FRAMEWORK",
       "authors": [
-        "B Mounika1 , Ms. Deepthi Chandan2 , Dr. N Rajesh Kumar3",
-        "Deepthi Chandan2",
+        "K Santhoshamma1 , Dr. P Ravinder Kumar2 , Dr. N Rajesh Kumar3",
+        "P Ravinder Kumar2",
         "N. SARATH KUMAR3"
       ],
       "abstract": "Machine learning has become a key technology for intelligent decision-making in healthcare, finance, cloud computing, and IoT applications. However, conventional centralized machine learning models expose sensitive user data to privacy breaches, cyberattacks, and unauthorized access. This paper proposes a Privacy-Preserving and Secure Machine Learning Framework that integrates Federated Learning (FL), Differential…",
@@ -1219,7 +1253,7 @@
       "date": "2026-07-17",
       "pub_date": "2026-07-17",
       "doi": "",
-      "url": "https://ijerst.org/index.php/ijerst/article/view/4038",
+      "url": "https://ijerst.org/index.php/ijerst/article/view/4040",
       "journal_id": "",
       "journal": "International Journal of Engineering Research and Science & Technology",
       "journal_short": "International Journal of Engineering Research and Science & Technology",
@@ -1235,7 +1269,7 @@
         "data confidentiality"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1269,7 +1303,7 @@
         "Air Traffic Management and Optimization"
       ],
       "cited_by_count": 2,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1301,7 +1335,7 @@
         "battery management systems"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1335,7 +1369,7 @@
         "pedestrians"
       ],
       "cited_by_count": 3,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1367,7 +1401,7 @@
         "large language models"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1399,7 +1433,7 @@
         "network throughput"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1429,7 +1463,7 @@
         "transport infrastructure"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1462,7 +1496,7 @@
         "Transportation and Mobility Innovations"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1494,7 +1528,7 @@
         "demand management"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1528,7 +1562,7 @@
         "few-shot learning"
       ],
       "cited_by_count": 48,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1559,7 +1593,7 @@
         "accident rates"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1592,7 +1626,7 @@
         "traffic operations"
       ],
       "cited_by_count": 3,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1623,7 +1657,7 @@
         "value capture"
       ],
       "cited_by_count": 2,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1657,7 +1691,7 @@
         "range anxiety"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1691,7 +1725,7 @@
         "urban air quality"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1725,7 +1759,7 @@
         "prompt engineering"
       ],
       "cited_by_count": 5,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1758,7 +1792,7 @@
         "land use"
       ],
       "cited_by_count": 3,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1788,7 +1822,7 @@
         "pedestrians"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1821,7 +1855,7 @@
         "traffic signal optimization"
       ],
       "cited_by_count": 20,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1852,7 +1886,7 @@
         "parking"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1882,7 +1916,7 @@
         "Automatic vehicle location"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1914,7 +1948,7 @@
         "transportation"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1944,7 +1978,7 @@
         "collective inference"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -1975,7 +2009,7 @@
         "Lagrangian relaxation"
       ],
       "cited_by_count": 12,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2007,7 +2041,7 @@
         "representation learning"
       ],
       "cited_by_count": 13,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2041,7 +2075,7 @@
         "Engineering and Information Technology"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2075,37 +2109,7 @@
         "LLM limitations"
       ],
       "cited_by_count": 117,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
-      "source_mode": "latest"
-    },
-    {
-      "id": "10.12985/ksaa.2026.34.1.110",
-      "title": "A Study on the Integrated Acceptance of Users perceiving the Development of UAM (Urban Air Mobility) Vertiport",
-      "authors": [
-        "Jihun Choi"
-      ],
-      "abstract": "This study aims to analyze the integrated acceptance based on the theory of social acceptance and technology acceptance as a study on the acceptability of vertiport development according to the creation of the Urban Air Mobility (UAM). In particular, the area near the airport is evaluated as the optimal location for the creation of vertiport in terms of connection with the existing aviation infrastructure and…",
-      "year": 2026,
-      "date": "2026-03-31",
-      "pub_date": "2026-03-31",
-      "doi": "10.12985/ksaa.2026.34.1.110",
-      "url": "https://doi.org/10.12985/ksaa.2026.34.1.110",
-      "journal_id": "",
-      "journal": "Journal of the Korean Society for Aviation and Aeronautics",
-      "journal_short": "Journal of the Korean Society for Aviation and Aeronautics",
-      "category": "低空交通与垂直起降场",
-      "tier": "",
-      "tier_label": "",
-      "keywords": [
-        "urban air mobility",
-        "vertiports",
-        "user acceptance",
-        "technology acceptance",
-        "social acceptance",
-        "privacy violations"
-      ],
-      "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2139,7 +2143,7 @@
         "talent development"
       ],
       "cited_by_count": 141,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2170,7 +2174,7 @@
         "airspace organization"
       ],
       "cited_by_count": 1,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2200,7 +2204,7 @@
         "traffic signal control"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2234,7 +2238,7 @@
         "multimodal data integration"
       ],
       "cited_by_count": 9,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2268,7 +2272,7 @@
         "vehicle-to-grid"
       ],
       "cited_by_count": 5,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2302,7 +2306,7 @@
         "communication degradation"
       ],
       "cited_by_count": 57,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2333,7 +2337,7 @@
         "gradient leakage"
       ],
       "cited_by_count": 1,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2367,7 +2371,7 @@
         "privacy-preserving machine learning"
       ],
       "cited_by_count": 1,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2395,7 +2399,7 @@
         "vehicle alignment"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2429,7 +2433,7 @@
         "traffic safety analysis"
       ],
       "cited_by_count": 28,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2463,7 +2467,7 @@
         "Air Traffic Management and Optimization"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2497,7 +2501,7 @@
         "cybersecurity"
       ],
       "cited_by_count": 14,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2527,7 +2531,7 @@
         "Advanced Control Systems Optimization"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2558,7 +2562,7 @@
         "charging strategies"
       ],
       "cited_by_count": 4,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2591,7 +2595,7 @@
         "vehicle-to-grid"
       ],
       "cited_by_count": 6,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     },
     {
@@ -2621,7 +2625,7 @@
         "gradient boosting"
       ],
       "cited_by_count": 0,
-      "fetched_at": "2026-12-31T07:40:15+00:00",
+      "fetched_at": "2027-01-01T07:50:49+00:00",
       "source_mode": "latest"
     }
   ]
