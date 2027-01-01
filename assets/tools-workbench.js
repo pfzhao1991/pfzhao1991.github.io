@@ -619,7 +619,7 @@
       ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + highlight(n.title) + "</a>"
       : highlight(n.title));
     return (
-      '<div class="t4s-sub' + (nested ? " t4s-sub--nested" : "") + '">' +
+      '<div class="t4s-sub' + (nested ? " t4s-sub--nested" : "") + '" id="t4s-node-' + esc(n.id) + '">' +
         '<span class="t4s-sub__label">' + label + "</span>" +
         (n.desc ? '<span class="t4s-sub__desc">' + highlight(n.desc) + "</span>" : "") +
         '<span class="t4s-sub__cnt">' + leafCount(n) + "</span>" +
@@ -1014,11 +1014,17 @@
     const viewRoot = searchQuery ? (filterNode(tree, searchQuery.toLowerCase()) || { id: "root", title: tree.title, level: 1, children: [] }) : tree;
     const mount = document.getElementById("wb-mount");
     if (!mount) return;
+    buildBoardIndex();
+    const scoped = scopedRoot(viewRoot);
 
-    if (currentView === "tile") renderTileView(viewRoot, mount);
-    else if (currentView === "directory") renderDirectoryView(viewRoot, mount);
-    else if (currentView === "mindmap") renderMindMapView(viewRoot, mount);
-    else renderOutlineView(viewRoot, mount);
+    if (currentView === "tile") renderTileView(scoped, mount);
+    else if (currentView === "directory") renderDirectoryView(scoped, mount);
+    else if (currentView === "mindmap") renderMindMapView(scoped, mount);
+    else renderOutlineView(scoped, mount);
+    updateBoardCounts();
+    renderIndex();
+    applyBoardVisibility();
+    if (globalQuery) renderGlobalResults();
     if (searchQuery) {
       const shown = mount.querySelectorAll(".t4s-card, .t4s-dchip, .outline-node").length;
       if (metaEl) metaEl.textContent = "搜索「" + searchQuery + "」· 匹配 " + shown + " 项";
@@ -1112,7 +1118,12 @@
     if (searchEl) {
       searchEl.addEventListener("input", () => {
         searchQuery = searchEl.value.trim();
+        const gs = document.getElementById("wb-global-search");
+        if (gs && gs.value !== searchEl.value) gs.value = searchEl.value;
+        globalQuery = searchQuery;
         renderAll();
+        applyBoardVisibility();
+        if (globalQuery) renderGlobalResults();
       });
     }
 
@@ -1193,6 +1204,468 @@
     });
 
     renderAll();
+    initBoards();
+  }
+
+
+  /* ---------- 多板块导航 · Multi-board workbench (2027-01-01) ----------
+     顶层板块：学术翻译 / 写作窗口 / 科研网站导航（全量总览） + 6 个按用途划分的链接板块。
+     板块只决定“显示哪些分类”，不改动工具树本身，因此自定义增删、目录版本合并与私有同步均不受影响。 */
+  const BOARD_KEY = "pfzhao_tools4science_board_v1";
+  const RECENT_KEY = "pfzhao_tools4science_recent_v1";
+  const LINK_BOARDS = [
+    { id: "lit", title: "文献检索与数据库", sub: "中外文数据库、学术搜索、开放获取、文献管理、图书馆与研究专题资料",
+      ids: ["n1", "xlj-1131", "xlj-1964"], titles: ["资料理解", "文献与学术资源", "研究专题资料"] },
+    { id: "ai", title: "AI 工具与 Skills", sub: "通用大模型、学术智能体、Skills 技能库、提示词与 AI 智能工具",
+      ids: ["n16", "n44", "n83", "n269", "xlj-1001"], titles: ["通用LLM", "学术", "Skills", "提示词", "AI 智能工具"] },
+    { id: "submit", title: "写作投稿、期刊与社区", sub: "LaTeX 写作、语法与 AI 检查、润色翻译、期刊分区与选刊、专利基金会议、学术社区",
+      ids: ["n155", "n168", "xlj-1441", "xlj-1474", "xlj-1483", "xlj-1504", "xlj-1526", "xlj-2169", "xlj-2266"],
+      titles: ["LaTex&写作", "语法&AI检查", "写作与润色", "查重降重与降 AI", "翻译与语言", "期刊分区与选刊", "专利·基金·会议", "学术社区", "高校与求职"] },
+    { id: "figure", title: "科研绘图与演示", sub: "科研绘图与图表、GIS 与地图制图、分子结构绘制、PPT 与演示、图像设计",
+      ids: ["n235", "n273", "xlj-1854", "xlj-1900", "xlj-yanweb-cat-structure", "xlj-2328", "xlj-2391"],
+      titles: ["画图", "GIS", "科研绘图与图表", "GIS 与地图制图", "物质与分子结构", "PPT 与演示", "图像与设计"] },
+    { id: "compute", title: "编程、数据与计算", sub: "科研数据与数据集、统计分析与建模、编程与算法、数学与求解器、代码社区",
+      ids: ["n178", "n183", "n229", "n232", "n259", "xlj-1596", "xlj-1709", "xlj-1729"],
+      titles: ["科研数据", "数学", "数据分析平台", "统计", "代码", "数据平台与数据集", "统计分析与建模", "编程与算法"] },
+    { id: "other", title: "综合效率与其他", sub: "办公与格式转换、软件与系统、浏览器扩展、课程与科研方法、知识管理、视听与生活",
+      ids: ["n148", "n278", "xlj-2101", "xlj-2144", "xlj-yanweb-cat-knowledge", "xlj-2301", "xlj-2437", "xlj-2560", "xlj-2567", "xlj-yanweb-cat-online", "xlj-2597"],
+      titles: ["VPN", "其他工具", "课程与公开课", "科研方法与技能", "知识服务与科普", "文档与格式转换", "软件与系统", "网盘与存储", "浏览器扩展", "在线综合工具", "视听与生活"] },
+  ];
+  const LINK_BOARD_IDS = LINK_BOARDS.map((b) => b.id);
+  const CATALOG_BOARDS = ["nav"].concat(LINK_BOARD_IDS);
+  const ALL_BOARDS = ["translate", "writing", "both"].concat(CATALOG_BOARDS);
+  let currentBoard = "translate";
+  let globalQuery = "";
+  let boardIndex = null;
+  function isCatalogBoard(b) { return CATALOG_BOARDS.includes(b); }
+
+  function ruleFor(n) {
+    for (const b of LINK_BOARDS) if (b.ids.includes(n.id)) return b.id;
+    const t = String(n.title || "").trim();
+    for (const b of LINK_BOARDS) if (b.titles.includes(t)) return b.id;
+    return null;
+  }
+
+  function buildBoardIndex() {
+    const groups = {};
+    LINK_BOARD_IDS.forEach((id) => { groups[id] = []; });
+    const boardOfNode = new Map();
+    const parentOf = new Map();
+    const memberIds = new Set();
+    function mark(n, bid) {
+      boardOfNode.set(n.id, bid);
+      for (const ch of n.children || []) mark(ch, bid);
+    }
+    function isContainer(n) {
+      return !!(n.children && n.children.length) && !isFoldedEntry(n);
+    }
+    function visit(n, parent) {
+      if (parent) parentOf.set(n.id, parent);
+      const r = ruleFor(n);
+      if (r) {
+        groups[r].push(n);
+        memberIds.add(n.id);
+        mark(n, r);
+        for (const ch of n.children || []) indexParents(ch, n);
+        return;
+      }
+      if (isContainer(n)) {
+        for (const ch of n.children) visit(ch, n);
+        return;
+      }
+      groups.other.push(n);
+      memberIds.add(n.id);
+      mark(n, "other");
+    }
+    function indexParents(n, parent) {
+      parentOf.set(n.id, parent);
+      for (const ch of n.children || []) indexParents(ch, n);
+    }
+    for (const ch of tree.children || []) visit(ch, tree);
+    boardIndex = { groups, boardOfNode, parentOf, memberIds };
+    return boardIndex;
+  }
+
+  function boardTitle(id) {
+    if (id === "nav") return "科研网站导航";
+    if (id === "translate") return "学术翻译";
+    if (id === "writing") return "写作窗口";
+    if (id === "both") return "翻译写作与导航";
+    const b = LINK_BOARDS.find((x) => x.id === id);
+    return b ? b.title : "科研网站导航";
+  }
+
+  function boardOfNode(n) {
+    if (!boardIndex) buildBoardIndex();
+    return boardIndex.boardOfNode.get(n.id) || "other";
+  }
+
+  function pathOfNode(n) {
+    if (!boardIndex) buildBoardIndex();
+    const parts = [];
+    let p = boardIndex.parentOf.get(n.id);
+    while (p && p.id !== "root") { parts.unshift(p.title); p = boardIndex.parentOf.get(p.id); }
+    return parts.join(" › ");
+  }
+
+  function linkCountOf(n) {
+    let c = n.url ? 1 : 0;
+    for (const ch of n.children || []) c += linkCountOf(ch);
+    return c;
+  }
+
+  function boardLinkCount(id) {
+    if (!boardIndex) buildBoardIndex();
+    if (id === "nav") return linkCountOf(tree);
+    return (boardIndex.groups[id] || []).reduce((s, n) => s + linkCountOf(n), 0);
+  }
+
+  function scopedRoot(viewRoot) {
+    if (!LINK_BOARD_IDS.includes(currentBoard)) return viewRoot;
+    if (!boardIndex) buildBoardIndex();
+    const ids = new Set((boardIndex.groups[currentBoard] || []).map((n) => n.id));
+    const members = [];
+    (function collect(n) {
+      if (ids.has(n.id)) { members.push(n); return; }
+      for (const ch of n.children || []) collect(ch);
+    })(viewRoot);
+    return { id: "root", title: tree.title, level: 1, children: members };
+  }
+
+
+  /* ---------- Board UI: tabs, index, global search, recent ---------- */
+  function loadRecent() {
+    try {
+      const a = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+      return Array.isArray(a) ? a.filter((x) => x && x.id) : [];
+    } catch (_) { return []; }
+  }
+  function rememberVisit(id) {
+    if (!id) return;
+    const found = findNodeAndParent(tree, id, null);
+    if (!found || !found.node.url) return;
+    let list = loadRecent().filter((x) => x.id !== id);
+    list.unshift({ id, t: Date.now() });
+    list = list.slice(0, 12);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+
+  function updateBoardCounts() {
+    if (!tree) return;
+    buildBoardIndex();
+    document.querySelectorAll("[data-board-count]").forEach((el) => {
+      el.textContent = boardLinkCount(el.dataset.boardCount) + " 链接";
+    });
+    const total = document.getElementById("wb-hub-total");
+    if (total) total.textContent = "共 " + linkCountOf(tree) + " 个链接 · " + (LINK_BOARDS.length + 3) + " 个板块";
+  }
+
+  function syncBoardButtons() {
+    document.querySelectorAll("[data-wb-board]").forEach((b) => {
+      const on = b.dataset.wbBoard === currentBoard || (currentBoard === "both" && (b.dataset.wbBoard === "translate" || b.dataset.wbBoard === "nav"));
+      b.classList.toggle("is-active", on && currentBoard !== "both" ? true : (currentBoard === "both" ? (b.dataset.wbBoard === "translate" || b.dataset.wbBoard === "writing" || b.dataset.wbBoard === "nav") : on));
+      b.setAttribute("aria-selected", b.classList.contains("is-active") ? "true" : "false");
+    });
+    const both = document.getElementById("wb-both-toggle");
+    if (both) {
+      both.setAttribute("aria-pressed", currentBoard === "both" ? "true" : "false");
+      both.classList.toggle("is-active", currentBoard === "both");
+    }
+    const hint = document.getElementById("wb-board-hint");
+    if (hint) {
+      if (currentBoard === "translate") hint.textContent = "学术翻译：中译英（学术重构）与英译中（专业术语）。";
+      else if (currentBoard === "writing") hint.textContent = "写作窗口：英文润色、按目标刊起草段落与本地“去 AI 味”体检。";
+      else if (currentBoard === "both") hint.textContent = "上下同时显示翻译写作窗口与科研网站导航。";
+      else if (currentBoard === "nav") hint.textContent = "科研网站导航：全部分类总览。左侧（手机上为上方）分类索引可直接跳到某一类，无需长距离翻页。";
+      else {
+        const b = LINK_BOARDS.find((x) => x.id === currentBoard);
+        hint.textContent = b ? (b.title + "：" + b.sub + "。") : "";
+      }
+    }
+  }
+
+  function applyStudioMode(board) {
+    const modes = document.querySelectorAll("[data-aw-mode]");
+    if (!modes.length) return;
+    const active = document.querySelector("[data-aw-mode].is-active");
+    const cur = active ? active.getAttribute("data-aw-mode") : "";
+    let want = null;
+    if (board === "translate" && cur !== "zh2en" && cur !== "en2zh") want = "zh2en";
+    if (board === "writing" && cur !== "polish" && cur !== "draft") want = "polish";
+    if (!want) return;
+    const btn = document.querySelector('[data-aw-mode="' + want + '"]');
+    if (btn) btn.click();
+  }
+
+  function applyBoardVisibility() {
+    const writing = document.getElementById("ws-writing");
+    const tools = document.getElementById("ws-tools");
+    const results = document.getElementById("wb-search-results");
+    const searching = !!globalQuery;
+    if (results) results.hidden = !searching;
+    if (searching) {
+      if (writing) writing.hidden = true;
+      if (tools) tools.hidden = true;
+      return;
+    }
+    const showWriting = currentBoard === "translate" || currentBoard === "writing" || currentBoard === "both";
+    const showTools = currentBoard === "both" || isCatalogBoard(currentBoard);
+    if (writing) writing.hidden = !showWriting;
+    if (tools) tools.hidden = !showTools;
+    const head = document.getElementById("wb-board-head");
+    if (head) {
+      if (LINK_BOARD_IDS.includes(currentBoard)) {
+        const b = LINK_BOARDS.find((x) => x.id === currentBoard);
+        head.hidden = false;
+        head.innerHTML = '<p class="kicker">板块 · BOARD</p><h2 class="wb-board-head__title">' + esc(b.title) + '</h2><p class="wb-board-head__sub">' + esc(b.sub) + ' · ' + boardLinkCount(b.id) + ' 个链接</p>';
+      } else {
+        head.hidden = true;
+        head.innerHTML = "";
+      }
+    }
+    const panelHead = document.querySelector("#ws-tools .ws-panel__head");
+    if (panelHead) panelHead.hidden = LINK_BOARD_IDS.includes(currentBoard);
+  }
+
+  function setBoard(board, push) {
+    if (!ALL_BOARDS.includes(board)) board = "translate";
+    currentBoard = board;
+    activeCategory = "ALL";
+    try { localStorage.setItem(BOARD_KEY, board); } catch (_) {}
+    try { localStorage.setItem("pfz_tools_ws_view", board === "nav" || LINK_BOARD_IDS.includes(board) ? "tools" : (board === "both" ? "both" : "writing")); } catch (_) {}
+    if (push && history.replaceState) history.replaceState(null, "", "#" + (board === "nav" ? "tools" : board));
+    applyStudioMode(board);
+    syncBoardButtons();
+    applyBoardVisibility();
+    if (isCatalogBoard(board) || board === "both") renderAll();
+    else updateBoardCounts();
+    if (isCatalogBoard(board) || board === "both") window.dispatchEvent(new Event("resize"));
+  }
+
+  function indexItemHtml(n, depth) {
+    const cnt = linkCountOf(n);
+    const kids = (n.children || []).filter((c) => (c.children || []).length && !isFoldedEntry(c));
+    let html = '<li class="wb-index__item' + (depth ? " is-sub" : "") + '">' +
+      '<button type="button" class="wb-index__link" data-jump="' + esc(n.id) + '" title="' + esc(n.title) + '">' +
+        '<span class="wb-index__name">' + esc(n.title) + '</span><span class="wb-index__cnt">' + cnt + '</span>' +
+      '</button>';
+    if (kids.length && depth < 1) {
+      html += '<ul class="wb-index__sub">' + kids.map((k) => indexItemHtml(k, depth + 1)).join("") + "</ul>";
+    }
+    return html + "</li>";
+  }
+
+  function renderIndex() {
+    const el = document.getElementById("wb-index");
+    if (!el || !tree) return;
+    buildBoardIndex();
+    let html = '<div class="wb-index__head">分类索引</div>';
+    const recent = loadRecent().map((r) => findNodeAndParent(tree, r.id, null)).filter((f) => f && f.node.url).slice(0, 8);
+    if (recent.length) {
+      html += '<details class="wb-index__recent" open><summary>最近访问 <span class="wb-index__cnt">' + recent.length + '</span></summary><ul>' +
+        recent.map((f) => '<li><a class="wb-index__recentlink" href="' + esc(f.node.url) + '" target="_blank" rel="noopener noreferrer" data-visit="' + esc(f.node.id) + '">' + esc(displayTitle(f.node)) + '</a></li>').join("") +
+        "</ul></details>";
+    }
+    if (currentBoard === "nav" || currentBoard === "both") {
+      for (const b of LINK_BOARDS) {
+        const nodes = boardIndex.groups[b.id] || [];
+        if (!nodes.length) continue;
+        html += '<div class="wb-index__group"><button type="button" class="wb-index__groupbtn" data-board-jump="' + b.id + '">' + esc(b.title) + ' <span class="wb-index__cnt">' + boardLinkCount(b.id) + '</span></button>';
+        html += '<ul>' + nodes.map((n) => indexItemHtml(n, 0)).join("") + "</ul></div>";
+      }
+    } else if (LINK_BOARD_IDS.includes(currentBoard)) {
+      const nodes = boardIndex.groups[currentBoard] || [];
+      html += '<div class="wb-index__group"><div class="wb-index__grouptitle">' + esc(boardTitle(currentBoard)) + ' <span class="wb-index__cnt">' + boardLinkCount(currentBoard) + '</span></div>';
+      html += '<ul>' + nodes.map((n) => indexItemHtml(n, 0)).join("") + "</ul></div>";
+      html += '<button type="button" class="wb-index__back" data-board-jump="nav">← 返回科研网站导航总览</button>';
+    }
+    el.innerHTML = html;
+    el.querySelectorAll("[data-jump]").forEach((b) => {
+      b.addEventListener("click", () => jumpToNode(b.dataset.jump));
+    });
+    el.querySelectorAll("[data-board-jump]").forEach((b) => {
+      b.addEventListener("click", () => setBoard(b.dataset.boardJump, true));
+    });
+    el.querySelectorAll("[data-visit]").forEach((a) => {
+      a.addEventListener("click", () => rememberVisit(a.dataset.visit));
+    });
+  }
+
+  function jumpToNode(id) {
+    const target = document.getElementById("t4s-cat-" + id) || document.getElementById("t4s-node-" + id) || document.querySelector('[data-node="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    if (!target) return;
+    const sec = target.closest(".t4s-cat");
+    if (sec && sec.classList.contains("is-collapsed")) {
+      sectionCollapsed.delete(id);
+      renderAll();
+    }
+    const again = document.getElementById("t4s-cat-" + id) || document.getElementById("t4s-node-" + id) || target;
+    const bar = document.getElementById("wb-bar");
+    const barH = bar && getComputedStyle(bar).position === "sticky" ? bar.getBoundingClientRect().height + 8 : 0;
+    const y = again.getBoundingClientRect().top + window.scrollY - 12 - barH;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    again.classList.add("wb-flash");
+    setTimeout(() => again.classList.remove("wb-flash"), 1400);
+  }
+
+  function nodeMatches(n, q) {
+    const host = hostnameOf(n.url);
+    return (n.title || "").toLowerCase().includes(q) ||
+      (n.url || "").toLowerCase().includes(q) ||
+      (n.desc || "").toLowerCase().includes(q) ||
+      (host && host.includes(q)) ||
+      descOf(n).toLowerCase().includes(q);
+  }
+
+  function collectSearchHits(q) {
+    const hits = [];
+    const seen = new Set();
+    function addEntry(n) {
+      if (seen.has(n.id)) return;
+      seen.add(n.id);
+      hits.push(n);
+    }
+    function walk(n, inheritedHit) {
+      const selfHit = nodeMatches(n, q);
+      const entry = !(n.children && n.children.length) || isFoldedEntry(n);
+      if (entry) {
+        if (selfHit || inheritedHit) addEntry(n);
+        return;
+      }
+      if (n.url && (selfHit || inheritedHit)) addEntry(n);
+      for (const ch of n.children || []) walk(ch, inheritedHit || selfHit);
+    }
+    for (const ch of tree.children || []) walk(ch, false);
+    return hits;
+  }
+
+  function renderGlobalResults() {
+    const box = document.getElementById("wb-search-results");
+    const clear = document.getElementById("wb-global-clear");
+    if (clear) clear.hidden = !globalQuery;
+    if (!box) return;
+    if (!globalQuery || !tree) { box.hidden = true; box.innerHTML = ""; return; }
+    buildBoardIndex();
+    const q = globalQuery.toLowerCase();
+    const prev = searchQuery;
+    searchQuery = globalQuery;
+    const hits = collectSearchHits(q);
+    const byBoard = {};
+    LINK_BOARD_IDS.forEach((id) => { byBoard[id] = []; });
+    for (const n of hits) byBoard[boardOfNode(n)].push(n);
+    let html = '<div class="wb-results__head"><h2>全局搜索「' + esc(globalQuery) + '」</h2><p>匹配 ' + hits.length + ' 项，按板块归类；每条结果标注所属板块与分类路径。</p><div class="wb-results__chips">';
+    for (const b of LINK_BOARDS) {
+      const c = byBoard[b.id].length;
+      if (!c) continue;
+      html += '<a class="wb-results__chip" href="#wb-hit-' + b.id + '">' + esc(b.title) + ' <span>' + c + '</span></a>';
+    }
+    html += "</div></div>";
+    if (!hits.length) html += '<p class="t4s-empty">没有找到匹配的链接。可换一个关键词，或到「科研网站导航」中新增。</p>';
+    for (const b of LINK_BOARDS) {
+      const list = byBoard[b.id];
+      if (!list.length) continue;
+      html += '<section class="wb-results__group" id="wb-hit-' + b.id + '"><h3 class="wb-results__grouptitle">' + esc(b.title) + ' <span>' + list.length + '</span></h3><div class="t4s-grid wb-results__grid">';
+      for (const n of list) {
+        const path = pathOfNode(n);
+        html += '<div class="wb-hit">' + cardHtml(n) + '<div class="wb-hit__where"><span class="wb-hit__board">' + esc(b.title) + '</span>' + (path ? '<span class="wb-hit__path">' + esc(path) + '</span>' : "") + "</div></div>";
+      }
+      html += "</div></section>";
+    }
+    box.innerHTML = html;
+    box.hidden = false;
+    bindCommon(box);
+    box.querySelectorAll("a.t4s-card__main").forEach((a) => {
+      a.addEventListener("click", () => {
+        const card = a.closest("[data-node]");
+        if (card) rememberVisit(card.dataset.node);
+      });
+    });
+    searchQuery = prev;
+  }
+
+  function setGlobalQuery(q) {
+    globalQuery = String(q || "").trim();
+    const inner = document.getElementById("wb-search");
+    if (inner && inner.value.trim() !== globalQuery) inner.value = globalQuery;
+    searchQuery = globalQuery;
+    applyBoardVisibility();
+    if (globalQuery) renderGlobalResults();
+    else {
+      const box = document.getElementById("wb-search-results");
+      if (box) { box.hidden = true; box.innerHTML = ""; }
+      if (isCatalogBoard(currentBoard) || currentBoard === "both") renderAll();
+    }
+    const clear = document.getElementById("wb-global-clear");
+    if (clear) clear.hidden = !globalQuery;
+  }
+
+  function initBoards() {
+    if (!document.getElementById("wb-hub")) return;
+    document.querySelectorAll("[data-wb-board]").forEach((b) => {
+      b.addEventListener("click", () => setBoard(b.dataset.wbBoard, true));
+    });
+    const both = document.getElementById("wb-both-toggle");
+    if (both) both.addEventListener("click", () => setBoard(currentBoard === "both" ? "nav" : "both", true));
+    const gs = document.getElementById("wb-global-search");
+    if (gs) gs.addEventListener("input", () => setGlobalQuery(gs.value));
+    const clear = document.getElementById("wb-global-clear");
+    if (clear) clear.addEventListener("click", () => {
+      if (gs) gs.value = "";
+      setGlobalQuery("");
+      if (gs) gs.focus();
+    });
+    document.addEventListener("keydown", (e) => {
+      const t = e.target;
+      const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+      if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (gs) { e.preventDefault(); gs.focus(); gs.select(); }
+      } else if (e.key === "Escape" && t && t.id === "wb-global-search" && t.value) {
+        t.value = "";
+        setGlobalQuery("");
+      }
+    });
+    const mount = document.getElementById("wb-mount");
+    if (mount) {
+      mount.addEventListener("click", (e) => {
+        const a = e.target.closest("a[href]");
+        if (!a || e.target.closest("[data-edit],[data-del]")) return;
+        const holder = a.closest("[data-node]");
+        if (holder) rememberVisit(holder.dataset.node);
+      });
+    }
+    document.querySelectorAll("[data-aw-mode]").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (currentBoard !== "translate" && currentBoard !== "writing" && currentBoard !== "both") return;
+        if (currentBoard === "both") return;
+        const m = b.getAttribute("data-aw-mode");
+        const next = (m === "polish" || m === "draft") ? "writing" : "translate";
+        if (next !== currentBoard) {
+          currentBoard = next;
+          try { localStorage.setItem(BOARD_KEY, next); } catch (_) {}
+          syncBoardButtons();
+        }
+      });
+    });
+
+    const h = (location.hash || "").replace("#", "");
+    let saved = null;
+    try { saved = localStorage.getItem(BOARD_KEY); } catch (_) {}
+    let old = null;
+    try { old = localStorage.getItem("pfz_tools_ws_view"); } catch (_) {}
+    let initial = "translate";
+    const mapHash = (x) => {
+      if (x === "tools") return "nav";
+      if (x === "writing") return saved && (saved === "writing" || saved === "translate") ? saved : "translate";
+      if (ALL_BOARDS.includes(x)) return x;
+      return null;
+    };
+    initial = mapHash(h) || (saved && ALL_BOARDS.includes(saved) ? saved : null) || (old === "tools" ? "nav" : old === "both" ? "both" : "translate");
+    setBoard(initial, false);
+    window.addEventListener("hashchange", () => {
+      const hh = (location.hash || "").replace("#", "");
+      const b = mapHash(hh);
+      if (b) setBoard(b, false);
+    });
   }
 
   if (document.readyState === "loading") {

@@ -6,7 +6,7 @@
   <title>科研工作台 · 赵鹏飞科研科普</title>
   <meta name="description" content="科研工作台：学术中英文翻译与写作窗口，以及 Tools4Science 平铺视图、交互思维导图与大纲目录三视图科研网站导航。">
   <link rel="stylesheet" href="assets/style.css?v=20261228b">
-  <link rel="stylesheet" href="assets/tools-workbench.css?v=20270101yanweb">
+  <link rel="stylesheet" href="assets/tools-workbench.css?v=20270101boards">
 </head>
 <body data-page="tools" data-root="">
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
@@ -97,23 +97,71 @@
     <div class="page-head">
       <p class="kicker">科研工作台 · RESEARCH WORKBENCH</p>
       <h1>科研工作台</h1>
-      <p class="lead">集成<strong>学术中英文翻译与写作窗口</strong>与 <strong>Tools4Science 科研网站导航</strong>：前者依据个人论文库提炼的 18 个期刊/集群写作规范，提供学术翻译、润色、起草与本地“去 AI 味”体检；后者支持<strong>平铺视图</strong>、<strong>交互思维导图视图</strong>与<strong>大纲目录视图</strong>一键切换，并可随时增删改网站/分类或导入导出 Markdown（修改保存在本机浏览器）。</p>
+      <p class="lead">学术翻译、写作窗口、科研网站导航与六个主题板块并列展示。用顶部全局搜索一次检索全部链接，或点选板块只看该类内容；「科研网站导航」保留平铺、紧凑目录、思维导图与大纲，以及自定义增删改。</p>
     </div>
 
-    <div class="ws-switch" role="tablist" aria-label="切换工作区">
-      <button type="button" class="ws-tab is-active" role="tab" data-ws-view="writing" aria-selected="true" aria-controls="ws-writing">
-        <span class="ws-tab__title">学术翻译与写作窗口</span>
-        <span class="ws-tab__sub">Academic Translation &amp; Writing Studio</span>
-      </button>
-      <button type="button" class="ws-tab" role="tab" data-ws-view="tools" aria-selected="false" aria-controls="ws-tools">
-        <span class="ws-tab__title">科研网站导航（Tools4Science）</span>
-        <span class="ws-tab__sub">平铺 · 思维导图 · 大纲</span>
-      </button>
-      <button type="button" class="ws-tab ws-tab--both" role="tab" data-ws-view="both" aria-selected="false">
-        <span class="ws-tab__title">同时显示</span>
-        <span class="ws-tab__sub">上下排列两个工作区</span>
-      </button>
+    <div class="wb-hub" id="wb-hub">
+      <div class="wb-hub__search" role="search">
+        <label class="wb-hub__searchbox" for="wb-global-search">
+          <span class="wb-hub__searchicon" aria-hidden="true">⌕</span>
+          <input type="search" id="wb-global-search" placeholder="全局搜索全部板块：输入名称、功能说明、网址或域名…" autocomplete="off" aria-label="全局搜索科研工作台全部链接" aria-controls="wb-search-results">
+          <kbd class="wb-hub__kbd" title="按 / 快速搜索">/</kbd>
+        </label>
+        <button type="button" class="btn sm" id="wb-global-clear" hidden>清除搜索</button>
+        <span class="wb-hub__total" id="wb-hub-total"></span>
+      </div>
+      <div class="wb-boards" role="tablist" aria-label="科研工作台板块">
+        <button type="button" class="wb-board is-active" role="tab" data-wb-board="translate" aria-selected="true" aria-controls="ws-writing">
+          <span class="wb-board__title">学术翻译</span>
+          <span class="wb-board__sub">中译英 · 英译中</span>
+        </button>
+        <button type="button" class="wb-board" role="tab" data-wb-board="writing" aria-selected="false" aria-controls="ws-writing">
+          <span class="wb-board__title">写作窗口</span>
+          <span class="wb-board__sub">润色 · 起草 · 体检</span>
+        </button>
+        <button type="button" class="wb-board" role="tab" data-wb-board="nav" aria-selected="false" aria-controls="ws-tools">
+          <span class="wb-board__title">科研网站导航</span>
+          <span class="wb-board__sub">全部分类总览 · 三视图</span>
+          <span class="wb-board__count" data-board-count="nav"></span>
+        </button>
+        <button type="button" class="wb-board" role="tab" data-wb-board="lit" aria-selected="false" aria-controls="ws-tools">
+          <span class="wb-board__title">文献检索与数据库</span>
+          <span class="wb-board__sub">数据库 · 检索 · 文献管理 · 专题</span>
+          <span class="wb-board__count" data-board-count="lit"></span>
+        </button>
+        <button type="button" class="wb-board" role="tab" data-wb-board="ai" aria-selected="false" aria-controls="ws-tools">
+          <span class="wb-board__title">AI 工具与 Skills</span>
+          <span class="wb-board__sub">大模型 · 学术智能体 · Skills</span>
+          <span class="wb-board__count" data-board-count="ai"></span>
+        </button>
+        <button type="button" class="wb-board" role="tab" data-wb-board="submit" aria-selected="false" aria-controls="ws-tools">
+          <span class="wb-board__title">写作投稿、期刊与社区</span>
+          <span class="wb-board__sub">LaTeX · 润色 · 选刊 · 基金 · 社区</span>
+          <span class="wb-board__count" data-board-count="submit"></span>
+        </button>
+        <button type="button" class="wb-board" role="tab" data-wb-board="figure" aria-selected="false" aria-controls="ws-tools">
+          <span class="wb-board__title">科研绘图与演示</span>
+          <span class="wb-board__sub">绘图 · GIS · PPT · 设计</span>
+          <span class="wb-board__count" data-board-count="figure"></span>
+        </button>
+        <button type="button" class="wb-board" role="tab" data-wb-board="compute" aria-selected="false" aria-controls="ws-tools">
+          <span class="wb-board__title">编程、数据与计算</span>
+          <span class="wb-board__sub">数据集 · 统计 · 编程 · 数学</span>
+          <span class="wb-board__count" data-board-count="compute"></span>
+        </button>
+        <button type="button" class="wb-board" role="tab" data-wb-board="other" aria-selected="false" aria-controls="ws-tools">
+          <span class="wb-board__title">综合效率与其他</span>
+          <span class="wb-board__sub">办公 · 课程 · 软件 · 生活</span>
+          <span class="wb-board__count" data-board-count="other"></span>
+        </button>
+      </div>
+      <div class="wb-hub__foot">
+        <span class="wb-hub__hint" id="wb-board-hint">选择上方板块即可只看该类链接；「科研网站导航」保留全部分类总览。</span>
+        <button type="button" class="wb-both-toggle" id="wb-both-toggle" aria-pressed="false">⇅ 翻译写作与导航同时显示</button>
+      </div>
     </div>
+
+    <section class="wb-results" id="wb-search-results" aria-label="全局搜索结果" aria-live="polite" hidden></section>
 
     <section class="ws-panel" id="ws-writing" aria-label="学术中英文翻译与写作窗口">
       <div id="aw-studio" class="aw-studio">
@@ -335,8 +383,14 @@
       </div>
     </div>
 
+    <div class="wb-layout" id="wb-layout">
+      <aside class="wb-index" id="wb-index" aria-label="分类索引"></aside>
+      <div class="wb-layout__main">
+    <div class="wb-board-head" id="wb-board-head" hidden></div>
     <div id="wb-mount">
       <p class="note">正在加载 Tools4Science 数据...</p>
+    </div>
+      </div>
     </div>
     </section>
   </main>
@@ -377,7 +431,7 @@
     </div>
   </footer>
   <script src="assets/app.js?v=20261229dismiss"></script>
-  <script src="assets/tools-workbench.js?v=20270101yanweb"></script>
+  <script src="assets/tools-workbench.js?v=20270101boards"></script>
   <script src="assets/academic-writer.js?v=20261228b"></script>
 </body>
 </html>
