@@ -1,10 +1,10 @@
 {
   "meta": {
-    "updated_at": "2027-01-01 15:54 UTC+8",
-    "updated_iso": "2027-01-01T15:54:41+08:00",
-    "total_items": 154,
+    "updated_at": "2027-01-02 16:03 UTC+8",
+    "updated_iso": "2027-01-02T16:03:52+08:00",
+    "total_items": 167,
     "total_sources": 23,
-    "active_sources": 18,
+    "active_sources": 19,
     "sources_status": [
       {
         "id": "people_theory",
@@ -25,7 +25,7 @@
         "name": "求是网",
         "status": "ok",
         "http_status": 200,
-        "count": 11
+        "count": 12
       },
       {
         "id": "cssn",
@@ -156,9 +156,9 @@
       {
         "id": "planning",
         "name": "中国城市规划网",
-        "status": "http_502",
-        "http_status": 502,
-        "count": 0
+        "status": "ok",
+        "http_status": 200,
+        "count": 12
       },
       {
         "id": "stats_data",
@@ -632,12 +632,12 @@
       "score": 9
     },
     {
-      "id": "ss_df590a099634",
-      "title": "以体系化治理拓展人工智能应用空间",
-      "url": "http://theory.people.com.cn/n1/2026/1231/c40531-40861078.html",
-      "source_id": "people_theory",
-      "source_name": "人民网理论频道",
-      "source_domain": "theory.people.com.cn",
+      "id": "ss_7aff96d9a053",
+      "title": "发展新质生产力关键在因地制宜",
+      "url": "http://views.ce.cn/view/ent/202612/t20261231_3348192.shtml",
+      "source_id": "ce_views",
+      "source_name": "中国经济网理论频道",
+      "source_domain": "views.ce.cn",
       "category": "party_theory",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",
@@ -648,12 +648,12 @@
       "score": 7
     },
     {
-      "id": "ss_7aff96d9a053",
-      "title": "发展新质生产力关键在因地制宜",
-      "url": "http://views.ce.cn/view/ent/202612/t20261231_3348192.shtml",
-      "source_id": "ce_views",
-      "source_name": "中国经济网理论频道",
-      "source_domain": "views.ce.cn",
+      "id": "ss_df590a099634",
+      "title": "以体系化治理拓展人工智能应用空间",
+      "url": "http://theory.people.com.cn/n1/2026/1231/c40531-40861078.html",
+      "source_id": "people_theory",
+      "source_name": "人民网理论频道",
+      "source_domain": "theory.people.com.cn",
       "category": "party_theory",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",
@@ -825,20 +825,20 @@
       "score": 12
     },
     {
-      "id": "ss_bcf3b8ee78ec",
-      "title": "中国社会科学院大学区域国别学原创性教材系列（首批）立项发布",
-      "url": "http://theory.people.com.cn/n1/2026/1230/c40531-40860525.html",
-      "source_id": "people_theory",
-      "source_name": "人民网理论频道",
-      "source_domain": "theory.people.com.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
+      "id": "ss_7872ebc10385",
+      "title": "2026年中国城市规划学会城市影像专业委员会年会",
+      "url": "https://www.planning.org.cn/solicity/view_common?type=4&id=1586",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
       "tags": [
-        "国家治理与社科基金"
+        "城市停车与规划"
       ],
       "date": "2026-12-30",
-      "score": 7
+      "score": 11
     },
     {
       "id": "ss_38c78e1c2141",
@@ -879,6 +879,22 @@
       "source_id": "gmw_theory",
       "source_name": "光明网理论频道",
       "source_domain": "theory.gmw.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
+      "tags": [
+        "国家治理与社科基金"
+      ],
+      "date": "2026-12-30",
+      "score": 7
+    },
+    {
+      "id": "ss_bcf3b8ee78ec",
+      "title": "中国社会科学院大学区域国别学原创性教材系列（首批）立项发布",
+      "url": "http://theory.people.com.cn/n1/2026/1230/c40531-40860525.html",
+      "source_id": "people_theory",
+      "source_name": "人民网理论频道",
+      "source_domain": "theory.people.com.cn",
       "category": "party_theory",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",
@@ -953,12 +969,12 @@
       "score": 9
     },
     {
-      "id": "ss_a9fd3609d953",
-      "title": "从三大优势看我国高质量发展的确定性（…",
-      "url": "http://theory.people.com.cn/n1/2026/1229/c40531-40859761.html",
-      "source_id": "people_theory",
-      "source_name": "人民网理论频道",
-      "source_domain": "theory.people.com.cn",
+      "id": "ss_7d0896855e46",
+      "title": "从三大优势看我国高质量发展的确定性",
+      "url": "http://views.ce.cn/view/ent/202612/t20261229_3345718.shtml",
+      "source_id": "ce_views",
+      "source_name": "中国经济网理论频道",
+      "source_domain": "views.ce.cn",
       "category": "party_theory",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",
@@ -2305,6 +2321,23 @@
       "score": 11
     },
     {
+      "id": "ss_43559c8c0175",
+      "title": "交通网络协同的新能源汽车充电设施分类优化—",
+      "url": "https://www.planning.org.cn/thesis/view?id=10899",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "energy_ev",
+      "domain_label": "电动汽车充电与V2G",
+      "tags": [
+        "电动汽车充电与V2G",
+        "交通强国"
+      ],
+      "date": "",
+      "score": 13
+    },
+    {
       "id": "ss_cad6c65edd13",
       "title": "GNEV全球新能源汽车合作发展论坛（2024-2025）",
       "url": "https://chinaev100.com/meetting/detail/16?catid=1",
@@ -2356,6 +2389,118 @@
       "score": 11
     },
     {
+      "id": "ss_38320f865c1b",
+      "title": "国土空间规划体检评估与动",
+      "url": "https://www.planning.org.cn/education/view_magazine/content?id=10889",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
+      "tags": [
+        "城市停车与规划"
+      ],
+      "date": "",
+      "score": 11
+    },
+    {
+      "id": "ss_1db18828d0e9",
+      "title": "国土空间规划背景下城市生态廊道的城市设计响",
+      "url": "https://www.planning.org.cn/thesis/view?id=10841",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
+      "tags": [
+        "城市停车与规划"
+      ],
+      "date": "",
+      "score": 11
+    },
+    {
+      "id": "ss_5a25a7b373a4",
+      "title": "浙江省国土空间规划学会",
+      "url": "https://www.planning.org.cn/solicity/view_common?type=1&id=1133&cid=11",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
+      "tags": [
+        "城市停车与规划"
+      ],
+      "date": "",
+      "score": 11
+    },
+    {
+      "id": "ss_320bcd408036",
+      "title": "山东省国土空间规划协会",
+      "url": "https://www.planning.org.cn/solicity/view_common?type=1&id=1139&cid=11",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
+      "tags": [
+        "城市停车与规划"
+      ],
+      "date": "",
+      "score": 11
+    },
+    {
+      "id": "ss_412d1ca53054",
+      "title": "湖北省国土空间规划学会",
+      "url": "https://www.planning.org.cn/solicity/view_common?type=1&id=1140&cid=11",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
+      "tags": [
+        "城市停车与规划"
+      ],
+      "date": "",
+      "score": 11
+    },
+    {
+      "id": "ss_8900af9b1a61",
+      "title": "湖南省国土空间规划学会",
+      "url": "https://www.planning.org.cn/solicity/view_common?type=1&id=1141&cid=11",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
+      "tags": [
+        "城市停车与规划"
+      ],
+      "date": "",
+      "score": 11
+    },
+    {
+      "id": "ss_efa2d798b15f",
+      "title": "淄博市国土空间规划协会",
+      "url": "https://www.planning.org.cn/solicity/view_common?type=1&id=1142&cid=11",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
+      "tags": [
+        "城市停车与规划"
+      ],
+      "date": "",
+      "score": 11
+    },
+    {
       "id": "ss_1af9b725d752",
       "title": "推动“十五五”可再生能源扩量提质、可靠替代发展",
       "url": "https://www.qstheory.cn/20261108/15505e76d9614d94a2a086a633169c71/c.html",
@@ -2368,6 +2513,22 @@
       "tags": [
         "电动汽车充电与V2G",
         "国家治理与社科基金"
+      ],
+      "date": "",
+      "score": 9
+    },
+    {
+      "id": "ss_5d8f59324545",
+      "title": "中欧合作应对气候变化与推进绿色发展研讨会在北京举办",
+      "url": "https://www.drc.gov.cn/DocView.aspx?chnid=382&leafid=1346&docid=2909839",
+      "source_id": "drc",
+      "source_name": "国务院发展研究中心",
+      "source_domain": "drc.gov.cn",
+      "category": "think_tanks",
+      "domain": "energy_ev",
+      "domain_label": "电动汽车充电与V2G",
+      "tags": [
+        "电动汽车充电与V2G"
       ],
       "date": "",
       "score": 9
@@ -2421,12 +2582,12 @@
       "score": 9
     },
     {
-      "id": "ss_5d8f59324545",
-      "title": "中欧合作应对气候变化与推进绿色发展研讨会在北京举办",
-      "url": "https://www.drc.gov.cn/DocView.aspx?chnid=382&leafid=1346&docid=2909839",
-      "source_id": "drc",
-      "source_name": "国务院发展研究中心",
-      "source_domain": "drc.gov.cn",
+      "id": "ss_09a3152f9199",
+      "title": "环境与能源经济研究中心",
+      "url": "https://nsd.pku.edu.cn/xzyj/yjjg/hjynyjjyjzx/index.htm",
+      "source_id": "pku_nsd",
+      "source_name": "北京大学国家发展研究院",
+      "source_domain": "nsd.pku.edu.cn",
       "category": "think_tanks",
       "domain": "energy_ev",
       "domain_label": "电动汽车充电与V2G",
@@ -2517,17 +2678,49 @@
       "score": 9
     },
     {
-      "id": "ss_09a3152f9199",
-      "title": "环境与能源经济研究中心",
-      "url": "https://nsd.pku.edu.cn/xzyj/yjjg/hjynyjjyjzx/index.htm",
-      "source_id": "pku_nsd",
-      "source_name": "北京大学国家发展研究院",
-      "source_domain": "nsd.pku.edu.cn",
-      "category": "think_tanks",
-      "domain": "energy_ev",
-      "domain_label": "电动汽车充电与V2G",
+      "id": "ss_353531278a66",
+      "title": "2026中国城市规划年会全体大会在广州开幕 聚焦“城市规划70年：经纬华夏，智创未来”",
+      "url": "https://mp.weixin.qq.com/s/zpXlaSjKluYogLr4lbyFmg",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
       "tags": [
-        "电动汽车充电与V2G"
+        "城市停车与规划"
+      ],
+      "date": "",
+      "score": 9
+    },
+    {
+      "id": "ss_84b0bd206b32",
+      "title": "湖北全域推进城市更新",
+      "url": "https://www.planning.org.cn/news/view?id=19353",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
+      "tags": [
+        "城市停车与规划"
+      ],
+      "date": "",
+      "score": 9
+    },
+    {
+      "id": "ss_66f5fa079234",
+      "title": "青海全面推进城市更新",
+      "url": "https://www.planning.org.cn/news/view?id=19349",
+      "source_id": "planning",
+      "source_name": "中国城市规划网",
+      "source_domain": "planning.org.cn",
+      "category": "policy_industry",
+      "domain": "parking_urban",
+      "domain_label": "城市停车与规划",
+      "tags": [
+        "城市停车与规划"
       ],
       "date": "",
       "score": 9
@@ -2595,6 +2788,54 @@
       ],
       "date": "",
       "score": 7
+    },
+    {
+      "id": "ss_b75b85955236",
+      "title": "特别策划｜以高质量党建引领企业高质量发展",
+      "url": "https://www.rmlt.com.cn/magazine/A/2026/1243/",
+      "source_id": "rmlt",
+      "source_name": "人民论坛网",
+      "source_domain": "rmlt.com.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
+      "tags": [
+        "国家治理与社科基金"
+      ],
+      "date": "",
+      "score": 5
+    },
+    {
+      "id": "ss_b7a735571014",
+      "title": "精彩专题 | 第十二届国家治理高峰论坛",
+      "url": "https://special.rmlt.com.cn/20261214",
+      "source_id": "rmlt",
+      "source_name": "人民论坛网",
+      "source_domain": "rmlt.com.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
+      "tags": [
+        "国家治理与社科基金"
+      ],
+      "date": "",
+      "score": 5
+    },
+    {
+      "id": "ss_f4ea52b43943",
+      "title": "以习近平同志为核心的党中央“十五五”开局之年治国理政纪实",
+      "url": "https://www.qstheory.cn/20270102/c84b7fbb61704df3a2f86cefeb2395ee/c.html",
+      "source_id": "qstheory",
+      "source_name": "求是网",
+      "source_domain": "qstheory.cn",
+      "category": "party_theory",
+      "domain": "governance_fund",
+      "domain_label": "国家治理与社科基金",
+      "tags": [
+        "国家治理与社科基金"
+      ],
+      "date": "",
+      "score": 5
     },
     {
       "id": "ss_db9910719a27",
@@ -2715,38 +2956,6 @@
       "source_id": "qstheory",
       "source_name": "求是网",
       "source_domain": "qstheory.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "",
-      "score": 5
-    },
-    {
-      "id": "ss_b75b85955236",
-      "title": "特别策划｜以高质量党建引领企业高质量发展",
-      "url": "https://www.rmlt.com.cn/magazine/A/2026/1243/",
-      "source_id": "rmlt",
-      "source_name": "人民论坛网",
-      "source_domain": "rmlt.com.cn",
-      "category": "party_theory",
-      "domain": "governance_fund",
-      "domain_label": "国家治理与社科基金",
-      "tags": [
-        "国家治理与社科基金"
-      ],
-      "date": "",
-      "score": 5
-    },
-    {
-      "id": "ss_b7a735571014",
-      "title": "精彩专题 | 第十二届国家治理高峰论坛",
-      "url": "https://special.rmlt.com.cn/20261214",
-      "source_id": "rmlt",
-      "source_name": "人民论坛网",
-      "source_domain": "rmlt.com.cn",
       "category": "party_theory",
       "domain": "governance_fund",
       "domain_label": "国家治理与社科基金",

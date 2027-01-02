@@ -1,26 +1,239 @@
 {
-  "updated_at": "2027-01-01T07:50:49+00:00",
-  "run_count": 5,
+  "updated_at": "2027-01-02T07:59:41+00:00",
+  "run_count": 6,
   "min_backfill_year": 2018,
   "total_journals": 63,
-  "total_papers": 1808,
-  "last_run_new_latest": 20,
-  "last_run_new_backfill": 319,
+  "total_papers": 2148,
+  "last_run_new_latest": 19,
+  "last_run_new_backfill": 321,
   "journals": {
     "tr-a": {
       "latest_pub_date": "2026-12-30",
+      "backfill_year": 2023,
+      "backfill_page": 1,
+      "exhausted_years": [
+        2025,
+        2024
+      ],
+      "total_collected": 52,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "tr-b": {
+      "latest_pub_date": "2026-12-30",
+      "backfill_year": 2023,
+      "backfill_page": 1,
+      "exhausted_years": [
+        2025,
+        2024
+      ],
+      "total_collected": 47,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "tr-c": {
+      "latest_pub_date": "2026-12-30",
+      "backfill_year": 2023,
+      "backfill_page": 1,
+      "exhausted_years": [
+        2025,
+        2024
+      ],
+      "total_collected": 51,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "tr-d": {
+      "latest_pub_date": "2026-12-31",
+      "backfill_year": 2024,
+      "backfill_page": 3,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 52,
+      "last_run_new_latest": 2,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "tr-e": {
+      "latest_pub_date": "2026-12-31",
+      "backfill_year": 2024,
+      "backfill_page": 3,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 54,
+      "last_run_new_latest": 3,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "ieee-tits": {
+      "latest_pub_date": "2026-12-01",
+      "backfill_year": 2023,
+      "backfill_page": 1,
+      "exhausted_years": [
+        2025,
+        2024
+      ],
+      "total_collected": 46,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "iet-its": {
+      "latest_pub_date": "2026-01-31",
+      "backfill_year": 2023,
+      "backfill_page": 1,
+      "exhausted_years": [
+        2025,
+        2024
+      ],
+      "total_collected": 46,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "eswa": {
+      "latest_pub_date": "2027-04-01",
+      "backfill_year": 2024,
+      "backfill_page": 3,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 48,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "energy": {
+      "latest_pub_date": "2027-01-01",
+      "backfill_year": 2024,
+      "backfill_page": 3,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 48,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "transport-policy": {
+      "latest_pub_date": "2027-03-01",
       "backfill_year": 2024,
       "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
       "total_collected": 46,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "ts": {
+      "latest_pub_date": "2026-12-30",
+      "backfill_year": 2024,
+      "backfill_page": 3,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 36,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "or": {
+      "latest_pub_date": "2026-12-17",
+      "backfill_year": 2023,
+      "backfill_page": 1,
+      "exhausted_years": [
+        2025,
+        2024
+      ],
+      "total_collected": 30,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "ms": {
+      "latest_pub_date": "2026-12-30",
+      "backfill_year": 2023,
+      "backfill_page": 1,
+      "exhausted_years": [
+        2025,
+        2024
+      ],
+      "total_collected": 32,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "msom": {
+      "latest_pub_date": "2026-12-31",
+      "backfill_year": 2023,
+      "backfill_page": 1,
+      "exhausted_years": [
+        2025,
+        2024
+      ],
+      "total_collected": 33,
       "last_run_new_latest": 1,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
-    "tr-b": {
-      "latest_pub_date": "2026-12-30",
+    "pom": {
+      "latest_pub_date": "2026-12-17",
+      "backfill_year": 2023,
+      "backfill_page": 1,
+      "exhausted_years": [
+        2025,
+        2024
+      ],
+      "total_collected": 32,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "ijoc": {
+      "latest_pub_date": "2026-12-29",
+      "backfill_year": 2024,
+      "backfill_page": 3,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 35,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "cacaie": {
+      "latest_pub_date": "2027-01-01",
+      "backfill_year": 2024,
+      "backfill_page": 2,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 35,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "aap": {
+      "latest_pub_date": "2027-03-01",
+      "backfill_year": 2024,
+      "backfill_page": 2,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 37,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "amar": {
+      "latest_pub_date": "2026-12-01",
       "backfill_year": 2024,
       "backfill_page": 3,
       "exhausted_years": [
@@ -31,218 +244,14 @@
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
-    "tr-c": {
-      "latest_pub_date": "2026-12-30",
-      "backfill_year": 2024,
-      "backfill_page": 3,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 45,
-      "last_run_new_latest": 1,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "tr-d": {
-      "latest_pub_date": "2026-12-30",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 44,
-      "last_run_new_latest": 1,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "tr-e": {
-      "latest_pub_date": "2026-12-31",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 45,
-      "last_run_new_latest": 2,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "ieee-tits": {
-      "latest_pub_date": "2026-12-01",
-      "backfill_year": 2024,
-      "backfill_page": 3,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 40,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "iet-its": {
-      "latest_pub_date": "2026-01-31",
-      "backfill_year": 2024,
-      "backfill_page": 3,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 40,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "eswa": {
-      "latest_pub_date": "2027-04-01",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 42,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "energy": {
-      "latest_pub_date": "2027-01-01",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 42,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "transport-policy": {
-      "latest_pub_date": "2027-03-01",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 40,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "ts": {
-      "latest_pub_date": "2026-12-30",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 30,
-      "last_run_new_latest": 1,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "or": {
-      "latest_pub_date": "2026-12-17",
-      "backfill_year": 2024,
-      "backfill_page": 3,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 24,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "ms": {
-      "latest_pub_date": "2026-12-30",
-      "backfill_year": 2024,
-      "backfill_page": 3,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 26,
-      "last_run_new_latest": 1,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "msom": {
-      "latest_pub_date": "2026-12-29",
-      "backfill_year": 2024,
-      "backfill_page": 3,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 26,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "pom": {
-      "latest_pub_date": "2026-12-17",
-      "backfill_year": 2024,
-      "backfill_page": 3,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 26,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "ijoc": {
-      "latest_pub_date": "2026-12-29",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 29,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 4,
-      "coverage_note": ""
-    },
-    "cacaie": {
-      "latest_pub_date": "2027-01-01",
-      "backfill_year": 2024,
-      "backfill_page": 1,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 29,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "aap": {
-      "latest_pub_date": "2027-03-01",
-      "backfill_year": 2024,
-      "backfill_page": 1,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 31,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "amar": {
-      "latest_pub_date": "2026-12-01",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 34,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
     "transport-reviews": {
       "latest_pub_date": "2026-12-17",
       "backfill_year": 2024,
-      "backfill_page": 2,
+      "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 30,
+      "total_collected": 36,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -250,11 +259,11 @@
     "jtg": {
       "latest_pub_date": "2027-01-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 32,
+      "total_collected": 38,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -262,11 +271,11 @@
     "transportation": {
       "latest_pub_date": "2026-10-12",
       "backfill_year": 2024,
-      "backfill_page": 2,
+      "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 31,
+      "total_collected": 37,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -274,11 +283,11 @@
     "tbs": {
       "latest_pub_date": "2027-04-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 30,
+      "total_collected": 36,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -286,33 +295,35 @@
     "ieee-tiv": {
       "latest_pub_date": "2027-01-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 32,
+      "total_collected": 38,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "ieee-tvt": {
       "latest_pub_date": "2026-11-26",
-      "backfill_year": 2025,
-      "backfill_page": 3,
-      "exhausted_years": [],
-      "total_collected": 34,
-      "last_run_new_latest": 8,
-      "last_run_new_backfill": 0,
+      "backfill_year": 2024,
+      "backfill_page": 1,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 40,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "ieee-tase": {
       "latest_pub_date": "2027-01-01",
       "backfill_year": 2024,
-      "backfill_page": 2,
+      "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 33,
+      "total_collected": 39,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -320,35 +331,36 @@
     "ejor": {
       "latest_pub_date": "2027-03-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 34,
+      "total_collected": 40,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "omega": {
       "latest_pub_date": "2026-12-01",
-      "backfill_year": 2024,
-      "backfill_page": 3,
+      "backfill_year": 2023,
+      "backfill_page": 1,
       "exhausted_years": [
-        2025
+        2025,
+        2024
       ],
-      "total_collected": 27,
-      "last_run_new_latest": 0,
+      "total_collected": 34,
+      "last_run_new_latest": 1,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "cor": {
       "latest_pub_date": "2027-04-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 31,
+      "total_collected": 37,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -356,11 +368,11 @@
     "applied-energy": {
       "latest_pub_date": "2027-03-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 32,
+      "total_collected": 38,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -368,11 +380,11 @@
     "rser": {
       "latest_pub_date": "2027-03-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 32,
+      "total_collected": 38,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -380,23 +392,23 @@
     "scs": {
       "latest_pub_date": "2026-12-29",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 31,
-      "last_run_new_latest": 1,
+      "total_collected": 37,
+      "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "cities": {
       "latest_pub_date": "2027-02-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 31,
+      "total_collected": 37,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -404,35 +416,35 @@
     "ress": {
       "latest_pub_date": "2027-07-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 30,
+      "total_collected": 36,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "commtr": {
-      "latest_pub_date": "2026-12-28",
+      "latest_pub_date": "2026-12-31",
       "backfill_year": 2024,
       "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 30,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
+      "total_collected": 38,
+      "last_run_new_latest": 8,
+      "last_run_new_backfill": 0,
       "coverage_note": ""
     },
     "jtte-en": {
       "latest_pub_date": "2026-12-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 32,
+      "total_collected": 38,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -440,35 +452,35 @@
     "transportmetrica-a": {
       "latest_pub_date": "2026-12-23",
       "backfill_year": 2024,
-      "backfill_page": 2,
+      "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 30,
+      "total_collected": 36,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "transportmetrica-b": {
-      "latest_pub_date": "2026-12-30",
+      "latest_pub_date": "2026-12-31",
       "backfill_year": 2024,
-      "backfill_page": 2,
+      "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 33,
-      "last_run_new_latest": 2,
+      "total_collected": 40,
+      "last_run_new_latest": 1,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "jits": {
       "latest_pub_date": "2026-12-21",
       "backfill_year": 2024,
-      "backfill_page": 2,
+      "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 30,
+      "total_collected": 36,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -476,11 +488,11 @@
     "tr-f": {
       "latest_pub_date": "2027-02-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 31,
+      "total_collected": 37,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -488,7 +500,67 @@
     "asce-jte-a": {
       "latest_pub_date": "2027-02-01",
       "backfill_year": 2024,
+      "backfill_page": 3,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 39,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "asce-jte-b": {
+      "latest_pub_date": "2027-03-01",
+      "backfill_year": 2024,
       "backfill_page": 2,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 38,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "nets": {
+      "latest_pub_date": "2026-12-07",
+      "backfill_year": 2024,
+      "backfill_page": 3,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 36,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "trr": {
+      "latest_pub_date": "2026-12-31",
+      "backfill_year": 2024,
+      "backfill_page": 2,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 38,
+      "last_run_new_latest": 2,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "vsd": {
+      "latest_pub_date": "2026-12-22",
+      "backfill_year": 2024,
+      "backfill_page": 3,
+      "exhausted_years": [
+        2025
+      ],
+      "total_collected": 36,
+      "last_run_new_latest": 0,
+      "last_run_new_backfill": 6,
+      "coverage_note": ""
+    },
+    "jrtpm": {
+      "latest_pub_date": "2026-12-05",
+      "backfill_year": 2024,
+      "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
@@ -497,86 +569,26 @@
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
-    "asce-jte-b": {
-      "latest_pub_date": "2027-03-01",
-      "backfill_year": 2024,
-      "backfill_page": 1,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 32,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "nets": {
-      "latest_pub_date": "2026-12-07",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 30,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "trr": {
-      "latest_pub_date": "2026-12-29",
-      "backfill_year": 2024,
-      "backfill_page": 1,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 30,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 5,
-      "coverage_note": ""
-    },
-    "vsd": {
-      "latest_pub_date": "2026-12-22",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 30,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
-    "jrtpm": {
-      "latest_pub_date": "2026-12-05",
-      "backfill_year": 2024,
-      "backfill_page": 2,
-      "exhausted_years": [
-        2025
-      ],
-      "total_collected": 27,
-      "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
-      "coverage_note": ""
-    },
     "imeche-f": {
       "latest_pub_date": "2026-12-29",
       "backfill_year": 2024,
-      "backfill_page": 2,
+      "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 32,
-      "last_run_new_latest": 1,
+      "total_collected": 38,
+      "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "mpm": {
       "latest_pub_date": "2026-12-29",
       "backfill_year": 2024,
-      "backfill_page": 2,
+      "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 32,
+      "total_collected": 38,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -584,11 +596,11 @@
     "mel": {
       "latest_pub_date": "2026-12-01",
       "backfill_year": 2024,
-      "backfill_page": 2,
+      "backfill_page": 3,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 30,
+      "total_collected": 36,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -596,37 +608,39 @@
     "jatm": {
       "latest_pub_date": "2027-05-01",
       "backfill_year": 2024,
-      "backfill_page": 1,
+      "backfill_page": 2,
       "exhausted_years": [
         2025
       ],
-      "total_collected": 30,
+      "total_collected": 36,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "cjht": {
       "latest_pub_date": "2021-09-20",
-      "backfill_year": 2019,
-      "backfill_page": 3,
+      "backfill_year": 2018,
+      "backfill_page": 1,
       "exhausted_years": [
-        2020
+        2020,
+        2019
       ],
-      "total_collected": 24,
+      "total_collected": 30,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
     },
     "jtseit": {
       "latest_pub_date": "2021-10-25",
-      "backfill_year": 2019,
-      "backfill_page": 3,
+      "backfill_year": 2018,
+      "backfill_page": 1,
       "exhausted_years": [
-        2020
+        2020,
+        2019
       ],
-      "total_collected": 26,
+      "total_collected": 31,
       "last_run_new_latest": 0,
-      "last_run_new_backfill": 6,
+      "last_run_new_backfill": 5,
       "coverage_note": ""
     },
     "jtte-cn": {
@@ -653,12 +667,13 @@
     },
     "jjlu": {
       "latest_pub_date": "2026-10-31",
-      "backfill_year": 2024,
-      "backfill_page": 3,
+      "backfill_year": 2023,
+      "backfill_page": 1,
       "exhausted_years": [
-        2025
+        2025,
+        2024
       ],
-      "total_collected": 26,
+      "total_collected": 32,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -675,12 +690,13 @@
     },
     "jswjtu": {
       "latest_pub_date": "2026-08-01",
-      "backfill_year": 2024,
-      "backfill_page": 3,
+      "backfill_year": 2023,
+      "backfill_page": 1,
       "exhausted_years": [
-        2025
+        2025,
+        2024
       ],
-      "total_collected": 24,
+      "total_collected": 30,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 6,
       "coverage_note": ""
@@ -714,12 +730,13 @@
     },
     "jrse": {
       "latest_pub_date": "2021-01-01",
-      "backfill_year": 2019,
-      "backfill_page": 3,
+      "backfill_year": 2018,
+      "backfill_page": 1,
       "exhausted_years": [
-        2020
+        2020,
+        2019
       ],
-      "total_collected": 15,
+      "total_collected": 19,
       "last_run_new_latest": 0,
       "last_run_new_backfill": 4,
       "coverage_note": ""
@@ -750,13 +767,14 @@
     },
     "cad": {
       "latest_pub_date": "2023-12-19",
-      "backfill_year": 2018,
+      "backfill_year": 2017,
       "backfill_page": 1,
       "exhausted_years": [
         2022,
         2021,
         2020,
-        2019
+        2019,
+        2018
       ],
       "total_collected": 6,
       "last_run_new_latest": 0,
