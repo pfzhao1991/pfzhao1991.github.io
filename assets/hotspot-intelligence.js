@@ -24,6 +24,17 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Only allow http(s) links so data-supplied URLs cannot inject javascript: etc.
+  function safeUrl(u, fallback) {
+    const fb = fallback || "#";
+    const raw = String(u == null ? "" : u).trim();
+    if (!raw) return fb;
+    try {
+      const x = new URL(raw, location.href);
+      return (x.protocol === "http:" || x.protocol === "https:") ? x.href : fb;
+    } catch (_) { return fb; }
+  }
+
   function fmtNum(n) {
     const v = Number(n);
     return Number.isFinite(v) ? v.toLocaleString("zh-CN") : "-";
@@ -574,7 +585,7 @@
         '<ul class="hi-rep-list">' +
           reps.map((p) =>
             '<li class="hi-rep-item">' +
-              '<a href="' + esc(p.url || (p.doi ? "https://doi.org/" + p.doi : "#")) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
+              '<a href="' + esc(safeUrl(p.url || (p.doi ? "https://doi.org/" + p.doi : ""))) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
               '<div class="hi-rep-meta">' + esc(p.journal) + ' · ' + esc(p.year) + (p.cited_by_count ? " · 被引 " + p.cited_by_count : "") + (p.doi ? " · DOI" : "") + '</div>' +
             '</li>'
           ).join("") +
@@ -674,7 +685,7 @@
           '<ul class="hi-rep-list">' +
             papers.map((p) =>
               '<li class="hi-rep-item">' +
-                '<a href="' + esc(p.url || (p.doi ? "https://doi.org/" + p.doi : "#")) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
+                '<a href="' + esc(safeUrl(p.url || (p.doi ? "https://doi.org/" + p.doi : ""))) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
                 '<div class="hi-rep-meta">' + esc(p.journal) + ' · ' + esc(p.year) + (p.role ? " · " + esc(p.role) : "") + '</div>' +
               '</li>'
             ).join("") +
@@ -771,7 +782,7 @@
               '<ul>' +
                 (g.evidence_papers || []).map((p) =>
                   '<li class="hi-rep-item">' +
-                    '<a href="' + esc(p.url || (p.doi ? "https://doi.org/" + p.doi : "#")) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
+                    '<a href="' + esc(safeUrl(p.url || (p.doi ? "https://doi.org/" + p.doi : ""))) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
                     '<div class="hi-rep-meta">' + (p.role ? "[" + esc(p.role) + "] " : "") + esc(p.journal) + ' · ' + esc(p.year) + (p.doi ? " · DOI: " + esc(p.doi) : "") + '</div>' +
                   '</li>'
                 ).join("") +

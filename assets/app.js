@@ -449,7 +449,7 @@
     const timeEl = document.getElementById("live-ticker-time");
     if (!headlineEl) return;
     try {
-      const data = await fetchJson("data/journals.json");
+      const data = await fetchJson("data/latest.json");
       const first = (data.items || [])[0];
       if (first) {
         headlineEl.textContent = "[" + (first.journal || "期刊动态") + "] " + first.title;
@@ -1782,7 +1782,7 @@
     }
     const script = document.createElement("script");
     script.id = "pfz-site-stats-js";
-    script.src = root + "assets/site-stats.js?v=20270102";
+    script.src = root + "assets/site-stats.js?v=20270102b";
     script.async = true;
     document.head.appendChild(script);
   }

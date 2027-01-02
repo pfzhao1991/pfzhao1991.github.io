@@ -8,15 +8,19 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
@@ -31,11 +35,29 @@ jobs:
           python3 scripts/fetch_hotspots_analytics.py
           python3 scripts/fetch_social_science.py
 
+      - name: Build lightweight latest-paper summary for the site header ticker
+        run: |
+          python3 - << 'PY'
+          import json
+          from pathlib import Path
+          src = json.loads(Path("data/journals.json").read_text(encoding="utf-8"))
+          items = src.get("items") or []
+          keep = ("journal", "journal_short", "title", "date", "doi", "url")
+          first = [{k: items[0][k] for k in keep if k in items[0]}] if items else []
+          out = {
+              "updated_at": src.get("updated_at", ""),
+              "source": src.get("source", "openalex"),
+              "items": first,
+          }
+          Path("data/latest.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("latest.json items:", len(out["items"]))
+          PY
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/journals.json data/hotspots.json data/tracker-state.json data/calls.json data/hotspots-analytics.json data/social-science.json
+          git add data/journals.json data/hotspots.json data/tracker-state.json data/calls.json data/hotspots-analytics.json data/social-science.json data/latest.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

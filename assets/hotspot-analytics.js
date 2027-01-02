@@ -86,7 +86,19 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // Only allow http(s) links so data-supplied URLs cannot inject javascript: etc.
+  function safeUrl(u, fallback) {
+    const fb = fallback || "#";
+    const raw = String(u == null ? "" : u).trim();
+    if (!raw) return fb;
+    try {
+      const x = new URL(raw, location.href);
+      return (x.protocol === "http:" || x.protocol === "https:") ? x.href : fb;
+    } catch (_) { return fb; }
   }
 
   function fmtNum(n) {
@@ -450,7 +462,7 @@
           '<div class="ha-method-grid">' +
             (analytics.methodology_sources || []).map((src) =>
               '<div class="ha-method-col">' +
-                '<h4><a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.title) + '</a></h4>' +
+                '<h4><a href="' + esc(safeUrl(src.url)) + '" target="_blank" rel="noopener">' + esc(src.title) + '</a></h4>' +
                 '<div class="ha-method-meta">' + esc(src.source) + ' · ' + esc(src.date) + '</div>' +
                 '<ul>' + (src.key_methods || []).map((m) => "<li>" + esc(m) + "</li>").join("") + '</ul>' +
               '</div>'
@@ -1111,7 +1123,7 @@
             (p._matchedThemes || []).map((mt) => '<span class="chip">' + esc(mt) + '</span>').join("") +
             '<span class="muted">' + esc(p.date || p.year || "") + (p.cited_by_count ? " · 被引 " + p.cited_by_count : "") + '</span>' +
           '</div>' +
-          '<h3 class="paper-title">' + (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' : esc(p.title)) + '</h3>' +
+          '<h3 class="paper-title">' + (p.url ? '<a href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' : esc(p.title)) + '</h3>' +
           (authors ? '<p class="paper-authors">' + esc(authors) + '</p>' : '') +
           '<div class="paper-actions">' +
             (hasAbs ? '<button type="button" class="btn sm" data-j63-abs="' + idx + '">展开摘要</button>' : '') +

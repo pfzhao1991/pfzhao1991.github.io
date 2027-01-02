@@ -132,9 +132,8 @@
     PANEL.setAttribute("aria-busy", status === "loading" ? "true" : "false");
     const note = PANEL.querySelector("[data-site-stats-note]");
     if (note) {
-      note.textContent = status === "unavailable"
-        ? "全站实时统计（UTC+8 · 自 2027-01-02 起计） · 部分统计暂时无法加载"
-        : "全站实时统计（UTC+8 · 自 2027-01-02 起计）";
+      const base = "全站实时统计（UTC+8 · 自 2027-01-02 起计）· 由第三方计数服务 abacus.jasoncameron.dev 提供，仅供粗略参考";
+      note.textContent = status === "unavailable" ? base + " · 部分统计暂时无法加载" : base;
     }
   }
 
