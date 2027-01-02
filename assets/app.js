@@ -1773,6 +1773,24 @@
     else if (PAGE === "paper-detail") injectDetailPageLocalPdfButton();
   }
 
+  function loadSiteStats() {
+    if (document.getElementById("pfz-site-stats-js")) return;
+    const own = document.currentScript || Array.from(document.scripts).find(s => /(?:^|\/)assets\/app\.js(?:\?|$)/.test(s.getAttribute("src") || ""));
+    let root = ROOT;
+    if (own && /(?:^|\/)assets\/app\.js(?:\?|$)/.test(own.getAttribute("src") || "")) {
+      root = (own.getAttribute("src") || "").replace(/assets\/app\.js(?:\?.*)?$/, "");
+    }
+    const script = document.createElement("script");
+    script.id = "pfz-site-stats-js";
+    script.src = root + "assets/site-stats.js?v=20270102";
+    script.async = true;
+    document.head.appendChild(script);
+  }
+
+  try {
+    loadSiteStats();
+  } catch (_) {}
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {
